@@ -1,0 +1,204 @@
+<!-- 06-pasos: S6-pasos, D20 a D24 del Word, con el guion del 28 nov (simplicidad pedagógica).
+     D20 · C3: los siete pasos en una fila, cada uno con su pregunta (una por clic).
+     D21 a D24 (rehechas el 29 nov, pedido del docente): dos columnas, «Cómo se saca» (las capturas de jamovi: la opción y dónde sale el resultado) y «Cómo se interpreta» (el criterio y una escala o un esquema sin datos), sin los resultados de la base. Antes: Arriba a la derecha, el mapa de la secuencia (motor, data-mapa); a la
+          izquierda, el texto en tres bloques (En jamovi, Qué mirar, Criterio); a la derecha, arriba, el recorte fijo de
+          la opción de jamovi (apoyo) con su recuadro y el velo del motor, y su nota afuera, a 26 px, con una flecha;
+          debajo, la salida dibujada con los datos (protagonista).
+     D21 · C4: dos rectas de criterio (asimetría y curtosis), una marca por prueba y la franja de −1 a 1.
+     D22 · C7: la cifra «KMO = 0,87» y su recta de 0 a 1, con el global y las nueve pruebas.
+     D23 · C4: la gráfica de sedimentación (motor/datos.js, .serie) con la serie del azar.
+     D24 · C4: nueve barras partidas en comunalidad y unicidad.
+     Los recortes son svg con el viewBox en píxeles de la captura (2940 × 1660), como en 05-jamovi. Las rectas, las
+     barras y el paso de las etapas al mapa se dibujan en 06-pasos.js con DATOS.practica y DATOS.nueve.
+     El escenario ocupa siempre la misma caja (140 230 1640 750). -->
+<section class="secuencia" id="pasos">
+  <div class="escenario">
+
+    <!-- D20 · Mapa7: las siete etapas, a todo el ancho. En la D21 (2.0) se reducen al mapa de la secuencia (06-pasos.js) -->
+    <ol class="grupo pasos-etapas" id="pasos-etapas">
+      <li class="hilo" aria-hidden="true"></li>
+      <li class="etapa" data-clase-en="1.1:actual 1.2:-actual 2.0:actual"><span class="num">1</span>
+        <div class="texto"><h3>Descriptivos</h3><p data-en="1.1" data-sale-en="1.2" data-sale="atenuar">¿Cómo se distribuye cada prueba?</p></div></li>
+      <li class="etapa" data-clase-en="1.2:actual 1.3:-actual"><span class="num">2</span>
+        <div class="texto"><h3>Factorabilidad</h3><p data-en="1.2" data-sale-en="1.3" data-sale="atenuar">¿Hay suficiente varianza común?</p></div></li>
+      <li class="etapa" data-clase-en="1.3:actual 1.4:-actual"><span class="num">3</span>
+        <div class="texto"><h3>Número de factores</h3><p data-en="1.3" data-sale-en="1.4" data-sale="atenuar">¿Cuántos hacen falta?</p></div></li>
+      <li class="etapa" data-clase-en="1.4:actual 1.5:-actual"><span class="num">4</span>
+        <div class="texto"><h3>Extracción</h3><p data-en="1.4" data-sale-en="1.5" data-sale="atenuar">¿Con qué método se estiman?</p></div></li>
+      <li class="etapa" data-clase-en="1.5:actual 1.6:-actual"><span class="num">5</span>
+        <div class="texto"><h3>Rotación</h3><p data-en="1.5" data-sale-en="1.6" data-sale="atenuar">¿Cómo se eligen entre soluciones equivalentes?</p></div></li>
+      <li class="etapa" data-clase-en="1.6:actual 1.7:-actual"><span class="num">6</span>
+        <div class="texto"><h3>Cargas</h3><p data-en="1.6" data-sale-en="1.7" data-sale="atenuar">¿Qué prueba va con qué factor?</p></div></li>
+      <li class="etapa" data-clase-en="1.7:actual 2.0:-actual"><span class="num">7</span>
+        <div class="texto"><h3>Ajuste</h3><p data-en="1.7">¿Qué tan bien reproduce la solución los datos?</p></div></li>
+    </ol>
+  </div>
+
+  <!-- D20 · Los siete pasos de un análisis factorial exploratorio -->
+  <div class="diapositiva arriba" id="pasos-d20" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>Los siete pasos de un análisis factorial exploratorio</h2>
+  </div>
+
+  <!-- D21 · Paso 1. Descriptivos (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d21" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 1">
+    <h2>Paso 1. Descriptivos</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Exploración → Descriptivas; mover las 9 pruebas y activar <b>Asimetría</b> y <b>Curtosis</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="420 1185 735 290" role="img" aria-label="jamovi: en Descriptivas, las casillas de Asimetría y Curtosis" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 355px"
+               data-regiones="opcion 836 1215 300 177" data-recuadro-en="1:opcion">
+            <svg x="420" y="1185" width="735" height="290" viewBox="420 1185 735 290"><image href="medios/jamovi/p22_descriptivos.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="420" y="1185" width="735" height="290"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 760 1440 790" role="img" aria-label="jamovi: la tabla de descriptivos, con las columnas de asimetría y curtosis" data-velo data-paso="2"
+               style="width: 900px; height: 494px"
+               data-regiones="salida 2330 930 610 600" data-recuadro-en="2:salida">
+            <svg x="1500" y="760" width="1440" height="790" viewBox="1500 760 1440 790"><image href="medios/jamovi/p22_descriptivos.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="760" width="1440" height="790"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Con asimetría y curtosis <b>entre −1 y 1</b>, la correlación de Pearson es una estimación aceptable (Ferrando et al., 2022).</li>
+          <li data-paso="3">Si no, hacen falta correlaciones policóricas, que el AFE de jamovi no ofrece.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala de −2 a 2: entre −1 y 1, Pearson; fuera, policóricas">
+            <text class="eje-t" x="24" y="30">asimetría y curtosis</text>
+            <rect class="zona gris" x="24.0" y="96" width="138.0" height="40"/>
+            <text class="zona-t gris" x="93.0" y="80">policóricas</text>
+            <rect class="zona " x="162.0" y="96" width="276.0" height="40"/>
+            <text class="zona-t " x="300.0" y="80">Pearson</text>
+            <rect class="zona gris" x="438.0" y="96" width="138.0" height="40"/>
+            <text class="zona-t gris" x="507.0" y="80">policóricas</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">−2</text>
+            <path class="marca" d="M162.0 104 V128"/><text class="num" x="162.0" y="166">−1</text>
+            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0</text>
+            <path class="marca" d="M438.0 104 V128"/><text class="num" x="438.0" y="166">1</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">2</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D22 · Paso 2. Factorabilidad (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d22" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 2">
+    <h2>Paso 2. Factorabilidad</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Comprobaciones de Supuestos: activar <b>Prueba de esfericidad de Bartlett</b> y <b>Medida de idoneidad del muestreo KMO</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="745 735 735 290" role="img" aria-label="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 355px"
+               data-regiones="opcion 812 826 636 104" data-recuadro-en="1:opcion">
+            <svg x="745" y="735" width="735" height="290" viewBox="745 735 735 290"><image href="medios/jamovi/p23_factorabilidad.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="745" y="735" width="735" height="290"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1490 560 820 560" role="img" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2"
+               style="width: 791px; height: 540px"
+               data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
+            <svg x="1490" y="560" width="820" height="560" viewBox="1490 560 820 560"><image href="medios/jamovi/p23_factorabilidad.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1490" y="560" width="820" height="560"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Bartlett significativo: las correlaciones no son todas cero.</li>
+          <li data-paso="3">KMO global de <b>0,70 o más</b>; por prueba, de <b>0,50 o más</b> (Lloret-Segura et al., 2014).</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala del KMO de 0 a 1: por prueba desde 0,50, global desde 0,70">
+            <text class="eje-t" x="24" y="30">KMO</text>
+            <rect class="zona " x="300.0" y="96" width="110.4" height="40"/>
+            <text class="zona-t " x="355.2" y="80"></text>
+            <rect class="zona fuerte" x="410.4" y="96" width="165.6" height="40"/>
+            <text class="zona-t fuerte" x="493.2" y="80">global</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0,5</text>
+            <path class="marca" d="M410.4 104 V128"/><text class="num" x="410.4" y="166">0,7</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
+            <path class="guia" d="M299 96 V58"/><text class="zona-t" x="306" y="54" style="text-anchor: start">por prueba</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D23 · Paso 3. Número de factores (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d23" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 3">
+    <h2>Paso 3. Número de factores</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">El análisis paralelo viene por defecto. En Resultados Adicionales, activar <b>Gráfica de sedimentación</b> y <b>Valores propios iniciales</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="680 1166 773 359" role="img" aria-label="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 418px"
+               data-regiones="opcion 812 1396 440 108" data-recuadro-en="1:opcion">
+            <svg x="680" y="1166" width="773" height="359" viewBox="680 1166 773 359"><image href="medios/jamovi/p24_numero_factores_opciones.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="680" y="1166" width="773" height="359"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 810 1300 750" role="img" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2"
+               style="width: 900px; height: 519px"
+               data-regiones="leyenda 2380 900 330 110" data-recuadro-en="2:leyenda">
+            <svg x="1500" y="810" width="1300" height="750" viewBox="1500 810 1300 750"><image href="medios/jamovi/p24_numero_factores_salida.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="810" width="1300" height="750"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">El análisis paralelo retiene los factores que <b>superan al azar</b>; se combina con la gráfica y con su sentido.</li>
+          <li data-paso="3">La regla del valor propio mayor que 1 no se recomienda (Lloret-Segura et al., 2014).</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 260" data-paso="3" role="img" aria-label="Esquema sin datos: se retienen los factores cuyo valor propio supera al del azar">
+            <text class="eje-t" x="24" y="30">valor propio</text><path class="eje" d="M40 46 V216 H580"/><polyline class="azar" points="70,150 150,166 230,180 310,192 390,201 470,208 550,213"/><polyline class="datos" points="70,58 150,124 230,190 310,198 390,204 470,209 550,212"/><circle class="pt" cx="70" cy="58" r="7"/><circle class="pt" cx="150" cy="124" r="7"/><circle class="pt" cx="230" cy="190" r="7"/><circle class="pt" cx="310" cy="198" r="7"/><circle class="pt" cx="390" cy="204" r="7"/><circle class="pt" cx="470" cy="209" r="7"/><circle class="pt" cx="550" cy="212" r="7"/><rect class="recinto" x="48" y="36" width="126" height="112" rx="10"/><text class="zona-t" x="186" y="70" style="text-anchor: start">se retienen</text><text class="leyenda datos-t" x="580" y="122" style="text-anchor: end">datos</text><text class="leyenda" x="580" y="160" style="text-anchor: end">azar</text><text class="num" x="310" y="250">factor</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D24 · Paso 4. Extracción (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d24" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 4">
+    <h2>Paso 4. Extracción</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Método → Extracción: <b>Residuos mínimos</b> viene por defecto.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="40 735 735 290" role="img" aria-label="jamovi: en Método, la extracción por residuos mínimos" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 355px"
+               data-regiones="opcion 100 826 540 60" data-recuadro-en="1:opcion">
+            <svg x="40" y="735" width="735" height="290" viewBox="40 735 735 290"><image href="medios/jamovi/p25_extraccion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="40" y="735" width="735" height="290"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 440 860 700" role="img" aria-label="jamovi: la tabla de cargas con la columna de unicidad" data-velo data-paso="2"
+               style="width: 663px; height: 540px"
+               data-regiones="unicidad 2180 545 170 550" data-recuadro-en="2:unicidad">
+            <svg x="1500" y="440" width="860" height="700" viewBox="1500 440 860 700"><image href="medios/jamovi/p25_extraccion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="440" width="860" height="700"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Residuos mínimos equivale a mínimos cuadrados no ponderados: es <b>robusto</b> y no exige normalidad.</li>
+          <li data-paso="3">Máxima verosimilitud exige normalidad para sus pruebas de ajuste (Ferrando et al., 2022; Lloret-Segura et al., 2014).</li>
+          <li data-paso="3">El análisis de componentes principales no es un método de extracción del AFE.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 134" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad y unicidad">
+            <text class="eje-t" x="24" y="30">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="24" y="50" width="330" height="40"/><rect class="zona gris" x="354" y="50" width="222" height="40"/><rect class="contorno" x="24" y="50" width="552" height="40"/><text class="zona-t" x="189" y="124">comunalidad</text><text class="zona-t gris" x="465" y="124">unicidad</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+</section>

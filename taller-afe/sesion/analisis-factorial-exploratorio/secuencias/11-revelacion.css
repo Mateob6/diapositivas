@@ -1,0 +1,33 @@
+/* 11-revelacion.css: S11-revelacion (D36 a D39). Todo bajo #revelacion y solo con la paleta.
+   El escenario mide 1640 × 790 (140 190 1640 790); la caja de cada diagrama y las guías las pone 11-revelacion.js. */
+
+/* el título, en una línea (el más largo tiene 57 letras) */
+#revelacion > .diapositiva > h2 { font-size: 56px; white-space: nowrap; }
+
+#revelacion .escenario > :is(figure, svg, p) { position: absolute; margin: 0; }
+#revelacion .escenario > figure.senderos { left: 0; top: 60px; width: 1640px; height: 640px; pointer-events: none; }
+#revelacion .escenario > #revelacion-guias { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#revelacion-guias text { font: 600 26px var(--sans); stroke: none; }
+
+/* Rev: la leyenda, arriba a la derecha */
+#revelacion-leyenda { right: 0; top: 0; display: flex; gap: 44px; max-width: none; font: 400 26px/36px var(--sans); color: var(--tinta); white-space: nowrap; }
+#revelacion-leyenda .clave { display: inline-flex; align-items: center; gap: 12px; }
+#revelacion-leyenda .muestra { display: inline-block; width: 62px; height: 34px; border-radius: 0; }
+#revelacion-leyenda .muestra.relleno { background: var(--linea); }
+#revelacion-leyenda .muestra.contorno { background: var(--fondo); border: 2px solid var(--tinta-2); }
+
+/* el tercer factor va en tinta: su cifra de la simulación, con el gris de la leyenda */
+#revelacion .sd .marca.relleno { fill: var(--linea); }
+#revelacion .sd .principal .marca.relleno { fill: var(--principal-tinte); }
+#revelacion .sd .secundario .marca.relleno { fill: var(--secundario-tinte); }
+
+/* la línea «Lo que el AFE debía mostrar», bajo el diagrama (su altura la pone cada diapositiva) */
+#revelacion .debia { position: absolute; left: 140px; width: 1640px; max-width: none; margin: 0; font: 400 32px/1.3 var(--sans); color: var(--tinta); }
+#revelacion .debia b { font-weight: 600; }
+#revelacion-d36 .debia { top: 880px; text-align: center; }
+#revelacion-d37 .debia, #revelacion-d39 .debia { top: 896px; text-align: center; }
+/* D38: diez ítems ocupan todo el alto; las tres líneas van a la derecha, bajo la leyenda */
+#revelacion-d38 .debia.lado { left: 1300px; top: 270px; width: 480px; }
+#revelacion-d38 .debia .junto { white-space: nowrap; }
+#revelacion-d38 .debia.lado p { font: inherit; max-width: none; }
+#revelacion-d38 .debia.lado p + p { margin-top: 26px; }

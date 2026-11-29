@@ -1,0 +1,89 @@
+<!-- 07-rotacion: S7-rotacion, D25 a D27 del Word, con el guion del 28 nov (un protagonista, un apoyo y texto; cada paso
+     con su guía de mirada; un solo caso, las 9 pruebas de Holzinger).
+     D25 · C4: el plano de cargas sin rotar y «RMSR = 0,018» → los ejes giran y vuelven → una línea punteada por nube →
+          el arco entre las dos líneas → el ejemplo.
+     D26 · C3: el plano crece; la perilla lleva los ejes a Varimax y a Oblimin y después queda libre.
+     D27 · C5: el plano, reducido, con los ejes de oblimin, junto a los recortes de jamovi (las opciones y la tabla de
+          correlaciones entre factores): la misma cifra, 0,36, como ángulo y como celda.
+     El plano (GAP-local) se dibuja en 07-rotacion.js. El escenario ocupa siempre la misma caja (140 220 1640 770) y cada
+     figura se coloca dentro de él. -->
+<section class="secuencia" id="rotacion">
+  <div class="escenario">
+
+    <!-- Plano: 9 puntos fijos (DATOS.nueve.sinRotar) y dos ejes que giran; lo construye y lo mueve 07-rotacion.js -->
+    <svg id="rotacion-plano" viewBox="0 0 660 640" role="img" data-sale-en="2.0" data-sale="ocultar"
+         aria-label="Plano de cargas de las nueve pruebas en dos factores, con los ejes que giran"></svg>
+
+    <!-- D26 · la perilla (la única de la secuencia): el motor la lleva a Varimax y a Oblimin y después queda libre -->
+    <div class="perilla" id="rotacion-perilla" data-valor="sin-rotar" data-tutorial="varimax; oblimin" data-pasos-en="1.1 1.2"
+         data-en="1.0" data-sale-en="2.0" data-sale="ocultar">
+      <span class="rotulo-control">Rotación</span>
+      <button data-valor="sin-rotar">Sin rotar</button>
+      <button data-valor="varimax">Varimax</button>
+      <button data-valor="oblimin">Oblimin</button>
+    </div>
+  </div>
+
+  <!-- D26 · La rotación (29 nov: se funden la D25 y la D26) -->
+  <div class="diapositiva arriba" id="rotacion-d26" data-composicion="C4" data-escenario="140 220 1640 770">
+    <h2>La rotación</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>Muchas <b>matrices de cargas</b> reproducen igual de bien las correlaciones; los datos no eligen (Cudeck, 2000).</li>
+        <li>Se elige la de <b>estructura simple</b>: cada prueba carga alto en un factor y casi cero en los demás (Thurstone, 1947).</li>
+        <li data-paso="1">La rotación <b>ortogonal</b> (varimax) no deja que los factores se correlacionen; la <b>oblicua</b> (oblimin), sí.</li>
+        <li data-paso="3">El ajuste <b>no cambia</b> al girar: lo que cambia es qué tan fácil es <b>interpretar</b> las cargas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D27 · Paso 5. Rotación (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="rotacion-d27" data-composicion="C13" data-escenario="140 220 1640 770" data-mapa="afe 5">
+    <h2>Paso 5. Rotación</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1" data-sale="atenuar">Método → Rotación: <b>Oblimin</b> viene por defecto.</p>
+        <p class="afe-jamovi" data-paso="2" data-sale="atenuar">En Resultados Adicionales, activar <b>Correlaciones de los factores</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="40 762 728 228" role="img" aria-label="jamovi: en Método, la rotación Oblimin" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 282px"
+               data-regiones="rot 59 895 431 62" data-recuadro-en="1:rot">
+            <svg x="40" y="762" width="728" height="228" viewBox="40 762 728 228"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="40" y="762" width="728" height="228"/>
+          </svg>
+          <svg class="afe-rec" viewBox="772 1162 740 230" role="img" aria-label="jamovi: en Resultados Adicionales, Correlaciones de los factores" data-velo data-paso="2" data-sale="ocultar"
+               style="width: 900px; height: 280px"
+               data-regiones="corr 790 1285 515 37" data-recuadro-en="2:corr">
+            <svg x="772" y="1162" width="740" height="230" viewBox="772 1162 740 230"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="772" y="1162" width="740" height="230"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 1290 620 340" role="img" aria-label="jamovi: la tabla de correlaciones entre factores" data-velo data-paso="3"
+               style="width: 868px; height: 476px"
+               data-regiones="tabla 1515 1395 600 230" data-recuadro-en="3:tabla">
+            <svg x="1500" y="1290" width="620" height="340" viewBox="1500 1290 620 340"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="1290" width="620" height="340"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="4">Empezar siempre con una rotación <b>oblicua</b>.</li>
+          <li data-paso="4">Si las correlaciones entre factores quedaran por debajo de 0,20 o 0,30, se podría probar una ortogonal (Lloret-Segura et al., 2014).</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="4" role="img" aria-label="Escala de la correlación entre factores: bajo 0,30 se podría probar una ortogonal; desde ahí, oblicua">
+            <text class="eje-t" x="24" y="30">correlación entre factores</text>
+            <rect class="zona gris" x="24.0" y="96" width="165.6" height="40"/>
+            <text class="zona-t gris" x="106.8" y="80">ortogonal</text>
+            <rect class="zona " x="189.6" y="96" width="386.4" height="40"/>
+            <text class="zona-t " x="382.8" y="80">oblicua</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M189.6 104 V128"/><text class="num" x="189.6" y="166">0,3</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+</section>

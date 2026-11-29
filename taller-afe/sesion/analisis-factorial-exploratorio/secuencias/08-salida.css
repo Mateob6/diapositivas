@@ -1,0 +1,73 @@
+/* 08-salida.css: la secuencia S8-salida (D28 a D30). Todo bajo #salida y solo con la paleta.
+   El escenario mide siempre 1640 × 750 (140 230 1640 750) y sus piezas se colocan dentro, en px del lienzo. */
+
+/* ---------- el escenario: cada pieza en su lugar ---------- */
+#salida .escenario > :is(figure, svg) { position: absolute; margin: 0; }
+#salida .escenario > #salida-guias { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- los recortes de jamovi (fijos, sin cámara), como en 05-jamovi ---------- */
+#salida .escenario > svg.salida-recorte { overflow: visible; pointer-events: none; }
+#salida .salida-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* D28 y D29: el recorte de la opción (apoyo), arriba a la derecha, en el mismo lugar */
+#salida-op-cargas { left: 1160px; top: 0; width: 480px; height: 271px; }
+#salida-op-ajuste { left: 1160px; top: 0; width: 480px; height: 257px; }
+/* D30: un botón arriba de cada columna */
+#salida-factor { left: 0; top: 30px; width: 560px; height: 346px; }
+#salida-modulos { left: 860px; top: 30px; width: 560px; height: 346px; }
+/* el recuadro y su nota miden --u (una milésima del ancho visible): en un recorte pequeño se agrandan para que el trazo
+   quede en unos 5 px y la nota en 28 px en pantalla */
+#salida .salida-recorte.chico .m-recuadros .m-recuadro { stroke-width: calc(10 * var(--u, 1px)); rx: calc(16 * var(--u, 1px)); }
+#salida .salida-recorte.boton .m-recuadros .m-recuadro { stroke-width: calc(9 * var(--u, 1px)); rx: calc(16 * var(--u, 1px)); }
+#salida .salida-recorte.boton .m-recuadros .m-rotulo { font-size: calc(50 * var(--u, 1px)); }
+
+/* ---------- D28: la tabla de cargas (matriz del motor a tamaño natural; su borde derecho, en x = 1096) ---------- */
+#salida .escenario > #salida-cargas { inset: auto; right: 544px; top: 30px; width: auto; height: auto; }
+#salida #salida-cargas > svg.d-svg { width: auto; height: auto; max-width: none; margin: 0; }
+/* el factor 1 en el principal y el factor 2 en el secundario; cada celda con su contorno, para que las vacías se vean */
+#salida-cargas .celda.c-f2 { --d-c: var(--secundario); }
+#salida-cargas .celda rect.borde { stroke: var(--linea); stroke-width: 2; }
+#salida-cargas .celda.vacia text.valor { visibility: hidden; }
+#salida-cargas text.rotulo.fila.verbal { fill: var(--principal); font-weight: 600; }
+#salida-cargas text.rotulo.fila.espacial { fill: var(--secundario); font-weight: 600; }
+#salida-cargas text.rotulo.columna { font-family: var(--mono); font-weight: 500; }
+#salida-cargas text.rotulo.columna.con-f1 { fill: var(--principal); }
+#salida-cargas text.rotulo.columna.con-f2 { fill: var(--secundario); }
+
+/* ---------- las guías (svg.diagrama): notas, encabezado, cifra y recta ---------- */
+#salida-guias text { font: 400 26px var(--sans); }
+#salida-guias text.cab { font: 600 26px var(--sans); }
+#salida-guias .regla { stroke: var(--tinta); stroke-width: 2; }
+#salida-guias .marco-celda { stroke-width: 5; }
+#salida-guias text.nota-fig { font: 600 28px var(--sans); }
+#salida-guias text.nota-fig.principal { fill: var(--principal); }
+#salida-guias text.nota-fig.secundario { fill: var(--secundario); }
+/* D29: la cifra grande */
+#salida-guias text.cifra-rotulo { font: 500 44px var(--mono); letter-spacing: -.02em; fill: var(--tinta); }
+#salida-guias text.cifra-grande { font: 500 160px var(--mono); letter-spacing: -.03em; fill: var(--principal); }
+/* D29: la recta de criterio, con el aspecto de la recta del motor (objetos.css): eje y marcas de 3 px en tinta,
+   números en mono, punto de 15 px y tramo de 14 px en el principal, nombres de zona debajo */
+#salida-guias .eje, #salida-guias .marca { stroke: var(--tinta); stroke-width: 3; stroke-linecap: butt; }
+#salida-guias text.numero { font: 400 26px var(--mono); fill: var(--tinta-2); }
+#salida-guias .zona { stroke: none; rx: 0; }
+#salida-guias .zona.exc { fill: var(--principal-tinte); }
+#salida-guias .zona.ins { fill: var(--linea); }
+#salida-guias text.zona-umbral { fill: var(--tinta-2); }
+#salida-guias text.cita { fill: var(--tinta-2); }
+#salida-guias .tramo { stroke: var(--principal); stroke-width: 14; stroke-linecap: butt; }
+#salida-guias .punto { fill: var(--principal); stroke: var(--fondo); stroke-width: 4; }
+
+/* ---------- el texto: columna lateral (32 px), a la altura del escenario ---------- */
+#salida .salida-texto { position: absolute; left: 140px; top: 234px; width: 540px; margin: 0; }
+#salida .salida-texto .lista > li, #salida .salida-col .lista > li { font-size: 32px; line-height: 1.3; }
+#salida .salida-texto .lista > li + li { margin-top: 18px; }
+#salida .lista b.x { color: var(--principal); }
+#salida .lista b.y { color: var(--secundario); }
+#salida .sim { font-family: var(--serif); font-style: italic; }
+#salida .salida-texto > i, #salida-d30 > i { display: none; }
+
+/* ---------- D30: dos columnas, cada una bajo su botón ---------- */
+#salida .salida-col { position: absolute; top: 636px; width: 740px; margin: 0; }
+#salida .salida-col.izq { left: 140px; }
+#salida .salida-col.der { left: 1000px; }
+#salida .salida-col .lista > li + li { margin-top: 12px; }
+#salida .salida-col .lista > li.sub { margin-left: 42px; }

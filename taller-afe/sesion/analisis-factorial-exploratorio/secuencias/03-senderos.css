@@ -1,0 +1,98 @@
+/* 03-senderos.css: la secuencia S3-senderos (D7 a D16), con el guion del 28 nov. Todo bajo #senderos y solo con la paleta.
+   El escenario mide siempre 1640 × 750 (140 230 1640 750) y sus figuras se colocan dentro, en px del lienzo; las cajas
+   de los diagramas y de los triángulos, y el lugar de las guías dibujadas, los pone 03-senderos.js. */
+
+/* ---------- el escenario: cada pieza en su lugar ---------- */
+#senderos .escenario > :is(figure, svg, p, div, span) { position: absolute; margin: 0; }
+#senderos-sd { left: 342px; top: -9px; width: 955px; height: 768px; }
+#senderos-tab { left: 452px; top: 0; width: 915px; height: 750px; }
+#senderos-sd2 { left: 662px; top: -55px; width: 978px; height: 360px; }
+#senderos-app { left: 806px; top: 60px; width: 768px; height: 640px; }
+#senderos .escenario > #senderos-guias { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#senderos-guias text { font: 600 26px var(--sans); stroke: none; }
+#senderos-guias text.cifra { font: 500 28px var(--mono); letter-spacing: -.02em; }
+#senderos-guias text.tenue { fill: var(--tinta-2); }
+#senderos-guias .enfoque { stroke-width: 6; }
+#senderos-arco7 { pointer-events: bounding-box; }
+#senderos-arco7 text { fill: var(--tinta); }
+
+/* notas, rótulos y cifras de las figuras: nunca bajo 26 px */
+#senderos .rotulo-fig { font: 400 26px/1.3 var(--sans); color: var(--tinta-2); max-width: none; }
+#senderos .rotulo-fig.cambio { font: italic 400 26px/1.3 var(--sans); color: var(--tinta); }
+#senderos .rotulo-fig.fuerte { font-weight: 600; color: var(--principal); white-space: nowrap; }
+#senderos .sim { font-family: var(--serif); font-style: italic; }
+#senderos .panel b.x, #senderos .contraste b.x { color: var(--principal); }
+#senderos .panel b.y, #senderos .contraste b.y { color: var(--secundario); }
+
+/* ---------- los paneles de texto (columna lateral: 32 px) ---------- */
+#senderos .panel { gap: 26px; }
+#senderos .panel p, #senderos .panel .lista > li { font-size: 32px; line-height: 1.36; }
+#senderos .panel .lista > li + li { margin-top: 16px; }
+#senderos .panel .recuadro { font-size: 30px; }
+#senderos .mate { white-space: nowrap; font-size: .86em; letter-spacing: -.05em; }
+#senderos .bajada { max-width: none; }
+#senderos-d8 .panel, #senderos-d9 .panel { width: 420px; }
+#senderos-d10 .panel { width: 600px; }
+#senderos-d11 .panel { width: 480px; }
+#senderos-d12 .panel, #senderos-d14 .panel { width: 850px; }
+#senderos-d12 .panel .lista > li, #senderos-d14 .panel .lista > li, #senderos-d13 .panel .lista > li { line-height: 1.3; }
+#senderos-d12 .panel .lista > li + li, #senderos-d14 .panel .lista > li + li, #senderos-d13 .panel .lista > li + li { margin-top: 12px; }
+#senderos-d13 .panel { width: 470px; }
+#senderos-d16 .panel { width: 660px; }
+/* D11: la operación, en renglones que entran por pasos · D14: el contraste con el confirmatorio, aparte */
+#senderos .operacion .renglon { display: block; font: 500 26px/1.6 var(--mono); letter-spacing: -.04em; white-space: nowrap; }
+#senderos .panel .lista > li.formula { font: 500 28px/1.4 var(--mono); letter-spacing: -.04em; white-space: nowrap; margin-top: 4px; }
+#senderos .panel .lista > li.formula::before { display: none; }
+#senderos .operacion .renglon .sim, #senderos .operacion .renglon sub { font-family: var(--serif); }
+#senderos .contraste-linea { margin: 0; padding-top: 18px; border-top: 2px solid var(--linea); color: var(--tinta-2); }
+
+/* ---------- D7: las viñetas como notas junto a su símbolo y el clic que vuelve a señalar ---------- */
+#senderos .escenario > .notas-d7 { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#senderos .nota-simbolo { position: absolute; margin: 0; max-width: none; font: 400 26px/1.3 var(--sans); color: var(--tinta); }
+#senderos-n1 { text-align: center; }
+#senderos-n2 { text-align: right; }
+/* cuatro diagramas comparten el escenario: la caja vacía de uno no tapa los clics del que está debajo */
+#senderos .escenario > figure.senderos { pointer-events: none; }
+#senderos .escenario > figure.senderos .sd-parte { pointer-events: auto; }
+#senderos .escenario > #senderos-sd.clic .sd-parte { cursor: pointer; pointer-events: bounding-box; }
+
+/* ---------- D8 y D9: la nota de la ficha ambigua, con su conector ---------- */
+#senderos .nota-ficha { font-weight: 600; color: var(--secundario); padding-left: 46px; white-space: nowrap; }
+#senderos .nota-ficha::before { content: ""; position: absolute; left: 0; top: 50%; width: 34px; border-top: 3px solid var(--secundario); }
+#senderos-ambigua-8 { left: 1240px; top: 358px; }
+#senderos-ambigua-9 { left: 1220px; top: 258px; }
+
+/* ---------- D11: el triángulo junto a las pruebas (sin repetir sus nombres) y la perilla debajo ---------- */
+#senderos-marco5 { left: 1080px; top: 130px; width: 500px; height: 460px; }
+#senderos-marco5 text.rotulo.fila { opacity: 0 !important; }
+#senderos-control { left: 790px; top: 640px; width: 380px; flex-wrap: wrap; gap: 4px 20px; }
+#senderos-control > .rotulo-control { flex: 1 1 auto; order: 1; }
+#senderos-control > .valor-perilla { order: 2; font-size: 34px; }
+#senderos-control > input.deslizador { order: 3; flex: 0 0 100%; }
+
+/* ---------- D12: la curva entre Y1 y Y2, con el factor fijo: delgada y punteada ---------- */
+#senderos .sd .punteada .trazo { stroke-dasharray: 9 9; }
+
+/* ---------- D13 y D14: el triángulo de 9 filas, en tonos ---------- */
+#senderos-marco9 { left: 1020px; top: 60px; width: 620px; height: 630px; }
+#senderos-marco9.sin-filas text.rotulo.fila { opacity: 0 !important; }
+/* en la base las 9 columnas no coinciden con los 8 rótulos de la triangular: no se muestran */
+#senderos-marco9.en-base text.rotulo.columna { opacity: 0 !important; }
+#senderos-rmsr { right: 20px; top: 150px; text-align: right; max-width: none; }
+#senderos-rmsr .cifra-fig { display: block; font: 500 48px/1.15 var(--mono); letter-spacing: -.02em; color: var(--tinta); }
+#senderos-rmsr #senderos-rmsr-v { color: var(--principal); }
+#senderos-rmsr .rot { display: block; width: 310px; margin-left: auto; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+#senderos-cambio-residuos { left: 507px; top: 706px; width: 900px; }
+#senderos-n-f3 { text-align: right; }
+#senderos .pie-fig { left: 900px; top: 704px; width: 740px; text-align: center; color: var(--tinta); }
+
+/* ---------- D15: dos columnas, cada una bajo su figura ---------- */
+#senderos-linea { left: 652px; top: -30px; width: 3px; height: 330px; background: var(--linea); border-radius: 2px; }
+#senderos-d15 .contraste { display: grid; grid-template-columns: 630px 960px; column-gap: 50px; margin-top: 284px; align-items: start; }
+#senderos-d15 .contraste h3 { font: 600 34px/1.2 var(--serif); margin: 0 0 6px; }
+#senderos-d15 .contraste .lista > li { font-size: 32px; line-height: 1.3; }
+#senderos-d15 .contraste .lista > li + li { margin-top: 4px; }
+#senderos-d15 .contraste .recuadro { font-size: 30px; line-height: 1.3; margin-top: 12px; padding-top: 14px; padding-bottom: 14px; }
+
+/* ---------- D16: el rótulo de la flecha entre latentes (su lugar lo pone el .js) ---------- */
+#senderos .rel-app { left: 1043px; top: 380px; }

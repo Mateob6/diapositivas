@@ -17,5 +17,24 @@
   "miniatura_en_oscura": "estadistica/u3-analisis-inferencial/probabilidad-inferencia-y-prueba-de-hipotesis/miniatura-en-oscura.webp",
   "pdf_en": "estadistica/u3-analisis-inferencial/probabilidad-inferencia-y-prueba-de-hipotesis/probabilidad-inferencia-y-prueba-de-hipotesis-en.pdf",
   "actualizada": "2026-11-22"
+ },
+ {
+  "curso": "taller-afe",
+  "unidad": "sesion",
+  "clase": "analisis-factorial-exploratorio",
+  "ruta": "taller-afe/sesion/analisis-factorial-exploratorio",
+  "titulo": "Análisis factorial exploratorio",
+  "titulo_en": "Exploratory factor analysis",
+  "resumen": "Lógica del modelo de factor común, independencia local, los siete pasos del AFE en jamovi con Holzinger y Swineford (1939) y cómo escribir el párrafo de resultados.",
+  "resumen_en": "Logic of the common factor model, local independence, the seven steps of EFA in jamovi with Holzinger & Swineford (1939), and how to write the results paragraph.",
+  "orden": 1,
+  "pdf": "taller-afe/sesion/analisis-factorial-exploratorio/analisis-factorial-exploratorio.pdf",
+  "diapositivas": 38,
+  "miniatura": "taller-afe/sesion/analisis-factorial-exploratorio/miniatura.webp",
+  "miniatura_oscura": "taller-afe/sesion/analisis-factorial-exploratorio/miniatura-oscura.webp",
+  "miniatura_en": "taller-afe/sesion/analisis-factorial-exploratorio/miniatura-en.webp",
+  "miniatura_en_oscura": "taller-afe/sesion/analisis-factorial-exploratorio/miniatura-en-oscura.webp",
+  "pdf_en": "taller-afe/sesion/analisis-factorial-exploratorio/analisis-factorial-exploratorio-en.pdf",
+  "actualizada": "2026-11-29"
  }
 ]

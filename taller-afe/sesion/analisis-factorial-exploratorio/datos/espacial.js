@@ -1,0 +1,3 @@
+/* espacial.js: las 7 pruebas de la D9 (visualización espacial y memoria de figuras), N = 301, residuos mínimos y oblimin
+   Lo genera fuente/datos/datos_taller.R; no se edita a mano. */
+window.DATOS = Object.assign(window.DATOS || {}, { espacial: {"claves":["percep","cubos","tablero","rombos","numfig","figpal","recfig"],"nombres":["Percepción visual","Cubos","Tablero de formas","Rombos","Asociación número–figura","Asociación figura–palabra","Reconocimiento de figuras"],"latentes":["Visualización espacial","Memoria de figuras"],"cargas":[[0.659,0.073],[0.519,-0.078],[0.535,-0.093],[0.646,0.007],[0.05,0.523],[-0.036,0.603],[0.332,0.308]],"phi":0.48,"kmo":0.78,"rmsr":0.021} });

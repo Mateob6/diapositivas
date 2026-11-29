@@ -1,0 +1,21 @@
+/* 05-jamovi.css: la secuencia S5-jamovi (D17 a D19). Todo bajo #jamovi y solo con la paleta.
+   El escenario mide siempre 1640 × 750 (140 230 1640 750): el texto en una columna de 480 px a la izquierda y el
+   recorte de jamovi en una caja de 1120 × 750 a la derecha. Cada recorte es un svg con la proporción de esa caja. */
+
+/* ---------- los recortes: todos en el mismo lugar ---------- */
+#jamovi .escenario > svg.jamovi-recorte { position: absolute; left: 520px; top: 0; width: 1120px; height: 750px; margin: 0;
+  overflow: visible; pointer-events: none; }
+/* el borde del recorte: una línea fina que lo separa del fondo (sin sombra) */
+#jamovi .jamovi-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+/* ---------- el texto: columna lateral (32 px), a la altura del recorte ---------- */
+#jamovi .jamovi-texto { position: absolute; left: 140px; top: 230px; width: 480px; margin: 0; }
+#jamovi .jamovi-texto .lista > li { font-size: 32px; line-height: 1.3; }
+#jamovi .jamovi-texto .lista > li + li { margin-top: 22px; }
+#jamovi .jamovi-texto > i { display: none; }
+/* D19: la bajada ocupa una línea bajo el título, así que el recorte del panel y el texto van 24 px más abajo */
+#jamovi-d19 .jamovi-texto { top: 254px; }
+/* el panel va más ancho (1170 px) para que la letra de jamovi llegue a 26 px; su columna de texto, 440 px */
+#jamovi .escenario > svg#jamovi-panel { left: 470px; top: 24px; width: 1170px; height: 696px; }
+#jamovi-d19 .jamovi-texto { width: 440px; }
+#jamovi-d19 .jamovi-texto .lista > li + li { margin-top: 18px; }

@@ -5,6 +5,11 @@
 @import url("paleta.css");
 @import url("fuentes.css");
 @import url("objetos.css");
+@import url("verbos.css");
+@import url("datos.css");
+@import url("senderos.css");
+@import url("camara.css");
+@import url("interaccion.css");
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--fondo); }
@@ -35,14 +40,14 @@ body { color: var(--tinta); font-family: var(--sans); -webkit-font-smoothing: an
 
 /* ---------- texto ---------- */
 :where(.diapositiva) > h2 { font: 600 72px/1.1 var(--serif); letter-spacing: -.012em; max-width: 1640px; }
-:where(.diapositiva) p { font: 400 36px/1.4 var(--sans); max-width: 1320px; }
-:where(.diapositiva) h3 { font: 600 40px/1.2 var(--serif); letter-spacing: -.005em; }
+:where(.diapositiva, .escenario) p { font: 400 36px/1.4 var(--sans); max-width: 1320px; }
+:where(.diapositiva, .escenario) h3 { font: 600 40px/1.2 var(--serif); letter-spacing: -.005em; }
 b, strong { font-weight: 700; }
 .bajada { font: 400 28px/1.3 var(--sans); color: var(--tinta-2); }
 .bajada b { color: var(--tinta); font-weight: 600; }
 .bajada code { font: 400 25px/1 var(--mono); }
 .nota { font: 400 28px/1.35 var(--sans); color: var(--tinta-2); }
-:where(.diapositiva) p.nota { font: 400 28px/1.35 var(--sans); }
+:where(.diapositiva, .escenario) p.nota { font: 400 28px/1.35 var(--sans); }
 .nota b { color: var(--tinta); font-weight: 600; }
 .ancho { max-width: none; }
 .mono { font-family: var(--mono); font-weight: 500; letter-spacing: -.02em; }
@@ -111,7 +116,7 @@ hr.regla { border: 0; height: 4px; width: 1010px; background: var(--principal); 
 /* ---------- lista con viñetas: ideas una por línea, con la misma letra del texto ---------- */
 .lista { list-style: none; max-width: 1400px; }
 .lista.ancho { max-width: none; }
-:where(.diapositiva) .lista > li { position: relative; padding-left: 42px; font: 400 36px/1.4 var(--sans); }
+:where(.diapositiva, .escenario) .lista > li { position: relative; padding-left: 42px; font: 400 36px/1.4 var(--sans); }
 .lista > li + li { margin-top: 14px; }
 .lista > li::before { content: ""; position: absolute; left: 6px; top: .7em; width: 12px; height: 12px; border-radius: 50%; background: var(--principal); transform: translateY(-50%); }
 .lista b { font-weight: 700; }
@@ -121,7 +126,7 @@ hr.regla { border: 0; height: 4px; width: 1010px; background: var(--principal); 
 
 /* ---------- recuadro de idea clave ---------- */
 .recuadro { background: var(--principal-tinte); border-left: 8px solid var(--principal); border-radius: 0 10px 10px 0; padding: 22px 30px; max-width: 1320px; }
-:where(.diapositiva) .recuadro, :where(.diapositiva) p.recuadro { font: 400 32px/1.4 var(--sans); }
+:where(.diapositiva, .escenario) .recuadro, :where(.diapositiva, .escenario) p.recuadro { font: 400 32px/1.4 var(--sans); }
 .recuadro.secundario { background: var(--secundario-tinte); border-left-color: var(--secundario); }
 /* debajo de una fila de cajas, flechas, etapas, anillos o línea de tiempo, el recuadro va centrado (decisión del 22 nov) */
 :where(.bloque.cajas, .bloque.etapas, .bloque.flechas, .bloque.anillos, .bloque.linea-tiempo:not(.vertical)) ~ .recuadro { margin-inline: auto; }
@@ -193,6 +198,35 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 .referencias > li { font: 400 28px/1.45 var(--sans); padding-left: 1.5em; text-indent: -1.5em; }
 .referencias > li + li { margin-top: 18px; }
 
+/* ---------- secuencias (SISTEMA.md §2): varias diapositivas (capas) que comparten un escenario ----------
+   El escenario va debajo de las capas y su caja la pone el motor según la composición de la capa a la vista
+   (C3 completa; C4 a un lado; C5 mitad y mitad; C8 reducido). Las medidas se cambian aquí o en la secuencia
+   (#id { --capa-c4: 700px; }). */
+.secuencia { position: absolute; inset: 0; width: 1920px; height: 1080px; visibility: hidden;
+  --esc-arriba: 230px; --esc-abajo: 980px; --esc-hueco: 80px; --capa-c4: 620px; --capa-c5: 780px; --capa-c8: 1000px; }
+.secuencia.on { visibility: visible; }
+/* la capa no tapa el escenario: solo su contenido recibe el clic (una perilla o un punto que se arrastra en el escenario) */
+.secuencia > .diapositiva { pointer-events: none; }
+.secuencia > .diapositiva > * { pointer-events: auto; }
+.escenario { position: absolute; left: 140px; top: var(--esc-arriba); width: 1640px; height: calc(var(--esc-abajo) - var(--esc-arriba)); }
+.escenario > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* el texto de la capa va en su columna (--capa, la pone el motor) y el título sigue a todo el ancho */
+.secuencia > .diapositiva[data-m-lado="derecha"] { padding-right: calc(1780px - var(--capa)); }
+.secuencia > .diapositiva[data-m-lado="izquierda"] { padding-left: calc(1780px - var(--capa)); }
+.secuencia > .diapositiva[data-m-lado="derecha"] > :is(h1, h2, .bajada) { margin-right: calc(var(--capa) - 1640px); }
+.secuencia > .diapositiva[data-m-lado="izquierda"] > :is(h1, h2, .bajada) { margin-left: calc(var(--capa) - 1640px); }
+
+/* foco y atenuado del escenario. Van por filter: opacity(), otro canal que la opacidad que usan las entradas,
+   así lo que todavía no entró no aparece al atenuar y lo atenuado vuelve entero al tomar el foco. */
+.escenario [data-m-hoja], .escenario .m-atenuado { transition: filter .45s; }
+.escenario .m-atenuado { filter: opacity(var(--atenuado)); }
+.escenario.hay-foco [data-m-hoja]:not(.es-foco, .es-foco *, .m-atenuado, .m-atenuado *) { filter: opacity(var(--atenuado)); }
+.escenario :is(.es-foco, .es-foco *).m-atenuado { filter: none; }
+.escenario :is(.es-foco, .es-foco *):is(rect, path, line, circle, ellipse, polyline, polygon):not(.relleno, .punta) { stroke: var(--principal); }
+.escenario :is(.es-foco, .es-foco *):is(text, .punta) { fill: var(--principal); }
+.escenario :is(.es-foco, .es-foco *).relleno { fill: var(--principal-relleno); }
+.escenario .es-foco:not(svg *) { color: var(--principal); }
+
 /* ---------- marco: pie, contador y barra de progreso ---------- */
 #pie-izq, #pie-der { position: absolute; bottom: 40px; font: 400 22px/1 var(--sans); color: var(--tinta-2); opacity: .75; pointer-events: none; }
 #pie-izq { left: 140px; }
@@ -213,3 +247,22 @@ body.desplazar { overflow-x: hidden; }
 body.desplazar #lienzo { position: static; transform: none !important; width: auto; height: auto; overflow: visible; }
 body.desplazar .diapositiva { position: relative; visibility: visible; transform-origin: top left; border-bottom: 1px solid var(--linea); }
 body.desplazar #pie-izq, body.desplazar #pie-der, body.desplazar #progreso { display: none; }
+
+/* ---------- lectura de una secuencia (?imprimir y celular): cada copia es una diapositiva con su escenario ---------- */
+body.imprimir .secuencia { position: relative; visibility: visible; overflow: hidden; break-after: page; page-break-after: always; }
+body.imprimir .secuencia > .diapositiva { position: absolute; break-after: auto; page-break-after: auto; }
+body.desplazar .secuencia { position: relative; visibility: visible; transform-origin: top left; border-bottom: 1px solid var(--linea); }
+body.desplazar .secuencia > .diapositiva { position: absolute; border-bottom: 0; }
+.secuencia > .diapositiva.m-oculta { visibility: hidden !important; }
+/* 29 nov: lo que un verbo dejó con visibility: visible en línea no se escapa de una secuencia o diapositiva que no está
+   a la vista (la figura de la D6 del taller de AFE se veía sobre la D7). Lo vigila ?prueba («se ven elementos de otra diapositiva») */
+body:not(.imprimir):not(.desplazar) .secuencia:not(.on) *,
+body:not(.imprimir):not(.desplazar) #lienzo > .diapositiva:not(.on) * { visibility: hidden !important; }
+:is(body.imprimir, body.desplazar) .escenario :is(.m-atenuado, [data-m-hoja]) { filter: none !important; }
+
+/* Marcas de paso de un verbo (<i data-paso data-verbo …>): no ocupan lugar en la composición (26 nov) */
+.diapositiva i[data-verbo]:empty { position: absolute; margin: 0; width: 0; height: 0; }
+
+/* Lo que todavía no entra (o ya salió con «ocultar») queda con opacidad 0 en línea, y no debe tapar los clics de lo que está
+   debajo (el clic de la D7 y el arrastre de fichas del taller fallaban por eso; 27 nov). Lo atenuado (filter) sigue activo. */
+[style*="opacity: 0;"], [style*="opacity: 0;"] * { pointer-events: none !important; }

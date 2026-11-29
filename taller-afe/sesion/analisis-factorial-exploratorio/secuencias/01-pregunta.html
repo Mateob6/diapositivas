@@ -1,0 +1,62 @@
+<!-- 01-pregunta: D2 y D3 del Word (dos diapositivas sueltas).
+     D2 · C5: la matriz verbal 5 × 5 (motor/datos.js) y la nube del par elegido, enlazadas: un clic en una celda lleva
+          los mismos 301 puntos a ese par. La pregunta ancla entra en el paso 1.
+     D3 · C4: el glifo, un diagrama de senderos pequeño (motor/senderos.js) que cambia con cada hito, sobre el eje del
+          tiempo; a la derecha, los cinco hitos con foco. Los estados del glifo están en 01-pregunta.js. -->
+
+<section class="diapositiva arriba" id="pregunta-matriz" data-composicion="C5">
+  <h2>Cinco pruebas verbales que se correlacionan</h2>
+  <div class="figuras">
+    <div class="pila">
+      <figure class="matriz" id="pregunta-m" data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves"
+              data-nombres-filas="DATOS.nombres" data-nombres-columnas="DATOS.cortos"
+              data-forma="inferior" data-lado-columnas="arriba" data-celda="98" data-letra="30" data-elegida="signif parr" data-clic
+              aria-label="Matriz de correlaciones de las cinco pruebas verbales"></figure>
+      <p class="nota"><i class="sim">N</i> = 301 (Holzinger y Swineford, 1939).</p>
+    </div>
+    <figure class="nube" id="pregunta-nube" data-puntos="DATOS.verbal.puntajes" data-claves="DATOS.verbal.claves"
+            data-nombres="DATOS.nombres" data-enlace="#pregunta-m" data-ancho="580" data-alto="440"
+            aria-label="Diagrama de dispersión del par de pruebas elegido, un punto por estudiante"></figure>
+  </div>
+  <p class="pregunta" data-paso>¿Por qué un estudiante que puntúa alto en <span class="subraya y">significado de palabras</span> tiende a puntuar alto también en <span class="subraya x">comprensión de párrafos</span>?</p>
+</section>
+
+<section class="diapositiva arriba" id="pregunta-hitos" data-composicion="C4">
+  <h2>Del coeficiente de correlación a los modelos de ecuaciones estructurales</h2>
+  <div class="historia">
+    <div class="franja">
+      <figure class="senderos" id="pregunta-glifo" aria-label="Diagrama de senderos que cambia con cada hito"></figure>
+      <!-- el eje del tiempo, de 1880 a 1980 (6 px por año): un tramo para los hitos de varios años y un punto para los
+           de uno. Solo se lee el año del hito señalado (los demás están en la lista) -->
+      <svg class="diagrama" id="pregunta-eje" viewBox="0 0 640 110" role="img" aria-label="Eje del tiempo de 1880 a 1980 con los cinco hitos">
+        <line class="tenue" x1="20" y1="62" x2="620" y2="62"/>
+        <text class="extremo inicio" x="20" y="96">1880</text>
+        <text class="extremo fin" x="620" y="96">1980</text>
+        <g class="hito" id="pregunta-h1"><line class="grueso" x1="68" y1="62" x2="116" y2="62"/><text x="92" y="24">1888–1896</text></g>
+        <g class="hito" id="pregunta-h2"><circle cx="164" cy="62" r="8"/><text x="164" y="24">1904</text></g>
+        <g class="hito" id="pregunta-h3"><line class="grueso" x1="326" y1="62" x2="422" y2="62"/><text x="374" y="24">1931–1947</text></g>
+        <g class="hito" id="pregunta-h4"><circle cx="554" cy="62" r="8"/><text x="554" y="24">1969</text></g>
+        <g class="hito" id="pregunta-h5"><circle cx="578" cy="62" r="8"/><text x="578" y="24">1973</text></g>
+      </svg>
+    </div>
+    <ul class="bloque linea-lateral" data-foco="mover">
+      <li>1888–1896. Galton y Pearson. La <b>correlación</b> mide cuánto varían juntas dos variables.</li>
+      <li>1904. Spearman. Un <b>factor general</b> (<i class="sim">g</i>) explica las correlaciones entre pruebas.</li>
+      <li>1931–1947. Thurstone. Varios <b>factores comunes</b> y la <b>estructura simple</b>.</li>
+      <li>1969. Jöreskog. El análisis factorial <b>confirmatorio</b> pone a prueba una estructura propuesta.</li>
+      <li>1973. Jöreskog. Los <b>modelos de ecuaciones estructurales</b> unen medida y estructura.</li>
+    </ul>
+  </div>
+  <!-- la marca del eje de cada hito toma el principal en su paso y lo suelta en el siguiente (SEÑALAR) -->
+  <i data-paso="1" data-verbo="señalar" data-de="#pregunta-h1" data-atenuar="no"></i>
+  <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h1"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#pregunta-h2" data-atenuar="no"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h2"></i>
+  <i data-paso="3" data-verbo="señalar" data-de="#pregunta-h3" data-atenuar="no"></i>
+  <i data-paso="4" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h3"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#pregunta-h4" data-atenuar="no"></i>
+  <!-- NEGAR: una cruz sobre la punta de cada flecha cruzada (sin «0» encima: nada se monta sobre la cruz) -->
+  <i data-paso="4" data-verbo="negar" data-como="cruz" data-atenuar="no" data-de="#pregunta-glifo-F1-x3 .punta.fin, #pregunta-glifo-F2-x2 .punta.fin"></i>
+  <i data-paso="5" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h4"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#pregunta-h5" data-atenuar="no"></i>
+</section>

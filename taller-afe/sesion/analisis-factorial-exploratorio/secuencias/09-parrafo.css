@@ -1,0 +1,69 @@
+/* 09-parrafo.css: la secuencia S9-parrafo (D31 a D34). Todo bajo #parrafo y solo con la paleta.
+   El escenario mide siempre 1640 × 750. D31: las etapas en dos filas de cuatro (columnas de 400 px cada 413).
+   D32 y D33: la cita de 0 a 1020 px (36 px) y la lista de chequeo de 1070 a 1640 (renglones de 50 px desde y = 80;
+   el nombre queda a 32 px tras la reducción a 0,94), con su marca a la derecha y la explicación debajo (28 px). */
+
+#parrafo .escenario > * { position: absolute; margin: 0; }
+#parrafo .bajada { max-width: none; }
+#parrafo .bajada .subraya > .trazo-sub { bottom: -3px; height: 4px; border-radius: 2px; background: var(--principal); }
+#parrafo .sim { font-family: var(--serif); font-style: italic; }
+
+/* ---------- las ocho etapas ---------- */
+#parrafo .etapa { width: 400px; transform-origin: 0 0; }
+#parrafo .etapa.e1, #parrafo .etapa.e5 { left: 0; }
+#parrafo .etapa.e2, #parrafo .etapa.e6 { left: 413px; }
+#parrafo .etapa.e3, #parrafo .etapa.e7 { left: 826px; }
+#parrafo .etapa.e4, #parrafo .etapa.e8 { left: 1239px; }
+#parrafo .etapa.e1, #parrafo .etapa.e2, #parrafo .etapa.e3, #parrafo .etapa.e4 { top: 90px; }
+#parrafo .etapa.e5, #parrafo .etapa.e6, #parrafo .etapa.e7, #parrafo .etapa.e8 { top: 420px; }
+#parrafo .cab { display: flex; align-items: center; gap: 16px; height: 50px; }
+#parrafo .num { flex: none; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;
+  border: 3px solid var(--tinta); border-radius: 50%; background: var(--fondo); color: var(--tinta);
+  font: 500 27px/1 var(--mono); transition: background-color .35s, border-color .35s, color .35s; }
+#parrafo .cab h3 { margin: 0; white-space: nowrap; font: 600 34px/1.1 var(--serif); color: var(--tinta); transition: color .35s; }
+#parrafo .etapa.actual .num { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
+#parrafo .etapa.actual h3 { color: var(--principal); }
+#parrafo .desc { margin-top: 22px; }
+#parrafo .desc p { margin: 0; max-width: none; font: 400 30px/1.3 var(--sans); color: var(--tinta); }
+
+/* ---------- las citas recortadas: 36 px, en relevo en el mismo lugar ---------- */
+#parrafo .cita-rec { left: 0; top: 80px; width: 1020px; transition: filter .3s; }
+#parrafo .cita-rec.fuera { filter: opacity(0); }
+#parrafo .cita-rec .texto { margin: 0; max-width: none; font: 400 36px/1.3 var(--serif); color: var(--tinta); transition: color .45s; }
+#parrafo .cita-rec .pie { margin: 14px 0 0; max-width: none; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+/* lo demás de la cita baja al 60 %; lo subrayado queda entero y lo del paso, en el principal */
+#parrafo .cita-rec.velo .texto { color: color-mix(in srgb, var(--tinta) 60%, var(--fondo)); }
+#parrafo .pas { background-image: linear-gradient(var(--principal), var(--principal)); background-repeat: no-repeat;
+  background-position: 0 92%; background-size: 0% 4px; transition: background-size .7s ease-in-out, color .45s; }
+#parrafo .pas.sub { background-size: 100% 4px; color: var(--tinta); }
+#parrafo .pas.actual { color: var(--principal); }
+#parrafo .pas .pas, #parrafo .pas span { background: none; }
+#parrafo .correccion { display: inline-block; margin: 0 4px 0 8px; font: 600 36px/1 var(--mono); color: var(--principal); }
+
+/* ---------- la lista de chequeo: la marca de cada renglón ---------- */
+#parrafo .marca { left: 1440px; display: flex; align-items: center; gap: 12px; height: 47px; white-space: nowrap;
+  font: 600 28px/1 var(--sans); color: var(--principal); }
+#parrafo .marca.falta { color: var(--tinta-2); font-weight: 400; }
+#parrafo .marca.r1 { top: 80px; }
+#parrafo .marca.r2 { top: 130px; }
+#parrafo .marca.r3 { top: 180px; }
+#parrafo .marca.r4 { top: 230px; }
+#parrafo .marca.r5 { top: 280px; }
+#parrafo .marca.r6 { top: 330px; }
+#parrafo .marca.r7 { top: 380px; }
+#parrafo .marca.r8 { top: 430px; }
+#parrafo svg.casilla { flex: none; width: 34px; height: 34px; overflow: visible; }
+
+/* la explicación del renglón, bajo la lista (una a la vez) */
+#parrafo .expl { left: 1070px; top: 510px; width: 570px; max-width: none; font: 400 28px/1.3 var(--sans); color: var(--tinta); }
+#parrafo .expl p { margin: 0; max-width: none; font: inherit; }
+#parrafo .expl p + p { margin-top: 10px; }
+#parrafo .expl .operacion { font: 500 30px/1.3 var(--mono); color: var(--principal); white-space: nowrap; }
+
+/* ---------- D34: la actividad a la izquierda; la lista, al lado ---------- */
+#parrafo .actividad { margin-top: 150px; max-width: 900px; }
+#parrafo .rotulo-actividad { margin: 0 0 28px; font: 600 26px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--principal); }
+#parrafo .actividad .instrucciones { max-width: 900px; }
+
+/* en el PDF y el celular nada queda a medio camino */
+:is(body.imprimir, body.desplazar) #parrafo :is(.pas, .cita-rec, .cita-rec .texto, .num, h3) { transition: none !important; }

@@ -1,0 +1,107 @@
+
+<!-- 08-salida: S8-salida, D28 y D29 del Word (29 nov: sale la D30, los módulos de jamovi; su idea va en «Conceptos que quedaron por fuera»), con el guion del 28 nov (simplicidad pedagógica).
+     El escenario ocupa siempre la misma caja (140 230 1640 750) y cada pieza se coloca dentro, en px del lienzo.
+     D28 · C4: el recorte de la opción (p29_cargas, apoyo) y la tabla de cargas 9 × 2 de oblimin (motor/datos.js, .matriz;
+          protagonista), ordenada como la muestra jamovi y con las celdas menores a 0,30 vacías. Recintos y notas en
+          #salida-guias, con las medidas de la tabla (su svg va a tamaño natural, con el borde derecho en x = 1096).
+     D29 · C7: la cifra del RMSEA y su recta de criterio (GAP local, con el aspecto de la recta del motor) y, al lado, el
+          recorte de Resultados Adicionales (p30_ajuste).
+     D30 · C9: dos recortes agrandados de la cinta (Factor y Módulos), uno arriba de cada columna de texto.
+     Los recortes son svg con el viewBox en píxeles de la captura (2940 × 1660), como en 05-jamovi: fijos, sin cámara; la
+     guía es del motor (camara.js): data-recuadro-en, data-rotulos y data-velo.
+     Lo que sale de los datos (el orden y los valores de la tabla, los rangos de las notas, el RMSEA y su intervalo) lo
+     pone 08-salida.js desde DATOS.nueve y DATOS.practica. -->
+<section class="secuencia" id="salida">
+  <div class="escenario">
+
+  </div>
+
+  <!-- D28 · Paso 6. Las cargas (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="salida-d28" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 6">
+    <h2>Paso 6. Las cargas</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Cargas de los Factores: Oculta los pesos menores a 0,3 viene por defecto; activar <b>Ordena las cargas por tamaño</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="752 938 620 350" role="img" aria-label="jamovi: en Cargas de los Factores, ordenar por tamaño" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 868px; height: 490px"
+               data-regiones="ordena 790 1083 520 54" data-recuadro-en="1:ordena">
+            <svg x="752" y="938" width="620" height="350" viewBox="752 938 620 350"><image href="medios/jamovi/p29_cargas.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="752" y="938" width="620" height="350"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 450 860 640" role="img" aria-label="jamovi: la tabla de cargas de los factores" data-velo data-paso="2"
+               style="width: 726px; height: 540px"
+               data-regiones="factores 1870 500 280 590" data-recuadro-en="2:factores">
+            <svg x="1500" y="450" width="860" height="640" viewBox="1500 450 860 640"><image href="medios/jamovi/p29_cargas.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="450" width="860" height="640"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Cargas de <b>0,40 o más</b>; al menos 3 indicadores por factor (Ferrando et al., 2022).</li>
+          <li data-paso="3">Cada factor se nombra por lo que comparten sus indicadores.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala de la carga de 0 a 1: relevante desde 0,40">
+            <text class="eje-t" x="24" y="30">carga</text>
+            <rect class="zona " x="244.8" y="96" width="331.2" height="40"/>
+            <text class="zona-t " x="410.4" y="80">relevante</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M244.8 104 V128"/><text class="num" x="244.8" y="166">0,4</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D29 · Paso 7. Ajuste (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="salida-d29" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 7">
+    <h2>Paso 7. Ajuste</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Resultados Adicionales: activar <b>Medidas de ajuste del modelo</b> y <b>Resumen de los factores</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="762 1152 560 300" role="img" aria-label="jamovi: en Resultados Adicionales, medidas de ajuste y resumen" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 784px; height: 420px"
+               data-regiones="resumen 790 1226 446 44; medidas 790 1340 524 44" data-recuadro-en="1:resumen+medidas">
+            <svg x="762" y="1152" width="560" height="300" viewBox="762 1152 560 300"><image href="medios/jamovi/p30_ajuste.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="762" y="1152" width="560" height="300"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 1180 1340 360" role="img" aria-label="jamovi: la tabla de medidas de ajuste del modelo" data-velo data-paso="2"
+               style="width: 900px; height: 242px"
+               data-regiones="medidas 1540 1395 830 120" data-recuadro-en="2:medidas">
+            <svg x="1500" y="1180" width="1340" height="360" viewBox="1500 1180 1340 360"><image href="medios/jamovi/p30_ajuste.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="1180" width="1340" height="360"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">TLI de <b>0,95 o más</b>.</li>
+          <li data-paso="3">El RMSR (aceptable en 0,05 o menos) no aparece en jamovi (Ferrando et al., 2022).</li>
+          <li data-paso="3">El porcentaje de varianza no sirve para decidir cuántos factores retener.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 216" data-paso="3" role="img" aria-label="Escala del RMSEA de 0 a 0,10: excelente bajo 0,05; insuficiente sobre 0,08">
+            <text class="eje-t" x="24" y="30">RMSEA</text>
+            <rect class="zona " x="24.0" y="96" width="276.0" height="40"/>
+            <text class="zona-t " x="162.0" y="80">excelente</text>
+            <rect class="zona gris" x="465.6" y="96" width="110.4" height="40"/>
+            <text class="zona-t gris" x="520.8" y="80">insuficiente</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0,05</text>
+            <path class="marca" d="M465.6 104 V128"/><text class="num" x="465.6" y="166">0,08</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">0,10</text>
+            <text class="fuente" x="24" y="206">(Lloret-Segura et al., 2014)</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+
+</section>

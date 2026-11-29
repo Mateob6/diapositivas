@@ -1,0 +1,162 @@
+<!-- 12-cierre: D40 a D43 del Word, sueltas (guion del 28 nov).
+     D40 · C8: la lista de chequeo de seis criterios (36 px) y, al lado, el diagrama reflectivo mínimo (una latente y tres
+          indicadores, svg.diagrama a escala 1). Cada paso señala un criterio (lo demás al 60 %); en los pasos 2 y 5 el
+          diagrama lleva su recinto con nota.
+     D41 · C8: la lista de seis temas y la línea del curso; a la derecha de cada viñeta, su glifo (la misma gramática:
+          elipse = latente, rectángulo = observada). El botón Módulos es un recorte de la captura de jamovi (escala 1).
+     D42 · fija: las 18 referencias en dos columnas, con todos los autores y el DOI como enlace.
+     D43 · fija: el cierre. -->
+
+<!-- D40 · ¿Mis datos aguantan un análisis factorial exploratorio? -->
+<section class="diapositiva arriba" id="cierre-d40" data-composicion="C8">
+  <h2>¿Mis datos aguantan un análisis factorial exploratorio?</h2>
+  <div class="cierre-c8">
+    <ul class="lista">
+      <li class="c1"><b>Tamaño de muestra.</b> 200 o más con Pearson (Lloret-Segura et al., 2014); con menos de 100, las correlaciones son inestables (Ferrando et al., 2022).</li>
+      <li class="c2"><b>Indicadores por factor.</b> Al menos 3, y mejor 5.</li>
+      <li class="c3"><b>Tipo de variable.</b> Continuas, o Likert de 5 o más categorías con asimetría y curtosis entre −1 y 1.</li>
+      <li class="c3 sigue">Si no, hacen falta correlaciones policóricas (en jamovi, con módulos como Rj).</li>
+      <li class="c4"><b>Factorabilidad.</b> KMO de 0,70 o más y Bartlett significativo.</li>
+      <li class="c5"><b>Indicadores reflectivos.</b> La variable latente causa los indicadores; un índice formativo no es para un AFE.</li>
+      <li class="c6"><b>La pregunta.</b> Es sobre diferencias entre personas; para procesos dentro de una persona hacen falta otros diseños.</li>
+    </ul>
+    <svg class="diagrama cierre-mini" id="cierre-mini" viewBox="0 0 520 700" role="img"
+         aria-label="Diagrama reflectivo mínimo: una variable latente con flechas hacia tres indicadores">
+      <ellipse cx="80" cy="380" rx="76" ry="54"/>
+      <text class="rotulo" x="80" y="380">latente</text>
+      <g id="cierre-flechas">
+        <path class="flecha" d="M168 350 L318 238"/>
+        <path class="flecha" d="M168 380 L318 380"/>
+        <path class="flecha" d="M168 410 L318 522"/>
+      </g>
+      <g id="cierre-ind">
+        <rect x="342" y="192" width="166" height="76"/>
+        <rect x="342" y="342" width="166" height="76"/>
+        <rect x="342" y="492" width="166" height="76"/>
+      </g>
+    </svg>
+  </div>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c1" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c2" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#cierre-ind" data-nota="al menos 3" data-lado="abajo"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c3" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#cierre-ind"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c4" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c5" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#cierre-flechas" data-nota="de la latente a los indicadores" data-lado="arriba"></i>
+  <i data-paso="6" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c6" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="6" data-verbo="señalar" data-como="soltar" data-de="#cierre-flechas"></i>
+</section>
+
+<!-- D41 · Lo que no vimos -->
+<section class="diapositiva arriba" id="cierre-d41" data-composicion="C8">
+  <h2>Lo que no vimos</h2>
+  <ul class="lista cierre-temas">
+    <li class="t1"><span><b>Análisis factorial confirmatorio.</b> Poner a prueba una estructura propuesta de antemano.</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="Dos latentes con sus indicadores; la carga cruzada, tachada">
+        <path class="tenue" d="M84 27 L198 80"/><path class="tenue" d="M135 62 L147 42"/>
+        <path d="M84 20 L198 10"/><path d="M84 24 L198 34"/><path d="M84 68 L198 58"/><path d="M84 72 L198 82"/>
+        <ellipse cx="44" cy="22" rx="40" ry="18"/><ellipse cx="44" cy="70" rx="40" ry="18"/>
+        <rect x="200" y="2" width="70" height="16"/><rect x="200" y="26" width="70" height="16"/>
+        <rect x="200" y="50" width="70" height="16"/><rect x="200" y="74" width="70" height="16"/>
+      </svg></li>
+    <li class="t2"><span><b>Correlaciones policóricas.</b> Para ítems ordinales con pocas categorías o muy asimétricos.</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="Dos ítems de cinco categorías unidos por una flecha de dos puntas">
+        <rect x="2" y="12" width="110" height="68"/><path d="M14 70 H32 V58 H50 V46 H68 V34 H86 V22 H100"/>
+        <rect x="188" y="12" width="110" height="68"/><path d="M200 70 H218 V58 H236 V46 H254 V34 H272 V22 H286"/>
+        <path d="M128 46 H172"/><path class="punta" d="M116 46 L130 39 L130 53 Z"/><path class="punta" d="M184 46 L170 39 L170 53 Z"/>
+      </svg></li>
+    <li class="t3"><span><b>Modelos bifactor y jerárquicos.</b> ¿Hay un factor general detrás de factores correlacionados?</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="Un factor general sobre dos factores, cada uno con sus indicadores">
+        <path d="M112 22 L88 36"/><path d="M188 22 L212 36"/>
+        <path d="M58 60 L40 72"/><path d="M82 60 L100 72"/><path d="M218 60 L200 72"/><path d="M242 60 L262 72"/>
+        <ellipse cx="150" cy="15" rx="54" ry="13"/><ellipse cx="70" cy="48" rx="44" ry="13"/><ellipse cx="230" cy="48" rx="44" ry="13"/>
+        <rect x="18" y="72" width="40" height="18"/><rect x="82" y="72" width="40" height="18"/>
+        <rect x="178" y="72" width="40" height="18"/><rect x="242" y="72" width="40" height="18"/>
+      </svg></li>
+    <li class="t4"><span><b>Invarianza.</b> ¿Mide la prueba lo mismo a distintas edades o en distintos grupos?</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="El mismo diagrama dos veces, unido por un signo igual">
+        <path d="M44 31 L24 64"/><path d="M60 33 L60 64"/><path d="M76 31 L96 64"/>
+        <ellipse cx="60" cy="18" rx="44" ry="15"/>
+        <rect x="10" y="64" width="28" height="24"/><rect x="46" y="64" width="28" height="24"/><rect x="82" y="64" width="28" height="24"/>
+        <text class="igual" x="150" y="50">=</text>
+        <path d="M224 31 L204 64"/><path d="M240 33 L240 64"/><path d="M256 31 L276 64"/>
+        <ellipse cx="240" cy="18" rx="44" ry="15"/>
+        <rect x="190" y="64" width="28" height="24"/><rect x="226" y="64" width="28" height="24"/><rect x="262" y="64" width="28" height="24"/>
+      </svg></li>
+    <li class="t5"><span><b>Modelos de redes.</b> Los síntomas o las conductas se influyen entre sí, sin una causa común.</span>
+      <svg class="diagrama glifo redes" viewBox="0 0 300 92" role="img" aria-label="Cinco observadas unidas entre sí, sin latente">
+        <path d="M33 19 L149 13 L267 23 M33 19 L83 75 L149 13 L209 77 L267 23 M83 75 L209 77"/>
+        <rect x="10" y="6" width="46" height="26"/><rect x="126" y="0" width="46" height="26"/><rect x="244" y="10" width="46" height="26"/>
+        <rect x="60" y="62" width="46" height="26"/><rect x="186" y="64" width="46" height="26"/>
+      </svg></li>
+    <li class="t6"><span><b>Módulos de jamovi.</b> Rj y SEMLj (botón Módulos) amplían lo que hace el AFE del menú Factor.</span>
+      <svg class="glifo modulos" viewBox="2740 170 184 130" width="184" height="130" role="img" aria-label="El botón Módulos de jamovi">
+        <svg x="2740" y="170" width="184" height="130" viewBox="2740 170 184 130">
+          <image href="medios/jamovi/p19_menu.png" x="0" y="0" width="2940" height="1660"/>
+        </svg>
+      </svg></li>
+  </ul>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t1" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t2" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t3" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t4" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t5" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="6" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t6" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+</section>
+
+<!-- D42 · Conceptos que quedaron por fuera (29 nov, pedido del docente: lo que salió de la clase —reflectivos y
+     formativos, medida y estructural, el AFE de jamovi y el segundo ejemplo publicado— queda aquí, junto a «Lo que no vimos») -->
+<section class="diapositiva arriba" id="cierre-conceptos" data-composicion="fija">
+  <h2>Conceptos que quedaron por fuera</h2>
+  <div class="cierre-dos">
+    <div>
+      <p class="cab">Los indicadores y el modelo</p>
+      <ul class="lista">
+        <li data-paso="1"><b>Indicadores reflectivos.</b> La variable latente causa los indicadores, que se correlacionan entre sí; el AFE solo tiene sentido con ellos.</li>
+        <li data-paso="2"><b>Indicadores formativos.</b> Los indicadores forman la variable, y quitar uno la cambia; por ejemplo, las experiencias adversas en la infancia (Felitti et al., 1998).</li>
+        <li data-paso="3"><b>Modelo de medida y modelo estructural.</b> El de medida liga cada latente con sus indicadores (AFE y AFC); el estructural, las latentes entre sí.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="cab">La práctica</p>
+      <ul class="lista">
+        <li data-paso="4"><b>El AFE de jamovi.</b> Solo usa Pearson, no muestra el RMSR y su análisis paralelo usa 20 bases al azar.</li>
+        <li data-paso="5"><b>Otro ejemplo para leer.</b> Canet-Juric et al. (2021): un AFE de varios factores en niños.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D43 · Referencias (fija) -->
+<section class="diapositiva arriba" id="cierre-d42" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias cierre-refs">
+    <li>Bollen, K. A. (2002). Latent variables in psychology and the social sciences. <i>Annual Review of Psychology, 53</i>, 605–634. <a href="https://doi.org/10.1146/annurev.psych.53.100901.135239">https://doi.org/10.1146/annurev.psych.53.100901.135239</a></li>
+    <li>Borsboom, D. (2008). Latent variable theory. <i>Measurement: Interdisciplinary Research and Perspectives, 6</i>(1–2), 25–53. <a href="https://doi.org/10.1080/15366360802035497">https://doi.org/10.1080/15366360802035497</a></li>
+    <li>Canet-Juric, L., del-Valle, M. V., Gelpi-Trudo, R., García-Coni, A., Zamora, E. V., Introzzi, I., &amp; Andrés, M. L. (2021). Desarrollo y validación del Cuestionario de Funciones Ejecutivas en niños de 9 a 12 años (CUFE). <i>Avances en Psicología Latinoamericana, 39</i>(1), 1–25. <a href="https://doi.org/10.12804/revistas.urosario.edu.co/apl/a.9892">https://doi.org/10.12804/revistas.urosario.edu.co/apl/a.9892</a></li>
+    <li>Cudeck, R. (2000). Exploratory factor analysis. En H. E. A. Tinsley &amp; S. D. Brown (Eds.), <i>Handbook of applied multivariate statistics and mathematical modeling</i> (pp. 265–296). Academic Press.</li>
+    <li>Felitti, V. J., Anda, R. F., Nordenberg, D., Williamson, D. F., Spitz, A. M., Edwards, V., Koss, M. P., &amp; Marks, J. S. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults: The Adverse Childhood Experiences (ACE) Study. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258. <a href="https://doi.org/10.1016/S0749-3797(98)00017-8">https://doi.org/10.1016/S0749-3797(98)00017-8</a></li>
+    <li>Ferrando, P. J., Lorenzo-Seva, U., Hernández-Dorado, A., &amp; Muñiz, J. (2022). Decálogo para el análisis factorial de los ítems de un test. <i>Psicothema, 34</i>(1), 7–17. <a href="https://doi.org/10.7334/psicothema2021.456">https://doi.org/10.7334/psicothema2021.456</a></li>
+    <li>Galton, F. (1888). Co-relations and their measurement, chiefly from anthropometric data. <i>Proceedings of the Royal Society of London, 45</i>, 135–145.</li>
+    <li>Gelpi-Trudo, R., Arias, C. B., Sánchez, R., Bruna, O., Vernucci, S., &amp; Canet-Juric, L. (2026). Escala EUPROTEN: Validación de un instrumento para detectar uso problemático de tecnologías en niños argentinos. <i>Cuadernos de Neuropsicología / Panamerican Journal of Neuropsychology, 20</i>(2), 21–34. <a href="https://doi.org/10.7714/CNPS/20.2.201">https://doi.org/10.7714/CNPS/20.2.201</a></li>
+    <li>Holzinger, K. J., &amp; Swineford, F. (1939). <i>A study in factor analysis: The stability of a bi-factor solution</i> (Supplementary Educational Monographs, No. 48). University of Chicago.</li>
+    <li>Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. <i>Psychometrika, 34</i>(2), 183–202. <a href="https://doi.org/10.1007/BF02289343">https://doi.org/10.1007/BF02289343</a></li>
+    <li>Jöreskog, K. G. (1973). A general method for estimating a linear structural equation system. En A. S. Goldberger &amp; O. D. Duncan (Eds.), <i>Structural equation models in the social sciences</i> (pp. 85–112). Seminar Press.</li>
+    <li>Lloret-Segura, S., Ferreres-Traver, A., Hernández-Baeza, A., &amp; Tomás-Marco, I. (2014). El análisis factorial exploratorio de los ítems: Una guía práctica, revisada y actualizada. <i>Anales de Psicología, 30</i>(3), 1151–1169. <a href="https://doi.org/10.6018/analesps.30.3.199361">https://doi.org/10.6018/analesps.30.3.199361</a></li>
+    <li>Miyake, A., Friedman, N. P., Emerson, M. J., Witzki, A. H., Howerter, A., &amp; Wager, T. D. (2000). The unity and diversity of executive functions and their contributions to complex "frontal lobe" tasks: A latent variable analysis. <i>Cognitive Psychology, 41</i>(1), 49–100. <a href="https://doi.org/10.1006/cogp.1999.0734">https://doi.org/10.1006/cogp.1999.0734</a></li>
+    <li>Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. <i>Philosophical Transactions of the Royal Society of London, Series A, 187</i>, 253–318.</li>
+    <li>Revelle, W. (2026). <i>psychTools: Tools to accompany the psych package for psychological research</i> (Versión 2.6.4) [Paquete de R]. <a href="https://CRAN.R-project.org/package=psychTools">https://CRAN.R-project.org/package=psychTools</a></li>
+    <li>Spearman, C. (1904). "General intelligence," objectively determined and measured. <i>The American Journal of Psychology, 15</i>(2), 201–292. <a href="https://doi.org/10.2307/1412107">https://doi.org/10.2307/1412107</a></li>
+    <li>Thurstone, L. L. (1947). <i>Multiple-factor analysis</i>. University of Chicago Press.</li>
+    <li>Wright, S. (1921). Correlation and causation. <i>Journal of Agricultural Research, 20</i>(7), 557–585.</li>
+  </ul>
+</section>
+
+<!-- D44 · Preguntas (cierre fijo) -->
+<section class="diapositiva cierre" id="cierre-d43" data-composicion="fija">
+  <h2>Preguntas</h2>
+  <p class="cierre-grande">Preguntas y comentarios.</p>
+  <hr class="regla">
+  <p class="cierre-contacto">Mateo Belalcazar · mateo.belalcazar@correounivalle.edu.co</p>
+</section>

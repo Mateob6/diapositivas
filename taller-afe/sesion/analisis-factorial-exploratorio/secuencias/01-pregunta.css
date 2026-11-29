@@ -1,0 +1,31 @@
+/* 01-pregunta.css: D2 (#pregunta-matriz) y D3 (#pregunta-hitos). Todo bajo su id y solo con la paleta. */
+
+/* ---------- D2 · la matriz y la nube del par elegido; la pregunta, a lo ancho y debajo ---------- */
+#pregunta-matriz .figuras { display: grid; grid-template-columns: 920px 680px; column-gap: 40px; align-items: center; margin-top: 10px; }
+#pregunta-matriz .pila { display: flex; flex-direction: column; gap: 22px; }
+#pregunta-matriz .pila .nota { margin: 0; font-size: 26px; max-width: none; }
+#pregunta-matriz figure { margin: 0; }
+/* la celda elegida destaca y las demás acompañan: sus cifras, en tinta secundaria */
+#pregunta-m .celda:not(.elegida) text.valor { fill: var(--tinta-2) !important; }
+#pregunta-m .celda.elegida text.valor { font-weight: 600; }
+#pregunta-matriz p.pregunta { font-size: 44px; line-height: 1.22; max-width: 1640px; margin-top: 14px; }
+
+/* ---------- D3 · el glifo, grande, sobre el eje del tiempo; a la derecha, los cinco hitos (columna lateral: 32 px) ---------- */
+#pregunta-hitos .historia { display: grid; grid-template-columns: 640px 960px; column-gap: 40px; align-items: start; margin-top: 0; }
+#pregunta-hitos .franja { position: relative; height: 660px; }
+/* el glifo se dibuja a escala 1 (550 px) y se agranda un 15 %: es el protagonista de la diapositiva */
+#pregunta-glifo { position: absolute; left: 45px; top: 20px; width: 550px; height: 480px; transform: scale(1.15); transform-origin: 50% 50%; }
+#pregunta-eje { position: absolute; left: 0; top: 550px; width: 640px; height: 110px; }
+#pregunta-eje text { font: 500 26px var(--mono); fill: var(--tinta-2); letter-spacing: -.02em; }
+#pregunta-eje .hito :is(line, circle) { stroke: var(--tinta-2); }
+#pregunta-eje .hito circle { fill: var(--fondo); stroke-width: 4; }
+#pregunta-eje .hito circle.v-principal { fill: var(--principal); }
+/* solo se lee el año del hito señalado: así las fechas vecinas (1888–1896 y 1904; 1969 y 1973) no se montan */
+#pregunta-eje .hito text { opacity: 0 !important; }
+#pregunta-eje .hito text.v-principal { opacity: 1 !important; font-weight: 600; }
+#pregunta-hitos .linea-lateral { font-size: 32px; line-height: 1.3; max-width: none; margin: 0; }
+#pregunta-hitos .linea-lateral > li { padding: 2px 0 2px 30px; transition: filter .45s; }
+#pregunta-hitos .linea-lateral > li + li { margin-top: 13px; }
+#pregunta-hitos .linea-lateral.hay-foco > li:not(.es-foco) { filter: opacity(var(--atenuado)); }
+:is(body.imprimir, body.desplazar) #pregunta-hitos .linea-lateral > li { filter: none !important; }
+#pregunta-hitos .sim { font-family: var(--serif); font-style: italic; }

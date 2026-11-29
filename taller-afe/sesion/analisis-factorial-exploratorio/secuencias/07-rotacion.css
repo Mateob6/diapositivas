@@ -1,0 +1,65 @@
+/* 07-rotacion.css: la secuencia S7-rotacion (D25 a D27). Todo bajo #rotacion y solo con la paleta.
+   El escenario mide siempre 1640 × 770 (140 220 1640 770) y sus figuras se colocan dentro, en px del lienzo; la caja
+   del plano en cada diapositiva la pone 07-rotacion.js. */
+
+#rotacion .escenario > :is(figure, svg, p, div) { position: absolute; margin: 0; }
+
+/* ---------- el plano de cargas (viewBox 660 × 640; 400 px por unidad de carga) ---------- */
+#rotacion .escenario > #rotacion-plano { left: 790px; top: 49px; width: 693px; height: 672px; overflow: visible; }
+#rotacion-plano text { stroke: none; fill: var(--tinta); dominant-baseline: central; }
+#rotacion-plano .eje line { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+#rotacion-plano .eje polygon { fill: var(--tinta); stroke: none; }
+#rotacion-plano .eje text { font: 500 28px var(--serif); text-anchor: middle; }
+#rotacion-plano .origen { fill: var(--tinta); stroke: none; }
+#rotacion-plano .punto { stroke: var(--fondo); stroke-width: 2; }
+#rotacion-plano .verbal { fill: var(--principal); }
+#rotacion-plano .espacial { fill: var(--secundario); }
+#rotacion-plano .grupo { font: 600 28px var(--sans); }
+#rotacion-plano .guia-nube { fill: none; stroke-width: 3; stroke-dasharray: 3 10; stroke-linecap: round; }
+#rotacion-plano .guia-nube.verbal { stroke: var(--principal); }
+#rotacion-plano .guia-nube.espacial { stroke: var(--secundario); }
+#rotacion-plano .nubes.gris .guia-nube { stroke: var(--tinta); }
+#rotacion-plano .arco { fill: none; stroke: var(--principal); stroke-width: 3; stroke-linecap: round; }
+#rotacion-plano .arco.foco { stroke-width: 6; }
+#rotacion-plano .rmsr { font: 500 40px var(--mono); letter-spacing: -.02em; }
+#rotacion-plano .rmsr .sigla { font: 500 34px var(--sans); letter-spacing: 0; fill: var(--tinta-2); }
+#rotacion-plano .recinto { fill: none; stroke: var(--principal); stroke-width: 4; stroke-linejoin: round; }
+#rotacion-plano .nota { font: 600 28px var(--sans); fill: var(--principal); }
+#rotacion-plano .nota.cifra { font: 600 32px var(--mono); letter-spacing: -.02em; }
+#rotacion-plano .nota.cifra .sim { font: italic 600 34px var(--serif); letter-spacing: 0; }
+#rotacion-plano .conector { fill: none; stroke: var(--principal); stroke-width: 3; stroke-linecap: round; }
+#rotacion-plano .punta { fill: var(--principal); stroke: none; }
+/* las notas de la D26 siguen a la perilla: se ven solo cuando los ejes están en la solución de la que hablan */
+#rotacion-plano .viva { opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+#rotacion-plano .viva.on { opacity: 1; visibility: visible; }
+
+/* ---------- D26: la perilla, bajo el plano, y la nota del ajuste, junto al RMSR ---------- */
+#rotacion .escenario > #rotacion-perilla { left: 840px; top: 650px; width: 640px; justify-content: center; }
+#rotacion-d26 .nota-ajuste { position: absolute; left: 140px; top: 716px; width: 440px; margin: 0; max-width: none;
+  font: 400 30px/1.3 var(--sans); color: var(--tinta); }
+
+/* ---------- los textos ---------- */
+#rotacion .panel b.x { color: var(--principal); }
+#rotacion .panel b.y { color: var(--secundario); }
+#rotacion-d26 .panel { width: 640px; }
+#rotacion-d26 .panel .lista > li { font-size: 32px; line-height: 1.36; }
+#rotacion-d26 .panel .lista > li + li { margin-top: 18px; }
+#rotacion-d27 .panel { position: absolute; left: 770px; top: 512px; width: 1010px; }
+#rotacion-d27 .panel p { margin: 0; max-width: none; font: 400 32px/1.32 var(--sans); }
+#rotacion-d27 .panel p + p { margin-top: 20px; }
+#rotacion-d27 .panel p.sigue { margin-top: 4px; }
+
+/* ---------- D27: recortes fijos de jamovi ----------
+   Cada recorte es una ventana de la captura (data-ventana="x y ancho alto", en px de la captura de 2940 × 1660) a la
+   escala data-escala. 07-rotacion.js pone el tamaño de la figura, --s y el viewBox del marco, que es el que recorta.
+   El recuadro y su nota se miden en px de pantalla (÷ --s), no con el ancho visible de la cámara. */
+#rotacion .escenario > .recorte { inset: auto; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 2px var(--linea); }
+#rotacion .recorte > svg.m-pantalla { display: block; width: 100%; height: 100%; overflow: hidden; }
+#rotacion .recorte .m-marco { display: none; }
+#rotacion .recorte .m-recuadro { stroke-width: calc(4.5px / var(--s)); rx: calc(8px / var(--s)); }
+#rotacion .recorte .m-rotulo { font-size: calc(27px / var(--s)); }
+#rotacion .recorte .m-rotulo-fondo { --u: 1px; rx: calc(6px / var(--s)); }
+#rotacion .recorte :is(.m-rotulo, .m-rotulo-fondo).derecha { transform: translateX(calc(20px / var(--s))); }
+#rotacion .escenario > #rotacion-metodo { left: 630px; top: 27px; }
+#rotacion .escenario > #rotacion-adicionales { left: 630px; top: 27px; }
+#rotacion .escenario > #rotacion-tabla { left: 630px; top: 0; }

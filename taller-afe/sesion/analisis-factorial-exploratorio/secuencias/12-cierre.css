@@ -1,0 +1,46 @@
+/* 12-cierre.css: D40 a D43 (sueltas). Todo bajo el id de cada diapositiva y solo con la paleta. */
+
+/* ---------- D40 · C8: la lista (1060 px, 36 px) y el diagrama mínimo al lado (520 px, escala 1) ---------- */
+#cierre-d40 .cierre-c8 { display: grid; grid-template-columns: 1060px 520px; column-gap: 60px; align-items: start; }
+#cierre-d40 .lista { max-width: none; }
+#cierre-d40 .lista > li { line-height: 1.32; }
+#cierre-d40 .lista > li + li { margin-top: 12px; }
+#cierre-d40 .lista > li.sigue { margin-top: 4px; }
+#cierre-d40 .lista > li.sigue::before { display: none; }
+#cierre-d40 .cierre-mini { width: 520px; height: 700px; margin-top: -10px; }
+#cierre-d40 .cierre-mini text.rotulo { font: italic 400 30px var(--serif); }
+#cierre-d40 > i { display: none; }
+
+/* ---------- D41 · C8: cada viñeta con su glifo a la derecha (columna de 300 px) ---------- */
+#cierre-d41 .cierre-temas { max-width: none; }
+#cierre-d41 .cierre-temas > li { min-height: 92px; padding-right: 360px; line-height: 1.3; }
+#cierre-d41 .cierre-temas > li + li { margin-top: 12px; }
+#cierre-d41 .cierre-temas > li.t6 { min-height: 130px; }
+#cierre-d41 .cierre-temas > li.curso { padding-right: 0; min-height: 0; margin-top: 18px; }
+#cierre-d41 .cierre-temas > li.curso::before { display: none; }
+#cierre-d41 .cierre-temas > li.curso { padding-left: 0; }
+#cierre-d41 .glifo { position: absolute; right: 0; top: 50%; width: 300px; height: 92px; margin-top: -46px; overflow: visible; }
+#cierre-d41 .glifo.modulos { width: 184px; height: 130px; margin-top: -65px; right: 58px; }
+#cierre-d41 .glifo.redes rect { fill: var(--fondo); }
+#cierre-d41 .glifo text.igual { font: 500 44px var(--mono); }
+#cierre-d41 > i { display: none; }
+
+/* ---------- D42 · fija: las referencias en dos columnas ---------- */
+#cierre-d42 .cierre-refs { max-width: none; columns: 2; column-gap: 64px; }
+#cierre-d42 .cierre-refs > li { font: 400 20px/1.28 var(--sans); padding-left: 1.6em; text-indent: -1.6em; break-inside: avoid; }
+#cierre-d42 .cierre-refs > li + li { margin-top: 6px; }
+#cierre-d42 .cierre-refs a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+#cierre-d42 > h2 { margin-bottom: 30px; }
+
+/* ---------- D43 · fija: el cierre ---------- */
+#cierre-d43 { justify-content: center; align-items: flex-start; }
+#cierre-d43 > h2 { margin: 0 0 40px; }
+#cierre-d43 .cierre-grande { margin: 0; max-width: none; font: 400 56px/1.2 var(--serif); color: var(--tinta); }
+#cierre-d43 .regla { width: 220px; margin: 44px 0; }
+#cierre-d43 .cierre-contacto { margin: 0; max-width: none; font: 400 32px/1.3 var(--sans); color: var(--tinta-2); }
+
+/* 29 nov · «Conceptos que quedaron por fuera» (C9): dos columnas, los indicadores y el modelo, y la práctica */
+#cierre-conceptos .cierre-dos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; margin-top: 28px; }
+#cierre-conceptos .lista { font-size: 32px; margin: 0; }
+#cierre-conceptos .lista > li + li { margin-top: 16px; }
+#cierre-conceptos .cab { margin: 0 0 14px; font: 600 26px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }

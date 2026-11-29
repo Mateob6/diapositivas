@@ -1,0 +1,136 @@
+<!-- 05-jamovi: S5-jamovi, D17 a D19 del Word, con el guion del 28 nov (simplicidad pedagógica).
+     Un solo objeto, la ventana de jamovi, mostrada en recortes fijos (sin cámara): cada recorte es un svg cuyo viewBox
+     está en píxeles de la captura original (2940 × 1660) y tiene la proporción de su caja (1120 × 750; el del panel, 1170 × 696); dentro, la
+     captura recortada. La guía de cada paso es del motor (camara.js): data-recuadro-en (el recuadro), data-rotulos y data-lados (la
+     nota y su lado) y data-velo (lo demás de la captura al 60 %). El texto se señala con SEÑALAR en la capa.
+     D17 · C4: la hoja de datos (p18_base), de id a rombos.
+     D18 · C4: tres recortes que se relevan en el mismo lugar: el menú Factor (p19_menu), el cuadro Variables y la parte
+          de arriba de Resultados (p19_variables).
+     D19 · C4: el panel de opciones (p20_panel), con un recuadro por bloque.
+     Las regiones están medidas sobre las capturas (px de la captura). El escenario ocupa siempre la misma caja
+     (140 230 1640 750): el texto va en una columna de 480 px a la izquierda y el recorte, a la derecha. -->
+<section class="secuencia" id="jamovi">
+  <div class="escenario">
+
+    <!-- D17 · la hoja de datos: el menú, las pestañas, los encabezados y las nueve primeras filas, de id a rombos -->
+    <svg class="jamovi-recorte" id="jamovi-hoja" viewBox="0 57 1270 850" role="img" data-velo
+         aria-label="La hoja de datos de jamovi con el identificador y las cuatro primeras pruebas: una fila por estudiante y una columna por prueba"
+         data-sale-en="2.0" data-sale="ocultar"
+         data-regiones="menu 30 76 92 60; fila 2 415 1266 54; cubos 550 367 239 502; iconos 312 368 956 46; celda 312 416 236 52"
+         data-recuadro-en="1.1:menu 1.2:fila 1.3:cubos 1.4:iconos 1.5:celda"
+         data-rotulos="menu=☰ → Abrir; fila=un estudiante (301 filas); cubos=una prueba (9 columnas); iconos=Continua; celda=2.86 en jamovi, 2,86 aquí"
+         data-lados="cubos=arriba; iconos=arriba; celda=derecha">
+      <svg x="0" y="57" width="1270" height="814" viewBox="0 57 1270 814">
+        <image href="medios/jamovi/p18_base.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="0" y="57" width="1270" height="814"/>
+    </svg>
+
+    <!-- D18 · el menú Factor abierto -->
+    <svg class="jamovi-recorte" id="jamovi-menu" viewBox="548 57 1220 817" role="img" data-velo
+         aria-label="La pestaña Análisis de jamovi con el menú Factor abierto y la opción Análisis Factorial Exploratorio"
+         data-en="2.0" data-sale-en="2.2" data-sale="ocultar"
+         data-regiones="efa 992 632 520 66"
+         data-recuadro-en="2.1:efa"
+         data-rotulos="efa=clic aquí" data-lados="efa=derecha">
+      <svg x="548" y="57" width="1000" height="731" viewBox="548 57 1000 731">
+        <image href="medios/jamovi/p19_menu.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="548" y="57" width="1000" height="731"/>
+    </svg>
+
+    <!-- D18 · el cuadro Variables: la flecha y la lista con las pruebas -->
+    <svg class="jamovi-recorte" id="jamovi-variables" viewBox="856 538 748 501" role="img" data-velo
+         aria-label="El cuadro Variables del análisis factorial exploratorio, con las pruebas ya movidas"
+         data-en="2.2" data-sale-en="2.3" data-sale="ocultar"
+         data-regiones="lista 980 592 600 440"
+         data-recuadro-en="2.2:lista"
+         data-rotulos="lista=las pruebas">
+      <svg x="856" y="538" width="748" height="501" viewBox="856 538 748 501">
+        <image href="medios/jamovi/p19_variables.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="856" y="538" width="748" height="501"/>
+    </svg>
+
+    <!-- D18 · la parte de arriba de Resultados: el título y la tabla de cargas (centrada en la caja) -->
+    <svg class="jamovi-recorte" id="jamovi-resultados" viewBox="1498 525 1224 820" role="img" data-velo
+         aria-label="El panel de Resultados de jamovi con la tabla de cargas de los factores ya calculada"
+         data-en="2.3" data-sale-en="3.0" data-sale="ocultar"
+         data-regiones="tabla 1700 678 816 660"
+         data-recuadro-en="2.3:tabla"
+         data-rotulos="tabla=ya calculado">
+      <svg x="1680" y="525" width="860" height="820" viewBox="1680 525 860 820">
+        <image href="medios/jamovi/p19_variables.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="1680" y="525" width="860" height="820"/>
+    </svg>
+
+    <!-- D19 · el panel de opciones, con sus cuatro bloques. Para que la letra de jamovi llegue a 26 px van las dos
+         columnas de opciones juntas: la izquierda en su lugar (x de 230 a 848 de la captura) y la derecha (de 936 a
+         1622) corrida 88 px a la izquierda, sin el hueco gris que las separa. Las regiones de la derecha van con ese
+         corrimiento (x de la captura − 88). -->
+    <svg class="jamovi-recorte" id="jamovi-panel" viewBox="230 736 1304 776" role="img" data-velo
+         aria-label="El panel de opciones del análisis factorial exploratorio en jamovi, con sus cuatro bloques"
+         data-en="3.0"
+         data-regiones="metodo 240 758 600 612; supuestos 852 758 676 172; cargas 852 956 606 174; adicionales 852 1160 552 342"
+         data-recuadro-en="3.1:metodo 3.2:supuestos 3.3:cargas 3.4:adicionales">
+      <svg x="230" y="736" width="618" height="776" viewBox="230 736 618 776">
+        <image href="medios/jamovi/p20_panel.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <svg x="848" y="736" width="686" height="776" viewBox="936 736 686 776">
+        <image href="medios/jamovi/p20_panel.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="230" y="736" width="1304" height="776"/>
+    </svg>
+  </div>
+
+  <!-- D17 · La base en jamovi -->
+  <div class="diapositiva arriba" id="jamovi-d17" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>La base en jamovi</h2>
+    <div class="jamovi-texto">
+      <ul class="lista">
+        <li class="jamovi-v1">Abrir el archivo del taller, «01 Práctica - Holzinger y Swineford.omv» (<b>menú ☰ → Abrir</b>).</li>
+        <li class="jamovi-v2">Cada <b>fila</b> es un estudiante y cada <b>columna</b> una prueba: 301 filas y 9 pruebas.</li>
+        <li class="jamovi-v3">Las pruebas son de tipo de medida <b>Continua</b> (el ícono de la regla) y tienen nombre y descripción en español.</li>
+        <li class="jamovi-v4">jamovi muestra los decimales con <b>punto</b> (0.87); en estas diapositivas van con <b>coma</b> (0,87).</li>
+      </ul>
+      <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v1" data-entre=".lista > li"></i>
+      <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v2" data-entre=".lista > li"></i>
+      <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v3" data-entre=".lista > li"></i>
+      <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v4" data-entre=".lista > li"></i>
+    </div>
+  </div>
+
+  <!-- D18 · Dónde está el análisis -->
+  <div class="diapositiva arriba" id="jamovi-d18" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Dónde está el análisis</h2>
+    <div class="jamovi-texto">
+      <ul class="lista">
+        <li class="jamovi-v1"><b>Análisis → Factor → Análisis Factorial Exploratorio</b> (Exploratory Factor Analysis).</li>
+        <li class="jamovi-v2">Mover las 9 pruebas al cuadro <b>Variables</b>.</li>
+        <li class="jamovi-v3">jamovi calcula <b>en vivo</b>: cada opción que se activa aparece de inmediato en los <b>resultados</b>.</li>
+      </ul>
+      <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v1" data-entre=".lista > li"></i>
+      <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v2" data-entre=".lista > li"></i>
+      <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v3" data-entre=".lista > li"></i>
+    </div>
+  </div>
+
+  <!-- D19 · El panel de opciones -->
+  <div class="diapositiva arriba" id="jamovi-d19" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>El panel de opciones</h2>
+    <p class="bajada">La mayoría de las opciones ya vienen bien por defecto; cada paso dice qué activar.</p>
+    <div class="jamovi-texto">
+      <ul class="lista">
+        <li class="jamovi-v1"><b>Método</b> (Method): extracción, rotación y número de factores.</li>
+        <li class="jamovi-v2"><b>Comprobaciones de Supuestos</b> (Assumption Checks): Bartlett y KMO.</li>
+        <li class="jamovi-v3"><b>Cargas de los Factores</b> (Factor Loadings): cuáles se ocultan y cómo se ordenan.</li>
+        <li class="jamovi-v4"><b>Resultados Adicionales</b> (Additional Output): resumen, correlaciones entre factores, ajuste, valores propios y gráfica de sedimentación.</li>
+      </ul>
+      <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v1" data-entre=".lista > li"></i>
+      <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v2" data-entre=".lista > li"></i>
+      <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v3" data-entre=".lista > li"></i>
+      <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v4" data-entre=".lista > li"></i>
+    </div>
+  </div>
+</section>

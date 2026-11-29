@@ -14,9 +14,12 @@ Cada clase vive en la carpeta de su curso y tiene adentro todo lo que necesita. 
 ├── Clase NN - Tema (diapositivas).html  un solo archivo para compartir (Classroom, correo, USB)
 ├── CLAUDE.md                            decisiones y estado de la clase
 ├── diapositivas/                        la clase web; se abre index.html y se publica tal cual
-│   ├── index.html · clase.js · clase.css
+│   ├── index.html · clase.js · clase.css  (en el sistema nuevo, index.html se arma con `unir` desde secuencias/)
+│   ├── secuencias/                      un archivo por secuencia: NN-nombre.html, .js y .css (desde el 26 nov; SISTEMA.md)
 │   ├── datos/ · medios/
-│   └── motor/                           copia fija del motor (VERSION dice de cuándo); no se edita
+│   ├── i18n/en.js                       la traducción al inglés (se llena al terminar, con clase.py traducir)
+│   └── motor/                           copia fija del motor (VERSION dice de cuándo); no se edita.
+│                                        Lleva tres/ (figuras 3D) solo si index.html enlaza motor/tres/tres.js
 ├── fuente/                              generador del Word, respaldos y material reciclado
 └── revision/                            capturas, hojas e informe de la última revisión
 ```
@@ -31,15 +34,23 @@ Cada clase vive en la carpeta de su curso y tiene adentro todo lo que necesita. 
 ```bash
 C=~/Desktop/Cursos/diapositivas-web/herramientas/clase.py
 uv run $C nueva "<carpeta de la clase>"      # arma la carpeta (o completa una existente)
+uv run $C unir "<carpeta>"                   # arma index.html desde diapositivas/secuencias/ (los demás comandos lo hacen solos)
 uv run $C revisar "<carpeta>"                # capturas, recorrido de pasos e informe en revision/
 uv run $C revisar "<carpeta>" --pasos        # además, una captura por cada paso
+uv run $C revisar "<carpeta>" --pasos --solo 28-30   # captura e informa solo ese tramo (la prueba recorre toda la clase); lo usa equipo.py
 uv run $C empaquetar "<carpeta>"             # el .html único, con fuentes y GSAP adentro
-uv run $C motor "<carpeta>"                  # copia el motor central actual y vuelve a revisar
+uv run $C motor "<carpeta>"                  # copia el motor central actual (con tres/ si la clase usa 3D) y vuelve a revisar
 uv run $C pdf "<carpeta>"            # el PDF de la clase (una diapositiva por página, estado final)
+uv run $C traducir "<carpeta>"       # al terminar: extrae los textos y completa i18n/en.js (la versión en inglés)
 uv run $C publicar "<carpeta>"       # al sitio público, en curso/unidad/clase, con su PDF; Materiales se actualiza solo
 uv run $C cursos                     # sube cursos.json (los cursos y sus unidades) y reconstruye Materiales
-uv run $C estado                             # lista las clases y si su motor está al día
+uv run $C estado                             # lista las clases y si su motor está al día (y su 3D, si lo usan)
 ```
+
+- **Clases fuera de `~/Desktop/Cursos`** (un taller, una charla). `nueva` y `revisar` las anotan en `herramientas/clases_fuera.json`, y así las ven `estado` y `portada --todas`. `nueva` no les crea `publicacion.json`: el de la plantilla dice «estadistica», y `portada` pondría ese curso en el antetítulo. Si se publican, ese archivo se escribe a mano (26 nov 2026).
+
+- **`motor` y `estado` comparan los archivos**, no lo que dice `VERSION`. La documentación (`.md`) no cuenta, y `motor/tres/` tiene su propia huella (`huella-3d` en `VERSION`): una clase sin 3D sigue «al día» aunque cambie el 3D.
+- **Las clases con figuras 3D se capturan con la GPU.** `revisar`, `pdf` y las miniaturas de `publicar` abren esas clases sin `--disable-gpu`, para que salgan en 3D. En este Mac, Chrome sin ventana no trae WebGL por software (SwiftShader): sin GPU saldría el respaldo SVG. Las demás clases se capturan como siempre.
 
 - **`nueva`** copia la plantilla (`diapositivas-web/plantilla/`) y el motor. Si en la carpeta hay un generador del Word suelto, lo mueve a `fuente/` y lo deja escribiendo el Word en la carpeta de la clase.
 - **`revisar` es el paso fijo después de cada cambio.**
@@ -47,9 +58,25 @@ uv run $C estado                             # lista las clases y si su motor es
   - Anota los errores, lo que se sale del área útil (140 px a los lados y nada por debajo de 1000 px) y las diapositivas con más de 110 palabras (sin contar el texto de las figuras).
   - Captura cada diapositiva en su último paso y arma hojas de seis.
   - Todo queda en `revision/informe.md`, `revision/hoja-NN.png` y `revision/capturas/`. Tarda unos 10 segundos con 26 diapositivas.
+- **`unir`** arma el `index.html` de una clase desde `diapositivas/secuencias/NN-*.html`, `.js` y `.css` (contrato en `SISTEMA.md` §1).
+  - Solo escribe entre las marcas `<!-- secuencias:css -->`, `<!-- secuencias -->` y `<!-- secuencias:js -->`, cada una con su cierre `<!-- /… -->`.
+  - Pone un `<link>` por cada `.css`, el contenido de cada `.html` (con un comentario con su nombre) y un `<script src>` por cada `.js`, en el orden del prefijo numérico. Es idempotente.
+  - **No se edita `index.html` entre las marcas**: se edita el archivo de la secuencia.
+  - Una clase sin `secuencias/` o sin marcas (las hechas a mano) no se toca. `revisar`, `empaquetar`, `pdf`, `traducir`, `motor` y `publicar` lo corren solos antes de empezar.
+  - `nueva` crea `secuencias/` (con `00-portada.html` y `01-ejemplo.html`) solo en clases nuevas, y `portada` escribe en `00-portada.html` cuando la clase usa secuencias.
+- **Código de las secuencias (29 nov).** `revisar` busca en `diapositivas/secuencias/*` colores fijos (`#hex`, `rgb(`, `hsl(` en CSS o en atributos de color), `setTimeout` y `setInterval`, valores relativos (`'+='`) y subíndices Unicode, y los lista con archivo y línea en la sección «Código de las secuencias» del informe. Era la pasada de código del Verificador.
+- **Alarma de composición.** `revisar` lee `data-composicion` de cada diapositiva y agrega al informe la sección «Composición» con avisos de:
+  - una misma composición más de 2 veces seguidas (salvo C3, C4 o C5 dentro de una misma secuencia);
+  - una composición en más del 35 %;
+  - recuadro al pie (`p.recuadro` último hijo de la capa) en más del 25 %;
+  - columna con línea lateral (`.linea-lateral`) en más del 25 %;
+  - diapositivas sin `data-composicion`.
+
+  No cuentan la portada, las referencias (`.referencias`), el cierre (`.cierre`) ni lo marcado `data-composicion="fija"`. Las proporciones solo se juzgan con 6 o más diapositivas que cuenten (`MIN_PROPORCION`). Una clase sin ninguna composición declarada (las anteriores al 26 nov) da un solo aviso.
 - **`pdf`** imprime la clase con Chrome sin ventana sobre `index.html?imprimir`: todas las diapositivas en su estado final (sin atenuar), una por página de 1920 × 1080, con el texto seleccionable y los enlaces activos. Deja `<Clase> (diapositivas).pdf` en la carpeta de la clase.
+- **`traducir`** es el último paso de cada presentación (regla del 22 nov). Recorre la clase con `?prueba`, junta todos los textos (los del HTML y los que arma `clase.js` con `Motor.t`) y deja en `diapositivas/i18n/en.js` las claves nuevas con el texto en español, más la lista de lo que falta en `i18n/pendientes.json`. Claude traduce cada valor al inglés (el HTML interno se conserva: `<b>`, `<sub>`, `<span class="sim">`) y vuelve a correr `traducir` hasta que diga «faltan 0». Después, `revisar` (que revisa también el inglés: «Inglés: N de M» y lo que se sale del área con `?en`). Si el inglés no cabe, se acorta el inglés, no el español.
 - **`publicar`** lee `<carpeta>/publicacion.json` (curso, unidad, clase, orden, resumen y resumen_en, rutas_anteriores; la plantilla está en `plantilla/publicacion.json`) y valida curso y unidad contra `herramientas/cursos.json`, el registro de cursos con sus unidades en español e inglés. Si el curso no está, se agrega ahí primero. Después:
-  - copia `diapositivas/`, el PDF y dos miniaturas (`miniatura.webp` y `miniatura-oscura.webp`, 960 × 540, de la diapositiva que dice `miniatura` en `publicacion.json`; por defecto la 2) a `curso/unidad/clase/` del repositorio público [Mateob6/diapositivas](https://github.com/Mateob6/diapositivas) (copia local en `diapositivas-web/publicacion/`). Cada semestre la clase se reemplaza en la misma dirección;
+  - copia `diapositivas/`, los dos PDF (español y `-en.pdf`) y cuatro miniaturas (`miniatura.webp`, `miniatura-oscura.webp`, `miniatura-en.webp` y `miniatura-en-oscura.webp`, 960 × 540, de la diapositiva que dice `miniatura` en `publicacion.json`; por defecto la 2) a `curso/unidad/clase/` del repositorio público [Mateob6/diapositivas](https://github.com/Mateob6/diapositivas) (copia local en `diapositivas-web/publicacion/`). Cada semestre la clase se reemplaza en la misma dirección;
   - rehace `clases.json` y copia `cursos.json`, deja un desvío en cada ruta anterior y en la portada del sitio, que lleva a https://mateob6.github.io/materials;
   - sube los cambios, espera a que GitHub Pages sirva el índice nuevo y pide la reconstrucción del perfil (`gh workflow run deploy.yml -R Mateob6/Mateob6.github.io`). La página Materiales del perfil lee esos dos archivos al construirse.
   La dirección no lleva la universidad ni el semestre, y antes de publicar se revisa que no haya datos de estudiantes ni rutas del disco. Lo que se publica es la presentación y su PDF; el `.html` único no se ofrece para descargar.
@@ -65,7 +92,10 @@ uv run $C estado                             # lista las clases y si su motor es
 | `objetos.css` | las pieles del bloque y los demás objetos |
 | `motor.js` | el núcleo: escenario, navegación, pasos declarativos, utilidades de animación y el modo `?prueba` |
 | `objetos.js` | el bloque con sus pieles, la recta numérica, el diagrama, la cita, el temporizador y la tabla por pasos |
+| `verbos.js`, `verbos.css` | **los 15 verbos del léxico** (26 nov; ver «Verbos»). `verbos.css` lo importa `motor.css` |
 | `vendor/gsap.min.js` | GSAP 3.15.1 (licencia estándar gratuita de GSAP) |
+| `tres/tres.js` | **las figuras 3D** (0,8 MB): three.js r187, el escenario `Tres.escena` y la máquina de Galton (`galton3d`). Lo genera `herramientas/tres/` con `npm run build`; no se edita. Solo se copia a las clases que lo enlazan (ver «Figuras 3D») |
+| `tres/estudio-hdri.js` | la foto de estudio que ilumina las figuras 3D (Brown Photostudio 02, de Poly Haven, CC0; 2,2 MB). Se carga tarde y nunca en el celular |
 
 El `index.html` de una clase enlaza, en este orden:
 
@@ -76,6 +106,8 @@ El `index.html` de una clase enlaza, en este orden:
 <script src="motor/vendor/gsap.min.js"></script>
 <script src="motor/motor.js"></script>
 <script src="motor/objetos.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/tres/tres.js"></script>   <!-- solo si la clase tiene figuras 3D -->
 <script src="clase.js"></script>
 ```
 
@@ -85,6 +117,7 @@ El `index.html` de una clase enlaza, en este orden:
 - **Retroceder.** Flecha izquierda o arriba, Re Pág o Retroceso. Al volver, el paso queda dibujado sin animar.
 - **F** pone pantalla completa; **Inicio** y **Fin** van a la primera y a la última.
 - **La dirección guarda diapositiva y paso.** `#7` es la diapositiva 7 y `#7.2`, su paso 2. Recargar deja todo donde estaba.
+- `?en` abre la clase en inglés (lo mismo que el botón «English» de la portada, que recarga con o sin `?en` y conserva `#N.P`).
 - `?estatico` muestra todo sin animación (para revisar o capturar), `?prueba` es el recorrido automático de `revisar`, y `?movil` fuerza la lectura con desplazamiento, que es la que sale sola en un celular en vertical. En esa lectura cada diapositiva aparece en su último paso y nada queda atenuado.
 
 ## Estructura de una diapositiva
@@ -129,7 +162,7 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | cuadrícula de puntos | `<ul class="bloque puntos">` con `data-valor` (y `data-total`, 100 por defecto) |
 | recta numérica | `<figure class="recta" data-de data-a data-marcas data-activa>`. `data-activa` admite tramos («a b; c d») o **puntos** («0; 0,5; 1»); `data-rotulos="0=Imposible; 1=Seguro"` pone rótulos en posiciones exactas (el más cercano al punto activo va en negrilla) y `data-espera` hace que el primero también espere su paso |
 | fórmula con fracción | `<span class="fraccion"><span>numerador</span><span>denominador</span></span>`, dentro de una cifra o de un texto |
-| burbuja explicativa | `<span data-explica="las medias son iguales">=</span>`: al pasar el puntero sale la burbuja (solo CSS) |
+| burbuja explicativa | `<span data-explica="las medias son iguales">=</span>`: al pasar el puntero sale la burbuja (solo CSS). **En SVG (29 nov)**, `data-explica` en cualquier elemento de la figura (una casilla, un nodo): la burbuja la arma `interaccion.js` (encima del elemento, con la letra escalada al lienzo; no sale en `?estatico`, el PDF ni el celular). Solo para información complementaria (`DECISIONES.md`, «Burbujas al pasar el puntero») |
 | deslizador | `<div class="control"><span class="rotulo-control">…</span><input type="range" class="deslizador"></div>`; lo conecta el `clase.js` |
 | tabla | `<table class="tabla">` (APA, solo líneas horizontales) |
 | dos columnas | `<div class="columnas">` |
@@ -140,6 +173,7 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | subíndices | `H<sub>0</sub>`, `μ<sub>1</sub>`. **Nunca los subíndices Unicode** (₀, ₁): las fuentes no los traen y en los títulos con serif «H₀» sale como «Ho» |
 | diagrama geométrico | `<svg class="diagrama" viewBox="0 0 1640 H">` escrito a mano (ver abajo) |
 | figura del motor, video, lámina | `<figure class="medio"><img o video o iframe><figcaption>` |
+| figura 3D | `<figure class="galton3d" data-…>` (la máquina de Galton) o una figura propia con `Tres.escena`; ver «Figuras 3D» |
 | actividad | `<ol class="instrucciones">` (el `.temporizador` existe en el motor, pero por decisión del docente no se usa) |
 | etiquetas de variable | `<div class="etiquetas"><span class="etiqueta x" data-letra="X">…</span></div>` |
 | referencias | `<ul class="referencias">` (sangría francesa) |
@@ -157,11 +191,127 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | trazo que se dibuja | `svg.diagrama`, `hr.regla`, `.subraya`, la recta y los ejes se dibujan solos |
 | los puntos cambian | la recta con `data-activa="a b; c d; …"`; un tramo por paso |
 | contador | `data-contar` en una cifra; anillos, barras y puntos cuentan solos |
-| proceso por clic | grupos `<g data-paso>` en un diagrama o JavaScript propio |
+| proceso por clic | grupos `<g data-paso>` en un diagrama, una figura 3D o JavaScript propio |
 
 **Cualquier elemento con `data-paso` entra en el siguiente paso**, en orden de documento. `data-paso="2"` lo pone en el paso 2, junto con lo que ya esté ahí. `data-sale="atenuar"` o `"ocultar"` lo baja en el paso siguiente, y con `data-paso="0"` entra con la diapositiva y sale en el paso 1.
 
 **`.relevo`** pone a sus hijos en el mismo lugar. El que tiene `data-paso` reemplaza al anterior, como los pies de un diagrama que cambian con cada paso.
+
+## Secuencias (26 nov)
+
+Una secuencia son varias diapositivas seguidas que comparten un escenario: los objetos se dibujan una vez y cambian de estado con cada clic (`STYLE.md`, principio 1; contrato en `SISTEMA.md` §2). Página de prueba: `muestrario-secuencias/`.
+
+```html
+<section class="secuencia" id="senderos">
+  <div class="escenario"><svg class="diagrama" viewBox="0 0 1200 700">…</svg></div>
+  <div class="diapositiva" data-composicion="C3"><h2>…</h2></div>
+  <div class="diapositiva" data-composicion="C4" data-escenario="izquierda">…</div>
+</section>
+```
+
+- **Numeración.** `#N.P`, el contador y el PDF cuentan las capas como diapositivas.
+- **Al pasar de una capa a la siguiente** el escenario sigue en su estado. La capa cambia con un fundido de 0,3 s y el escenario se mueve en 0,8 s si cambia la composición.
+- **Dónde va el escenario:**
+  - C3 y C6, a pantalla completa;
+  - C4 y C2, a un lado (columna de texto de 620 px);
+  - C5, mitad y mitad (780 px);
+  - C8 y C7, reducido (1000 px de texto);
+  - las demás lo ocultan.
+  - `data-escenario` acepta `izquierda`, `oculto` o `x y ancho alto`. Las medidas están en CSS: `--esc-arriba`, `--esc-abajo`, `--esc-hueco`, `--capa-c4`, `--capa-c5` y `--capa-c8`.
+- **El escenario se diseña para su caja más chica** (con un `viewBox` que quepa en C4): el SVG se ajusta sin deformarse.
+- **Momentos** `d.k` (k = 0 es la entrada de la diapositiva d de la secuencia):
+  - `data-en`: el elemento entra en ese momento;
+  - `data-sale-en` con `data-sale="atenuar|ocultar"`: sale;
+  - `data-foco-en="1.2 3.1"`: toma el principal y lo demás baja al 60 %; lo suelta en el momento siguiente;
+  - `data-clase-en="3.0:resalta 4.0:-resalta"`: pone o quita una clase;
+  - `data-pasos-en="1.1 1.2 2.1"`: ubica los pasos de un objeto con pasos propios (una recta, la Galton 3D); sin él, van en la primera diapositiva.
+  - Lo que no tiene momento entra con la primera diapositiva. **En el escenario no se usa `data-paso`.**
+- **El atenuado del escenario va por `filter: opacity()`**, para no chocar con la opacidad de las entradas; `ocultar` sí usa la opacidad. El foco colorea el trazo y el texto del SVG, y el `color` de lo que no es SVG; una forma con relleno propio necesita su regla.
+- **Los pasos de cada capa** (`data-paso`, `data-foco`…) se mezclan con los momentos en el mismo clic.
+- **JavaScript propio:** `Motor.secuencia('id', { preparar(sec), momentos: {'3.2': (sec, tl, at) => …}, reiniciar(sec), detener(sec) })`. Los momentos usan `fromTo` o `set` con valores absolutos, y `reiniciar` devuelve lo que movieron.
+- **Verbos.** Un elemento con `data-paso` (en una capa) o `data-en` (en el escenario) y `data-verbo` llama `Motor.verbos[nombre](nodo, tl, at, op)`. `op` trae los `data-*` del nodo, más `actores` (lo que dice `data-de`, buscado en la capa y en el escenario) y `raiz`. `sostener` no anima. Si el verbo no existe, el elemento entra como siempre y `revisar` avisa «Verbo desconocido».
+- **Retroceder o saltar** reconstruye la secuencia desde su primera diapositiva con `progress(1)`, después de `Motor.verbos.reiniciar`. `?prueba` recorre primero y mide después: **marca error si un estado queda distinto al ir que al volver**, y también si un momento está mal escrito, si `data-de` no encuentra actores o si hay `data-paso` en el escenario.
+- **En el PDF y el celular** la secuencia se copia una vez por diapositiva, cada copia con su escenario en su estado y sin atenuar.
+- **Límites.** En esas copias se repiten los `id`, así que un `url(#id)` del SVG apunta a la primera copia; un escenario 3D abre un contexto WebGL por copia. Las palabras que cuenta `revisar` son las de la capa, no las del escenario. El diagrama de base se dibuja a 0,1 s por hoja: con 20 hojas, la entrada dura unos 2,7 s.
+
+## Verbos (26 nov)
+
+`motor/verbos.js` realiza los 15 verbos del léxico (`STYLE.md` §5; léxico compartido con Modelar). Una diapositiva los declara con `data-paso`, y un escenario con `data-en`, más `data-verbo="nombre"`. Las opciones van en `data-*` y la cabecera de `verbos.js` las explica verbo por verbo. `data-de` señala actores que ya están en pantalla; sin `data-de`, el actor es el propio elemento. Página de prueba: `muestrario-verbos/` (una diapositiva por verbo, con un ejemplo de clase).
+
+| Verbo | Qué hace | Opciones principales | Ejemplo |
+|---|---|---|---|
+| APARECER | trazos que se dibujan; texto que sube, en cascada | `data-cascada` | `<g data-paso data-verbo="aparecer">` |
+| SEÑALAR | el actor toma el principal y lo demás baja al 60 %; nota señalada | `data-nota`, `data-lado`, `data-recinto="circulo"`, `data-atenuar="no"`, `data-como="soltar"` | `<i data-paso data-verbo="señalar" data-de="#c" data-nota="la más alta"></i>` |
+| NEGAR | tachado por renglón (texto) o cruz, 6 px, en el principal | `data-como="tachar\|cruz"`, `data-atenuar` | `<i data-paso data-verbo="negar" data-de="#frase"></i>` |
+| UNIR | se acercan hasta compartir borde | `data-hacia` (el que no se mueve), `data-eje`, `data-hueco` | `data-de="#a, #b"` |
+| SEPARAR | las partes se alejan, con una línea entre ellas | `data-eje`, `data-distancia`, `data-linea="no"` | `data-de="#comun, #unica"` |
+| CONVERGER | viajan a un punto y aparece el resultado | `data-hacia` (`#id` o «x y»), `data-resultado`, `data-quedan="si"` | `data-de=".puntaje" data-hacia="#media"` |
+| CONECTAR | flecha de borde a borde, con rótulo | `data-desde`, `data-hacia`, `data-rotulo`, `data-curva`, `data-puntas="2"` | `<path data-paso data-verbo="conectar" data-desde="#F" data-hacia="#x1">` |
+| CONTENER | recinto alrededor del grupo, con rótulo | `data-rotulo`, `data-como="elipse"`, `data-margen` | `data-de=".verbal" data-rotulo="Verbal"` |
+| COMPARAR | escala común, guía punteada y la diferencia rotulada | `data-eje`, `data-como="alinear\|superponer\|quietos"` | `data-de="#t, #c"` |
+| ESCALAR | cifra que cuenta; largo, radio o factor | `data-a` («320; 0,8», en orden de documento) | `data-de="#tramo" data-a="1120"` |
+| ORDENAR | fila por `data-valor`, por el número del texto o por la posición | `data-hacia`, `data-orden="desc"` | `data-de=".ficha" data-hacia="#fila"` |
+| TRANSFORMAR | el mismo objeto cambia de forma o de papel | `data-hacia=".molde"`, `data-a="M…"` o «cx=300 r=40», `data-papel` | `data-de=".pt" data-hacia=".molde"` |
+| MULTIPLICAR | copias por lotes acumulados; cifra que cuenta | `data-lote`, `data-cifra` | una marca por lote: `data-lote="10"` |
+| SOPORTAR | los bloques caen de la base a la cima | `data-como="apilar"` | `data-de="#base, #conf, #val"` |
+| SOSTENER | no anima: el paso es para hablar | — | `<i data-paso data-verbo="sostener"></i>` |
+
+- **Lo que entra con un verbo empieza oculto** (los actores de APARECER, MULTIPLICAR y SOPORTAR, y el resultado de CONVERGER); en JavaScript lleva la clase `entra`.
+- **Desde JavaScript:** `Motor.verbos.unir(nodo, tl, at, { de, hacia… })`.
+- **Canales.** Los verbos atenúan con `filter`, nunca con `opacity`, y el color va por clases de la paleta (sirve en modo oscuro). No se ponen transiciones CSS en `fill` ni `stroke`: chocan con las tweens.
+- **Lo que dibujan los verbos** (flechas, cruces, recintos, notas) se crea en el momento, y `Motor.verbos.reiniciar(raiz)` lo borra y devuelve todo a su estado original. En un SVG va en unidades de la figura; sobre HTML, en una capa propia.
+- **Las marcas `<i data-paso data-verbo>` vacías** no ocupan lugar en la composición (`motor.css`).
+- **Lectura.** En el PDF y en el celular nada queda atenuado.
+- **Límites.** MULTIPLICAR necesita una marca por lote (el motor llama una vez por elemento). SEÑALAR y `data-foco-en` en el mismo elemento conviven, pero el foco del verbo no deshace el atenuado del escenario. TRANSFORMAR hacia una caja supone que el objeto no está girado. `filter` en SVG está verificado solo en Chrome.
+
+## Figuras e interacción (27 nov)
+
+Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta todas sus opciones en su cabecera; aquí va lo esencial. Página de prueba: `muestrario-figuras/` (armada con `secuencias/` y `unir`). Todos funcionan en una diapositiva suelta y en el escenario de una secuencia (`data-pasos-en`), son reconstruibles al ir y al volver, usan solo la paleta y quedan en su estado final en el PDF y el celular.
+
+**`datos.js`: figuras de datos.** Cada objeto es un `<figure>` (o un `<svg>` anidado en el `svg.diagrama` de un escenario).
+- **Objetos.** `.matriz`, la matriz de correlaciones o de residuos (`data-valores`, `data-nombres`, `data-forma`, `data-orden`, `data-clic`). `.nube`, puntos con recta y *r* (`data-puntos`, `data-x`, `data-y`, `data-enlace="#m"` para seguir a la celda elegida). `.serie`, puntos con línea, como la sedimentación o una curva de adquisición. `.campo`, una marca por persona (`data-n`, `data-grupos`, `data-forma`, `data-semilla`).
+- **Valores.** Pueden ser rutas (`DATOS.nueve.residuos.0`).
+- **Estados.** `data-estados="a=…; b=… | c=…"` define uno por paso. La matriz tiene `valores`, `orden`, `color`, `cifras` y `elegir`; la nube, `par` y `franja`; el campo, `encender`, `contrastar`, `separar` y `agrupar`.
+- **Cifras.** Siempre caben: la celda se mide con Plex Mono y la letra nunca baja de 26 px; si la caja la achica, `?prueba` da error.
+- **Partes como actores de los verbos.** `g.celda.con-<clave>`, `circle.punto.p<k>`, `circle.marca.m<k>`.
+
+**`senderos.js`: diagrama de senderos.** `<figure class="senderos" id="sd">` con sus datos (JSON en `data-datos` o `Motor.senderos.datos(id, {…})`): latentes, indicadores, cargas (`valor`, `est`), relaciones (1 o 2 puntas), únicas y perturbaciones.
+- **Geometría.** Latentes a la izquierda e indicadores en columna. La cifra de cada carga va sobre su tramo horizontal, en una columna propia, así que nunca choca con una flecha. ε va a la derecha y lo estimado, con contorno.
+- **Estados.** Cada estado es un clic (`en: "d.k"`) con operaciones absolutas:
+  - qué entra, qué sale y qué toma el foco;
+  - `nombres` y `valores` (que cuentan);
+  - `unir` y `separar` (un factor ↔ dos);
+  - `comunalidad`;
+  - `formativo` y `reflectivo`;
+  - `puntas`;
+  - `generico` (η, Y, λ, ε);
+  - `fichas`.
+- **Partes.** `#sd-F1`, `#sd-F1-x1`, `.latente`, `.indicador`, `.carga`… sirven de actores para SEÑALAR, NEGAR, CONTENER, COMPARAR y ESCALAR. Lo que mueve la geometría lo hace el objeto, no el verbo UNIR genérico.
+- **Escala.** El diagrama se diseña para la caja más chica y avisa si se aprieta: con 10 indicadores en 750 px las cifras pueden tocarse.
+
+**`camara.js`: cámara, pantallas y mapa.**
+- **Cámara.** En cualquier `<svg>` con `viewBox`: `data-camara-en="1.2:cola 2.0:#id 2.1:x,y,w,h 3.0:-"` (con `-` vuelve a la vista completa y `a+b` une regiones), `data-regiones`, `data-zoom-max` (2,5 en un svg). Anima el `viewBox`, no rasteriza. Lo que el JS dibuje después va dentro de `svg.m-camara`.
+- **Pantalla.** `<figure class="pantalla">` con varias `<img width height data-regiones data-desde="2.0">`: fundido entre capturas alineadas, `data-recuadro-en` y `data-rotulos="región=texto"`. Con **`data-lados="región=derecha"`** (28 nov) la nota va del lado que se pida (arriba, abajo, derecha o izquierda) para no tapar lo que se lee. Con **`data-velo`** (28 nov, GAP J del taller), mientras hay recuadros lo demás de la captura baja al 60 % (la guía de mirada sobre una imagen); sirve también en cualquier svg con cámara y no se pone en el PDF ni en el celular. Las capturas van en PNG a resolución original y la región agrandada se lee en el proyector.
+- **Mapa de la secuencia.** `<ol class="mapa-pasos" id="afe" hidden>` declarado una vez, y `data-mapa="afe 3"` en cada diapositiva. Al presentar hay un solo mapa arriba a la derecha.
+- **En `motor.js`.** `Motor.momentosDe(selector, construir)`, el evento `motor:cambio` en cada cambio de diapositiva o paso (lo usa `interaccion.js`) y `Motor.leyendo` (PDF o celular).
+
+**`interaccion.js`: interacción en vivo** (sin *hover*; la clase sigue avanzando con el clicker).
+- **Perilla.** `<div class="perilla" data-de data-a data-salto data-valor data-tutorial="0,5; 0,8">`: deslizador, o selector con `<button data-valor>`. Con el **tutorial tácito** se mueve sola en un paso por valor y después queda libre. La figura la escucha con `Motor.perilla.escuchar(fig, fn)` o con el evento `motor:perilla`.
+- **Frase viva.** `<span data-vivo="100 * normal(v)">` o `Motor.vivo('nombre', fn)`.
+- **Arrastre.** `.arrastre` con `.ficha` (`data-va="#zona"`; con dos zonas, la ficha es la ambigua) y `.zona`: imán, «Ver propuesta» (o `data-propuesta` como paso) y «Empezar de nuevo». Funciona con ratón y con dedo, y soltar no avanza.
+- **Regla de lo hecho a mano.** Lo que el docente mueve dura hasta el próximo cambio de paso. Al avanzar vuelve al estado del paso; al retroceder se reconstruye.
+
+**Hecho (27 nov, segunda tanda).**
+- **Fichas sobre senderos.** `<i class="arrastre" data-fichas="#sd" data-propuesta data-pasos-en="k.1">`. Las flechas siguen a la ficha y al soltarla se dibuja su flecha sin cifra. Los destinos van en el estado del diagrama, `fichas: {x1: "F1", x5: "F2 F1"}` (con dos latentes, la ficha es la ambigua), y la propuesta, en `propuesta: true` o `data-propuesta`. Los botones salen en cada `.botones-arrastre` de la secuencia.
+- **La base como rejilla de tonos.** Va dentro de la matriz: `data-base="DATOS.nueve.puntajes"`, `data-vista="base"` y el estado `base=si|no`. La base se pliega en la matriz y desde ahí se despliega; con `orden`, también se mueven sus columnas. Conviene la forma completa con `data-diagonal="no"`.
+- **El núcleo.** El evento `motor:mostrado` sale cuando terminan la cámara, la entrada y los pasos. `entradaUnidad` llama la entrada de los componentes anidados (`Motor.esComponente`, `Motor.hojasPropias`), y `svg.diagrama` ya no dibuja las hojas de un componente que lleve adentro.
+- **Senderos en la lectura.** Probado en el PDF y en el celular.
+
+**Pendientes conocidos.**
+- **La base en forma triangular sin diagonal.** Sus 9 columnas no coinciden con los rótulos de las 8 celdas.
+- **Arrastre sobre senderos sin paso de propuesta.** En el PDF no muestra la propuesta; hay que escribirla como estado.
+- **`motor:mostrado`.** No sale en el PDF ni en el celular.
+- **La cámara.** Agranda también trazos y rótulos.
 
 ## Diagramas geométricos
 
@@ -202,12 +352,108 @@ Motor.diapositiva('id-de-la-section', {
 
 También están:
 - `Motor.svg(tag, attrs, padre)` y `Motor.flecha(path)` para dibujar.
-- `Motor.fmt(v, decimales)`, que escribe con coma y signo menos tipográfico.
+- `Motor.fmt(v, decimales)`, que escribe con coma (punto en inglés) y signo menos tipográfico.
+- `Motor.t(texto)`, que traduce **todo texto que arme `clase.js`** (rótulos, títulos de figuras, resultados). En español lo deja igual y lo anota para `traducir`; en inglés lo busca en `i18n/en.js`. Lo que está en el HTML se traduce solo.
 - `Motor.color('principal')` para leer la paleta.
 - `Motor.componente(selector, construir)`, para registrar un objeto nuevo.
+
+## Figuras 3D
+
+Las figuras 3D usan three.js (r187) y viven en `motor/tres/`, aparte del resto del motor. Pesan unos 3 MB (el paquete y la foto de estudio), así que solo se copian a las clases que las enlazan. Nacieron en el piloto `diapositivas-web/demo-galton-3d/` (25 nov 2026).
+
+- **Cuándo.** Solo cuando el concepto es un objeto físico o un proceso en el espacio (una máquina, un experimento, una superficie), y como guía, un momento 3D por clase.
+- **Cuánto realismo.** Hasta la luz de estudio y el desenfoque en los acercamientos. Sin lugares, mesas ni objetos de decorado, que distraen del concepto (decisión del 25 nov, en `DECISIONES.md`).
+- **Siempre con respaldo.** Sin WebGL, la figura dibuja su versión SVG con los mismos datos y los mismos pasos.
+- **Cómo se enlaza.** `<script src="motor/tres/tres.js"></script>` después de `objetos.js`, y después `clase.py motor <carpeta>`, para que la copia de la clase reciba `motor/tres/`.
+
+### La máquina de Galton (`galton3d`)
+
+```html
+<figure class="galton3d" data-semilla="2026" data-marcas="C S" data-rotulo="Número de caras"
+        data-unidad="cara caras" aria-label="Máquina de Galton con el histograma de caras"></figure>
+```
+
+| Atributo | Qué | Por defecto |
+|---|---|---|
+| `data-semilla` | la semilla de las 1.000 personas: un número al azar por clavo, y la cuenta va a la derecha si es menor que *p* | 2026 |
+| `data-marcas` | la marca de cada clavo, a la derecha y a la izquierda (`C S`, `+1 0`) | `C S` |
+| `data-rotulo` | el nombre del eje (se traduce solo) | ninguno |
+| `data-unidad` | el resultado en singular y plural (`punto puntos`) | `cara caras` |
+| `data-curva` | `normal`, o `binomial` (la exacta, que sigue al deslizador) | `normal` |
+| `data-pasos-desde` | el número del primer paso de la figura | 1 |
+| `data-pmax` | la proporción de la casilla más llena, que da el alto de los montones | 0,27 con la normal y 0,40 con la binomial |
+| `data-deslizador`, `data-cifra` | selectores, dentro de la diapositiva, del deslizador de la probabilidad de acertar y de la cifra que la muestra | ninguno |
+| `--ancho` | el ancho de la figura (`style="--ancho: 780px"` o en `clase.css`) | 900px |
+
+- **Pasos con número fijo**, desde `data-pasos-desde`: 1 a 3, una persona cada uno (la cámara se acerca y la sigue, con la marca de cada clavo y su resultado); 4, cien; 5, mil y la curva. El texto de la diapositiva usa esos mismos números (`data-paso="5"`).
+- **Resultados.** Los `<b data-resultado="0">` (1 y 2) de la diapositiva reciben el resultado de cada persona («6 caras»), traducido con `Motor.t`.
+- **Deslizador.** Si lo hay, el campo de clavos se inclina, cada cuenta salta a su nueva casilla y la curva binomial cambia. La figura lo vuelve a 0,50 al entrar.
+- **Interacción.** Al arrastrar, la máquina gira hasta ±25° y vuelve sola. Un clic corto avanza.
+- **`?plano`** muestra el respaldo SVG para comparar, y **`?sinfoto`**, la luz de código sin la foto de estudio.
+
+### Lo que el motor hace solo (`Tres.escena`)
+
+Todo lo que no es de la figura lo pone el escenario, así que una figura nueva no lo repite:
+- **Lienzo transparente** (la figura flota sobre el fondo de la diapositiva) con tono neutro, sombras suaves y una sombra CSS bajo el lienzo.
+- **Luz de estudio.** Un sol rasante desde arriba a la izquierda y un relleno. La foto de estudio reemplaza a la luz de código cuando llega, después de la entrada y en un momento libre. Nunca se carga en el celular, ni en el archivo único de `empaquetar`, que se queda con la luz de código.
+- **Modo oscuro.** La figura se vuelve a pintar con la paleta cuando cambia `data-tema`.
+- **Cámara.** Vista general ajustada a la caja de la figura, entrada desde un poco más lejos, paralaje con el puntero y acercamiento que sigue el foco de la figura, con los bordes del lienzo desvanecidos.
+- **Rótulos en SVG** encima del lienzo, con las clases CSS de siempre y `Motor.t`, proyectados desde el 3D en cada cuadro y ocultos si salen del cuadro.
+- **Desenfoque de cámara**, solo en los acercamientos, enfocado en el foco de la figura.
+- **Rendimiento.** Solo dibuja mientras la diapositiva está a la vista y solo si algo cambió. Compila los shaders antes de mostrarse, para que la entrada no dé un tirón. Baja la resolución si los cuadros tardan bastante más que la cadencia del navegador (el tope de 30 Hz del ahorro de energía no cuenta como lentitud). En la lectura (celular, PDF) dibuja un solo cuadro, el final.
+
+### Una figura propia
+
+Se escribe en `clase.js` sin compilar nada: `Tres.THREE` es three.js completo.
+
+```js
+Motor.componente('.mi-figura', fig => {
+  const est = { gira: 0 };                         // lo que mueven las tweens de los pasos
+  if (!Tres.soporta()) return null;                // sin WebGL: aquí iría el respaldo SVG
+  const { THREE } = Tres, esc = Tres.escena(fig);
+  const cubo = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshStandardMaterial());
+  cubo.castShadow = true;
+  esc.grupo.add(cubo);                             // todo cuelga de esc.grupo, que gira al arrastrar
+  esc.rotulo(Motor.t('Un cubo'), 'rot', [0, -1.7, 0], () => 1);
+  esc.figura({
+    caja: { x: 0, y: 0, ancho: 3, alto: 4 },       // lo que encuadra la vista general
+    actualizar() { cubo.rotation.y = est.gira; return false; },   // ¿se mueve algo fuera de las tweens?
+    pintar() { cubo.material.color.copy(esc.color('principal')); },
+    firma: () => est.gira                          // si no cambia, no se dibuja
+  });
+  return {
+    reset() { est.gira = 0; esc.reiniciar(); },
+    entrada(tl, at) { esc.entrada(tl, at); esc.activar(); },
+    pasos: () => [{ entrar: esc.paso(tl => tl.to(est, { gira: Math.PI, duration: 1.2 }, 0)) }],
+    detener: esc.pausar
+  };
+});
+```
+
+- **La figura necesita un tamaño** en `clase.css` (por ejemplo, `.mi-figura { width: 700px; aspect-ratio: 4 / 3; }`); el lienzo la llena.
+- **Lo que se ve es una función de unos números que mueven las tweens** de los pasos. Así, retroceder, `?estatico` y el modo instantáneo (que rehace la diapositiva de una) dejan el estado exacto. `esc.paso(fn)` arma el paso en su propia línea de tiempo y, si el motor está rehaciendo la diapositiva, hace saltar la cámara en vez de viajar.
+- **Si algo se mueve fuera de las tweens** (un arrastre, un deslizador), `actualizar` devuelve `true` mientras se mueve, o se llama a `esc.marcar()`.
+- **Para el acercamiento**, la figura da `foco: () => ({ mira, nitido })` (dos `Vector3` en coordenadas de `esc.grupo`) y un paso mueve `esc.vista.zoom` de 0 a 1.
+- **Colores**, siempre de la paleta con `esc.color('nombre')`, dentro de `pintar(oscuro)`.
+- **Al construirse, todo queda visible**, para que se compile de antemano; `actualizar` pone después cada cosa en su estado.
+- **Opciones de `Tres.escena(fig, op)`:** `fov` (28), `margen` alrededor de la caja (0,55), `apertura` del desenfoque (0,008), `giro` máximo al arrastrar (0,44 rad) y `foto: false`.
+
+### Presupuesto y medición
+
+- **La máquina de Galton** (Mac M4, 26 nov): 23 llamadas de dibujo, unos 440.000 triángulos por cuadro (cuentas y sombras) y 0,9 ms de CPU. La GPU tarda unos 5 ms por cuadro y 8 ms con desenfoque. Al entrar, ningún cuadro pasa de 18 ms, y con la figura quieta no se dibuja nada.
+- **Medir** con `Tres.figuras.<id de la diapositiva>.info()` en la consola, antes y después de cada cambio. La GPU se mide leyendo un píxel (`readPixels`), porque `gl.finish()` no espera en Chrome sobre Metal.
+- **Contar antes de optimizar** (skill `threejs-performance`): instancias para lo repetido, pocos segmentos en lo pequeño y piezas fijas con la matriz compuesta una vez.
+
+### Límites
+
+- El archivo único de `empaquetar` lleva el 3D, pero no la foto de estudio.
+- `tres.js` es un script clásico, no un módulo ES, porque `empaquetar` solo incorpora `<script src>` y Chrome bloquea los módulos desde `file://`.
+- En un computador sin WebGL va el respaldo SVG, y en uno con tarjeta gráfica débil, la resolución baja sola.
+- **La fuente** está en `diapositivas-web/herramientas/tres/` (ver su `CLAUDE.md`) y se construye con `npm run build`.
 
 ## Lo que el motor ya cumple
 
 - **Movimiento.** La entrada sube 20 px en 0,7 s con `power4.out`, en cascada de 0,12 s. El cambio de diapositiva es un fundido de 0,3 s, lo anterior queda al 60 % (se sigue leyendo) y el texto nunca rebota.
 - **Color.** Sale solo de `paleta.css`. X va en el principal y Y en el secundario, y sobre los rellenos solo va tinta.
-- **Escritura.** Los números van en español (0,05; −0,59; 99,7 %).
+- **Escritura.** Los números van en español (0,05; −0,59; 99,7 %); en inglés, con punto (0.05).
+- **Idioma.** La clase está en español; con `?en` o el botón de la portada, el motor reemplaza antes de preparar las diapositivas cada bloque (títulos, párrafos, viñetas, celdas, rótulos SVG), los textos sueltos, los atributos (`data-explica`, `aria-label`, `alt`, `data-rotulos`…) y el título de la página, con el diccionario `window.TRADUCCION_EN` de `i18n/en.js` (clave: el `innerHTML` en español con los espacios normalizados). Lo que no esté en el diccionario queda en español.

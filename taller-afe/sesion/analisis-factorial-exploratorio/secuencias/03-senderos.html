@@ -1,0 +1,221 @@
+<!-- 03-senderos: S3-senderos, D7 a D16 del Word, con el guion del 28 nov (simplicidad pedagógica: un protagonista,
+     un apoyo y texto; cada paso con su guía de mirada; un solo caso, las pruebas de Holzinger).
+     D7 los símbolos, con Habilidad verbal y tres pruebas → D8 el tablero de fichas (figura aparte; 29 nov: sale el ejemplo de personalidad) → D10 la causa
+     común con cinco pruebas y sus cargas → D11 el triángulo de correlaciones junto a las pruebas y la perilla → D12 la
+     independencia local (definición) → D13 nueve pruebas y el triángulo de residuos → D14 el AFE (definición), de la
+     base a los factores. (29 nov: salen el reflectivo y formativo y el de medida y estructural; sus ideas van en «Conceptos que quedaron por fuera», 12-cierre.)
+     Los estados de los diagramas, el lugar de cada figura y las guías dibujadas están en 03-senderos.js.
+     El escenario ocupa siempre la misma caja (140 230 1640 750) y cada figura se mueve dentro de él. -->
+<section class="secuencia" id="senderos">
+  <div class="escenario">
+
+    <!-- el caso (Holzinger), el tablero de fichas (D8 y D9), la copia formativa (D15) y la figura de aplicación (D16) -->
+    <figure class="senderos" id="senderos-sd" aria-label="Diagrama de senderos de las pruebas de Holzinger y Swineford"></figure>
+    <figure class="senderos" id="senderos-tab" aria-label="Tablero de fichas y dos variables latentes"></figure>
+    <i class="arrastre" data-fichas="#senderos-tab" data-propuesta data-pasos-en="2.1"></i>
+
+    <!-- las guías que se dibujan sobre las figuras, en px del escenario (las medidas las pone el .js) -->
+    <svg class="diagrama" id="senderos-guias" viewBox="0 0 1640 750" aria-hidden="true">
+      <!-- D7: el recinto de cada símbolo (se va en el paso siguiente) y el conector hacia su nota (baja al 60 %) -->
+      <g data-sale-en="2.0" data-sale="ocultar">
+        <g id="senderos-arco7" data-en="1.4" data-sale-en="1.5" data-sale="atenuar">
+          <path id="senderos-a7" d="M0 0"/><path class="punta" id="senderos-a7p1" d="M0 0"/><path class="punta" id="senderos-a7p2" d="M0 0"/>
+          <text class="inicio cifra" id="senderos-a7v" x="0" y="0">0,70</text>
+        </g>
+        <path class="principal" id="senderos-r1" data-en="1.1" data-verbo="contener" data-sale-en="1.2" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r2" data-en="1.2" data-verbo="contener" data-sale-en="1.3" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r3" data-en="1.3" data-verbo="contener" data-sale-en="1.4" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r4" data-en="1.4" data-verbo="contener" data-sale-en="1.5" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r5" data-en="1.5" data-verbo="contener" d="M0 0"/>
+        <g data-en="1.1" data-sale-en="1.2" data-sale="atenuar"><path class="principal" id="senderos-c1" d="M0 0"/></g>
+        <g data-en="1.2" data-sale-en="1.3" data-sale="atenuar"><path class="principal" id="senderos-c2" d="M0 0"/></g>
+        <g data-en="1.3" data-sale-en="1.4" data-sale="atenuar"><path class="principal" id="senderos-c3" d="M0 0"/></g>
+        <g data-en="1.4" data-sale-en="1.5" data-sale="atenuar"><path class="principal" id="senderos-c4" d="M0 0"/></g>
+        <g data-en="1.5"><path class="principal" id="senderos-c5" d="M0 0"/></g>
+      </g>
+      <!-- D11 (paso 4) y D13 (paso 4): el recinto «casi cero» sobre todo el triángulo -->
+      <path class="principal" id="senderos-q5" data-en="4.5" data-verbo="contener" data-sale-en="5.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="4.5" data-sale-en="5.0" data-sale="ocultar"><path class="principal" id="senderos-q5c" d="M0 0"/><text class="principal" id="senderos-q5t" x="0" y="0">casi cero</text></g>
+      <path class="principal" id="senderos-q9" data-en="6.4" data-verbo="contener" data-sale-en="7.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="6.4" data-sale-en="7.0" data-sale="ocultar"><path class="principal" id="senderos-q9c" d="M0 0"/><text class="principal" id="senderos-q9t" x="0" y="0">casi cero</text></g>
+      <!-- D13: el recinto sobre el bloque espacial de la matriz, con su nota (pasos 1 y 2) -->
+      <path class="principal" id="senderos-be" data-en="6.1" data-verbo="contener" data-sale-en="6.3" data-sale="ocultar" d="M0 0"/>
+      <g data-en="6.1" data-sale-en="6.2" data-sale="ocultar"><path class="principal" id="senderos-be-c1" d="M0 0"/><text class="principal" id="senderos-be-t1" x="0" y="0">de 0,15 a 0,32</text></g>
+      <g data-en="6.2" data-sale-en="6.3" data-sale="ocultar"><path class="principal" id="senderos-be-c2" d="M0 0"/><text class="principal" id="senderos-be-t2" x="0" y="0">casi cero</text></g>
+      <!-- D15: el recinto de las flechas que salen de la latente (paso 1) y el del reflectivo entero (paso 4) -->
+      <!-- D13: el conector de la nota del tercer factor · D14: un recinto en cada bloque (paso 2) -->
+      <g data-en="6.3" data-sale-en="6.4" data-sale="ocultar"><path class="principal" id="senderos-c-f3" d="M0 0"/></g>
+      <path class="principal" id="senderos-b-verbal" data-en="7.2" data-verbo="contener" data-sale-en="7.3" data-sale="ocultar" d="M0 0"/>
+      <path class="secundario" id="senderos-b-espacial" data-en="7.2" data-verbo="contener" data-sale-en="7.3" data-sale="ocultar" d="M0 0"/>
+      <!-- D14: recintos en Cubos y en Completar oraciones, con su comunalidad -->
+      <g data-en="7.4" data-sale-en="7.5" data-sale="ocultar">
+        <path class="secundario" id="senderos-h-cubos" d="M0 0"/>
+        <text class="inicio secundario cifra" id="senderos-h-cubos-v" x="0" y="0">0,23</text>
+        <path class="principal" id="senderos-h-orac" d="M0 0"/>
+        <text class="inicio principal cifra" id="senderos-h-orac-v" x="0" y="0">0,79</text>
+      </g>
+      <!-- D16 (CONTENER): dos recintos de medida, con un hueco para la flecha, y entre ellos el estructural -->
+    </svg>
+
+    <!-- D7 · las cinco viñetas, como notas junto a su símbolo (la del paso al 100 %, las anteriores al 60 %) -->
+    <div class="notas-d7" data-sale-en="2.0" data-sale="ocultar">
+      <p class="nota-simbolo" id="senderos-n1" data-en="1.1" data-sale-en="1.2" data-sale="atenuar"><b>Rectángulo.</b> Variable observada: lo que está en la base.</p>
+      <p class="nota-simbolo" id="senderos-n2" data-en="1.2" data-sale-en="1.3" data-sale="atenuar"><b>Círculo.</b> Variable latente: se infiere.</p>
+      <p class="nota-simbolo" id="senderos-n3" data-en="1.3" data-sale-en="1.4" data-sale="atenuar"><b>Flecha de una punta.</b> De la latente a la observada es la <b>carga</b>: qué tanto se refleja el factor en la prueba (estandarizada, su correlación).</p>
+      <p class="nota-simbolo" id="senderos-n4" data-en="1.4" data-sale-en="1.5" data-sale="atenuar"><b>Flecha de dos puntas.</b> Correlación entre dos variables. Entre dos latentes, como dos factores, es una relación de <b>interdependencia</b>.</p>
+      <p class="nota-simbolo" id="senderos-n5" data-en="1.5"><b>Flecha corta sin origen.</b> La <b>parte única</b> de cada indicador: lo específico de la prueba y el error.</p>
+    </div>
+
+    <!-- D8 y D9 · la nota de la ficha ambigua (el foco lo da el estado del tablero) -->
+    <p class="rotulo-fig nota-ficha" id="senderos-ambigua-9" data-en="2.3" data-sale-en="3.0" data-sale="ocultar">carga en las dos</p>
+
+    <!-- D10 · la guía de cada paso (SEÑALAR): la elipse, la columna de las cargas y las partes únicas -->
+    <i data-en="3.1" data-verbo="señalar" data-de="#senderos-sd-F1" data-entre="#senderos-sd .sd-parte" data-nota="causa común" data-lado="arriba" data-recinto="circulo"></i>
+    <i data-en="3.2" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+    <i id="senderos-g-cargas" data-en="3.2" data-verbo="señalar" data-de="#senderos-sd-F1-info-v, #senderos-sd-F1-parr-v, #senderos-sd-F1-orac-v, #senderos-sd-F1-clas-v, #senderos-sd-F1-signif-v" data-entre="#senderos-sd .sd-parte" data-nota="cargas: de 0,73 a 0,88" data-lado="arriba"></i>
+    <i data-en="3.3" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+    <i data-en="3.3" data-verbo="señalar" data-de="#senderos-sd-info-u .trazo, #senderos-sd-parr-u .trazo, #senderos-sd-orac-u .trazo, #senderos-sd-clas-u .trazo, #senderos-sd-signif-u .trazo" data-entre="#senderos-sd .sd-parte" data-nota="parte única" data-lado="derecha"></i>
+    <i data-en="3.4" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+
+    <!-- D11 · el triángulo 5 × 5 junto a las pruebas (sus filas, a la altura de los rectángulos) y la perilla -->
+    <svg class="diagrama" id="senderos-marco5" viewBox="0 0 500 460" role="img" aria-label="Triángulo de correlaciones de las cinco pruebas verbales"
+         data-en="4.0" data-sale-en="5.0" data-sale="ocultar">
+      <svg class="matriz" id="senderos-m5" x="0" y="0" width="500" height="460"
+           data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves" data-nombres="DATOS.cortos"
+           data-conjuntos="mitad=DATOS.s3.mitad; resv=DATOS.s3.resVerbal"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="100"
+           data-estados="valores=mitad | valores=resv" data-pasos-en="4.4 4.5"></svg>
+    </svg>
+    <div class="perilla" id="senderos-control" data-de="0" data-a="100" data-salto="1" data-valor="0" data-unidad=" %" data-tutorial="50; 100" data-pasos-en="4.4 4.5"
+         data-en="4.0" data-sale-en="5.0" data-sale="ocultar">
+      <span class="rotulo-control">Controlar el factor</span>
+    </div>
+    <i data-en="4.1" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda"></i>
+    <i id="senderos-g-producto" data-en="4.2" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda" data-nota="0,88 × 0,84 = 0,74" data-lado="abajo"></i>
+    <i id="senderos-g-residuo" data-en="4.3" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda" data-nota="0,72 − 0,74 = −0,02: el residuo" data-lado="abajo"></i>
+    <i id="senderos-g-mitad" data-en="4.4" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda" data-nota="0,35" data-lado="abajo"></i>
+    <i data-en="4.5" data-verbo="señalar" data-como="soltar" data-de="#senderos-m5 .celda"></i>
+
+    <!-- D12 · la guía: Y1, Y2 y la curva entre ellas; después, las cinco pruebas -->
+    <i data-en="5.1" data-verbo="señalar" data-de="#senderos-sd-orac, #senderos-sd-signif, #senderos-sd-signif-orac, #senderos-sd-signif-orac-v" data-entre="#senderos-sd .sd-parte" data-nota="sin condicionar" data-lado="abajo"></i>
+    <i data-en="5.2" data-verbo="señalar" data-de="#senderos-sd-orac, #senderos-sd-signif, #senderos-sd-signif-orac, #senderos-sd-signif-orac-v" data-entre="#senderos-sd .sd-parte" data-nota="con el factor fijo: casi cero" data-lado="abajo"></i>
+    <i data-en="5.3" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+    <i data-en="5.3" data-verbo="señalar" data-de="#senderos-sd-info, #senderos-sd-parr, #senderos-sd-orac, #senderos-sd-clas, #senderos-sd-signif" data-atenuar="no" data-nota="k indicadores" data-lado="abajo"></i>
+    <i data-en="6.0" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+
+    <!-- D13 y D14 · el triángulo de 9 filas, en tonos y sin cifras: residuos (D13) y de la base a los bloques (D14) -->
+    <svg class="diagrama sin-filas" id="senderos-marco9" viewBox="0 0 680 630" role="img" aria-label="Triángulo de correlaciones de las nueve pruebas, en tonos"
+         data-en="6.0" data-clase-en="7.0:-sin-filas 7.0:en-base 7.1:-en-base">
+      <svg class="matriz" id="senderos-m9" x="0" y="0" width="680" height="630"
+           data-valores="DATOS.nueve.r" data-claves="DATOS.nueve.claves" data-nombres="DATOS.cortos"
+           data-conjuntos="res1=DATOS.nueve.factores.0.residuos; res2=DATOS.nueve.factores.1.residuos; res3=DATOS.nueve.factores.2.residuos"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="66" data-decimales="0" data-cifras="no"
+           data-color="grupos" data-grupos="verbal verbal verbal verbal verbal espacial espacial espacial espacial"
+           data-base="DATOS.nueve.puntajes"
+           data-estados="valores=res1; escala=0.15 | valores=res2 | valores=res3 | valores=res2 | base=si; valores=inicial; escala=0.74; orden=DATOS.nueve.ordenMezclado; color=tinta | base=no | orden=natural; color=grupos"
+           data-pasos-en="6.1 6.2 6.3 6.4 7.0 7.1 7.2"></svg>
+    </svg>
+    <p class="rmsr" id="senderos-rmsr" data-en="6.1" data-sale-en="7.0" data-sale="ocultar"><span class="cifra-fig">RMSR = <span id="senderos-rmsr-v">0,108</span></span><span class="rot">raíz del promedio de los residuos al cuadrado: cuanto más cerca de 0, mejor</span></p>
+    <p class="rotulo-fig cambio" id="senderos-cambio-residuos" data-en="6.1" data-sale-en="6.4" data-sale="ocultar">Ahora, lo que queda de cada correlación después de los factores</p>
+    <p class="rotulo-fig fuerte" id="senderos-n-f3" data-en="6.3" data-sale-en="6.4" data-sale="ocultar">una sola prueba: sobra</p>
+
+    <!-- D14 · la nota de cada paso, bajo la figura -->
+    <p class="rotulo-fig pie-fig" data-en="7.0" data-sale-en="7.1" data-sale="ocultar">301 estudiantes × 9 pruebas, sin agrupar</p>
+    <p class="rotulo-fig pie-fig" data-en="7.1" data-sale-en="7.2" data-sale="ocultar">la matriz de correlaciones</p>
+    <p class="rotulo-fig pie-fig" data-en="7.2" data-sale-en="7.3" data-sale="ocultar">dos bloques</p>
+    <p class="rotulo-fig pie-fig" data-en="7.3" data-sale-en="7.4" data-sale="ocultar">el análisis las descubre</p>
+
+    <!-- D15 · la nota del paso 1 y la línea entre las dos figuras -->
+
+    <!-- D16 · el rótulo de la flecha entre latentes -->
+  </div>
+
+  <!-- D7 · El diagrama de senderos -->
+  <div class="diapositiva arriba" id="senderos-d7" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>El diagrama de senderos</h2>
+    <p class="bajada">Sewall Wright propuso los <b>diagramas de senderos</b> hacia 1920 para representar las relaciones entre variables.</p>
+  </div>
+
+  <!-- D9 · Ejemplo: cognición espacial -->
+  <div class="diapositiva arriba" id="senderos-d9" data-composicion="C2" data-escenario="140 230 1640 750">
+    <h2>Ejemplo: cognición espacial</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li><b>Observadas (pruebas).</b> Arrastrar cada prueba a la <b>variable latente</b> que la explica; el diagrama de senderos se dibuja solo.</li>
+        <li><b>Latentes.</b> <b class="y">Visualización espacial</b> · <b class="x">Memoria de figuras</b></li>
+      </ul>
+      <div class="botones-arrastre"></div>
+    </div>
+  </div>
+
+  <!-- D10 · La causa común -->
+  <div class="diapositiva arriba" id="senderos-d10" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>La causa común</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li data-paso="1">El factor es la <b>causa común</b> de las diferencias en las cinco pruebas.</li>
+        <li data-paso="3">Cada prueba tiene además una <b>parte única</b>: lo específico de la prueba y el error.</li>
+        <li data-paso="4">Ejemplo en cognición: la <b>memoria de trabajo</b> como causa común de la amplitud de dígitos, la amplitud inversa y el n-back.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D11 · Lo que queda al controlar el factor -->
+  <div class="diapositiva arriba" id="senderos-d11" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Lo que queda al controlar el factor</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>En el modelo de un factor, la correlación entre dos pruebas es el <b>producto de sus cargas</b> más un <b>residuo</b>.</li>
+        <li class="operacion" data-paso="1">
+          <span class="renglon"><i class="sim">r</i> = λ<sub>1</sub> × λ<sub>2</sub> + residuo</span>
+          <span class="renglon" data-paso="2">0,72 = 0,88 × 0,84 + residuo</span>
+          <span class="renglon" data-paso="3">residuo = 0,72 − 0,74 = −0,02</span>
+        </li>
+      </ul>
+      <p class="recuadro" data-paso="5">Con el <b>factor controlado</b>, lo que queda entre las cinco pruebas es casi cero: un solo factor explica sus correlaciones.</p>
+    </div>
+  </div>
+
+  <!-- D12 · Principio de independencia local -->
+  <div class="diapositiva arriba" id="senderos-d12" data-composicion="C8" data-escenario="140 230 1640 750">
+    <h2>Principio de independencia local</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>Si una variable latente es la <b>causa común</b> de varios indicadores, al mantenerla constante los indicadores <b>dejan de correlacionarse</b>.</li>
+        <li data-paso="1"><b>Sin condicionar</b>, las pruebas dependen entre sí. Quien puntúa alto en una tiende a puntuar alto en la otra.</li>
+        <li class="formula" data-paso="1">P(Y<sub>1</sub>, Y<sub>2</sub>) ≠ P(Y<sub>1</sub>) · P(Y<sub>2</sub>)</li>
+        <li data-paso="3">Para <i class="sim">k</i> indicadores, dado el factor, la <b>probabilidad conjunta</b> es el producto de las de cada indicador (Bollen, 2002).</li>
+        <li class="formula" data-paso="3">P(Y<sub>1</sub>, …, Y<sub>k</sub> | η) = ∏ P(Y<sub>j</sub> | η)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D13 · Un factor no alcanza -->
+  <div class="diapositiva arriba" id="senderos-d13" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Un factor no alcanza</h2>
+    <p class="bajada">Se suman a las 5 pruebas verbales 4 pruebas espaciales: percepción visual, cubos, tablero de formas y rombos.</p>
+    <div class="pila panel">
+      <ul class="lista">
+        <li data-paso="1">Con <b>un factor</b>, entre las pruebas espaciales queda correlación sin explicar.</li>
+        <li data-paso="2">Con <b>dos factores</b>, los residuos quedan cerca de cero.</li>
+        <li data-paso="3">Un <b>tercer factor</b> casi no mejora y se queda con una sola prueba: sobra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D14 · El análisis factorial exploratorio -->
+  <div class="diapositiva arriba" id="senderos-d14" data-composicion="C8" data-escenario="140 230 1640 750">
+    <h2>El análisis factorial exploratorio</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>Es <b>exploratorio</b>: el análisis estima libremente todas las cargas y los datos indican qué prueba va con qué factor.</li>
+        <li data-paso="1">Busca el <b>menor número de factores</b> comunes que deja las correlaciones residuales cerca de cero (Thurstone, 1947).</li>
+        <li data-paso="4">Divide la varianza de cada prueba en <b>varianza común</b> (la comunalidad) y <b>varianza única</b> (la unicidad).</li>
+        <li data-paso="5">Si queda correlación sin explicar, falta un factor; si sobran factores, el modelo empieza a explicar ruido.</li>
+        <li data-paso="6">Ejemplo en neurociencias: ¿una batería de funciones ejecutivas tiene un factor común o tres (inhibición, actualización y cambio)? (Miyake et al., 2000).</li>
+      </ul>
+      <p class="contraste-linea" data-paso="7">En el <b>confirmatorio</b>, las cargas que no se esperan se fijan en cero.</p>
+    </div>
+  </div>
+
+</section>

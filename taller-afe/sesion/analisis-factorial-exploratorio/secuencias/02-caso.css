@@ -1,0 +1,61 @@
+/* 02-caso.css: la secuencia S2-caso (D4 a D6). Todo bajo #caso y solo con la paleta.
+   El escenario mide siempre 1640 × 750 (140 230 1640 750) y sus figuras se colocan dentro, en px del lienzo. */
+
+/* ---------- el escenario: cada pieza en su lugar ---------- */
+#caso .escenario > :is(figure, svg, div) { position: absolute; margin: 0; }
+#caso .escenario > svg { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#caso .caso-campo { left: 0; top: 84px; width: 968px; height: 552px; }
+#caso .caso-campo > figure { width: 968px; height: 552px; margin: 0; }
+/* los recintos de los dos colegios (los dibuja el .js dentro del campo, con sus medidas) */
+#caso .recinto-colegio { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+
+/* ---------- P26: las 26 pruebas (fila de casillas en la D4, rectángulos con nombre en la D5) ---------- */
+#caso .caso-pruebas { overflow: visible; }
+#caso .caso-pruebas rect { fill: none; stroke: var(--tinta-2); stroke-width: 3; stroke-linejoin: round; rx: 6px; transition: stroke .45s, fill .45s; }
+#caso .caso-pruebas.nombres rect { stroke: var(--tinta); }
+#caso .caso-pruebas text { stroke: none; fill: var(--tinta); text-anchor: middle; dominant-baseline: central; font: 400 28px var(--sans); transition: fill .45s; }
+#caso .caso-pruebas text.inicio { text-anchor: start; }
+#caso .caso-pruebas text.fin { text-anchor: end; }
+#caso .caso-pruebas text.rotulo { font: 600 26px var(--sans); }
+#caso .caso-pruebas text.cabeza { font: 600 30px var(--sans); }
+#caso .caso-pruebas text.pie { font: 400 26px var(--sans); fill: var(--tinta-2); }
+/* las 9 del taller: verbales en el principal y espaciales en el secundario (casilla llena; con nombre, en tinte) */
+#caso .caso-pruebas .color.verbal rect { stroke: var(--principal); fill: var(--principal); }
+#caso .caso-pruebas .color.espacial rect { stroke: var(--secundario); fill: var(--secundario); }
+#caso .caso-pruebas.nombres .color.verbal rect { fill: var(--principal-tinte); }
+#caso .caso-pruebas.nombres .color.espacial rect { fill: var(--secundario-tinte); }
+#caso .caso-pruebas text.verbal { fill: var(--principal); }
+#caso .caso-pruebas text.espacial { fill: var(--secundario); }
+#caso .caso-pruebas text.cabeza:not(.color) { fill: var(--tinta); }
+:is(body.imprimir, body.desplazar) #caso .caso-pruebas * { transition: none !important; }
+
+/* ---------- las guías y la figura de la D6 ---------- */
+#caso-guias text.nota { font: italic 400 26px var(--sans); fill: var(--tinta-2); }
+#caso-guias text.nombre { font: 400 28px var(--sans); }
+#caso-guias text.nombre.principal { font-weight: 600; }
+#caso-guias text.valor { font: 500 44px var(--mono); letter-spacing: -.02em; }
+#caso-guias text.eje { font: 600 26px var(--sans); }
+#caso-guias circle.punto { fill: var(--principal); stroke: none; }
+
+/* ---------- D4: la lámina a página completa y, después, las tres cajas (columna lateral: 32 px) ---------- */
+#caso-d4 > h2 { position: relative; z-index: 1; }
+#caso-d4 .lamina { position: absolute; inset: 0; margin: 0; display: block; }
+#caso-d4 .lamina img { width: 1920px; height: 1080px; max-width: none; max-height: none; object-fit: cover; border-radius: 0; }
+/* en modo oscuro el título es claro: un velo del fondo en el tercio libre de la lámina lo mantiene legible */
+:root[data-tema="oscuro"] #caso-d4 .lamina::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 380px;
+  background: linear-gradient(var(--fondo) 0 45%, transparent); }
+#caso-d4 .panel { position: absolute; left: 1140px; top: 230px; width: 640px; margin: 0; gap: 18px; font-size: 32px; line-height: 1.3; }
+#caso-d4 .panel > li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center; padding: 16px 26px 20px; }
+#caso-d4 .panel > li > .marca { width: 44px; height: 44px; margin: 0; font-size: 24px; }
+#caso-d4 .panel > li > h3 { font-size: 32px; margin: 0; }
+#caso-d4 .panel > li > p { grid-column: 1 / -1; margin-top: 8px; }
+#caso-d4 .panel > li > p + p { margin-top: 2px; }
+#caso-d4 .panel b.x { color: var(--principal); }
+#caso-d4 .panel b.y { color: var(--secundario); }
+
+/* ---------- D6: la definición completa, a la derecha de la figura reducida ---------- */
+#caso-d6 .panel { position: absolute; left: 740px; top: 226px; width: 1040px; gap: 10px; }
+#caso-d6 .panel h3 { font: 600 34px/1.2 var(--serif); margin: 0; }
+#caso-d6 .panel h3:not(:first-child) { margin-top: 14px; }
+#caso-d6 .panel .lista > li { font-size: 32px; line-height: 1.3; }
+#caso-d6 .panel .lista > li + li { margin-top: 10px; }

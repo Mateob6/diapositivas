@@ -1,0 +1,37 @@
+/* Lo común a varias secuencias del taller que no es del motor. El diseño hecho a mano del 26 nov está en fuente/diseno-26nov/. */
+
+/* ---------- 29 nov · los pasos del AFE en jamovi (D21 a D24, D27 a D29), pedido del docente en la puerta 3 ----------
+   Dos columnas: «Cómo se saca» (las capturas de jamovi: la opción y dónde sale el resultado, una a la vez) y «Cómo se
+   interpreta» (el criterio y una escala o un esquema sin los datos de la base). Lo usan 06-pasos, 07-rotacion y 08-salida. */
+.afe-paso .afe-cols { display: grid; grid-template-columns: 900px 1fr; column-gap: 64px; margin-top: 26px; align-items: start; }
+.afe-paso .afe-cab { margin: 0 0 12px; font: 600 26px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.afe-paso .afe-jamovi { margin: 0 0 18px; font: 400 32px/1.35 var(--sans); }
+.afe-paso .afe-jamovi + .afe-jamovi { margin-top: -8px; }
+.afe-paso .afe-capturas { display: grid; justify-items: start; }
+.afe-paso .afe-capturas > * { grid-area: 1 / 1; }   /* las capturas, una a la vez en el mismo lugar (cada una sale en el paso siguiente) */
+.afe-paso .afe-rec { display: block; overflow: hidden; }
+.afe-paso .afe-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.afe-paso .afe-col .lista { font-size: 32px; }
+.afe-paso .afe-col .lista li + li { margin-top: 6px; }
+.afe-escala { display: block; width: 100%; height: auto; margin-top: 14px; overflow: visible; }
+.afe-escala .eje { fill: none; stroke: var(--tinta); stroke-width: 3; }
+.afe-escala .marca { stroke: var(--tinta); stroke-width: 3; }
+.afe-escala .guia { stroke: var(--principal); stroke-width: 2; }
+.afe-escala .zona { fill: var(--principal); fill-opacity: .16; }
+.afe-escala .zona.fuerte { fill-opacity: .34; }
+.afe-escala .zona.gris { fill: var(--tinta-2); fill-opacity: .14; }
+.afe-escala .contorno { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.afe-escala text { font: 500 26px var(--sans); fill: var(--tinta); text-anchor: middle; }
+.afe-escala .eje-t { font-weight: 600; fill: var(--tinta-2); text-anchor: start; }
+.afe-escala .num { font-family: var(--mono); fill: var(--tinta-2); }
+.afe-escala .num.inicio { text-anchor: start; }
+.afe-escala .num.fin { text-anchor: end; }
+.afe-escala .zona-t { font-weight: 600; fill: var(--principal); }
+.afe-escala .zona-t.gris { fill: var(--tinta-2); }
+.afe-escala .datos { fill: none; stroke: var(--principal); stroke-width: 4; }
+.afe-escala .azar { fill: none; stroke: var(--tinta-2); stroke-width: 3; stroke-dasharray: 10 8; }
+.afe-escala .pt { fill: var(--principal); }
+.afe-escala .recinto { fill: none; stroke: var(--principal); stroke-width: 3; }
+.afe-escala .leyenda { fill: var(--tinta-2); }
+.afe-escala .datos-t { fill: var(--principal); font-weight: 600; }
+.afe-escala .fuente { font-weight: 400; fill: var(--tinta-2); text-anchor: start; }

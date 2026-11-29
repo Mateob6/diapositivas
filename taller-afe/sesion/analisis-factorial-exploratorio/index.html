@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis factorial exploratorio</title>
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+<!-- secuencias:css -->
+<link rel="stylesheet" href="secuencias/01-pregunta.css">
+<link rel="stylesheet" href="secuencias/02-caso.css">
+<link rel="stylesheet" href="secuencias/03-senderos.css">
+<link rel="stylesheet" href="secuencias/05-jamovi.css">
+<link rel="stylesheet" href="secuencias/06-pasos.css">
+<link rel="stylesheet" href="secuencias/07-rotacion.css">
+<link rel="stylesheet" href="secuencias/08-salida.css">
+<link rel="stylesheet" href="secuencias/09-parrafo.css">
+<link rel="stylesheet" href="secuencias/10-bases.css">
+<link rel="stylesheet" href="secuencias/11-revelacion.css">
+<link rel="stylesheet" href="secuencias/12-cierre.css">
+<!-- /secuencias:css -->
+</head>
+<body>
+<!-- Análisis factorial exploratorio. Diapositivas web hechas con el motor (copia fija en motor/; uso en motor/MOTOR.md).
+     El contenido sale del Word base de la clase; cada marca se traduce con la tabla de MOTOR.md.
+     Revisar después de cada cambio: uv run ~/Desktop/Cursos/diapositivas-web/herramientas/clase.py revisar <carpeta de la clase> -->
+<main id="lienzo" data-titulo="Análisis factorial exploratorio">
+
+  <!-- Las diapositivas viven en secuencias/NN-*.html (y .js/.css) y `clase.py unir` las arma aquí, entre las marcas.
+       No se edita entre las marcas: se edita el archivo de cada secuencia. Contrato en diapositivas-web/SISTEMA.md. -->
+  <!-- El mapa de los siete pasos del AFE (GAP C): una sola vez para toda la clase; cada diapositiva de 06 a 08 lo llama con data-mapa="afe N". -->
+  <ol class="mapa-pasos" id="afe" hidden data-rotular>
+    <li>Descriptivos</li><li>Factorabilidad</li><li>Número de factores</li><li>Extracción</li><li>Rotación</li><li>Cargas</li><li>Ajuste</li>
+  </ol>
+
+  <!-- secuencias -->
+<!-- secuencias/00-portada.html -->
+<!-- Portada del taller (fuera de ~/Desktop/Cursos: sin publicacion.json; el antetítulo se escribe a mano). -->
+<section class="diapositiva portada">
+  <p class="antetitulo">Taller de análisis factorial</p>
+  <h1 class="largo">Análisis factorial exploratorio</h1>
+  <hr class="regla">
+  <p class="pie">Mateo Belalcazar</p>
+  <p class="titulos">Ps., M.Sc. en Estadística</p>
+</section>
+
+
+<!-- secuencias/01-pregunta.html -->
+<!-- 01-pregunta: D2 y D3 del Word (dos diapositivas sueltas).
+     D2 · C5: la matriz verbal 5 × 5 (motor/datos.js) y la nube del par elegido, enlazadas: un clic en una celda lleva
+          los mismos 301 puntos a ese par. La pregunta ancla entra en el paso 1.
+     D3 · C4: el glifo, un diagrama de senderos pequeño (motor/senderos.js) que cambia con cada hito, sobre el eje del
+          tiempo; a la derecha, los cinco hitos con foco. Los estados del glifo están en 01-pregunta.js. -->
+
+<section class="diapositiva arriba" id="pregunta-matriz" data-composicion="C5">
+  <h2>Cinco pruebas verbales que se correlacionan</h2>
+  <div class="figuras">
+    <div class="pila">
+      <figure class="matriz" id="pregunta-m" data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves"
+              data-nombres-filas="DATOS.nombres" data-nombres-columnas="DATOS.cortos"
+              data-forma="inferior" data-lado-columnas="arriba" data-celda="98" data-letra="30" data-elegida="signif parr" data-clic
+              aria-label="Matriz de correlaciones de las cinco pruebas verbales"></figure>
+      <p class="nota"><i class="sim">N</i> = 301 (Holzinger y Swineford, 1939).</p>
+    </div>
+    <figure class="nube" id="pregunta-nube" data-puntos="DATOS.verbal.puntajes" data-claves="DATOS.verbal.claves"
+            data-nombres="DATOS.nombres" data-enlace="#pregunta-m" data-ancho="580" data-alto="440"
+            aria-label="Diagrama de dispersión del par de pruebas elegido, un punto por estudiante"></figure>
+  </div>
+  <p class="pregunta" data-paso>¿Por qué un estudiante que puntúa alto en <span class="subraya y">significado de palabras</span> tiende a puntuar alto también en <span class="subraya x">comprensión de párrafos</span>?</p>
+</section>
+
+<section class="diapositiva arriba" id="pregunta-hitos" data-composicion="C4">
+  <h2>Del coeficiente de correlación a los modelos de ecuaciones estructurales</h2>
+  <div class="historia">
+    <div class="franja">
+      <figure class="senderos" id="pregunta-glifo" aria-label="Diagrama de senderos que cambia con cada hito"></figure>
+      <!-- el eje del tiempo, de 1880 a 1980 (6 px por año): un tramo para los hitos de varios años y un punto para los
+           de uno. Solo se lee el año del hito señalado (los demás están en la lista) -->
+      <svg class="diagrama" id="pregunta-eje" viewBox="0 0 640 110" role="img" aria-label="Eje del tiempo de 1880 a 1980 con los cinco hitos">
+        <line class="tenue" x1="20" y1="62" x2="620" y2="62"/>
+        <text class="extremo inicio" x="20" y="96">1880</text>
+        <text class="extremo fin" x="620" y="96">1980</text>
+        <g class="hito" id="pregunta-h1"><line class="grueso" x1="68" y1="62" x2="116" y2="62"/><text x="92" y="24">1888–1896</text></g>
+        <g class="hito" id="pregunta-h2"><circle cx="164" cy="62" r="8"/><text x="164" y="24">1904</text></g>
+        <g class="hito" id="pregunta-h3"><line class="grueso" x1="326" y1="62" x2="422" y2="62"/><text x="374" y="24">1931–1947</text></g>
+        <g class="hito" id="pregunta-h4"><circle cx="554" cy="62" r="8"/><text x="554" y="24">1969</text></g>
+        <g class="hito" id="pregunta-h5"><circle cx="578" cy="62" r="8"/><text x="578" y="24">1973</text></g>
+      </svg>
+    </div>
+    <ul class="bloque linea-lateral" data-foco="mover">
+      <li>1888–1896. Galton y Pearson. La <b>correlación</b> mide cuánto varían juntas dos variables.</li>
+      <li>1904. Spearman. Un <b>factor general</b> (<i class="sim">g</i>) explica las correlaciones entre pruebas.</li>
+      <li>1931–1947. Thurstone. Varios <b>factores comunes</b> y la <b>estructura simple</b>.</li>
+      <li>1969. Jöreskog. El análisis factorial <b>confirmatorio</b> pone a prueba una estructura propuesta.</li>
+      <li>1973. Jöreskog. Los <b>modelos de ecuaciones estructurales</b> unen medida y estructura.</li>
+    </ul>
+  </div>
+  <!-- la marca del eje de cada hito toma el principal en su paso y lo suelta en el siguiente (SEÑALAR) -->
+  <i data-paso="1" data-verbo="señalar" data-de="#pregunta-h1" data-atenuar="no"></i>
+  <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h1"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#pregunta-h2" data-atenuar="no"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h2"></i>
+  <i data-paso="3" data-verbo="señalar" data-de="#pregunta-h3" data-atenuar="no"></i>
+  <i data-paso="4" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h3"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#pregunta-h4" data-atenuar="no"></i>
+  <!-- NEGAR: una cruz sobre la punta de cada flecha cruzada (sin «0» encima: nada se monta sobre la cruz) -->
+  <i data-paso="4" data-verbo="negar" data-como="cruz" data-atenuar="no" data-de="#pregunta-glifo-F1-x3 .punta.fin, #pregunta-glifo-F2-x2 .punta.fin"></i>
+  <i data-paso="5" data-verbo="señalar" data-como="soltar" data-de="#pregunta-h4"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#pregunta-h5" data-atenuar="no"></i>
+</section>
+
+
+<!-- secuencias/02-caso.html -->
+<!-- 02-caso: S2-caso, D4 a D6 del Word, con las reglas del 28 nov (un protagonista, un apoyo y texto; cada paso con su
+     guía de mirada; un solo caso, el estudio de Holzinger y Swineford).
+     D4 · C4: la lámina a página completa → las 301 marcas (motor/datos.js, .campo) → los dos colegios → la fila de 26
+          casillas → las 9 que usa el taller.
+     D5 · C3: la fila se abre en cinco columnas con el nombre de cada prueba; se señalan las 9.
+     D6 · C8: «Significado de palabras» se queda y pasa a la figura reducida, junto a «Grado escolar»; la elipse
+          «Habilidad verbal» y, bajo cada rectángulo, del dato al valor de un estudiante.
+     Las 26 casillas (un solo objeto de D4 a D6) y los recintos de los colegios se dibujan en 02-caso.js.
+     El escenario ocupa siempre la misma caja (140 230 1640 750) y cada figura se coloca dentro de él. -->
+<section class="secuencia" id="caso">
+  <div class="escenario">
+
+    <!-- D4 · E301: una marca por estudiante, en el orden de la base; en el paso 2 se separan por colegio -->
+    <div class="caso-campo" data-sale-en="2.0" data-sale="ocultar">
+      <figure class="campo" id="caso-e301" data-en="1.1" data-sale-en="1.3" data-sale="atenuar"
+              data-grupos="DATOS.estudiantes.escuela" data-nombres-grupos="P=Pasteur|G=Grant-White"
+              data-columnas="26" data-separacion="36" data-estados="separar=si; rotulos=si" data-pasos-en="1.2"
+              aria-label="Los 301 estudiantes del estudio, una marca por estudiante, separados por colegio"></figure>
+    </div>
+
+    <!-- P26: las 26 pruebas, un solo objeto: casillas en fila (D4), rectángulos con nombre (D5) y «Significado de
+         palabras» en la figura de la D6. Lo construye y lo mueve 02-caso.js -->
+    <svg class="caso-pruebas" viewBox="0 0 1640 750" role="img" aria-label="Las 26 pruebas del estudio original, en cinco grupos"></svg>
+
+    <svg class="diagrama" id="caso-guias" viewBox="0 0 1640 750" role="img" aria-label="Una variable observada, grado escolar, y una variable latente, habilidad verbal, con un indicador">
+      <!-- D4 · la clave del campo -->
+      <g data-en="1.1" data-sale-en="2.0" data-sale="ocultar"><text class="nota inicio" x="16" y="676">Cada marca es un estudiante</text></g>
+
+      <!-- D6 · la figura reducida: dos variables observadas, la latente y, debajo, del dato al valor de un estudiante -->
+      <g id="caso-grado" data-en="3.0">
+        <rect x="0" y="310" width="250" height="92"/>
+        <text class="nombre" x="125" y="356">Grado escolar</text>
+      </g>
+      <g id="caso-fv" data-en="3.1" data-verbo="aparecer">
+        <ellipse class="principal" cx="395" cy="140" rx="125" ry="62"/>
+        <text class="nombre principal" x="395" y="123">Habilidad</text>
+        <text class="nombre principal" x="395" y="157">verbal</text>
+        <path class="flecha principal" d="M395 210 L395 300"/>
+      </g>
+      <g id="caso-v-grado" data-en="3.2" data-verbo="conectar">
+        <path class="flecha" d="M125 412 L125 496"/>
+        <text class="valor caso-grado-valor" x="125" y="542">7.º</text>
+      </g>
+      <g id="caso-v-signif" data-en="3.2" data-verbo="conectar">
+        <path class="flecha principal" d="M395 412 L395 496"/>
+        <line class="principal" x1="285" y1="534" x2="505" y2="534"/>
+        <circle class="punto" cx="350" cy="534" r="6"/><circle class="punto" cx="368" cy="534" r="6"/><circle class="punto" cx="386" cy="534" r="6"/>
+        <circle class="punto" cx="404" cy="534" r="6"/><circle class="punto" cx="422" cy="534" r="6"/><circle class="punto" cx="440" cy="534" r="6"/>
+        <text class="eje principal" x="395" y="584">habilidad verbal</text>
+      </g>
+      <!-- la guía de los pasos 3 y 4: un recinto en el valor que se señala -->
+      <ellipse id="caso-r-grado" cx="125" cy="540" rx="66" ry="40" data-en="3.3" data-verbo="contener" data-sale-en="3.4" data-sale="ocultar"/>
+      <rect class="principal" id="caso-r-tramo" x="330" y="512" width="130" height="44" data-en="3.4" data-verbo="contener"/>
+    </svg>
+
+    <!-- D6 · SEÑALAR: primero la observada y su valor; después, el tramo de la latente (lo demás, al 60 %) -->
+    <i data-en="3.3" data-verbo="señalar" data-color="tinta" data-de="#caso-grado, #caso-v-grado" data-entre="#caso-fv, #caso-v-signif, .casilla.signif"></i>
+    <i data-en="3.4" data-verbo="señalar" data-como="soltar" data-de="#caso-grado, #caso-v-grado, #caso-fv, #caso-v-signif, .casilla.signif"></i>
+    <i data-en="3.4" data-verbo="señalar" data-de="#caso-v-signif" data-entre="#caso-grado, #caso-v-grado"></i>
+  </div>
+
+  <!-- D4 · Caso del taller: Holzinger y Swineford (1939) -->
+  <div class="diapositiva arriba" id="caso-d4" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Caso del taller: Holzinger y Swineford (1939)</h2>
+    <figure class="medio lamina" data-paso="0" data-sale="ocultar">
+      <img src="medios/laminas/L1-holzinger-salon.jpg" width="1920" height="1071"
+           alt="Un salón de clase de finales de los años treinta, visto desde el fondo: estudiantes de espaldas que responden una prueba con lápiz y, al frente, la examinadora con un cronómetro junto al tablero">
+    </figure>
+    <ol class="bloque cajas delineadas numeradas panel" data-foco data-columnas="1">
+      <li data-paso="1">
+        <h3>Quiénes</h3>
+        <p><b>301 estudiantes</b> de 7.º y 8.º grado, de 11 a 16 años.</p>
+        <p><b>Dos colegios</b> de Chicago.</p>
+      </li>
+      <li data-paso="3">
+        <h3>Qué se midió</h3>
+        <p><b>26 pruebas</b> de capacidades mentales: verbales, espaciales, de velocidad, de memoria y de razonamiento.</p>
+      </li>
+      <li data-paso="4">
+        <h3>Qué usamos en el taller</h3>
+        <p><b class="x">5 pruebas verbales</b> y <b class="y">4 espaciales</b>.</p>
+        <p>Puntajes continuos, sin datos faltantes.</p>
+      </li>
+    </ol>
+  </div>
+
+  <!-- D5 · Las 26 pruebas del estudio original -->
+  <div class="diapositiva arriba" id="caso-d5" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>Las 26 pruebas del estudio original</h2>
+  </div>
+
+  <!-- D6 · Variable observada y variable latente (la definición cierra el tema) -->
+  <div class="diapositiva arriba" id="caso-d6" data-composicion="C8" data-escenario="140 230 1640 750">
+    <h2>Variable observada y variable latente</h2>
+    <div class="pila panel">
+      <h3>Definición clásica (Bollen, 2002)</h3>
+      <ul class="lista">
+        <li>Una <b>variable latente</b> se <b>infiere</b> a partir de indicadores observables.</li>
+        <li>Una <b>variable observable</b> se observa directamente y, por lo tanto, tiene su <b>realización</b> en un experimento aleatorio.</li>
+      </ul>
+      <h3 data-paso="2">Distinción más precisa (Borsboom, 2008)</h3>
+      <ul class="lista">
+        <li data-paso="2">La diferencia no está en la variable, sino en la <b>inferencia</b> que va del dato al valor de cada persona.</li>
+        <li data-paso="3"><b>Observada.</b> Ejemplo: el grado escolar registrado en la base.</li>
+        <li data-paso="4"><b>Latente.</b> Ejemplo: el puntaje en significado de palabras no da con certeza la habilidad verbal del estudiante.</li>
+        <li data-paso="4">En cognición y desarrollo, la memoria de trabajo o el control inhibitorio se estiman a partir de tareas; ninguna base los registra directamente.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/03-senderos.html -->
+<!-- 03-senderos: S3-senderos, D7 a D16 del Word, con el guion del 28 nov (simplicidad pedagógica: un protagonista,
+     un apoyo y texto; cada paso con su guía de mirada; un solo caso, las pruebas de Holzinger).
+     D7 los símbolos, con Habilidad verbal y tres pruebas → D8 el tablero de fichas (figura aparte; 29 nov: sale el ejemplo de personalidad) → D10 la causa
+     común con cinco pruebas y sus cargas → D11 el triángulo de correlaciones junto a las pruebas y la perilla → D12 la
+     independencia local (definición) → D13 nueve pruebas y el triángulo de residuos → D14 el AFE (definición), de la
+     base a los factores. (29 nov: salen el reflectivo y formativo y el de medida y estructural; sus ideas van en «Conceptos que quedaron por fuera», 12-cierre.)
+     Los estados de los diagramas, el lugar de cada figura y las guías dibujadas están en 03-senderos.js.
+     El escenario ocupa siempre la misma caja (140 230 1640 750) y cada figura se mueve dentro de él. -->
+<section class="secuencia" id="senderos">
+  <div class="escenario">
+
+    <!-- el caso (Holzinger), el tablero de fichas (D8 y D9), la copia formativa (D15) y la figura de aplicación (D16) -->
+    <figure class="senderos" id="senderos-sd" aria-label="Diagrama de senderos de las pruebas de Holzinger y Swineford"></figure>
+    <figure class="senderos" id="senderos-tab" aria-label="Tablero de fichas y dos variables latentes"></figure>
+    <i class="arrastre" data-fichas="#senderos-tab" data-propuesta data-pasos-en="2.1"></i>
+
+    <!-- las guías que se dibujan sobre las figuras, en px del escenario (las medidas las pone el .js) -->
+    <svg class="diagrama" id="senderos-guias" viewBox="0 0 1640 750" aria-hidden="true">
+      <!-- D7: el recinto de cada símbolo (se va en el paso siguiente) y el conector hacia su nota (baja al 60 %) -->
+      <g data-sale-en="2.0" data-sale="ocultar">
+        <g id="senderos-arco7" data-en="1.4" data-sale-en="1.5" data-sale="atenuar">
+          <path id="senderos-a7" d="M0 0"/><path class="punta" id="senderos-a7p1" d="M0 0"/><path class="punta" id="senderos-a7p2" d="M0 0"/>
+          <text class="inicio cifra" id="senderos-a7v" x="0" y="0">0,70</text>
+        </g>
+        <path class="principal" id="senderos-r1" data-en="1.1" data-verbo="contener" data-sale-en="1.2" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r2" data-en="1.2" data-verbo="contener" data-sale-en="1.3" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r3" data-en="1.3" data-verbo="contener" data-sale-en="1.4" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r4" data-en="1.4" data-verbo="contener" data-sale-en="1.5" data-sale="ocultar" d="M0 0"/>
+        <path class="principal" id="senderos-r5" data-en="1.5" data-verbo="contener" d="M0 0"/>
+        <g data-en="1.1" data-sale-en="1.2" data-sale="atenuar"><path class="principal" id="senderos-c1" d="M0 0"/></g>
+        <g data-en="1.2" data-sale-en="1.3" data-sale="atenuar"><path class="principal" id="senderos-c2" d="M0 0"/></g>
+        <g data-en="1.3" data-sale-en="1.4" data-sale="atenuar"><path class="principal" id="senderos-c3" d="M0 0"/></g>
+        <g data-en="1.4" data-sale-en="1.5" data-sale="atenuar"><path class="principal" id="senderos-c4" d="M0 0"/></g>
+        <g data-en="1.5"><path class="principal" id="senderos-c5" d="M0 0"/></g>
+      </g>
+      <!-- D11 (paso 4) y D13 (paso 4): el recinto «casi cero» sobre todo el triángulo -->
+      <path class="principal" id="senderos-q5" data-en="4.5" data-verbo="contener" data-sale-en="5.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="4.5" data-sale-en="5.0" data-sale="ocultar"><path class="principal" id="senderos-q5c" d="M0 0"/><text class="principal" id="senderos-q5t" x="0" y="0">casi cero</text></g>
+      <path class="principal" id="senderos-q9" data-en="6.4" data-verbo="contener" data-sale-en="7.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="6.4" data-sale-en="7.0" data-sale="ocultar"><path class="principal" id="senderos-q9c" d="M0 0"/><text class="principal" id="senderos-q9t" x="0" y="0">casi cero</text></g>
+      <!-- D13: el recinto sobre el bloque espacial de la matriz, con su nota (pasos 1 y 2) -->
+      <path class="principal" id="senderos-be" data-en="6.1" data-verbo="contener" data-sale-en="6.3" data-sale="ocultar" d="M0 0"/>
+      <g data-en="6.1" data-sale-en="6.2" data-sale="ocultar"><path class="principal" id="senderos-be-c1" d="M0 0"/><text class="principal" id="senderos-be-t1" x="0" y="0">de 0,15 a 0,32</text></g>
+      <g data-en="6.2" data-sale-en="6.3" data-sale="ocultar"><path class="principal" id="senderos-be-c2" d="M0 0"/><text class="principal" id="senderos-be-t2" x="0" y="0">casi cero</text></g>
+      <!-- D15: el recinto de las flechas que salen de la latente (paso 1) y el del reflectivo entero (paso 4) -->
+      <!-- D13: el conector de la nota del tercer factor · D14: un recinto en cada bloque (paso 2) -->
+      <g data-en="6.3" data-sale-en="6.4" data-sale="ocultar"><path class="principal" id="senderos-c-f3" d="M0 0"/></g>
+      <path class="principal" id="senderos-b-verbal" data-en="7.2" data-verbo="contener" data-sale-en="7.3" data-sale="ocultar" d="M0 0"/>
+      <path class="secundario" id="senderos-b-espacial" data-en="7.2" data-verbo="contener" data-sale-en="7.3" data-sale="ocultar" d="M0 0"/>
+      <!-- D14: recintos en Cubos y en Completar oraciones, con su comunalidad -->
+      <g data-en="7.4" data-sale-en="7.5" data-sale="ocultar">
+        <path class="secundario" id="senderos-h-cubos" d="M0 0"/>
+        <text class="inicio secundario cifra" id="senderos-h-cubos-v" x="0" y="0">0,23</text>
+        <path class="principal" id="senderos-h-orac" d="M0 0"/>
+        <text class="inicio principal cifra" id="senderos-h-orac-v" x="0" y="0">0,79</text>
+      </g>
+      <!-- D16 (CONTENER): dos recintos de medida, con un hueco para la flecha, y entre ellos el estructural -->
+    </svg>
+
+    <!-- D7 · las cinco viñetas, como notas junto a su símbolo (la del paso al 100 %, las anteriores al 60 %) -->
+    <div class="notas-d7" data-sale-en="2.0" data-sale="ocultar">
+      <p class="nota-simbolo" id="senderos-n1" data-en="1.1" data-sale-en="1.2" data-sale="atenuar"><b>Rectángulo.</b> Variable observada: lo que está en la base.</p>
+      <p class="nota-simbolo" id="senderos-n2" data-en="1.2" data-sale-en="1.3" data-sale="atenuar"><b>Círculo.</b> Variable latente: se infiere.</p>
+      <p class="nota-simbolo" id="senderos-n3" data-en="1.3" data-sale-en="1.4" data-sale="atenuar"><b>Flecha de una punta.</b> De la latente a la observada es la <b>carga</b>: qué tanto se refleja el factor en la prueba (estandarizada, su correlación).</p>
+      <p class="nota-simbolo" id="senderos-n4" data-en="1.4" data-sale-en="1.5" data-sale="atenuar"><b>Flecha de dos puntas.</b> Correlación entre dos variables. Entre dos latentes, como dos factores, es una relación de <b>interdependencia</b>.</p>
+      <p class="nota-simbolo" id="senderos-n5" data-en="1.5"><b>Flecha corta sin origen.</b> La <b>parte única</b> de cada indicador: lo específico de la prueba y el error.</p>
+    </div>
+
+    <!-- D8 y D9 · la nota de la ficha ambigua (el foco lo da el estado del tablero) -->
+    <p class="rotulo-fig nota-ficha" id="senderos-ambigua-9" data-en="2.3" data-sale-en="3.0" data-sale="ocultar">carga en las dos</p>
+
+    <!-- D10 · la guía de cada paso (SEÑALAR): la elipse, la columna de las cargas y las partes únicas -->
+    <i data-en="3.1" data-verbo="señalar" data-de="#senderos-sd-F1" data-entre="#senderos-sd .sd-parte" data-nota="causa común" data-lado="arriba" data-recinto="circulo"></i>
+    <i data-en="3.2" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+    <i id="senderos-g-cargas" data-en="3.2" data-verbo="señalar" data-de="#senderos-sd-F1-info-v, #senderos-sd-F1-parr-v, #senderos-sd-F1-orac-v, #senderos-sd-F1-clas-v, #senderos-sd-F1-signif-v" data-entre="#senderos-sd .sd-parte" data-nota="cargas: de 0,73 a 0,88" data-lado="arriba"></i>
+    <i data-en="3.3" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+    <i data-en="3.3" data-verbo="señalar" data-de="#senderos-sd-info-u .trazo, #senderos-sd-parr-u .trazo, #senderos-sd-orac-u .trazo, #senderos-sd-clas-u .trazo, #senderos-sd-signif-u .trazo" data-entre="#senderos-sd .sd-parte" data-nota="parte única" data-lado="derecha"></i>
+    <i data-en="3.4" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+
+    <!-- D11 · el triángulo 5 × 5 junto a las pruebas (sus filas, a la altura de los rectángulos) y la perilla -->
+    <svg class="diagrama" id="senderos-marco5" viewBox="0 0 500 460" role="img" aria-label="Triángulo de correlaciones de las cinco pruebas verbales"
+         data-en="4.0" data-sale-en="5.0" data-sale="ocultar">
+      <svg class="matriz" id="senderos-m5" x="0" y="0" width="500" height="460"
+           data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves" data-nombres="DATOS.cortos"
+           data-conjuntos="mitad=DATOS.s3.mitad; resv=DATOS.s3.resVerbal"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="100"
+           data-estados="valores=mitad | valores=resv" data-pasos-en="4.4 4.5"></svg>
+    </svg>
+    <div class="perilla" id="senderos-control" data-de="0" data-a="100" data-salto="1" data-valor="0" data-unidad=" %" data-tutorial="50; 100" data-pasos-en="4.4 4.5"
+         data-en="4.0" data-sale-en="5.0" data-sale="ocultar">
+      <span class="rotulo-control">Controlar el factor</span>
+    </div>
+    <i data-en="4.1" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda"></i>
+    <i id="senderos-g-producto" data-en="4.2" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda" data-nota="0,88 × 0,84 = 0,74" data-lado="abajo"></i>
+    <i id="senderos-g-residuo" data-en="4.3" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda" data-nota="0,72 − 0,74 = −0,02: el residuo" data-lado="abajo"></i>
+    <i id="senderos-g-mitad" data-en="4.4" data-verbo="señalar" data-de="#senderos-m5 .con-orac.con-signif" data-entre="#senderos-m5 .celda" data-nota="0,35" data-lado="abajo"></i>
+    <i data-en="4.5" data-verbo="señalar" data-como="soltar" data-de="#senderos-m5 .celda"></i>
+
+    <!-- D12 · la guía: Y1, Y2 y la curva entre ellas; después, las cinco pruebas -->
+    <i data-en="5.1" data-verbo="señalar" data-de="#senderos-sd-orac, #senderos-sd-signif, #senderos-sd-signif-orac, #senderos-sd-signif-orac-v" data-entre="#senderos-sd .sd-parte" data-nota="sin condicionar" data-lado="abajo"></i>
+    <i data-en="5.2" data-verbo="señalar" data-de="#senderos-sd-orac, #senderos-sd-signif, #senderos-sd-signif-orac, #senderos-sd-signif-orac-v" data-entre="#senderos-sd .sd-parte" data-nota="con el factor fijo: casi cero" data-lado="abajo"></i>
+    <i data-en="5.3" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+    <i data-en="5.3" data-verbo="señalar" data-de="#senderos-sd-info, #senderos-sd-parr, #senderos-sd-orac, #senderos-sd-clas, #senderos-sd-signif" data-atenuar="no" data-nota="k indicadores" data-lado="abajo"></i>
+    <i data-en="6.0" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
+
+    <!-- D13 y D14 · el triángulo de 9 filas, en tonos y sin cifras: residuos (D13) y de la base a los bloques (D14) -->
+    <svg class="diagrama sin-filas" id="senderos-marco9" viewBox="0 0 680 630" role="img" aria-label="Triángulo de correlaciones de las nueve pruebas, en tonos"
+         data-en="6.0" data-clase-en="7.0:-sin-filas 7.0:en-base 7.1:-en-base">
+      <svg class="matriz" id="senderos-m9" x="0" y="0" width="680" height="630"
+           data-valores="DATOS.nueve.r" data-claves="DATOS.nueve.claves" data-nombres="DATOS.cortos"
+           data-conjuntos="res1=DATOS.nueve.factores.0.residuos; res2=DATOS.nueve.factores.1.residuos; res3=DATOS.nueve.factores.2.residuos"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="66" data-decimales="0" data-cifras="no"
+           data-color="grupos" data-grupos="verbal verbal verbal verbal verbal espacial espacial espacial espacial"
+           data-base="DATOS.nueve.puntajes"
+           data-estados="valores=res1; escala=0.15 | valores=res2 | valores=res3 | valores=res2 | base=si; valores=inicial; escala=0.74; orden=DATOS.nueve.ordenMezclado; color=tinta | base=no | orden=natural; color=grupos"
+           data-pasos-en="6.1 6.2 6.3 6.4 7.0 7.1 7.2"></svg>
+    </svg>
+    <p class="rmsr" id="senderos-rmsr" data-en="6.1" data-sale-en="7.0" data-sale="ocultar"><span class="cifra-fig">RMSR = <span id="senderos-rmsr-v">0,108</span></span><span class="rot">raíz del promedio de los residuos al cuadrado: cuanto más cerca de 0, mejor</span></p>
+    <p class="rotulo-fig cambio" id="senderos-cambio-residuos" data-en="6.1" data-sale-en="6.4" data-sale="ocultar">Ahora, lo que queda de cada correlación después de los factores</p>
+    <p class="rotulo-fig fuerte" id="senderos-n-f3" data-en="6.3" data-sale-en="6.4" data-sale="ocultar">una sola prueba: sobra</p>
+
+    <!-- D14 · la nota de cada paso, bajo la figura -->
+    <p class="rotulo-fig pie-fig" data-en="7.0" data-sale-en="7.1" data-sale="ocultar">301 estudiantes × 9 pruebas, sin agrupar</p>
+    <p class="rotulo-fig pie-fig" data-en="7.1" data-sale-en="7.2" data-sale="ocultar">la matriz de correlaciones</p>
+    <p class="rotulo-fig pie-fig" data-en="7.2" data-sale-en="7.3" data-sale="ocultar">dos bloques</p>
+    <p class="rotulo-fig pie-fig" data-en="7.3" data-sale-en="7.4" data-sale="ocultar">el análisis las descubre</p>
+
+    <!-- D15 · la nota del paso 1 y la línea entre las dos figuras -->
+
+    <!-- D16 · el rótulo de la flecha entre latentes -->
+  </div>
+
+  <!-- D7 · El diagrama de senderos -->
+  <div class="diapositiva arriba" id="senderos-d7" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>El diagrama de senderos</h2>
+    <p class="bajada">Sewall Wright propuso los <b>diagramas de senderos</b> hacia 1920 para representar las relaciones entre variables.</p>
+  </div>
+
+  <!-- D9 · Ejemplo: cognición espacial -->
+  <div class="diapositiva arriba" id="senderos-d9" data-composicion="C2" data-escenario="140 230 1640 750">
+    <h2>Ejemplo: cognición espacial</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li><b>Observadas (pruebas).</b> Arrastrar cada prueba a la <b>variable latente</b> que la explica; el diagrama de senderos se dibuja solo.</li>
+        <li><b>Latentes.</b> <b class="y">Visualización espacial</b> · <b class="x">Memoria de figuras</b></li>
+      </ul>
+      <div class="botones-arrastre"></div>
+    </div>
+  </div>
+
+  <!-- D10 · La causa común -->
+  <div class="diapositiva arriba" id="senderos-d10" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>La causa común</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li data-paso="1">El factor es la <b>causa común</b> de las diferencias en las cinco pruebas.</li>
+        <li data-paso="3">Cada prueba tiene además una <b>parte única</b>: lo específico de la prueba y el error.</li>
+        <li data-paso="4">Ejemplo en cognición: la <b>memoria de trabajo</b> como causa común de la amplitud de dígitos, la amplitud inversa y el n-back.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D11 · Lo que queda al controlar el factor -->
+  <div class="diapositiva arriba" id="senderos-d11" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Lo que queda al controlar el factor</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>En el modelo de un factor, la correlación entre dos pruebas es el <b>producto de sus cargas</b> más un <b>residuo</b>.</li>
+        <li class="operacion" data-paso="1">
+          <span class="renglon"><i class="sim">r</i> = λ<sub>1</sub> × λ<sub>2</sub> + residuo</span>
+          <span class="renglon" data-paso="2">0,72 = 0,88 × 0,84 + residuo</span>
+          <span class="renglon" data-paso="3">residuo = 0,72 − 0,74 = −0,02</span>
+        </li>
+      </ul>
+      <p class="recuadro" data-paso="5">Con el <b>factor controlado</b>, lo que queda entre las cinco pruebas es casi cero: un solo factor explica sus correlaciones.</p>
+    </div>
+  </div>
+
+  <!-- D12 · Principio de independencia local -->
+  <div class="diapositiva arriba" id="senderos-d12" data-composicion="C8" data-escenario="140 230 1640 750">
+    <h2>Principio de independencia local</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>Si una variable latente es la <b>causa común</b> de varios indicadores, al mantenerla constante los indicadores <b>dejan de correlacionarse</b>.</li>
+        <li data-paso="1"><b>Sin condicionar</b>, las pruebas dependen entre sí. Quien puntúa alto en una tiende a puntuar alto en la otra.</li>
+        <li class="formula" data-paso="1">P(Y<sub>1</sub>, Y<sub>2</sub>) ≠ P(Y<sub>1</sub>) · P(Y<sub>2</sub>)</li>
+        <li data-paso="3">Para <i class="sim">k</i> indicadores, dado el factor, la <b>probabilidad conjunta</b> es el producto de las de cada indicador (Bollen, 2002).</li>
+        <li class="formula" data-paso="3">P(Y<sub>1</sub>, …, Y<sub>k</sub> | η) = ∏ P(Y<sub>j</sub> | η)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D13 · Un factor no alcanza -->
+  <div class="diapositiva arriba" id="senderos-d13" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Un factor no alcanza</h2>
+    <p class="bajada">Se suman a las 5 pruebas verbales 4 pruebas espaciales: percepción visual, cubos, tablero de formas y rombos.</p>
+    <div class="pila panel">
+      <ul class="lista">
+        <li data-paso="1">Con <b>un factor</b>, entre las pruebas espaciales queda correlación sin explicar.</li>
+        <li data-paso="2">Con <b>dos factores</b>, los residuos quedan cerca de cero.</li>
+        <li data-paso="3">Un <b>tercer factor</b> casi no mejora y se queda con una sola prueba: sobra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D14 · El análisis factorial exploratorio -->
+  <div class="diapositiva arriba" id="senderos-d14" data-composicion="C8" data-escenario="140 230 1640 750">
+    <h2>El análisis factorial exploratorio</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>Es <b>exploratorio</b>: el análisis estima libremente todas las cargas y los datos indican qué prueba va con qué factor.</li>
+        <li data-paso="1">Busca el <b>menor número de factores</b> comunes que deja las correlaciones residuales cerca de cero (Thurstone, 1947).</li>
+        <li data-paso="4">Divide la varianza de cada prueba en <b>varianza común</b> (la comunalidad) y <b>varianza única</b> (la unicidad).</li>
+        <li data-paso="5">Si queda correlación sin explicar, falta un factor; si sobran factores, el modelo empieza a explicar ruido.</li>
+        <li data-paso="6">Ejemplo en neurociencias: ¿una batería de funciones ejecutivas tiene un factor común o tres (inhibición, actualización y cambio)? (Miyake et al., 2000).</li>
+      </ul>
+      <p class="contraste-linea" data-paso="7">En el <b>confirmatorio</b>, las cargas que no se esperan se fijan en cero.</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- secuencias/05-jamovi.html -->
+<!-- 05-jamovi: S5-jamovi, D17 a D19 del Word, con el guion del 28 nov (simplicidad pedagógica).
+     Un solo objeto, la ventana de jamovi, mostrada en recortes fijos (sin cámara): cada recorte es un svg cuyo viewBox
+     está en píxeles de la captura original (2940 × 1660) y tiene la proporción de su caja (1120 × 750; el del panel, 1170 × 696); dentro, la
+     captura recortada. La guía de cada paso es del motor (camara.js): data-recuadro-en (el recuadro), data-rotulos y data-lados (la
+     nota y su lado) y data-velo (lo demás de la captura al 60 %). El texto se señala con SEÑALAR en la capa.
+     D17 · C4: la hoja de datos (p18_base), de id a rombos.
+     D18 · C4: tres recortes que se relevan en el mismo lugar: el menú Factor (p19_menu), el cuadro Variables y la parte
+          de arriba de Resultados (p19_variables).
+     D19 · C4: el panel de opciones (p20_panel), con un recuadro por bloque.
+     Las regiones están medidas sobre las capturas (px de la captura). El escenario ocupa siempre la misma caja
+     (140 230 1640 750): el texto va en una columna de 480 px a la izquierda y el recorte, a la derecha. -->
+<section class="secuencia" id="jamovi">
+  <div class="escenario">
+
+    <!-- D17 · la hoja de datos: el menú, las pestañas, los encabezados y las nueve primeras filas, de id a rombos -->
+    <svg class="jamovi-recorte" id="jamovi-hoja" viewBox="0 57 1270 850" role="img" data-velo
+         aria-label="La hoja de datos de jamovi con el identificador y las cuatro primeras pruebas: una fila por estudiante y una columna por prueba"
+         data-sale-en="2.0" data-sale="ocultar"
+         data-regiones="menu 30 76 92 60; fila 2 415 1266 54; cubos 550 367 239 502; iconos 312 368 956 46; celda 312 416 236 52"
+         data-recuadro-en="1.1:menu 1.2:fila 1.3:cubos 1.4:iconos 1.5:celda"
+         data-rotulos="menu=☰ → Abrir; fila=un estudiante (301 filas); cubos=una prueba (9 columnas); iconos=Continua; celda=2.86 en jamovi, 2,86 aquí"
+         data-lados="cubos=arriba; iconos=arriba; celda=derecha">
+      <svg x="0" y="57" width="1270" height="814" viewBox="0 57 1270 814">
+        <image href="medios/jamovi/p18_base.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="0" y="57" width="1270" height="814"/>
+    </svg>
+
+    <!-- D18 · el menú Factor abierto -->
+    <svg class="jamovi-recorte" id="jamovi-menu" viewBox="548 57 1220 817" role="img" data-velo
+         aria-label="La pestaña Análisis de jamovi con el menú Factor abierto y la opción Análisis Factorial Exploratorio"
+         data-en="2.0" data-sale-en="2.2" data-sale="ocultar"
+         data-regiones="efa 992 632 520 66"
+         data-recuadro-en="2.1:efa"
+         data-rotulos="efa=clic aquí" data-lados="efa=derecha">
+      <svg x="548" y="57" width="1000" height="731" viewBox="548 57 1000 731">
+        <image href="medios/jamovi/p19_menu.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="548" y="57" width="1000" height="731"/>
+    </svg>
+
+    <!-- D18 · el cuadro Variables: la flecha y la lista con las pruebas -->
+    <svg class="jamovi-recorte" id="jamovi-variables" viewBox="856 538 748 501" role="img" data-velo
+         aria-label="El cuadro Variables del análisis factorial exploratorio, con las pruebas ya movidas"
+         data-en="2.2" data-sale-en="2.3" data-sale="ocultar"
+         data-regiones="lista 980 592 600 440"
+         data-recuadro-en="2.2:lista"
+         data-rotulos="lista=las pruebas">
+      <svg x="856" y="538" width="748" height="501" viewBox="856 538 748 501">
+        <image href="medios/jamovi/p19_variables.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="856" y="538" width="748" height="501"/>
+    </svg>
+
+    <!-- D18 · la parte de arriba de Resultados: el título y la tabla de cargas (centrada en la caja) -->
+    <svg class="jamovi-recorte" id="jamovi-resultados" viewBox="1498 525 1224 820" role="img" data-velo
+         aria-label="El panel de Resultados de jamovi con la tabla de cargas de los factores ya calculada"
+         data-en="2.3" data-sale-en="3.0" data-sale="ocultar"
+         data-regiones="tabla 1700 678 816 660"
+         data-recuadro-en="2.3:tabla"
+         data-rotulos="tabla=ya calculado">
+      <svg x="1680" y="525" width="860" height="820" viewBox="1680 525 860 820">
+        <image href="medios/jamovi/p19_variables.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="1680" y="525" width="860" height="820"/>
+    </svg>
+
+    <!-- D19 · el panel de opciones, con sus cuatro bloques. Para que la letra de jamovi llegue a 26 px van las dos
+         columnas de opciones juntas: la izquierda en su lugar (x de 230 a 848 de la captura) y la derecha (de 936 a
+         1622) corrida 88 px a la izquierda, sin el hueco gris que las separa. Las regiones de la derecha van con ese
+         corrimiento (x de la captura − 88). -->
+    <svg class="jamovi-recorte" id="jamovi-panel" viewBox="230 736 1304 776" role="img" data-velo
+         aria-label="El panel de opciones del análisis factorial exploratorio en jamovi, con sus cuatro bloques"
+         data-en="3.0"
+         data-regiones="metodo 240 758 600 612; supuestos 852 758 676 172; cargas 852 956 606 174; adicionales 852 1160 552 342"
+         data-recuadro-en="3.1:metodo 3.2:supuestos 3.3:cargas 3.4:adicionales">
+      <svg x="230" y="736" width="618" height="776" viewBox="230 736 618 776">
+        <image href="medios/jamovi/p20_panel.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <svg x="848" y="736" width="686" height="776" viewBox="936 736 686 776">
+        <image href="medios/jamovi/p20_panel.png" x="0" y="0" width="2940" height="1660"/>
+      </svg>
+      <rect class="jamovi-marco" x="230" y="736" width="1304" height="776"/>
+    </svg>
+  </div>
+
+  <!-- D17 · La base en jamovi -->
+  <div class="diapositiva arriba" id="jamovi-d17" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>La base en jamovi</h2>
+    <div class="jamovi-texto">
+      <ul class="lista">
+        <li class="jamovi-v1">Abrir el archivo del taller, «01 Práctica - Holzinger y Swineford.omv» (<b>menú ☰ → Abrir</b>).</li>
+        <li class="jamovi-v2">Cada <b>fila</b> es un estudiante y cada <b>columna</b> una prueba: 301 filas y 9 pruebas.</li>
+        <li class="jamovi-v3">Las pruebas son de tipo de medida <b>Continua</b> (el ícono de la regla) y tienen nombre y descripción en español.</li>
+        <li class="jamovi-v4">jamovi muestra los decimales con <b>punto</b> (0.87); en estas diapositivas van con <b>coma</b> (0,87).</li>
+      </ul>
+      <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v1" data-entre=".lista > li"></i>
+      <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v2" data-entre=".lista > li"></i>
+      <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v3" data-entre=".lista > li"></i>
+      <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v4" data-entre=".lista > li"></i>
+    </div>
+  </div>
+
+  <!-- D18 · Dónde está el análisis -->
+  <div class="diapositiva arriba" id="jamovi-d18" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Dónde está el análisis</h2>
+    <div class="jamovi-texto">
+      <ul class="lista">
+        <li class="jamovi-v1"><b>Análisis → Factor → Análisis Factorial Exploratorio</b> (Exploratory Factor Analysis).</li>
+        <li class="jamovi-v2">Mover las 9 pruebas al cuadro <b>Variables</b>.</li>
+        <li class="jamovi-v3">jamovi calcula <b>en vivo</b>: cada opción que se activa aparece de inmediato en los <b>resultados</b>.</li>
+      </ul>
+      <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v1" data-entre=".lista > li"></i>
+      <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v2" data-entre=".lista > li"></i>
+      <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v3" data-entre=".lista > li"></i>
+    </div>
+  </div>
+
+  <!-- D19 · El panel de opciones -->
+  <div class="diapositiva arriba" id="jamovi-d19" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>El panel de opciones</h2>
+    <p class="bajada">La mayoría de las opciones ya vienen bien por defecto; cada paso dice qué activar.</p>
+    <div class="jamovi-texto">
+      <ul class="lista">
+        <li class="jamovi-v1"><b>Método</b> (Method): extracción, rotación y número de factores.</li>
+        <li class="jamovi-v2"><b>Comprobaciones de Supuestos</b> (Assumption Checks): Bartlett y KMO.</li>
+        <li class="jamovi-v3"><b>Cargas de los Factores</b> (Factor Loadings): cuáles se ocultan y cómo se ordenan.</li>
+        <li class="jamovi-v4"><b>Resultados Adicionales</b> (Additional Output): resumen, correlaciones entre factores, ajuste, valores propios y gráfica de sedimentación.</li>
+      </ul>
+      <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v1" data-entre=".lista > li"></i>
+      <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v2" data-entre=".lista > li"></i>
+      <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v3" data-entre=".lista > li"></i>
+      <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".jamovi-v4" data-entre=".lista > li"></i>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/06-pasos.html -->
+<!-- 06-pasos: S6-pasos, D20 a D24 del Word, con el guion del 28 nov (simplicidad pedagógica).
+     D20 · C3: los siete pasos en una fila, cada uno con su pregunta (una por clic).
+     D21 a D24 (rehechas el 29 nov, pedido del docente): dos columnas, «Cómo se saca» (las capturas de jamovi: la opción y dónde sale el resultado) y «Cómo se interpreta» (el criterio y una escala o un esquema sin datos), sin los resultados de la base. Antes: Arriba a la derecha, el mapa de la secuencia (motor, data-mapa); a la
+          izquierda, el texto en tres bloques (En jamovi, Qué mirar, Criterio); a la derecha, arriba, el recorte fijo de
+          la opción de jamovi (apoyo) con su recuadro y el velo del motor, y su nota afuera, a 26 px, con una flecha;
+          debajo, la salida dibujada con los datos (protagonista).
+     D21 · C4: dos rectas de criterio (asimetría y curtosis), una marca por prueba y la franja de −1 a 1.
+     D22 · C7: la cifra «KMO = 0,87» y su recta de 0 a 1, con el global y las nueve pruebas.
+     D23 · C4: la gráfica de sedimentación (motor/datos.js, .serie) con la serie del azar.
+     D24 · C4: nueve barras partidas en comunalidad y unicidad.
+     Los recortes son svg con el viewBox en píxeles de la captura (2940 × 1660), como en 05-jamovi. Las rectas, las
+     barras y el paso de las etapas al mapa se dibujan en 06-pasos.js con DATOS.practica y DATOS.nueve.
+     El escenario ocupa siempre la misma caja (140 230 1640 750). -->
+<section class="secuencia" id="pasos">
+  <div class="escenario">
+
+    <!-- D20 · Mapa7: las siete etapas, a todo el ancho. En la D21 (2.0) se reducen al mapa de la secuencia (06-pasos.js) -->
+    <ol class="grupo pasos-etapas" id="pasos-etapas">
+      <li class="hilo" aria-hidden="true"></li>
+      <li class="etapa" data-clase-en="1.1:actual 1.2:-actual 2.0:actual"><span class="num">1</span>
+        <div class="texto"><h3>Descriptivos</h3><p data-en="1.1" data-sale-en="1.2" data-sale="atenuar">¿Cómo se distribuye cada prueba?</p></div></li>
+      <li class="etapa" data-clase-en="1.2:actual 1.3:-actual"><span class="num">2</span>
+        <div class="texto"><h3>Factorabilidad</h3><p data-en="1.2" data-sale-en="1.3" data-sale="atenuar">¿Hay suficiente varianza común?</p></div></li>
+      <li class="etapa" data-clase-en="1.3:actual 1.4:-actual"><span class="num">3</span>
+        <div class="texto"><h3>Número de factores</h3><p data-en="1.3" data-sale-en="1.4" data-sale="atenuar">¿Cuántos hacen falta?</p></div></li>
+      <li class="etapa" data-clase-en="1.4:actual 1.5:-actual"><span class="num">4</span>
+        <div class="texto"><h3>Extracción</h3><p data-en="1.4" data-sale-en="1.5" data-sale="atenuar">¿Con qué método se estiman?</p></div></li>
+      <li class="etapa" data-clase-en="1.5:actual 1.6:-actual"><span class="num">5</span>
+        <div class="texto"><h3>Rotación</h3><p data-en="1.5" data-sale-en="1.6" data-sale="atenuar">¿Cómo se eligen entre soluciones equivalentes?</p></div></li>
+      <li class="etapa" data-clase-en="1.6:actual 1.7:-actual"><span class="num">6</span>
+        <div class="texto"><h3>Cargas</h3><p data-en="1.6" data-sale-en="1.7" data-sale="atenuar">¿Qué prueba va con qué factor?</p></div></li>
+      <li class="etapa" data-clase-en="1.7:actual 2.0:-actual"><span class="num">7</span>
+        <div class="texto"><h3>Ajuste</h3><p data-en="1.7">¿Qué tan bien reproduce la solución los datos?</p></div></li>
+    </ol>
+  </div>
+
+  <!-- D20 · Los siete pasos de un análisis factorial exploratorio -->
+  <div class="diapositiva arriba" id="pasos-d20" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>Los siete pasos de un análisis factorial exploratorio</h2>
+  </div>
+
+  <!-- D21 · Paso 1. Descriptivos (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d21" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 1">
+    <h2>Paso 1. Descriptivos</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Exploración → Descriptivas; mover las 9 pruebas y activar <b>Asimetría</b> y <b>Curtosis</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="420 1185 735 290" role="img" aria-label="jamovi: en Descriptivas, las casillas de Asimetría y Curtosis" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 355px"
+               data-regiones="opcion 836 1215 300 177" data-recuadro-en="1:opcion">
+            <svg x="420" y="1185" width="735" height="290" viewBox="420 1185 735 290"><image href="medios/jamovi/p22_descriptivos.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="420" y="1185" width="735" height="290"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 760 1440 790" role="img" aria-label="jamovi: la tabla de descriptivos, con las columnas de asimetría y curtosis" data-velo data-paso="2"
+               style="width: 900px; height: 494px"
+               data-regiones="salida 2330 930 610 600" data-recuadro-en="2:salida">
+            <svg x="1500" y="760" width="1440" height="790" viewBox="1500 760 1440 790"><image href="medios/jamovi/p22_descriptivos.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="760" width="1440" height="790"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Con asimetría y curtosis <b>entre −1 y 1</b>, la correlación de Pearson es una estimación aceptable (Ferrando et al., 2022).</li>
+          <li data-paso="3">Si no, hacen falta correlaciones policóricas, que el AFE de jamovi no ofrece.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala de −2 a 2: entre −1 y 1, Pearson; fuera, policóricas">
+            <text class="eje-t" x="24" y="30">asimetría y curtosis</text>
+            <rect class="zona gris" x="24.0" y="96" width="138.0" height="40"/>
+            <text class="zona-t gris" x="93.0" y="80">policóricas</text>
+            <rect class="zona " x="162.0" y="96" width="276.0" height="40"/>
+            <text class="zona-t " x="300.0" y="80">Pearson</text>
+            <rect class="zona gris" x="438.0" y="96" width="138.0" height="40"/>
+            <text class="zona-t gris" x="507.0" y="80">policóricas</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">−2</text>
+            <path class="marca" d="M162.0 104 V128"/><text class="num" x="162.0" y="166">−1</text>
+            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0</text>
+            <path class="marca" d="M438.0 104 V128"/><text class="num" x="438.0" y="166">1</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">2</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D22 · Paso 2. Factorabilidad (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d22" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 2">
+    <h2>Paso 2. Factorabilidad</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Comprobaciones de Supuestos: activar <b>Prueba de esfericidad de Bartlett</b> y <b>Medida de idoneidad del muestreo KMO</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="745 735 735 290" role="img" aria-label="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 355px"
+               data-regiones="opcion 812 826 636 104" data-recuadro-en="1:opcion">
+            <svg x="745" y="735" width="735" height="290" viewBox="745 735 735 290"><image href="medios/jamovi/p23_factorabilidad.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="745" y="735" width="735" height="290"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1490 560 820 560" role="img" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2"
+               style="width: 791px; height: 540px"
+               data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
+            <svg x="1490" y="560" width="820" height="560" viewBox="1490 560 820 560"><image href="medios/jamovi/p23_factorabilidad.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1490" y="560" width="820" height="560"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Bartlett significativo: las correlaciones no son todas cero.</li>
+          <li data-paso="3">KMO global de <b>0,70 o más</b>; por prueba, de <b>0,50 o más</b> (Lloret-Segura et al., 2014).</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala del KMO de 0 a 1: por prueba desde 0,50, global desde 0,70">
+            <text class="eje-t" x="24" y="30">KMO</text>
+            <rect class="zona " x="300.0" y="96" width="110.4" height="40"/>
+            <text class="zona-t " x="355.2" y="80"></text>
+            <rect class="zona fuerte" x="410.4" y="96" width="165.6" height="40"/>
+            <text class="zona-t fuerte" x="493.2" y="80">global</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0,5</text>
+            <path class="marca" d="M410.4 104 V128"/><text class="num" x="410.4" y="166">0,7</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
+            <path class="guia" d="M299 96 V58"/><text class="zona-t" x="306" y="54" style="text-anchor: start">por prueba</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D23 · Paso 3. Número de factores (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d23" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 3">
+    <h2>Paso 3. Número de factores</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">El análisis paralelo viene por defecto. En Resultados Adicionales, activar <b>Gráfica de sedimentación</b> y <b>Valores propios iniciales</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="680 1166 773 359" role="img" aria-label="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 418px"
+               data-regiones="opcion 812 1396 440 108" data-recuadro-en="1:opcion">
+            <svg x="680" y="1166" width="773" height="359" viewBox="680 1166 773 359"><image href="medios/jamovi/p24_numero_factores_opciones.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="680" y="1166" width="773" height="359"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 810 1300 750" role="img" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2"
+               style="width: 900px; height: 519px"
+               data-regiones="leyenda 2380 900 330 110" data-recuadro-en="2:leyenda">
+            <svg x="1500" y="810" width="1300" height="750" viewBox="1500 810 1300 750"><image href="medios/jamovi/p24_numero_factores_salida.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="810" width="1300" height="750"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">El análisis paralelo retiene los factores que <b>superan al azar</b>; se combina con la gráfica y con su sentido.</li>
+          <li data-paso="3">La regla del valor propio mayor que 1 no se recomienda (Lloret-Segura et al., 2014).</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 260" data-paso="3" role="img" aria-label="Esquema sin datos: se retienen los factores cuyo valor propio supera al del azar">
+            <text class="eje-t" x="24" y="30">valor propio</text><path class="eje" d="M40 46 V216 H580"/><polyline class="azar" points="70,150 150,166 230,180 310,192 390,201 470,208 550,213"/><polyline class="datos" points="70,58 150,124 230,190 310,198 390,204 470,209 550,212"/><circle class="pt" cx="70" cy="58" r="7"/><circle class="pt" cx="150" cy="124" r="7"/><circle class="pt" cx="230" cy="190" r="7"/><circle class="pt" cx="310" cy="198" r="7"/><circle class="pt" cx="390" cy="204" r="7"/><circle class="pt" cx="470" cy="209" r="7"/><circle class="pt" cx="550" cy="212" r="7"/><rect class="recinto" x="48" y="36" width="126" height="112" rx="10"/><text class="zona-t" x="186" y="70" style="text-anchor: start">se retienen</text><text class="leyenda datos-t" x="580" y="122" style="text-anchor: end">datos</text><text class="leyenda" x="580" y="160" style="text-anchor: end">azar</text><text class="num" x="310" y="250">factor</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D24 · Paso 4. Extracción (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="pasos-d24" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 4">
+    <h2>Paso 4. Extracción</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Método → Extracción: <b>Residuos mínimos</b> viene por defecto.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="40 735 735 290" role="img" aria-label="jamovi: en Método, la extracción por residuos mínimos" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 355px"
+               data-regiones="opcion 100 826 540 60" data-recuadro-en="1:opcion">
+            <svg x="40" y="735" width="735" height="290" viewBox="40 735 735 290"><image href="medios/jamovi/p25_extraccion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="40" y="735" width="735" height="290"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 440 860 700" role="img" aria-label="jamovi: la tabla de cargas con la columna de unicidad" data-velo data-paso="2"
+               style="width: 663px; height: 540px"
+               data-regiones="unicidad 2180 545 170 550" data-recuadro-en="2:unicidad">
+            <svg x="1500" y="440" width="860" height="700" viewBox="1500 440 860 700"><image href="medios/jamovi/p25_extraccion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="440" width="860" height="700"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Residuos mínimos equivale a mínimos cuadrados no ponderados: es <b>robusto</b> y no exige normalidad.</li>
+          <li data-paso="3">Máxima verosimilitud exige normalidad para sus pruebas de ajuste (Ferrando et al., 2022; Lloret-Segura et al., 2014).</li>
+          <li data-paso="3">El análisis de componentes principales no es un método de extracción del AFE.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 134" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad y unicidad">
+            <text class="eje-t" x="24" y="30">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="24" y="50" width="330" height="40"/><rect class="zona gris" x="354" y="50" width="222" height="40"/><rect class="contorno" x="24" y="50" width="552" height="40"/><text class="zona-t" x="189" y="124">comunalidad</text><text class="zona-t gris" x="465" y="124">unicidad</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/07-rotacion.html -->
+<!-- 07-rotacion: S7-rotacion, D25 a D27 del Word, con el guion del 28 nov (un protagonista, un apoyo y texto; cada paso
+     con su guía de mirada; un solo caso, las 9 pruebas de Holzinger).
+     D25 · C4: el plano de cargas sin rotar y «RMSR = 0,018» → los ejes giran y vuelven → una línea punteada por nube →
+          el arco entre las dos líneas → el ejemplo.
+     D26 · C3: el plano crece; la perilla lleva los ejes a Varimax y a Oblimin y después queda libre.
+     D27 · C5: el plano, reducido, con los ejes de oblimin, junto a los recortes de jamovi (las opciones y la tabla de
+          correlaciones entre factores): la misma cifra, 0,36, como ángulo y como celda.
+     El plano (GAP-local) se dibuja en 07-rotacion.js. El escenario ocupa siempre la misma caja (140 220 1640 770) y cada
+     figura se coloca dentro de él. -->
+<section class="secuencia" id="rotacion">
+  <div class="escenario">
+
+    <!-- Plano: 9 puntos fijos (DATOS.nueve.sinRotar) y dos ejes que giran; lo construye y lo mueve 07-rotacion.js -->
+    <svg id="rotacion-plano" viewBox="0 0 660 640" role="img" data-sale-en="2.0" data-sale="ocultar"
+         aria-label="Plano de cargas de las nueve pruebas en dos factores, con los ejes que giran"></svg>
+
+    <!-- D26 · la perilla (la única de la secuencia): el motor la lleva a Varimax y a Oblimin y después queda libre -->
+    <div class="perilla" id="rotacion-perilla" data-valor="sin-rotar" data-tutorial="varimax; oblimin" data-pasos-en="1.1 1.2"
+         data-en="1.0" data-sale-en="2.0" data-sale="ocultar">
+      <span class="rotulo-control">Rotación</span>
+      <button data-valor="sin-rotar">Sin rotar</button>
+      <button data-valor="varimax">Varimax</button>
+      <button data-valor="oblimin">Oblimin</button>
+    </div>
+  </div>
+
+  <!-- D26 · La rotación (29 nov: se funden la D25 y la D26) -->
+  <div class="diapositiva arriba" id="rotacion-d26" data-composicion="C4" data-escenario="140 220 1640 770">
+    <h2>La rotación</h2>
+    <div class="pila panel">
+      <ul class="lista">
+        <li>Muchas <b>matrices de cargas</b> reproducen igual de bien las correlaciones; los datos no eligen (Cudeck, 2000).</li>
+        <li>Se elige la de <b>estructura simple</b>: cada prueba carga alto en un factor y casi cero en los demás (Thurstone, 1947).</li>
+        <li data-paso="1">La rotación <b>ortogonal</b> (varimax) no deja que los factores se correlacionen; la <b>oblicua</b> (oblimin), sí.</li>
+        <li data-paso="3">El ajuste <b>no cambia</b> al girar: lo que cambia es qué tan fácil es <b>interpretar</b> las cargas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D27 · Paso 5. Rotación (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="rotacion-d27" data-composicion="C13" data-escenario="140 220 1640 770" data-mapa="afe 5">
+    <h2>Paso 5. Rotación</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1" data-sale="atenuar">Método → Rotación: <b>Oblimin</b> viene por defecto.</p>
+        <p class="afe-jamovi" data-paso="2" data-sale="atenuar">En Resultados Adicionales, activar <b>Correlaciones de los factores</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="40 762 728 228" role="img" aria-label="jamovi: en Método, la rotación Oblimin" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 900px; height: 282px"
+               data-regiones="rot 59 895 431 62" data-recuadro-en="1:rot">
+            <svg x="40" y="762" width="728" height="228" viewBox="40 762 728 228"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="40" y="762" width="728" height="228"/>
+          </svg>
+          <svg class="afe-rec" viewBox="772 1162 740 230" role="img" aria-label="jamovi: en Resultados Adicionales, Correlaciones de los factores" data-velo data-paso="2" data-sale="ocultar"
+               style="width: 900px; height: 280px"
+               data-regiones="corr 790 1285 515 37" data-recuadro-en="2:corr">
+            <svg x="772" y="1162" width="740" height="230" viewBox="772 1162 740 230"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="772" y="1162" width="740" height="230"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 1290 620 340" role="img" aria-label="jamovi: la tabla de correlaciones entre factores" data-velo data-paso="3"
+               style="width: 868px; height: 476px"
+               data-regiones="tabla 1515 1395 600 230" data-recuadro-en="3:tabla">
+            <svg x="1500" y="1290" width="620" height="340" viewBox="1500 1290 620 340"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="1290" width="620" height="340"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="4">Empezar siempre con una rotación <b>oblicua</b>.</li>
+          <li data-paso="4">Si las correlaciones entre factores quedaran por debajo de 0,20 o 0,30, se podría probar una ortogonal (Lloret-Segura et al., 2014).</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="4" role="img" aria-label="Escala de la correlación entre factores: bajo 0,30 se podría probar una ortogonal; desde ahí, oblicua">
+            <text class="eje-t" x="24" y="30">correlación entre factores</text>
+            <rect class="zona gris" x="24.0" y="96" width="165.6" height="40"/>
+            <text class="zona-t gris" x="106.8" y="80">ortogonal</text>
+            <rect class="zona " x="189.6" y="96" width="386.4" height="40"/>
+            <text class="zona-t " x="382.8" y="80">oblicua</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M189.6 104 V128"/><text class="num" x="189.6" y="166">0,3</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/08-salida.html -->
+<!-- 08-salida: S8-salida, D28 y D29 del Word (29 nov: sale la D30, los módulos de jamovi; su idea va en «Conceptos que quedaron por fuera»), con el guion del 28 nov (simplicidad pedagógica).
+     El escenario ocupa siempre la misma caja (140 230 1640 750) y cada pieza se coloca dentro, en px del lienzo.
+     D28 · C4: el recorte de la opción (p29_cargas, apoyo) y la tabla de cargas 9 × 2 de oblimin (motor/datos.js, .matriz;
+          protagonista), ordenada como la muestra jamovi y con las celdas menores a 0,30 vacías. Recintos y notas en
+          #salida-guias, con las medidas de la tabla (su svg va a tamaño natural, con el borde derecho en x = 1096).
+     D29 · C7: la cifra del RMSEA y su recta de criterio (GAP local, con el aspecto de la recta del motor) y, al lado, el
+          recorte de Resultados Adicionales (p30_ajuste).
+     D30 · C9: dos recortes agrandados de la cinta (Factor y Módulos), uno arriba de cada columna de texto.
+     Los recortes son svg con el viewBox en píxeles de la captura (2940 × 1660), como en 05-jamovi: fijos, sin cámara; la
+     guía es del motor (camara.js): data-recuadro-en, data-rotulos y data-velo.
+     Lo que sale de los datos (el orden y los valores de la tabla, los rangos de las notas, el RMSEA y su intervalo) lo
+     pone 08-salida.js desde DATOS.nueve y DATOS.practica. -->
+<section class="secuencia" id="salida">
+  <div class="escenario">
+
+  </div>
+
+  <!-- D28 · Paso 6. Las cargas (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="salida-d28" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 6">
+    <h2>Paso 6. Las cargas</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Cargas de los Factores: Oculta los pesos menores a 0,3 viene por defecto; activar <b>Ordena las cargas por tamaño</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="752 938 620 350" role="img" aria-label="jamovi: en Cargas de los Factores, ordenar por tamaño" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 868px; height: 490px"
+               data-regiones="ordena 790 1083 520 54" data-recuadro-en="1:ordena">
+            <svg x="752" y="938" width="620" height="350" viewBox="752 938 620 350"><image href="medios/jamovi/p29_cargas.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="752" y="938" width="620" height="350"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 450 860 640" role="img" aria-label="jamovi: la tabla de cargas de los factores" data-velo data-paso="2"
+               style="width: 726px; height: 540px"
+               data-regiones="factores 1870 500 280 590" data-recuadro-en="2:factores">
+            <svg x="1500" y="450" width="860" height="640" viewBox="1500 450 860 640"><image href="medios/jamovi/p29_cargas.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="450" width="860" height="640"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">Cargas de <b>0,40 o más</b>; al menos 3 indicadores por factor (Ferrando et al., 2022).</li>
+          <li data-paso="3">Cada factor se nombra por lo que comparten sus indicadores.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala de la carga de 0 a 1: relevante desde 0,40">
+            <text class="eje-t" x="24" y="30">carga</text>
+            <rect class="zona " x="244.8" y="96" width="331.2" height="40"/>
+            <text class="zona-t " x="410.4" y="80">relevante</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M244.8 104 V128"/><text class="num" x="244.8" y="166">0,4</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- D29 · Paso 7. Ajuste (29 nov: dos columnas, cómo se saca y cómo se interpreta, sin los resultados de la base) -->
+  <div class="diapositiva arriba afe-paso" id="salida-d29" data-composicion="C13" data-escenario="140 230 1640 750" data-mapa="afe 7">
+    <h2>Paso 7. Ajuste</h2>
+    <div class="afe-cols">
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se saca</p>
+        <p class="afe-jamovi" data-paso="1">Resultados Adicionales: activar <b>Medidas de ajuste del modelo</b> y <b>Resumen de los factores</b>.</p>
+        <div class="afe-capturas">
+          <svg class="afe-rec" viewBox="762 1152 560 300" role="img" aria-label="jamovi: en Resultados Adicionales, medidas de ajuste y resumen" data-velo data-paso="1" data-sale="ocultar"
+               style="width: 784px; height: 420px"
+               data-regiones="resumen 790 1226 446 44; medidas 790 1340 524 44" data-recuadro-en="1:resumen+medidas">
+            <svg x="762" y="1152" width="560" height="300" viewBox="762 1152 560 300"><image href="medios/jamovi/p30_ajuste.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="762" y="1152" width="560" height="300"/>
+          </svg>
+          <svg class="afe-rec" viewBox="1500 1180 1340 360" role="img" aria-label="jamovi: la tabla de medidas de ajuste del modelo" data-velo data-paso="2"
+               style="width: 900px; height: 242px"
+               data-regiones="medidas 1540 1395 830 120" data-recuadro-en="2:medidas">
+            <svg x="1500" y="1180" width="1340" height="360" viewBox="1500 1180 1340 360"><image href="medios/jamovi/p30_ajuste.png" x="0" y="0" width="2940" height="1660"/></svg>
+            <rect class="afe-marco" x="1500" y="1180" width="1340" height="360"/>
+          </svg>
+        </div>
+      </div>
+      <div class="afe-col">
+        <p class="afe-cab">Cómo se interpreta</p>
+        <ul class="lista">
+          <li data-paso="3">TLI de <b>0,95 o más</b>.</li>
+          <li data-paso="3">El RMSR (aceptable en 0,05 o menos) no aparece en jamovi (Ferrando et al., 2022).</li>
+          <li data-paso="3">El porcentaje de varianza no sirve para decidir cuántos factores retener.</li>
+        </ul>
+        <svg class="afe-escala" viewBox="0 0 600 216" data-paso="3" role="img" aria-label="Escala del RMSEA de 0 a 0,10: excelente bajo 0,05; insuficiente sobre 0,08">
+            <text class="eje-t" x="24" y="30">RMSEA</text>
+            <rect class="zona " x="24.0" y="96" width="276.0" height="40"/>
+            <text class="zona-t " x="162.0" y="80">excelente</text>
+            <rect class="zona gris" x="465.6" y="96" width="110.4" height="40"/>
+            <text class="zona-t gris" x="520.8" y="80">insuficiente</text>
+            <path class="eje" d="M24 116 H576"/>
+            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
+            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0,05</text>
+            <path class="marca" d="M465.6 104 V128"/><text class="num" x="465.6" y="166">0,08</text>
+            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">0,10</text>
+            <text class="fuente" x="24" y="206">(Lloret-Segura et al., 2014)</text>
+          </svg>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+
+
+<!-- secuencias/09-parrafo.html -->
+<!-- 09-parrafo: S9-parrafo, D31 a D34 del Word (guion del 28 nov).
+     D31 · C3: la guía del párrafo, ocho etapas en dos filas de cuatro; cada paso señala una y su texto aparece debajo.
+     D32 · C10: las etapas se reducen a la lista de chequeo (derecha, 32 px) y a la izquierda entra la cita recortada de
+          Canet-Juric et al. (2021), a 36 px, sin cámara. Cada paso subraya su pasaje (lo demás de la cita al 60 %), el
+          renglón toma su marca y su explicación entra bajo la lista (en relevo). Resultados → Método → Resultados.
+     D33 · C10: las marcas se borran y entra Gelpi-Trudo et al. (2026): Método → Resultados. Al final, «(360)» se tacha
+          (NEGAR) y al lado aparece «36»; «Para revisar» trae la operación en su propia línea.
+     D34 · C12: la cita se va; la lista queda al lado, sin marcas, y la instrucción numerada entra a la izquierda.
+     El escenario ocupa siempre la misma caja (140 230 1640 750): la cita de 0 a 1020 px y la lista de 1070 a 1640.
+     Los subrayados son clases (data-clase-en): «sub» deja el trazo y «actual» pone el pasaje en el principal.
+     La reducción de las etapas a la lista (2.0, TRANSFORMAR) y el retiro del tachado (4.0) están en 09-parrafo.js. -->
+<section class="secuencia" id="parrafo">
+  <div class="escenario">
+
+    <!-- Guia8: las ocho etapas (APARECER en cascada con la entrada); en la D32 se reducen a los renglones de la lista -->
+    <div class="etapa e1" id="parrafo-e1" data-clase-en="1.1:actual 1.2:-actual 2.1:actual 2.2:-actual">
+      <div class="cab"><span class="num">1</span><h3>Datos</h3></div>
+      <div class="desc"><p data-en="1.1" data-sale-en="1.2" data-sale="atenuar"><i class="sim">N</i>, número de indicadores y su tipo.</p></div>
+    </div>
+    <div class="etapa e2" id="parrafo-e2" data-clase-en="1.2:actual 1.3:-actual 2.2:actual 2.3:-actual">
+      <div class="cab"><span class="num">2</span><h3>Factorabilidad</h3></div>
+      <div class="desc"><p data-en="1.2" data-sale-en="1.3" data-sale="atenuar">KMO y Bartlett.</p></div>
+    </div>
+    <div class="etapa e3" id="parrafo-e3" data-clase-en="1.3:actual 1.4:-actual 2.3:actual 2.4:-actual">
+      <div class="cab"><span class="num">3</span><h3>Matriz y extracción</h3></div>
+      <div class="desc"><p data-en="1.3" data-sale-en="1.4" data-sale="atenuar">Pearson y residuos mínimos, y por qué.</p></div>
+    </div>
+    <div class="etapa e4" id="parrafo-e4" data-clase-en="1.4:actual 1.5:-actual 2.4:actual 2.5:-actual">
+      <div class="cab"><span class="num">4</span><h3>Número de factores</h3></div>
+      <div class="desc"><p data-en="1.4" data-sale-en="1.5" data-sale="atenuar">El criterio y el resultado.</p></div>
+    </div>
+    <div class="etapa e5" id="parrafo-e5" data-clase-en="1.5:actual 1.6:-actual 2.5:actual 2.6:-actual">
+      <div class="cab"><span class="num">5</span><h3>Rotación</h3></div>
+      <div class="desc"><p data-en="1.5" data-sale-en="1.6" data-sale="atenuar">Oblimin, y por qué.</p></div>
+    </div>
+    <div class="etapa e6" id="parrafo-e6" data-clase-en="1.6:actual 1.7:-actual 2.6:actual 2.7:-actual">
+      <div class="cab"><span class="num">6</span><h3>La solución</h3></div>
+      <div class="desc"><p data-en="1.6" data-sale-en="1.7" data-sale="atenuar">Qué carga en cada factor, rango de las cargas, cargas cruzadas y correlación entre factores.</p></div>
+    </div>
+    <div class="etapa e7" id="parrafo-e7" data-clase-en="1.7:actual 1.8:-actual 2.7:actual 2.8:-actual">
+      <div class="cab"><span class="num">7</span><h3>Ajuste</h3></div>
+      <div class="desc"><p data-en="1.7" data-sale-en="1.8" data-sale="atenuar">RMSEA y TLI, y el RMSR si se tiene.</p></div>
+    </div>
+    <div class="etapa e8" id="parrafo-e8" data-clase-en="1.8:actual 2.0:-actual 2.8:actual 2.9:-actual">
+      <div class="cab"><span class="num">8</span><h3>La tabla completa</h3></div>
+      <div class="desc"><p data-en="1.8">de cargas y unicidades.</p></div>
+    </div>
+
+
+    <!-- D33 · las citas de Gelpi-Trudo et al. (2026): Método (3.0 a 3.5) y Resultados (desde 3.6, con lo ya marcado subrayado) -->
+    <div class="cita-rec" id="parrafo-c3" data-en="2.0" data-sale-en="2.6" data-sale="ocultar" data-clase-en="2.1:velo">
+      <p class="texto">«<span class="pas" data-clase-en="2.1:sub 2.1:actual 2.2:-actual">Con la primera mitad (n = 162)</span>, se realizó un análisis factorial exploratorio (AFE) […]. Se evaluó su posibilidad de aplicación mediante el estadístico <span class="pas" data-clase-en="2.2:sub 2.2:actual 2.3:-actual">Kaiser-Meyer-Olkin (KMO) y la prueba de esfericidad de Bartlett</span>. Luego, se calculó el número sugerido de factores a extraer mediante <span class="pas" data-clase-en="2.4:sub 2.4:actual 2.5:-actual">análisis paralelo con implementación óptima</span>, y se extrajeron los factores sugeridos mediante el método de <span class="pas" data-clase-en="2.3:sub 2.3:actual 2.4:-actual">mínimos cuadrados no ponderados, robusto frente a variables ordinales</span> […].»</p>
+      <p class="pie">Método · (Gelpi-Trudo et al., 2026, p. 27) · Acceso abierto (CC BY-NC-SA 4.0).</p>
+    </div>
+    <div class="cita-rec velo" id="parrafo-c4" data-en="2.6" data-sale-en="3.0" data-sale="ocultar">
+      <p class="texto">«[…] se confirmó la aplicabilidad del AFE, <span class="pas sub">Bartlett χ<sup>2</sup> <span class="n360" id="parrafo-360">(360)</span><span class="correccion" data-en="2.10">36</span> = 523.9, p &lt; .01, KMO = 0.87</span>. Se realizó el AFE <span class="pas sub">con los nueve ítems</span>, utilizando <span class="pas sub">matriz de correlaciones policóricas, dado que los ítems eran ordinales y presentaban asimetría y curtosis elevadas</span> […]. […] <span class="pas sub">Análisis Paralelo indicó una estructura unidimensional</span> […]. El modelo de un factor mostró un ajuste excelente: <span class="pas" data-clase-en="2.7:sub 2.7:actual 2.8:-actual">RMSEA = .026, CFI = .997, NNFI = .996</span> […]. Las cargas factoriales <span class="pas actual" data-clase-en="2.6:sub 2.7:-actual">oscilaron entre .456 y .793</span> […] con <span class="pas actual" data-clase-en="2.6:sub 2.7:-actual">comunalidades entre .208 y .629</span>. La fiabilidad del factor fue alta (fiabilidad mediante estimación a posteriori esperada <span class="pas" data-clase-en="2.9:sub 2.9:actual 2.10:-actual">[EAP] = .876</span>) y el índice de determinación indicó una buena precisión en los puntajes factoriales <span class="pas" data-clase-en="2.9:sub 2.9:actual 2.10:-actual">(= .936)</span>.»</p>
+      <p class="pie">Resultados · (Gelpi-Trudo et al., 2026, p. 28) · Acceso abierto (CC BY-NC-SA 4.0).</p>
+    </div>
+    <!-- NEGAR: «(360)» se tacha en la cita; «36» aparece al lado, en su propio espacio -->
+    <i data-en="2.10" data-verbo="negar" data-de="#parrafo-360" data-como="tachar"></i>
+
+    <!-- las marcas de la lista de la D33 (29 nov: sale la D32; se van en 3.0), a la derecha de cada renglón -->
+
+    <p class="expl" data-en="2.1" data-sale-en="2.2" data-sale="ocultar"><b>Datos.</b> Está: la mitad de la muestra y los nueve ítems.</p>
+    <p class="expl" data-en="2.2" data-sale-en="2.3" data-sale="ocultar"><b>Factorabilidad.</b> Está: KMO y Bartlett.</p>
+    <p class="expl" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"><b>Matriz y extracción.</b> Está, con su justificación: policórica por la asimetría y la curtosis, y mínimos cuadrados no ponderados.</p>
+    <p class="expl" data-en="2.4" data-sale-en="2.5" data-sale="ocultar"><b>Número de factores.</b> Está: análisis paralelo.</p>
+    <p class="expl" data-en="2.5" data-sale-en="2.6" data-sale="ocultar"><b>Rotación.</b> No aplica: con un solo factor no hay nada que rotar.</p>
+    <p class="expl" data-en="2.6" data-sale-en="2.7" data-sale="ocultar"><b>La solución.</b> Está: rango de las cargas y de las comunalidades.</p>
+    <p class="expl" data-en="2.7" data-sale-en="2.8" data-sale="ocultar"><b>Ajuste.</b> Está: RMSEA, CFI y NNFI.</p>
+    <p class="expl" data-en="2.8" data-sale-en="2.9" data-sale="ocultar"><b>La tabla.</b> En parte: la tabla 3 trae las cargas del AFC, no las del AFE.</p>
+    <div class="expl" data-en="2.9" data-sale-en="2.10" data-sale="ocultar">
+      <p><b>Además.</b> Reporta la precisión de las puntuaciones (EAP = .876; índice de determinación = .936), como recomiendan Ferrando et al. (2022).</p>
+      <p>Y pone a prueba la estructura en la otra mitad de la muestra.</p>
+    </div>
+    <div class="expl" data-en="2.10" data-sale-en="3.0" data-sale="ocultar">
+      <p><b>Para revisar.</b> Con 9 ítems, los grados de libertad de la prueba de Bartlett son:</p>
+      <p class="operacion">9 × 8 / 2 = 36</p>
+      <p>El «360» del texto es una errata. Vale la pena revisar siempre los grados de libertad.</p>
+    </div>
+  </div>
+
+  <!-- D31 · Cómo se escribe el párrafo de resultados -->
+  <div class="diapositiva arriba" id="parrafo-d31" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>Cómo se escribe el párrafo de resultados</h2>
+  </div>
+
+  <!-- D33 · Ejemplo publicado: un AFE de un factor -->
+  <div class="diapositiva arriba" id="parrafo-d33" data-composicion="C10" data-escenario="140 230 1640 750">
+    <h2>Ejemplo publicado: un AFE de un factor</h2>
+    <p class="bajada">Gelpi-Trudo et al. (2026). Escala EUPROTEN de uso problemático de tecnologías: 9 ítems, 323 niños argentinos de 9 a 12 años.<br>Hicieron el AFE con una mitad de la muestra (<i class="sim">n</i> = 162) y lo pusieron a prueba con un AFC en la otra (<i class="sim">n</i> = 161).</p>
+  </div>
+
+  <!-- D34 · Escribir el párrafo (actividad): la lista queda al lado, sin marcas -->
+  <div class="diapositiva arriba" id="parrafo-d34" data-composicion="C12" data-escenario="140 230 1640 750">
+    <h2>Escribir el párrafo</h2>
+    <div class="actividad">
+      <p class="rotulo-actividad">Actividad</p>
+      <ol class="instrucciones">
+        <li>Con la salida de jamovi de las 9 pruebas, <b>escribir el párrafo de resultados</b> siguiendo la <b>guía de 8 partes</b>.</li>
+        <li>Al final, <b>dos o tres personas</b> leen el suyo.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/10-bases.html -->
+<!-- 10-bases: D35 · Cuatro bases para explorar · suelta · C12 (actividad): las cuatro cajas y, debajo, las dos instrucciones.
+     Paso 0, APARECER: las cajas en cascada y después las instrucciones (entrada por defecto del motor).
+     Las cifras son las de DATOS.bases (6, 9, 10 y 9 indicadores; archivos 02 a 05). La hoja de trabajo se nombra y no se muestra. -->
+<section class="diapositiva bases-d35" id="bases-d35" data-composicion="C12">
+  <h2>Cuatro bases para explorar</h2>
+  <ol class="bloque cajas" data-columnas="4">
+    <li>
+      <p class="archivo">archivo 02</p>
+      <h3>Lenguaje infantil</h3>
+      <p><b>6 pruebas</b></p>
+      <p>5 a 8 años</p>
+    </li>
+    <li>
+      <p class="archivo">archivo 03</p>
+      <h3>Funciones ejecutivas</h3>
+      <p><b>9 tareas</b></p>
+      <p>8 a 12 años</p>
+    </li>
+    <li>
+      <p class="archivo">archivo 04</p>
+      <h3>Desarrollo socioemocional</h3>
+      <p><b>10 ítems</b> de los padres (1 a 5)</p>
+      <p>4 a 7 años</p>
+    </li>
+    <li>
+      <p class="archivo">archivo 05</p>
+      <h3>Razonamiento científico</h3>
+      <p><b>9 tareas</b></p>
+      <p>9 a 12 años</p>
+    </li>
+  </ol>
+  <div class="actividad">
+    <p class="rotulo-actividad">Actividad</p>
+    <ol class="instrucciones">
+      <li><b>Elegir una base</b> y trabajarla, solos o en grupo, con la <b>hoja de trabajo</b>.</li>
+      <li>Al final, cada quien cuenta en <b>un minuto</b> qué encontró.</li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- secuencias/11-revelacion.html -->
+<!-- 11-revelacion: S11-revelacion, D36 a D39 del Word (guion del 28 nov). El marco se queda: la leyenda de la
+     simulación (relleno) frente a lo que estimó el AFE (contorno). Cada base entra como figura nueva, un diagrama de
+     senderos propio (motor/senderos.js) armado con DATOS.bases en 11-revelacion.js; no se transforma el anterior.
+     Cada diapositiva: un clic revela la estructura de la simulación y otro trae lo estimado, con su guía de mirada. -->
+<section class="secuencia" id="revelacion">
+  <div class="escenario">
+
+    <!-- Rev · el marco de la revelación: la leyenda, que no se va -->
+    <p class="leyenda" id="revelacion-leyenda">
+      <span class="clave"><i class="muestra relleno"></i>la simulación</span>
+      <span class="clave"><i class="muestra contorno"></i>lo que estimó el AFE</span>
+    </p>
+
+    <!-- Bases4 · un diagrama por base (datos y estados en el .js) -->
+    <figure class="senderos" id="revelacion-len" aria-label="Lenguaje infantil: un factor con seis pruebas, con la carga de la simulación y la que estimó el análisis"></figure>
+    <figure class="senderos" id="revelacion-fun" aria-label="Funciones ejecutivas: tres factores correlacionados con tres tareas cada uno, con lo simulado y lo estimado"></figure>
+    <figure class="senderos" id="revelacion-soc" aria-label="Desarrollo socioemocional: dos factores correlacionados con diez ítems, uno que carga en los dos y otro en ninguno"></figure>
+    <figure class="senderos" id="revelacion-raz" aria-label="Razonamiento científico: tres factores correlacionados con tres tareas cada uno, con lo simulado y lo estimado"></figure>
+
+    <!-- las guías de mirada, en px del escenario (las medidas y las cifras de las notas las pone el .js) -->
+    <svg class="diagrama" id="revelacion-guias" viewBox="0 0 1640 790" aria-hidden="true">
+      <!-- D36: la diferencia mayor, fluidez semántica -->
+      <path class="principal" id="revelacion-g1" data-en="1.2" data-verbo="contener" data-sale-en="2.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="1.2" data-sale-en="2.0" data-sale="ocultar"><path class="principal" id="revelacion-g1c" d="M0 0"/><text class="inicio principal" id="revelacion-g1t" x="0" y="0">de 0,65 a 0,59</text></g>
+      <!-- D37: la carga más baja, cambio de tarea número-letra -->
+      <path class="principal" id="revelacion-g2" data-en="2.2" data-verbo="contener" data-sale-en="3.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="2.2" data-sale-en="3.0" data-sale="ocultar"><path class="principal" id="revelacion-g2c" d="M0 0"/><text class="inicio principal" id="revelacion-g2t" x="0" y="0">de 0,62 a 0,41</text></g>
+      <!-- D38: el ítem de las reglas (paso 3) y el del sueño (paso 4) -->
+      <path class="principal" id="revelacion-g3" data-en="3.3" data-verbo="contener" data-sale-en="3.4" data-sale="ocultar" d="M0 0"/>
+      <g data-en="3.3" data-sale-en="3.4" data-sale="ocultar"><path class="principal" id="revelacion-g3c" d="M0 0"/><text class="inicio principal" id="revelacion-g3t" x="0" y="0">carga en los dos</text></g>
+      <path class="principal" id="revelacion-g4" data-en="3.4" data-verbo="contener" data-sale-en="4.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="3.4" data-sale-en="4.0" data-sale="ocultar"><path class="principal" id="revelacion-g4c" d="M0 0"/><text class="inicio principal" id="revelacion-g4t" x="0" y="0">sin cargas sobre 0,30</text></g>
+      <!-- D39: la correlación más baja -->
+      <path class="principal" id="revelacion-g5" data-en="4.2" data-verbo="contener" d="M0 0"/>
+      <g data-en="4.2"><path class="principal" id="revelacion-g5c" d="M0 0"/><text class="inicio principal" id="revelacion-g5t" x="0" y="0">de 0,30 a 0,25</text></g>
+    </svg>
+  </div>
+
+  <!-- D36 -->
+  <div class="diapositiva arriba" id="revelacion-d36" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Lenguaje infantil: la estructura de la simulación</h2>
+    <p class="debia" data-paso="2"><b>Lo que el AFE debía mostrar.</b> KMO alto, análisis paralelo de <b>1 factor</b> y cargas altas en las 6 pruebas.</p>
+  </div>
+
+  <!-- D37 -->
+  <div class="diapositiva arriba" id="revelacion-d37" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Funciones ejecutivas: la estructura de la simulación</h2>
+    <p class="debia" data-paso="2"><b>Lo que el AFE debía mostrar.</b> <b>3 factores</b> con oblimin y correlaciones moderadas entre ellos: unidad y diversidad de las funciones ejecutivas.</p>
+  </div>
+
+  <!-- D38 -->
+  <div class="diapositiva arriba" id="revelacion-d38" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Desarrollo socioemocional: la estructura de la simulación</h2>
+    <div class="debia lado">
+      <p data-paso="2"><b>Lo que el AFE debía mostrar.</b> <b class="junto">2 factores.</b></p>
+      <p data-paso="3">El ítem de <b>las reglas</b>, con cargas en los dos.</p>
+      <p data-paso="4">El ítem del <b>sueño</b>, sin cargas por encima de 0,30.</p>
+    </div>
+  </div>
+
+  <!-- D39 -->
+  <div class="diapositiva arriba" id="revelacion-d39" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Razonamiento científico: la estructura de la simulación</h2>
+    <p class="debia" data-paso="2"><b>Lo que el AFE debía mostrar.</b> <b>3 factores</b> correlacionados, cada uno con sus 3 tareas.</p>
+  </div>
+</section>
+
+
+<!-- secuencias/12-cierre.html -->
+<!-- 12-cierre: D40 a D43 del Word, sueltas (guion del 28 nov).
+     D40 · C8: la lista de chequeo de seis criterios (36 px) y, al lado, el diagrama reflectivo mínimo (una latente y tres
+          indicadores, svg.diagrama a escala 1). Cada paso señala un criterio (lo demás al 60 %); en los pasos 2 y 5 el
+          diagrama lleva su recinto con nota.
+     D41 · C8: la lista de seis temas y la línea del curso; a la derecha de cada viñeta, su glifo (la misma gramática:
+          elipse = latente, rectángulo = observada). El botón Módulos es un recorte de la captura de jamovi (escala 1).
+     D42 · fija: las 18 referencias en dos columnas, con todos los autores y el DOI como enlace.
+     D43 · fija: el cierre. -->
+
+<!-- D40 · ¿Mis datos aguantan un análisis factorial exploratorio? -->
+<section class="diapositiva arriba" id="cierre-d40" data-composicion="C8">
+  <h2>¿Mis datos aguantan un análisis factorial exploratorio?</h2>
+  <div class="cierre-c8">
+    <ul class="lista">
+      <li class="c1"><b>Tamaño de muestra.</b> 200 o más con Pearson (Lloret-Segura et al., 2014); con menos de 100, las correlaciones son inestables (Ferrando et al., 2022).</li>
+      <li class="c2"><b>Indicadores por factor.</b> Al menos 3, y mejor 5.</li>
+      <li class="c3"><b>Tipo de variable.</b> Continuas, o Likert de 5 o más categorías con asimetría y curtosis entre −1 y 1.</li>
+      <li class="c3 sigue">Si no, hacen falta correlaciones policóricas (en jamovi, con módulos como Rj).</li>
+      <li class="c4"><b>Factorabilidad.</b> KMO de 0,70 o más y Bartlett significativo.</li>
+      <li class="c5"><b>Indicadores reflectivos.</b> La variable latente causa los indicadores; un índice formativo no es para un AFE.</li>
+      <li class="c6"><b>La pregunta.</b> Es sobre diferencias entre personas; para procesos dentro de una persona hacen falta otros diseños.</li>
+    </ul>
+    <svg class="diagrama cierre-mini" id="cierre-mini" viewBox="0 0 520 700" role="img"
+         aria-label="Diagrama reflectivo mínimo: una variable latente con flechas hacia tres indicadores">
+      <ellipse cx="80" cy="380" rx="76" ry="54"/>
+      <text class="rotulo" x="80" y="380">latente</text>
+      <g id="cierre-flechas">
+        <path class="flecha" d="M168 350 L318 238"/>
+        <path class="flecha" d="M168 380 L318 380"/>
+        <path class="flecha" d="M168 410 L318 522"/>
+      </g>
+      <g id="cierre-ind">
+        <rect x="342" y="192" width="166" height="76"/>
+        <rect x="342" y="342" width="166" height="76"/>
+        <rect x="342" y="492" width="166" height="76"/>
+      </g>
+    </svg>
+  </div>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c1" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c2" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#cierre-ind" data-nota="al menos 3" data-lado="abajo"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c3" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#cierre-ind"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c4" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c5" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#cierre-flechas" data-nota="de la latente a los indicadores" data-lado="arriba"></i>
+  <i data-paso="6" data-verbo="señalar" data-color="tinta" data-de="#cierre-d40 .c6" data-entre="#cierre-d40 .lista > li"></i>
+  <i data-paso="6" data-verbo="señalar" data-como="soltar" data-de="#cierre-flechas"></i>
+</section>
+
+<!-- D41 · Lo que no vimos -->
+<section class="diapositiva arriba" id="cierre-d41" data-composicion="C8">
+  <h2>Lo que no vimos</h2>
+  <ul class="lista cierre-temas">
+    <li class="t1"><span><b>Análisis factorial confirmatorio.</b> Poner a prueba una estructura propuesta de antemano.</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="Dos latentes con sus indicadores; la carga cruzada, tachada">
+        <path class="tenue" d="M84 27 L198 80"/><path class="tenue" d="M135 62 L147 42"/>
+        <path d="M84 20 L198 10"/><path d="M84 24 L198 34"/><path d="M84 68 L198 58"/><path d="M84 72 L198 82"/>
+        <ellipse cx="44" cy="22" rx="40" ry="18"/><ellipse cx="44" cy="70" rx="40" ry="18"/>
+        <rect x="200" y="2" width="70" height="16"/><rect x="200" y="26" width="70" height="16"/>
+        <rect x="200" y="50" width="70" height="16"/><rect x="200" y="74" width="70" height="16"/>
+      </svg></li>
+    <li class="t2"><span><b>Correlaciones policóricas.</b> Para ítems ordinales con pocas categorías o muy asimétricos.</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="Dos ítems de cinco categorías unidos por una flecha de dos puntas">
+        <rect x="2" y="12" width="110" height="68"/><path d="M14 70 H32 V58 H50 V46 H68 V34 H86 V22 H100"/>
+        <rect x="188" y="12" width="110" height="68"/><path d="M200 70 H218 V58 H236 V46 H254 V34 H272 V22 H286"/>
+        <path d="M128 46 H172"/><path class="punta" d="M116 46 L130 39 L130 53 Z"/><path class="punta" d="M184 46 L170 39 L170 53 Z"/>
+      </svg></li>
+    <li class="t3"><span><b>Modelos bifactor y jerárquicos.</b> ¿Hay un factor general detrás de factores correlacionados?</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="Un factor general sobre dos factores, cada uno con sus indicadores">
+        <path d="M112 22 L88 36"/><path d="M188 22 L212 36"/>
+        <path d="M58 60 L40 72"/><path d="M82 60 L100 72"/><path d="M218 60 L200 72"/><path d="M242 60 L262 72"/>
+        <ellipse cx="150" cy="15" rx="54" ry="13"/><ellipse cx="70" cy="48" rx="44" ry="13"/><ellipse cx="230" cy="48" rx="44" ry="13"/>
+        <rect x="18" y="72" width="40" height="18"/><rect x="82" y="72" width="40" height="18"/>
+        <rect x="178" y="72" width="40" height="18"/><rect x="242" y="72" width="40" height="18"/>
+      </svg></li>
+    <li class="t4"><span><b>Invarianza.</b> ¿Mide la prueba lo mismo a distintas edades o en distintos grupos?</span>
+      <svg class="diagrama glifo" viewBox="0 0 300 92" role="img" aria-label="El mismo diagrama dos veces, unido por un signo igual">
+        <path d="M44 31 L24 64"/><path d="M60 33 L60 64"/><path d="M76 31 L96 64"/>
+        <ellipse cx="60" cy="18" rx="44" ry="15"/>
+        <rect x="10" y="64" width="28" height="24"/><rect x="46" y="64" width="28" height="24"/><rect x="82" y="64" width="28" height="24"/>
+        <text class="igual" x="150" y="50">=</text>
+        <path d="M224 31 L204 64"/><path d="M240 33 L240 64"/><path d="M256 31 L276 64"/>
+        <ellipse cx="240" cy="18" rx="44" ry="15"/>
+        <rect x="190" y="64" width="28" height="24"/><rect x="226" y="64" width="28" height="24"/><rect x="262" y="64" width="28" height="24"/>
+      </svg></li>
+    <li class="t5"><span><b>Modelos de redes.</b> Los síntomas o las conductas se influyen entre sí, sin una causa común.</span>
+      <svg class="diagrama glifo redes" viewBox="0 0 300 92" role="img" aria-label="Cinco observadas unidas entre sí, sin latente">
+        <path d="M33 19 L149 13 L267 23 M33 19 L83 75 L149 13 L209 77 L267 23 M83 75 L209 77"/>
+        <rect x="10" y="6" width="46" height="26"/><rect x="126" y="0" width="46" height="26"/><rect x="244" y="10" width="46" height="26"/>
+        <rect x="60" y="62" width="46" height="26"/><rect x="186" y="64" width="46" height="26"/>
+      </svg></li>
+    <li class="t6"><span><b>Módulos de jamovi.</b> Rj y SEMLj (botón Módulos) amplían lo que hace el AFE del menú Factor.</span>
+      <svg class="glifo modulos" viewBox="2740 170 184 130" width="184" height="130" role="img" aria-label="El botón Módulos de jamovi">
+        <svg x="2740" y="170" width="184" height="130" viewBox="2740 170 184 130">
+          <image href="medios/jamovi/p19_menu.png" x="0" y="0" width="2940" height="1660"/>
+        </svg>
+      </svg></li>
+  </ul>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t1" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t2" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t3" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t4" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t5" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+  <i data-paso="6" data-verbo="señalar" data-color="tinta" data-de="#cierre-d41 .t6" data-entre="#cierre-d41 .lista > li:not(.curso)"></i>
+</section>
+
+<!-- D42 · Conceptos que quedaron por fuera (29 nov, pedido del docente: lo que salió de la clase —reflectivos y
+     formativos, medida y estructural, el AFE de jamovi y el segundo ejemplo publicado— queda aquí, junto a «Lo que no vimos») -->
+<section class="diapositiva arriba" id="cierre-conceptos" data-composicion="fija">
+  <h2>Conceptos que quedaron por fuera</h2>
+  <div class="cierre-dos">
+    <div>
+      <p class="cab">Los indicadores y el modelo</p>
+      <ul class="lista">
+        <li data-paso="1"><b>Indicadores reflectivos.</b> La variable latente causa los indicadores, que se correlacionan entre sí; el AFE solo tiene sentido con ellos.</li>
+        <li data-paso="2"><b>Indicadores formativos.</b> Los indicadores forman la variable, y quitar uno la cambia; por ejemplo, las experiencias adversas en la infancia (Felitti et al., 1998).</li>
+        <li data-paso="3"><b>Modelo de medida y modelo estructural.</b> El de medida liga cada latente con sus indicadores (AFE y AFC); el estructural, las latentes entre sí.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="cab">La práctica</p>
+      <ul class="lista">
+        <li data-paso="4"><b>El AFE de jamovi.</b> Solo usa Pearson, no muestra el RMSR y su análisis paralelo usa 20 bases al azar.</li>
+        <li data-paso="5"><b>Otro ejemplo para leer.</b> Canet-Juric et al. (2021): un AFE de varios factores en niños.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D43 · Referencias (fija) -->
+<section class="diapositiva arriba" id="cierre-d42" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias cierre-refs">
+    <li>Bollen, K. A. (2002). Latent variables in psychology and the social sciences. <i>Annual Review of Psychology, 53</i>, 605–634. <a href="https://doi.org/10.1146/annurev.psych.53.100901.135239">https://doi.org/10.1146/annurev.psych.53.100901.135239</a></li>
+    <li>Borsboom, D. (2008). Latent variable theory. <i>Measurement: Interdisciplinary Research and Perspectives, 6</i>(1–2), 25–53. <a href="https://doi.org/10.1080/15366360802035497">https://doi.org/10.1080/15366360802035497</a></li>
+    <li>Canet-Juric, L., del-Valle, M. V., Gelpi-Trudo, R., García-Coni, A., Zamora, E. V., Introzzi, I., &amp; Andrés, M. L. (2021). Desarrollo y validación del Cuestionario de Funciones Ejecutivas en niños de 9 a 12 años (CUFE). <i>Avances en Psicología Latinoamericana, 39</i>(1), 1–25. <a href="https://doi.org/10.12804/revistas.urosario.edu.co/apl/a.9892">https://doi.org/10.12804/revistas.urosario.edu.co/apl/a.9892</a></li>
+    <li>Cudeck, R. (2000). Exploratory factor analysis. En H. E. A. Tinsley &amp; S. D. Brown (Eds.), <i>Handbook of applied multivariate statistics and mathematical modeling</i> (pp. 265–296). Academic Press.</li>
+    <li>Felitti, V. J., Anda, R. F., Nordenberg, D., Williamson, D. F., Spitz, A. M., Edwards, V., Koss, M. P., &amp; Marks, J. S. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults: The Adverse Childhood Experiences (ACE) Study. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258. <a href="https://doi.org/10.1016/S0749-3797(98)00017-8">https://doi.org/10.1016/S0749-3797(98)00017-8</a></li>
+    <li>Ferrando, P. J., Lorenzo-Seva, U., Hernández-Dorado, A., &amp; Muñiz, J. (2022). Decálogo para el análisis factorial de los ítems de un test. <i>Psicothema, 34</i>(1), 7–17. <a href="https://doi.org/10.7334/psicothema2021.456">https://doi.org/10.7334/psicothema2021.456</a></li>
+    <li>Galton, F. (1888). Co-relations and their measurement, chiefly from anthropometric data. <i>Proceedings of the Royal Society of London, 45</i>, 135–145.</li>
+    <li>Gelpi-Trudo, R., Arias, C. B., Sánchez, R., Bruna, O., Vernucci, S., &amp; Canet-Juric, L. (2026). Escala EUPROTEN: Validación de un instrumento para detectar uso problemático de tecnologías en niños argentinos. <i>Cuadernos de Neuropsicología / Panamerican Journal of Neuropsychology, 20</i>(2), 21–34. <a href="https://doi.org/10.7714/CNPS/20.2.201">https://doi.org/10.7714/CNPS/20.2.201</a></li>
+    <li>Holzinger, K. J., &amp; Swineford, F. (1939). <i>A study in factor analysis: The stability of a bi-factor solution</i> (Supplementary Educational Monographs, No. 48). University of Chicago.</li>
+    <li>Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. <i>Psychometrika, 34</i>(2), 183–202. <a href="https://doi.org/10.1007/BF02289343">https://doi.org/10.1007/BF02289343</a></li>
+    <li>Jöreskog, K. G. (1973). A general method for estimating a linear structural equation system. En A. S. Goldberger &amp; O. D. Duncan (Eds.), <i>Structural equation models in the social sciences</i> (pp. 85–112). Seminar Press.</li>
+    <li>Lloret-Segura, S., Ferreres-Traver, A., Hernández-Baeza, A., &amp; Tomás-Marco, I. (2014). El análisis factorial exploratorio de los ítems: Una guía práctica, revisada y actualizada. <i>Anales de Psicología, 30</i>(3), 1151–1169. <a href="https://doi.org/10.6018/analesps.30.3.199361">https://doi.org/10.6018/analesps.30.3.199361</a></li>
+    <li>Miyake, A., Friedman, N. P., Emerson, M. J., Witzki, A. H., Howerter, A., &amp; Wager, T. D. (2000). The unity and diversity of executive functions and their contributions to complex "frontal lobe" tasks: A latent variable analysis. <i>Cognitive Psychology, 41</i>(1), 49–100. <a href="https://doi.org/10.1006/cogp.1999.0734">https://doi.org/10.1006/cogp.1999.0734</a></li>
+    <li>Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. <i>Philosophical Transactions of the Royal Society of London, Series A, 187</i>, 253–318.</li>
+    <li>Revelle, W. (2026). <i>psychTools: Tools to accompany the psych package for psychological research</i> (Versión 2.6.4) [Paquete de R]. <a href="https://CRAN.R-project.org/package=psychTools">https://CRAN.R-project.org/package=psychTools</a></li>
+    <li>Spearman, C. (1904). "General intelligence," objectively determined and measured. <i>The American Journal of Psychology, 15</i>(2), 201–292. <a href="https://doi.org/10.2307/1412107">https://doi.org/10.2307/1412107</a></li>
+    <li>Thurstone, L. L. (1947). <i>Multiple-factor analysis</i>. University of Chicago Press.</li>
+    <li>Wright, S. (1921). Correlation and causation. <i>Journal of Agricultural Research, 20</i>(7), 557–585.</li>
+  </ul>
+</section>
+
+<!-- D44 · Preguntas (cierre fijo) -->
+<section class="diapositiva cierre" id="cierre-d43" data-composicion="fija">
+  <h2>Preguntas</h2>
+  <p class="cierre-grande">Preguntas y comentarios.</p>
+  <hr class="regla">
+  <p class="cierre-contacto">Mateo Belalcazar · mateo.belalcazar@correounivalle.edu.co</p>
+</section>
+
+<!-- /secuencias -->
+
+</main>
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="i18n/en.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/datos.js"></script>
+<script src="motor/senderos.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/interaccion.js"></script>
+<script src="datos/nombres.js"></script>
+<script src="datos/cortos.js"></script>
+<script src="datos/verbal.js"></script>
+<script src="datos/nueve.js"></script>
+<script src="datos/estudiantes.js"></script>
+<script src="datos/independencia.js"></script>
+<script src="datos/practica.js"></script>
+<script src="datos/espacial.js"></script>
+<script src="datos/bfi7.js"></script>
+<script src="datos/bases.js"></script>
+<script src="clase.js"></script>
+<!-- secuencias:js -->
+<script src="secuencias/01-pregunta.js"></script>
+<script src="secuencias/02-caso.js"></script>
+<script src="secuencias/03-senderos.js"></script>
+<script src="secuencias/06-pasos.js"></script>
+<script src="secuencias/07-rotacion.js"></script>
+<script src="secuencias/09-parrafo.js"></script>
+<script src="secuencias/11-revelacion.js"></script>
+<!-- /secuencias:js -->
+</body>
+</html>

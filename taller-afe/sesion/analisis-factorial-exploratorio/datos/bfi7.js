@@ -1,0 +1,3 @@
+/* bfi7.js: los 7 ítems de bfi de la D8 (columna 1 = neuroticismo, 2 = extraversión), casos completos, residuos mínimos y oblimin
+   Lo genera fuente/datos/datos_taller.R; no se edita a mano. */
+window.DATOS = Object.assign(window.DATOS || {}, { bfi7: {"claves":["E3","E4","E5","N1","N3","N5","N4"],"items":["Sé cómo cautivar a la gente.","Hago amigos con facilidad.","Tomo el mando.","Me enojo con facilidad.","Tengo cambios de ánimo frecuentes.","Entro en pánico con facilidad.","Me siento triste a menudo."],"latentes":["Neuroticismo","Extraversión"],"cargas":[[0.059,0.678],[-0.087,0.594],[0.005,0.562],[0.677,0.056],[0.824,0.069],[0.543,-0.061],[0.615,-0.221]],"phi":-0.1947,"n":2667,"rmsr":0.031} });

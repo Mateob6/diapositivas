@@ -1,0 +1,110 @@
+<!-- 02-caso: S2-caso, D4 a D6 del Word, con las reglas del 28 nov (un protagonista, un apoyo y texto; cada paso con su
+     guía de mirada; un solo caso, el estudio de Holzinger y Swineford).
+     D4 · C4: la lámina a página completa → las 301 marcas (motor/datos.js, .campo) → los dos colegios → la fila de 26
+          casillas → las 9 que usa el taller.
+     D5 · C3: la fila se abre en cinco columnas con el nombre de cada prueba; se señalan las 9.
+     D6 · C8: «Significado de palabras» se queda y pasa a la figura reducida, junto a «Grado escolar»; la elipse
+          «Habilidad verbal» y, bajo cada rectángulo, del dato al valor de un estudiante.
+     Las 26 casillas (un solo objeto de D4 a D6) y los recintos de los colegios se dibujan en 02-caso.js.
+     El escenario ocupa siempre la misma caja (140 230 1640 750) y cada figura se coloca dentro de él. -->
+<section class="secuencia" id="caso">
+  <div class="escenario">
+
+    <!-- D4 · E301: una marca por estudiante, en el orden de la base; en el paso 2 se separan por colegio -->
+    <div class="caso-campo" data-sale-en="2.0" data-sale="ocultar">
+      <figure class="campo" id="caso-e301" data-en="1.1" data-sale-en="1.3" data-sale="atenuar"
+              data-grupos="DATOS.estudiantes.escuela" data-nombres-grupos="P=Pasteur|G=Grant-White"
+              data-columnas="26" data-separacion="36" data-estados="separar=si; rotulos=si" data-pasos-en="1.2"
+              aria-label="Los 301 estudiantes del estudio, una marca por estudiante, separados por colegio"></figure>
+    </div>
+
+    <!-- P26: las 26 pruebas, un solo objeto: casillas en fila (D4), rectángulos con nombre (D5) y «Significado de
+         palabras» en la figura de la D6. Lo construye y lo mueve 02-caso.js -->
+    <svg class="caso-pruebas" viewBox="0 0 1640 750" role="img" aria-label="Las 26 pruebas del estudio original, en cinco grupos"></svg>
+
+    <svg class="diagrama" id="caso-guias" viewBox="0 0 1640 750" role="img" aria-label="Una variable observada, grado escolar, y una variable latente, habilidad verbal, con un indicador">
+      <!-- D4 · la clave del campo -->
+      <g data-en="1.1" data-sale-en="2.0" data-sale="ocultar"><text class="nota inicio" x="16" y="676">Cada marca es un estudiante</text></g>
+
+      <!-- D6 · la figura reducida: dos variables observadas, la latente y, debajo, del dato al valor de un estudiante -->
+      <g id="caso-grado" data-en="3.0">
+        <rect x="0" y="310" width="250" height="92"/>
+        <text class="nombre" x="125" y="356">Grado escolar</text>
+      </g>
+      <g id="caso-fv" data-en="3.1" data-verbo="aparecer">
+        <ellipse class="principal" cx="395" cy="140" rx="125" ry="62"/>
+        <text class="nombre principal" x="395" y="123">Habilidad</text>
+        <text class="nombre principal" x="395" y="157">verbal</text>
+        <path class="flecha principal" d="M395 210 L395 300"/>
+      </g>
+      <g id="caso-v-grado" data-en="3.2" data-verbo="conectar">
+        <path class="flecha" d="M125 412 L125 496"/>
+        <text class="valor caso-grado-valor" x="125" y="542">7.º</text>
+      </g>
+      <g id="caso-v-signif" data-en="3.2" data-verbo="conectar">
+        <path class="flecha principal" d="M395 412 L395 496"/>
+        <line class="principal" x1="285" y1="534" x2="505" y2="534"/>
+        <circle class="punto" cx="350" cy="534" r="6"/><circle class="punto" cx="368" cy="534" r="6"/><circle class="punto" cx="386" cy="534" r="6"/>
+        <circle class="punto" cx="404" cy="534" r="6"/><circle class="punto" cx="422" cy="534" r="6"/><circle class="punto" cx="440" cy="534" r="6"/>
+        <text class="eje principal" x="395" y="584">habilidad verbal</text>
+      </g>
+      <!-- la guía de los pasos 3 y 4: un recinto en el valor que se señala -->
+      <ellipse id="caso-r-grado" cx="125" cy="540" rx="66" ry="40" data-en="3.3" data-verbo="contener" data-sale-en="3.4" data-sale="ocultar"/>
+      <rect class="principal" id="caso-r-tramo" x="330" y="512" width="130" height="44" data-en="3.4" data-verbo="contener"/>
+    </svg>
+
+    <!-- D6 · SEÑALAR: primero la observada y su valor; después, el tramo de la latente (lo demás, al 60 %) -->
+    <i data-en="3.3" data-verbo="señalar" data-color="tinta" data-de="#caso-grado, #caso-v-grado" data-entre="#caso-fv, #caso-v-signif, .casilla.signif"></i>
+    <i data-en="3.4" data-verbo="señalar" data-como="soltar" data-de="#caso-grado, #caso-v-grado, #caso-fv, #caso-v-signif, .casilla.signif"></i>
+    <i data-en="3.4" data-verbo="señalar" data-de="#caso-v-signif" data-entre="#caso-grado, #caso-v-grado"></i>
+  </div>
+
+  <!-- D4 · Caso del taller: Holzinger y Swineford (1939) -->
+  <div class="diapositiva arriba" id="caso-d4" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>Caso del taller: Holzinger y Swineford (1939)</h2>
+    <figure class="medio lamina" data-paso="0" data-sale="ocultar">
+      <img src="medios/laminas/L1-holzinger-salon.jpg" width="1920" height="1071"
+           alt="Un salón de clase de finales de los años treinta, visto desde el fondo: estudiantes de espaldas que responden una prueba con lápiz y, al frente, la examinadora con un cronómetro junto al tablero">
+    </figure>
+    <ol class="bloque cajas delineadas numeradas panel" data-foco data-columnas="1">
+      <li data-paso="1">
+        <h3>Quiénes</h3>
+        <p><b>301 estudiantes</b> de 7.º y 8.º grado, de 11 a 16 años.</p>
+        <p><b>Dos colegios</b> de Chicago.</p>
+      </li>
+      <li data-paso="3">
+        <h3>Qué se midió</h3>
+        <p><b>26 pruebas</b> de capacidades mentales: verbales, espaciales, de velocidad, de memoria y de razonamiento.</p>
+      </li>
+      <li data-paso="4">
+        <h3>Qué usamos en el taller</h3>
+        <p><b class="x">5 pruebas verbales</b> y <b class="y">4 espaciales</b>.</p>
+        <p>Puntajes continuos, sin datos faltantes.</p>
+      </li>
+    </ol>
+  </div>
+
+  <!-- D5 · Las 26 pruebas del estudio original -->
+  <div class="diapositiva arriba" id="caso-d5" data-composicion="C3" data-escenario="140 230 1640 750">
+    <h2>Las 26 pruebas del estudio original</h2>
+  </div>
+
+  <!-- D6 · Variable observada y variable latente (la definición cierra el tema) -->
+  <div class="diapositiva arriba" id="caso-d6" data-composicion="C8" data-escenario="140 230 1640 750">
+    <h2>Variable observada y variable latente</h2>
+    <div class="pila panel">
+      <h3>Definición clásica (Bollen, 2002)</h3>
+      <ul class="lista">
+        <li>Una <b>variable latente</b> se <b>infiere</b> a partir de indicadores observables.</li>
+        <li>Una <b>variable observable</b> se observa directamente y, por lo tanto, tiene su <b>realización</b> en un experimento aleatorio.</li>
+      </ul>
+      <h3 data-paso="2">Distinción más precisa (Borsboom, 2008)</h3>
+      <ul class="lista">
+        <li data-paso="2">La diferencia no está en la variable, sino en la <b>inferencia</b> que va del dato al valor de cada persona.</li>
+        <li data-paso="3"><b>Observada.</b> Ejemplo: el grado escolar registrado en la base.</li>
+        <li data-paso="4"><b>Latente.</b> Ejemplo: el puntaje en significado de palabras no da con certeza la habilidad verbal del estudiante.</li>
+        <li data-paso="4">En cognición y desarrollo, la memoria de trabajo o el control inhibitorio se estiman a partir de tareas; ninguna base los registra directamente.</li>
+      </ul>
+    </div>
+  </div>
+</section>

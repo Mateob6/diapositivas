@@ -27,6 +27,20 @@
    {"numero": 3, "slug": "u3-escritura-y-discusion", "es": "Escritura y discusión de resultados", "en": "Writing and discussing results"}
   ]
  },
+ "taller-afe": {
+  "tipo": "taller",
+  "nombre": "Análisis factorial exploratorio",
+  "antetitulo": "Taller de análisis factorial",
+  "perfil": "",
+  "dominio": 0,
+  "descripcion": {
+   "es": "Taller práctico de análisis factorial exploratorio en jamovi: lógica del modelo de factor común, los siete pasos del análisis y cómo reportar los resultados.",
+   "en": "Hands-on workshop on exploratory factor analysis in jamovi: logic of the common factor model, the seven analysis steps, and how to report results."
+  },
+  "unidades": [
+   {"numero": 1, "slug": "sesion", "es": "Sesión única", "en": "Single session"}
+  ]
+ },
  "aprendizaje": {
   "nombre": "Psicología del Aprendizaje",
   "perfil": "Psicología del Aprendizaje",

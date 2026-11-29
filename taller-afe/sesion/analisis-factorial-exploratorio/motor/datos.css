@@ -1,0 +1,108 @@
+/* motor/datos.css — estilos de motor/datos.js (los importa motor.css): matriz, nube, serie y campo de marcas.
+   Todo con la paleta (paleta.css), así que sirve igual en modo oscuro. Letra de figura: nunca bajo 26 px.
+   Las reglas llevan dos clases para mandar sobre las del svg.diagrama cuando la figura va dentro de uno. */
+
+/* el tono de una celda se mezcla con el fondo; registrado como color para que el cambio de tono sea un fundido */
+@property --d-c { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+/* ---------- la figura: en una diapositiva, su SVG a su tamaño natural (se achica si no cabe); en un escenario, llena su caja ---------- */
+figure.d-fig { position: relative; margin: 0; min-width: 0; }
+figure.d-fig > svg.d-svg { display: block; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+figure.d-fig > figcaption { font: 400 26px/1.35 var(--sans); color: var(--tinta-2); margin-top: 14px; text-align: center; }
+.escenario > figure.d-fig { position: absolute; inset: 0; }
+.escenario > figure.d-fig.d-caja { inset: auto; }
+.escenario figure.d-fig > svg.d-svg { width: 100%; height: 100%; max-width: none; }
+svg.d-svg { overflow: visible; }
+.d-svg text { stroke: none; font-style: normal; letter-spacing: 0; text-anchor: middle; dominant-baseline: central; }
+.d-svg text.inicio { text-anchor: start; }
+.d-svg text.fin { text-anchor: end; }
+
+/* ---------- ejes (nube y serie) ---------- */
+.d-svg .eje { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-svg .marca-eje { fill: none; stroke: var(--tinta-2); stroke-width: 2; }
+.d-svg .cero { fill: none; stroke: var(--linea); stroke-width: 2; }
+.d-svg text.numero { font: 400 26px var(--mono); fill: var(--tinta-2); }
+.d-svg text.nombre-x { font: 600 28px var(--sans); fill: var(--principal); }
+.d-svg text.nombre-y { font: 600 28px var(--sans); fill: var(--secundario); }
+.d-serie text.nombre-x, .d-serie text.nombre-y { fill: var(--tinta); }
+
+/* ======================= matriz ======================= */
+.d-matriz .celda { --d-c: var(--principal); transition: --d-c .5s; }
+.d-matriz .celda.tono-secundario { --d-c: var(--secundario); }
+.d-matriz .celda.tono-tinta { --d-c: var(--tinta-2); }
+/* la sombra y la cifra no cambian de color con el foco ni con los verbos: así la cifra se lee siempre (contraste AA
+   verificado hasta la sombra más intensa, el 50 % del tono, en claro y en oscuro) */
+.d-matriz .celda rect.sombra { fill: color-mix(in srgb, var(--d-c) calc(var(--a, 0) * 50%), var(--fondo)) !important; stroke: none !important; rx: 0; }
+.d-matriz .celda rect.borde { fill: none; stroke: var(--fondo); stroke-width: 3; rx: 0; }
+.d-matriz .celda.elegida rect.borde, .d-matriz .celda.es-foco rect.borde, .d-matriz .celda .v-principal.borde { stroke-width: 5; }
+.d-matriz .celda text.valor { font: 500 var(--d-letra, 28px) var(--mono); fill: var(--tinta) !important; transition: opacity .4s; }
+.d-matriz .celda.diagonal text.valor { fill: var(--tinta-2) !important; }
+.d-matriz.sin-cifras .celda text.valor { opacity: 0; }
+.d-matriz .celda[data-interactivo] { cursor: pointer; }
+.d-matriz text.rotulo { font: 400 var(--d-letra, 28px) var(--sans); fill: var(--tinta); }
+.d-matriz.color-grupos text.rotulo.grupo-0 { fill: var(--principal); font-weight: 600; }
+.d-matriz.color-grupos text.rotulo.grupo-1 { fill: var(--secundario); font-weight: 600; }
+.d-matriz text.rotulo.eje-x { fill: var(--principal); font-weight: 600; }
+.d-matriz text.rotulo.eje-y { fill: var(--secundario); font-weight: 600; }
+/* la base (data-base): celdas delgadas sin borde, un solo tono con la opacidad del puntaje estandarizado */
+.d-matriz .base rect { fill: var(--tinta); stroke: none; }
+.d-matriz rect.seleccion { fill: none; stroke: var(--principal); stroke-width: 5; rx: 3; pointer-events: none; }
+
+/* ======================= nube ======================= */
+.d-nube circle.punto { fill: var(--tinta-2); fill-opacity: .55; stroke: none; transition: fill .45s, fill-opacity .45s; }
+.d-nube circle.punto.dentro { fill: var(--principal); fill-opacity: .9; }
+.d-nube circle.punto.afuera { fill-opacity: .33; }
+.d-nube line.recta { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; }
+.d-nube text.valor-r { font: 500 30px var(--mono); fill: var(--tinta); }
+.d-svg tspan.sim { font: italic 400 32px var(--serif); }
+
+/* ======================= serie ======================= */
+.d-serie .trazo-serie { --d-s: var(--principal); }
+.d-serie .trazo-serie.tono-secundario { --d-s: var(--secundario); }
+.d-serie .trazo-serie.tono-tinta { --d-s: var(--tinta); }
+.d-serie .trazo-serie.tono-tenue { --d-s: var(--tinta-2); }
+.d-serie .trazo-serie path.linea { fill: none; stroke: var(--d-s); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.d-serie .trazo-serie.punteada path.linea { stroke-dasharray: 12 10; stroke-linecap: butt; }
+.d-serie .trazo-serie circle.punto { fill: var(--d-s); stroke: var(--fondo); stroke-width: 3; }
+/* sin puntos: solo la línea */
+.d-serie .trazo-serie.sin-puntos circle.punto { display: none; }
+.d-serie .trazo-serie text.nombre-serie { font: 600 28px var(--sans); fill: var(--d-s); }
+
+/* ======================= campo de marcas ======================= */
+.d-campo circle.marca { fill: var(--tinta); stroke: none; transition: fill .45s, fill-opacity .45s; }
+.d-campo.marcas-tenue circle.marca { fill: var(--tinta-2); }
+.d-campo.marcas-linea circle.marca { fill: var(--linea); }
+.d-campo.hay-encendidas circle.marca { fill-opacity: var(--atenuado); }
+.d-campo circle.marca.encendida { fill: var(--principal); fill-opacity: 1; }
+.d-campo circle.marca.contraste { fill: var(--secundario); fill-opacity: 1; }
+.d-campo circle.hueco { fill: none; stroke: var(--tinta-2); stroke-width: 2; stroke-dasharray: 3 4; }
+.d-campo text.rotulo-grupo { font: 600 30px var(--sans); fill: var(--tinta); }
+
+/* ======================= curva de distribución con áreas ======================= */
+/* lo teórico en tinta (o el tono de cada curva), lo simulado y las áreas en el principal; las áreas se mezclan
+   (multiplicar en claro, aclarar en oscuro) para que una zona y la potencia se lean donde se cruzan */
+.d-curva .distribucion, .d-curva .fondo { --d-s: var(--tinta); --d-t: var(--linea); }
+.d-curva .tono-secundario { --d-s: var(--secundario); --d-t: var(--secundario-tinte); }
+.d-curva .tono-principal { --d-s: var(--principal); --d-t: var(--principal-tinte); }
+.d-curva .tono-tenue { --d-s: var(--tinta-2); --d-t: var(--linea); }
+.d-curva .distribucion path.linea { fill: none; stroke: var(--d-s); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.d-curva .fondo path.bajo { fill: var(--d-t); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-curva text.nombre-curva { font: 600 34px var(--sans); fill: var(--d-s); }
+.d-curva tspan.sub { font-size: .78em; baseline-shift: sub; }
+.d-curva .monton rect.muestra { fill: var(--principal); stroke: none; }
+.d-curva path.cola { fill: var(--principal); stroke: none; }
+.d-curva path.zona, .d-curva path.entre { fill: var(--principal-relleno); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-curva path.potencia { fill: var(--secundario-relleno); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-curva line.borde { stroke: var(--principal); stroke-width: 3; }
+.d-curva .marca path.linea-marca { fill: none; stroke: var(--principal); stroke-width: 4; stroke-linecap: round; }
+.d-curva .marca .espejo path.linea-marca { stroke-dasharray: 10 9 !important; stroke-dashoffset: 0 !important; stroke-linecap: butt; }
+.d-curva text.valor-marca { font: 500 28px var(--mono); fill: var(--principal); }
+.d-curva text.cifra { font: 500 30px var(--mono); fill: var(--principal); }
+.d-curva text.cifra.dentro { font-weight: 600; fill: var(--tinta); }
+.d-curva text.critico { font: 500 26px var(--mono); fill: var(--principal); }
+.d-curva text.nombre-eje { font: 600 28px var(--sans); fill: var(--tinta); }
+
+/* ---------- lectura (PDF y celular): cada estado en su final, sin transiciones y nada atenuado ---------- */
+:is(body.imprimir, body.desplazar) .d-svg, :is(body.imprimir, body.desplazar) .d-svg * { transition: none !important; }
+:is(body.imprimir, body.desplazar) .d-nube circle.punto.afuera { fill-opacity: .55; }
+:is(body.imprimir, body.desplazar) .d-campo.hay-encendidas circle.marca { fill-opacity: 1; }

@@ -1,0 +1,66 @@
+<!-- 11-revelacion: S11-revelacion, D36 a D39 del Word (guion del 28 nov). El marco se queda: la leyenda de la
+     simulación (relleno) frente a lo que estimó el AFE (contorno). Cada base entra como figura nueva, un diagrama de
+     senderos propio (motor/senderos.js) armado con DATOS.bases en 11-revelacion.js; no se transforma el anterior.
+     Cada diapositiva: un clic revela la estructura de la simulación y otro trae lo estimado, con su guía de mirada. -->
+<section class="secuencia" id="revelacion">
+  <div class="escenario">
+
+    <!-- Rev · el marco de la revelación: la leyenda, que no se va -->
+    <p class="leyenda" id="revelacion-leyenda">
+      <span class="clave"><i class="muestra relleno"></i>la simulación</span>
+      <span class="clave"><i class="muestra contorno"></i>lo que estimó el AFE</span>
+    </p>
+
+    <!-- Bases4 · un diagrama por base (datos y estados en el .js) -->
+    <figure class="senderos" id="revelacion-len" aria-label="Lenguaje infantil: un factor con seis pruebas, con la carga de la simulación y la que estimó el análisis"></figure>
+    <figure class="senderos" id="revelacion-fun" aria-label="Funciones ejecutivas: tres factores correlacionados con tres tareas cada uno, con lo simulado y lo estimado"></figure>
+    <figure class="senderos" id="revelacion-soc" aria-label="Desarrollo socioemocional: dos factores correlacionados con diez ítems, uno que carga en los dos y otro en ninguno"></figure>
+    <figure class="senderos" id="revelacion-raz" aria-label="Razonamiento científico: tres factores correlacionados con tres tareas cada uno, con lo simulado y lo estimado"></figure>
+
+    <!-- las guías de mirada, en px del escenario (las medidas y las cifras de las notas las pone el .js) -->
+    <svg class="diagrama" id="revelacion-guias" viewBox="0 0 1640 790" aria-hidden="true">
+      <!-- D36: la diferencia mayor, fluidez semántica -->
+      <path class="principal" id="revelacion-g1" data-en="1.2" data-verbo="contener" data-sale-en="2.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="1.2" data-sale-en="2.0" data-sale="ocultar"><path class="principal" id="revelacion-g1c" d="M0 0"/><text class="inicio principal" id="revelacion-g1t" x="0" y="0">de 0,65 a 0,59</text></g>
+      <!-- D37: la carga más baja, cambio de tarea número-letra -->
+      <path class="principal" id="revelacion-g2" data-en="2.2" data-verbo="contener" data-sale-en="3.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="2.2" data-sale-en="3.0" data-sale="ocultar"><path class="principal" id="revelacion-g2c" d="M0 0"/><text class="inicio principal" id="revelacion-g2t" x="0" y="0">de 0,62 a 0,41</text></g>
+      <!-- D38: el ítem de las reglas (paso 3) y el del sueño (paso 4) -->
+      <path class="principal" id="revelacion-g3" data-en="3.3" data-verbo="contener" data-sale-en="3.4" data-sale="ocultar" d="M0 0"/>
+      <g data-en="3.3" data-sale-en="3.4" data-sale="ocultar"><path class="principal" id="revelacion-g3c" d="M0 0"/><text class="inicio principal" id="revelacion-g3t" x="0" y="0">carga en los dos</text></g>
+      <path class="principal" id="revelacion-g4" data-en="3.4" data-verbo="contener" data-sale-en="4.0" data-sale="ocultar" d="M0 0"/>
+      <g data-en="3.4" data-sale-en="4.0" data-sale="ocultar"><path class="principal" id="revelacion-g4c" d="M0 0"/><text class="inicio principal" id="revelacion-g4t" x="0" y="0">sin cargas sobre 0,30</text></g>
+      <!-- D39: la correlación más baja -->
+      <path class="principal" id="revelacion-g5" data-en="4.2" data-verbo="contener" d="M0 0"/>
+      <g data-en="4.2"><path class="principal" id="revelacion-g5c" d="M0 0"/><text class="inicio principal" id="revelacion-g5t" x="0" y="0">de 0,30 a 0,25</text></g>
+    </svg>
+  </div>
+
+  <!-- D36 -->
+  <div class="diapositiva arriba" id="revelacion-d36" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Lenguaje infantil: la estructura de la simulación</h2>
+    <p class="debia" data-paso="2"><b>Lo que el AFE debía mostrar.</b> KMO alto, análisis paralelo de <b>1 factor</b> y cargas altas en las 6 pruebas.</p>
+  </div>
+
+  <!-- D37 -->
+  <div class="diapositiva arriba" id="revelacion-d37" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Funciones ejecutivas: la estructura de la simulación</h2>
+    <p class="debia" data-paso="2"><b>Lo que el AFE debía mostrar.</b> <b>3 factores</b> con oblimin y correlaciones moderadas entre ellos: unidad y diversidad de las funciones ejecutivas.</p>
+  </div>
+
+  <!-- D38 -->
+  <div class="diapositiva arriba" id="revelacion-d38" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Desarrollo socioemocional: la estructura de la simulación</h2>
+    <div class="debia lado">
+      <p data-paso="2"><b>Lo que el AFE debía mostrar.</b> <b class="junto">2 factores.</b></p>
+      <p data-paso="3">El ítem de <b>las reglas</b>, con cargas en los dos.</p>
+      <p data-paso="4">El ítem del <b>sueño</b>, sin cargas por encima de 0,30.</p>
+    </div>
+  </div>
+
+  <!-- D39 -->
+  <div class="diapositiva arriba" id="revelacion-d39" data-composicion="C3" data-escenario="140 190 1640 790">
+    <h2>Razonamiento científico: la estructura de la simulación</h2>
+    <p class="debia" data-paso="2"><b>Lo que el AFE debía mostrar.</b> <b>3 factores</b> correlacionados, cada uno con sus 3 tareas.</p>
+  </div>
+</section>
