@@ -86,7 +86,8 @@ uv run $C estado                             # lista las clases y si su motor es
 
 | Archivo | Qué tiene |
 |---|---|
-| `paleta.css` | **la paleta y las fuentes, en un solo lugar**. El CSS la usa con `var(--nombre)` y el JavaScript la lee con `Motor.color('nombre')`; cambiar la paleta es cambiar este archivo |
+| `paleta.css` | **la paleta y las fuentes, en un solo lugar**. El CSS la usa con `var(--nombre)` y el JavaScript la lee con `Motor.color('nombre')`; cambiar la paleta por defecto es cambiar este archivo |
+| `apariencia.js` | **el menú «Apariencia» (30 nov)**: idioma, pareja de color y fondo, o colores propios. Calcula en OKLCH los 13 tonos de `paleta.css` para el fondo elegido **respetando la luminosidad natural de cada tono** (el más claro de la pareja queda claro y el otro profundo, así X e Y se distinguen también en gris), corrige el contraste y avisa si X e Y se confunden con daltonismo; los escribe como variables en `<html>`. Va antes de `motor.js` (`clase.py` lo asegura en `index.html`). `paleta.css` guarda los mismos valores de la combinación por defecto |
 | `fuentes.css`, `fuentes/` | Source Serif 4, IBM Plex Sans (con itálica) e IBM Plex Mono, en latino, latino extendido y griego (ρ, χ, α, σ) |
 | `motor.css` | lo base: lienzo, títulos, texto, portada, pregunta, recuadro, cifra, etiquetas, tabla, columnas, marco y modo celular. Importa los otros tres CSS |
 | `objetos.css` | las pieles del bloque y los demás objetos |
@@ -168,7 +169,7 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | dos columnas | `<div class="columnas">` |
 | cita de autor | `<blockquote class="cita"><p>…</p><cite>Autor (año, p. N)</cite></blockquote>` |
 | burbujas de diálogo | `<ol class="bloque burbujas">` con `data-quien` en cada `li` |
-| botón de modo oscuro | no se escribe: el motor lo pone en la `section.portada`. Cambia `data-tema` en `<html>` y lo guarda en el navegador; `?oscuro` o `?claro` en la dirección lo fuerzan. En `paleta.css` está la paleta oscura; si una figura propia mezcla áreas, usa `mix-blend-mode: var(--mezcla)`, y el texto sobre el color principal, `var(--sobre-principal)` |
+| menú «Apariencia» (antes, botón de modo oscuro) | no se escribe: el motor lo pone en la `section.portada` (solo ahí). Trae el idioma, **8 parejas** de color (versión 3): terracota y azul (la del sistema), seis vivas sobre la paleta de Tailwind CSS (magenta y azul, naranja y violeta, esmeralda y fucsia, rojo y celeste, índigo y ámbar, frambuesa y turquesa) y **una «Para daltonismo»** (Okabe e Ito, aparte al final). Las vivas conservan tono y saturación (el trazo se oscurece solo lo justo para el contraste; los rellenos, con toda la saturación que cabe); la de siempre y la de daltonismo separan la luminosidad para distinguirse también en gris, **9 fondos** (crema, azul pálido, blanco, marfil, gris cálido y arena; carbón, azul noche y pizarra) y **Personalizar** (X, Y y fondo libres; un fondo propio se lleva a un claro o un oscuro tranquilos). El navegador recuerda la elección para todas las clases (`motor-apariencia`); «Restablecer» vuelve a la del curso. La clase abre con la paleta de su curso: `<html data-paleta="pareja fondo">`, que `clase.py` pone desde `cursos.json` (`paleta`). En la dirección: `?color=…&fondo=…` fuerza una combinación sin guardarla, `?oscuro` el fondo carbón, `?claro` un fondo claro y `?apariencia` abre el menú (para capturarlo). Cambia el color en vivo y avisa con el evento `motor:apariencia`; `data-tema` sigue diciendo si el fondo es oscuro. Si una figura propia mezcla áreas, usa `mix-blend-mode: var(--mezcla)`, y el texto sobre el color principal, `var(--sobre-principal)`. **Una figura nunca nombra un color en el texto** («la línea roja»): con otra pareja mentiría |
 | recuadro | `<p class="recuadro">` (`secundario` para el otro tono). Debajo de una fila de cajas, flechas, etapas, anillos o línea de tiempo horizontal **va centrado solo** (regla del 22 nov); en cualquier otro lugar queda alineado a la izquierda |
 | subíndices | `H<sub>0</sub>`, `μ<sub>1</sub>`. **Nunca los subíndices Unicode** (₀, ₁): las fuentes no los traen y en los títulos con serif «H₀» sale como «Ho» |
 | diagrama geométrico | `<svg class="diagrama" viewBox="0 0 1640 H">` escrito a mano (ver abajo) |
@@ -270,6 +271,7 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
 
 **`datos.js`: figuras de datos.** Cada objeto es un `<figure>` (o un `<svg>` anidado en el `svg.diagrama` de un escenario).
 - **Objetos.** `.matriz`, la matriz de correlaciones o de residuos (`data-valores`, `data-nombres`, `data-forma`, `data-orden`, `data-clic`). `.nube`, puntos con recta y *r* (`data-puntos`, `data-x`, `data-y`, `data-enlace="#m"` para seguir a la celda elegida). `.serie`, puntos con línea, como la sedimentación o una curva de adquisición. `.campo`, una marca por persona (`data-n`, `data-grupos`, `data-forma`, `data-semilla`).
+- **`figure.curva` (29 nov).** Una o dos curvas de distribución con áreas que calcula el objeto: el valor *p* como área, la zona de rechazo de una o dos colas, la curva bajo H₁, la potencia y el puntaje *z*. Los atributos y estados están en la cabecera de `datos.js` (bloque «CURVA»), y el ejemplo vivo, en `muestrario-figuras/secuencias/05-curva.*` (D31 a D35). Receta: `memoria/recetas/curva-areas.md`.
 - **Valores.** Pueden ser rutas (`DATOS.nueve.residuos.0`).
 - **Estados.** `data-estados="a=…; b=… | c=…"` define uno por paso. La matriz tiene `valores`, `orden`, `color`, `cifras` y `elegir`; la nube, `par` y `franja`; el campo, `encender`, `contrastar`, `separar` y `agrupar`.
 - **Cifras.** Siempre caben: la celda se mide con Plex Mono y la letra nunca baja de 26 px; si la caja la achica, `?prueba` da error.
@@ -396,7 +398,7 @@ Las figuras 3D usan three.js (r187) y viven en `motor/tres/`, aparte del resto d
 Todo lo que no es de la figura lo pone el escenario, así que una figura nueva no lo repite:
 - **Lienzo transparente** (la figura flota sobre el fondo de la diapositiva) con tono neutro, sombras suaves y una sombra CSS bajo el lienzo.
 - **Luz de estudio.** Un sol rasante desde arriba a la izquierda y un relleno. La foto de estudio reemplaza a la luz de código cuando llega, después de la entrada y en un momento libre. Nunca se carga en el celular, ni en el archivo único de `empaquetar`, que se queda con la luz de código.
-- **Modo oscuro.** La figura se vuelve a pintar con la paleta cuando cambia `data-tema`.
+- **Modo oscuro y apariencia.** La figura se vuelve a pintar con la paleta cuando cambia `data-tema` o llega el aviso `motor:apariencia` (otra pareja o fondo del menú).
 - **Cámara.** Vista general ajustada a la caja de la figura, entrada desde un poco más lejos, paralaje con el puntero y acercamiento que sigue el foco de la figura, con los bordes del lienzo desvanecidos.
 - **Rótulos en SVG** encima del lienzo, con las clases CSS de siempre y `Motor.t`, proyectados desde el 3D en cada cuadro y ocultos si salen del cuadro.
 - **Desenfoque de cámara**, solo en los acercamientos, enfocado en el foco de la figura.

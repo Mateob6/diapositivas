@@ -2,6 +2,7 @@
  "estadistica": {
   "nombre": "Estadística",
   "perfil": "Estadística",
+  "paleta": {"color": "naranja", "fondo": "crema"},
   "dominio": 0,
   "descripcion": {
    "es": "Estadística descriptiva e inferencial aplicada a la investigación en psicología.",
@@ -16,6 +17,7 @@
  "analisis-integrado": {
   "nombre": "Análisis Integrado de Datos",
   "perfil": "Análisis Integrado de Datos",
+  "paleta": {"color": "terracota", "fondo": "crema"},
   "dominio": 0,
   "descripcion": {
    "es": "Análisis cuantitativo de un proyecto de investigación aplicada, del plan de análisis a la discusión de resultados.",
@@ -32,6 +34,7 @@
   "nombre": "Análisis factorial exploratorio",
   "antetitulo": "Taller de análisis factorial",
   "perfil": "",
+  "paleta": {"color": "terracota", "fondo": "crema"},
   "dominio": 0,
   "descripcion": {
    "es": "Taller práctico de análisis factorial exploratorio en jamovi: lógica del modelo de factor común, los siete pasos del análisis y cómo reportar los resultados.",
@@ -44,6 +47,7 @@
  "aprendizaje": {
   "nombre": "Psicología del Aprendizaje",
   "perfil": "Psicología del Aprendizaje",
+  "paleta": {"color": "terracota", "fondo": "crema"},
   "dominio": 2,
   "descripcion": {
    "es": "Teorías del aprendizaje, de las perspectivas conductual y cognitiva a las socioculturales, y su aplicación en contextos educativos.",

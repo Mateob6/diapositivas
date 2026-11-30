@@ -430,10 +430,12 @@ M.componente('.recta', fig => {
 });
 
 /* ======================= diagrama geométrico ======================= */
-/* <svg class="diagrama" viewBox="0 0 1640 H"> con rect, path.flecha, text…; los grupos con data-paso entran en su paso */
+/* <svg class="diagrama" viewBox="0 0 1640 H"> con rect, path.flecha, text…; los grupos con data-paso entran en su paso
+   (en el escenario de una secuencia, los que tienen data-en entran en su momento) */
 M.componente('svg.diagrama', s => {
   $$('.flecha', s).forEach(M.flecha);
-  const libres = A.hojas(s).filter(h => !h.closest('[data-paso]:not([data-paso="0"])'));
+  /* sin las hojas de un componente anidado (un svg.matriz adentro): ese entra con su propia entrada (motor.js) */
+  const libres = (M.hojasPropias ? M.hojasPropias(s) : A.hojas(s)).filter(h => !h.closest('[data-paso]:not([data-paso="0"]), [data-en]'));
   return {
     reset() { A.ocultarGrupo(libres); },
     entrada(tl, at) { A.dibujarGrupo(libres, tl, at); }

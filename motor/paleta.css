@@ -1,38 +1,36 @@
-/* paleta.css: la paleta única del sistema (DECISIONES.md, decidida «por ahora»).
+/* paleta.css: la paleta por defecto del sistema (terracota y azul sobre crema; su versión oscura sobre carbón).
+   Desde el 30 nov la calcula motor/apariencia.js (versión 2: luminosidad natural de cada tono, separados en grises);
+   aquí quedan los mismos valores para lo que se ve antes de que corra el JavaScript.
    Es el único lugar donde están los colores. El CSS los usa con var(--nombre) y el
    JavaScript los lee con Motor.color('nombre'), así que cambiar la paleta es cambiar
    este archivo y nada más.
 
    Contraste (WCAG) verificado sobre el fondo y los tintes:
-     tinta / fondo 13,9 · tinta-2 / fondo 6,5 · principal / fondo 5,7 · secundario / fondo 6,4
-     tinta / principal-tinte 12,0 · tinta-2 / principal-tinte 5,6 · principal / principal-tinte 4,9
-     tinta / principal-relleno 8,2 · tinta / secundario-relleno 8,4 · blanco / principal 6,0
+     tinta / fondo 13,9 · tinta-2 / fondo 6,5 · principal / fondo 5,5 · secundario / fondo 10,1 · tinta / principal-tinte 11,6 · principal / principal-tinte 4,6 · tinta / principal-relleno 9,7 · tinta / secundario-relleno 6,1 · sobre-principal / principal 5,8
    Sobre los rellenos solo va tinta (tinta-2 da 3,8).
 
    Modo oscuro (botón de la portada; decisión del 22 nov): los mismos nombres con otros valores, en
    :root[data-tema="oscuro"]. Contraste verificado:
-     tinta / fondo 14,3 · tinta-2 / fondo 7,8 · principal / fondo 6,9 · secundario / fondo 7,7
-     tinta / principal-tinte 11,8 · principal / principal-tinte 5,7 · tinta / principal-relleno 6,3
-     tinta / secundario-relleno 6,2 · sobre-principal / principal 6,9 */
+     tinta / fondo 14,3 · tinta-2 / fondo 7,9 · principal / fondo 10,1 · secundario / fondo 5,6 · tinta / principal-tinte 11,0 · principal / principal-tinte 7,8 · tinta / principal-relleno 4,9 · tinta / secundario-relleno 8,3 · sobre-principal / principal 10,1 */
 
 :root {
   /* neutros */
   --fondo: #FBF8F4;
   --tinta: #2A2633;
   --tinta-2: #5E5866;            /* texto secundario, ejes, notas */
-  --linea: #E6DDD3;              /* ejes abstractos, pistas, divisores */
+  --linea: #E4DBD0;              /* ejes abstractos, pistas, divisores */
 
   /* principal: el foco y la variable X */
-  --principal: #A8431F;          /* terracota: texto, borde, flecha, marcador */
-  --principal-relleno: #FFAD94;  /* la celda en foco (solo con tinta encima) */
-  --principal-medio: #E8B6A2;    /* contornos de cajas delineadas, ejes de objetos */
-  --principal-tinte: #FCE3D8;    /* superficies: cajas, recuadros, etiquetas */
+  --principal: #AB4522;          /* terracota: texto, borde, flecha, marcador */
+  --principal-relleno: #FDC5B3;  /* la celda en foco (solo con tinta encima) */
+  --principal-medio: #E1B4A4;    /* contornos de cajas delineadas, ejes de objetos */
+  --principal-tinte: #F3E1D8;    /* superficies: cajas, recuadros, etiquetas */
 
   /* secundario: la variable Y y el contraste */
-  --secundario: #2F6178;
-  --secundario-relleno: #A3C9DA;
-  --secundario-medio: #A9C3CF;
-  --secundario-tinte: #DDEAF0;
+  --secundario: #0C4359;
+  --secundario-relleno: #7AADC6;
+  --secundario-medio: #9FAFB7;
+  --secundario-tinte: #DBDFDF;
 
   /* el texto que va encima de un círculo o sello del color principal (números de cajas, etiquetas) */
   --sobre-principal: #FFFFFF;
@@ -52,19 +50,19 @@
 :root[data-tema="oscuro"] {
   color-scheme: dark;
   --fondo: #1D1B22;
-  --tinta: #EFEAE4;
-  --tinta-2: #B4ADBA;
-  --linea: #3A3541;
+  --tinta: #ECEAF0;
+  --tinta-2: #B2AFBC;
+  --linea: #35333B;
 
-  --principal: #EE8A63;
-  --principal-relleno: #8A3E22;
-  --principal-medio: #8C4A31;
-  --principal-tinte: #3A2721;
+  --principal: #FEB7A0;
+  --principal-relleno: #A14D30;
+  --principal-medio: #654E4C;
+  --principal-tinte: #382E32;
 
-  --secundario: #7DB6D0;
-  --secundario-relleno: #2B5B71;
-  --secundario-medio: #3E6678;
-  --secundario-tinte: #1F2F37;
+  --secundario: #679AB3;
+  --secundario-relleno: #14485E;
+  --secundario-medio: #374552;
+  --secundario-tinte: #272B34;
 
   --sobre-principal: #1D1B22;
   --mezcla: screen;
