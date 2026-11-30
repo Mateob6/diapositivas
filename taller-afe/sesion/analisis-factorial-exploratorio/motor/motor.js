@@ -45,8 +45,21 @@ const conLetras = k => /\p{L}/u.test(k.replace(/<[^>]*>/g, '').replace(/&[a-z]+;
 const numerosEn = s => String(s).replace(/(\d),(\d)/g, '$1§$2').replace(/(\d)\.(\d{3})(?!\d)/g, '$1,$2').replace(/§/g, '.');
 const MOTOR_EN = {
   'Modo oscuro': 'Dark mode', 'Modo claro': 'Light mode',
-  'Flechas, espacio o clic para avanzar · F pantalla completa': 'Arrows, space or click to advance · F full screen'
+  'Flechas, espacio o clic para avanzar · F pantalla completa': 'Arrows, space or click to advance · F full screen',
+  /* el menú «Apariencia» (apariencia.js) */
+  'Apariencia': 'Appearance', 'Idioma': 'Language', 'Color': 'Color', 'Fondo': 'Background', 'Personalizar': 'Customize',
+  'Personalizado': 'Custom', 'Foco y X': 'Focus and X', 'Restablecer': 'Reset',
+  'Con daltonismo, X e Y se parecen. Prueba tonos más distintos.': 'With color blindness, X and Y look alike. Try more distinct hues.',
+  'Terracota y azul': 'Terracotta and blue', 'Ámbar e índigo': 'Amber and indigo', 'Azul y naranja': 'Blue and orange',
+  'Bosque y violeta': 'Forest and violet', 'Crema': 'Cream', 'Blanco': 'White', 'Marfil': 'Ivory', 'Gris cálido': 'Warm gray',
+  'Gris azulado': 'Bluish gray', 'Arena': 'Sand', 'Carbón': 'Charcoal', 'Azul noche': 'Night blue', 'Pizarra': 'Slate',
+  'Bermellón y azul': 'Vermilion and blue', 'Ámbar y azul marino': 'Amber and navy', 'Rosa e índigo': 'Rose and indigo',
+  'Azul pálido': 'Pale blue', 'Magenta y azul': 'Magenta and blue', 'Naranja y violeta': 'Orange and violet',
+  'Esmeralda y fucsia': 'Emerald and fuchsia', 'Rojo y celeste': 'Red and sky blue', 'Índigo y ámbar': 'Indigo and amber',
+  'Frambuesa y turquesa': 'Raspberry and teal', 'Para daltonismo': 'For color blindness'
 };
+/* los rótulos propios del motor: se traducen sin pasar a i18n/en.js de la clase */
+const tm = s => EN ? (MOTOR_EN[s] || s) : s;
 const pedidos = new Set();
 M.t = s => {
   const k = norm(s);
@@ -87,11 +100,16 @@ function traducirDOM() {
   if (EN) { document.title = t; document.documentElement.lang = 'en'; }
 }
 
-/* ---------- modo claro u oscuro: el botón de la portada lo cambia y el navegador lo recuerda ---------- */
+/* ---------- apariencia (30 nov): color, fondo e idioma en un menú de la portada (apariencia.js).
+   Si la copia del motor es anterior (sin apariencia.js), queda el botón de modo claro u oscuro de antes. ---------- */
 const CLAVE_TEMA = 'motor-tema';
-const temaGuardado = (() => { try { return localStorage.getItem(CLAVE_TEMA); } catch (e) { return null; } })();
-document.documentElement.dataset.tema = params.has('oscuro') ? 'oscuro' : params.has('claro') ? 'claro' : (temaGuardado || 'claro');
+const AP = window.Apariencia;
+if (!AP) {
+  const temaGuardado = (() => { try { return localStorage.getItem(CLAVE_TEMA); } catch (e) { return null; } })();
+  document.documentElement.dataset.tema = params.has('oscuro') ? 'oscuro' : params.has('claro') ? 'claro' : (temaGuardado || 'claro');
+}
 M.tema = t => {
+  if (AP) { AP.elegir({ fondo: t === 'oscuro' ? 'carbon' : 'crema' }); return; }
   document.documentElement.dataset.tema = t;
   try { localStorage.setItem(CLAVE_TEMA, t); } catch (e) { /* sin almacenamiento: vale solo para esta vez */ }
   rotularTema();
@@ -100,20 +118,22 @@ function rotularTema() {
   const oscuro = document.documentElement.dataset.tema === 'oscuro';
   $$('.boton-tema').forEach(b => { b.setAttribute('aria-pressed', oscuro); b.lastChild.textContent = M.t(oscuro ? 'Modo claro' : 'Modo oscuro'); });
 }
+/* idioma: recarga la clase en el otro idioma, en la misma diapositiva y paso */
+function cambiarIdioma() {
+  const q = new URLSearchParams(location.search);
+  if (EN) q.delete('en'); else q.set('en', '');
+  q.delete('apariencia');
+  const busca = q.toString().replace(/=(&|$)/g, '$1');
+  location.replace(location.pathname + (busca ? '?' + busca : '') + location.hash);
+}
 function botonTema() {
   const portada = $('.diapositiva.portada', lienzo);
   if (!portada || $('.botones-portada', portada)) return;
   const caja = Object.assign(document.createElement('div'), { className: 'botones-portada' });
-  /* idioma: recarga la clase en el otro idioma, en la misma diapositiva y paso */
+  if (AP) { AP.menu(caja, { en: EN, t: tm, idioma: cambiarIdioma }); portada.append(caja); return; }
   const i = Object.assign(document.createElement('button'), { type: 'button', className: 'boton-portada boton-idioma', lang: EN ? 'es' : 'en' });
   i.innerHTML = `<span class="icono-idioma" aria-hidden="true">${EN ? 'ES' : 'EN'}</span><span>${EN ? 'Español' : 'English'}</span>`;
-  i.addEventListener('click', e => {
-    e.stopPropagation();
-    const q = new URLSearchParams(location.search);
-    if (EN) q.delete('en'); else q.set('en', '');
-    const busca = q.toString().replace(/=(&|$)/g, '$1');
-    location.replace(location.pathname + (busca ? '?' + busca : '') + location.hash);
-  });
+  i.addEventListener('click', e => { e.stopPropagation(); cambiarIdioma(); });
   const b = Object.assign(document.createElement('button'), { type: 'button', className: 'boton-portada boton-tema' });
   b.innerHTML = '<span class="icono-tema" aria-hidden="true"></span><span></span>';
   b.addEventListener('click', e => { e.stopPropagation(); M.tema(document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'); b.blur(); });

@@ -78,6 +78,38 @@ sub { font-size: .62em; line-height: 0; position: relative; vertical-align: base
   background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .boton-idioma > .icono-idioma { font: 600 16px/1 var(--mono); letter-spacing: .04em; border: 2px solid currentColor; border-radius: 6px; padding: 3px 5px; }
 body.desplazar .botones-portada { top: 24px; right: 24px; }
+
+/* el menú «Apariencia» (apariencia.js, 30 nov): idioma, pareja de color, fondo y colores propios. Usa la misma paleta,
+   así que cambia con lo que se elige */
+.boton-apariencia > .icono-apariencia { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fondo);
+  box-shadow: 0 0 0 2px var(--linea); background: linear-gradient(90deg, var(--principal) 50%, var(--secundario) 50%); }
+.apariencia-panel { position: absolute; top: calc(100% + 14px); right: 0; z-index: 40; width: 620px; padding: 26px 28px 24px;
+  display: flex; flex-direction: column; gap: 20px; text-align: left; cursor: default;
+  background: var(--fondo); color: var(--tinta); border: 2px solid var(--linea); border-radius: 20px;
+  box-shadow: 0 20px 44px color-mix(in srgb, #000 22%, transparent); font: 400 22px/1.3 var(--sans); }
+.apariencia-panel[hidden] { display: none; }
+.apariencia-fila { display: flex; flex-direction: column; gap: 12px; }
+.apariencia-fila > .rotulo { margin: 0; display: flex; gap: 14px; align-items: baseline;
+  font: 600 17px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.apariencia-fila > .rotulo > .actual { font: 400 20px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.apariencia-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.apariencia-opciones > .sep { width: 10px; }
+.apariencia-muestra { width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 2px solid var(--linea); cursor: pointer; }
+.apariencia-fondo { border-radius: 12px; }
+.apariencia-muestra[aria-pressed="true"] { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.apariencia-muestra:focus-visible, .apariencia-texto:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; }
+.apariencia-texto { padding: 10px 20px; border: 2px solid var(--linea); border-radius: 999px; background: transparent;
+  color: var(--tinta-2); font: 500 21px/1 var(--sans); cursor: pointer; }
+.apariencia-texto:hover { color: var(--tinta); border-color: var(--tinta-2); }
+.apariencia-texto[aria-pressed="true"] { color: var(--sobre-principal); background: var(--principal); border-color: var(--principal); }
+.apariencia-propia > summary { cursor: pointer; color: var(--tinta-2); font: 600 17px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.apariencia-propia[open] > summary { margin-bottom: 14px; }
+.apariencia-propia label { display: inline-flex; align-items: center; gap: 10px; margin-right: 14px; cursor: pointer; }
+.apariencia-propia input[type="color"] { width: 60px; height: 40px; padding: 2px; border: 2px solid var(--linea); border-radius: 10px;
+  background: transparent; cursor: pointer; }
+.apariencia-aviso { margin: 10px 0 0; color: var(--principal); font-size: 20px; }
+.apariencia-aviso:empty { display: none; }
+.apariencia-restablecer { align-self: flex-start; }
 .diapositiva.portada { justify-content: center; padding-top: 40px; }
 .portada > .antetitulo { font: 500 28px/1 var(--mono); color: var(--principal); letter-spacing: .01em; }
 .portada > h1 { font: 600 196px/1 var(--serif); letter-spacing: -.035em; margin-left: -8px; max-width: 1150px; }
