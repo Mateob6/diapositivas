@@ -1,0 +1,16 @@
+/* 12-cierre.css: D27 a D29 (sueltas). Todo bajo .cierre14 y solo con la paleta. */
+.cierre14 .sim { font-style: italic; }
+#cierre14-t27 { width: 1640px; }
+#cierre14-t27 td { padding-block: 16px; }
+#cierre14-t27 td:first-child { width: 430px; font-weight: 600; }
+#cierre14-d28 .cierre14-consigna { font: 400 36px/1.4 var(--sans); max-width: 1500px; margin: 0 0 32px; }
+#cierre14-d28 .cierre14-preguntas > li { padding-left: 0; }
+#cierre14-d28 .cierre14-preguntas > li::before { display: none; }
+#cierre14-d28 .cierre14-preguntas { max-width: 1500px; }
+#cierre14-d28 .cierre14-decimas { font: 400 36px/1.4 var(--sans); max-width: 1500px; margin: 40px 0 0; }
+#cierre14-d29 .cierre14-refs > li { font: 400 30px/1.4 var(--sans); padding-left: 1.6em; text-indent: -1.6em; max-width: 1600px; }
+#cierre14-d29 .cierre14-refs > li + li { margin-top: 24px; }
+/* la tabla del resumen cabe sobre 1000 px: 32 px y celdas más bajas */
+#cierre14-t27 { font-size: 32px; }
+#cierre14-t27 th, #cierre14-t27 td { padding: 12px 20px; }
+#cierre14-t27 td:first-child { width: 440px; }

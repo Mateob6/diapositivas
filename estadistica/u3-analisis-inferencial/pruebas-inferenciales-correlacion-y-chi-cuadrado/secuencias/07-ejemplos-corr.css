@@ -1,0 +1,52 @@
+/* 07-ejemplos-corr.css: D18 y D19 (sueltas, C7). Todo bajo .ejcorr y solo con la paleta.
+   Izquierda: la tabla de normalidad y el texto. Derecha: la cifra grande sobre la nube real. Al pie: el párrafo de reporte. */
+.ejcorr > h2 { margin-bottom: 28px; }
+.ejcorr .ejcorr-cuerpo { display: grid; grid-template-columns: 960px minmax(0, 1fr); column-gap: 70px; align-items: start; }
+.ejcorr-d19 .ejcorr-cuerpo { grid-template-columns: 720px minmax(0, 1fr); column-gap: 40px; }
+.ejcorr .ejcorr-texto > * { margin: 0; }
+.ejcorr .ejcorr-texto h3 { font: 600 32px/1.2 var(--sans); color: var(--tinta); margin: 0 0 14px; }
+.ejcorr .ejcorr-texto h3[data-paso] { margin-top: 30px; }
+.ejcorr .tabla { width: auto; font-size: 30px; }
+.ejcorr-d18 .tabla { max-width: 740px; }
+.ejcorr .tabla th, .ejcorr .tabla td { padding: 12px 20px; }
+.ejcorr .tabla .num { white-space: nowrap; }
+.ejcorr .tabla th.num { text-align: right; }
+.ejcorr .ejcorr-linea { font: 400 32px/1.35 var(--sans); margin-top: 26px; max-width: none; }
+.ejcorr-d19 .ejcorr-linea { margin-top: 96px; }
+.ejcorr .lista { margin-top: 0; }
+.ejcorr-d19 .lista { margin-top: 30px; }
+.ejcorr .lista li { font-size: 32px; }
+.ejcorr .lista li + li { margin-top: 10px; }
+.ejcorr b.x { color: var(--principal); }
+.ejcorr b.y { color: var(--secundario); }
+
+.ejcorr .ejcorr-figura > * { margin: 0; }
+.ejcorr .ejcorr-cifra { font-size: 84px; color: var(--tinta); white-space: nowrap; margin: 0; }
+.ejcorr .ejcorr-nota { font: 500 26px/1.3 var(--sans); color: var(--principal); margin-top: 10px; max-width: none; }
+.ejcorr-d19 .ejcorr-nota { text-align: right; margin: 22px 20px -56px 0; position: relative; }
+.ejcorr .ejcorr-arriba { display: flex; align-items: flex-start; gap: 88px; min-height: 176px; }
+.ejcorr-d19 .ejcorr-cifra { font-size: 72px; margin: 22px 0 0 84px; }
+.ejcorr .ejcorr-aviso { font-size: 28px; line-height: 1.32; padding: 14px 20px; margin: 0; flex: 1 1 0; max-width: none; }
+.ejcorr figure.nube { margin-top: 8px; }
+.ejcorr figure.nube > svg { margin: 0; }
+.ejcorr-d19 figure.nube > svg { margin-left: auto; }
+
+.ejcorr .ejcorr-parrafo { max-width: none; margin-top: 22px; font-size: 30px; line-height: 1.36; padding: 16px 28px; }
+
+/* Puerta 3 (30 nov): la tabla de normalidad sin cortar el nombre, para hacerle lugar a los gl en líneas */
+.ejcorr-d18 .tabla { max-width: none; }
+.ejcorr-d18 .tabla td:first-child { white-space: nowrap; }
+.ejcorr-d18 .tabla th, .ejcorr-d18 .tabla td { padding: 10px 16px; }
+.ejcorr-d18 .ejcorr-texto h3[data-paso] { margin-top: 20px; }
+.ejcorr-d18 .ejcorr-linea { margin-top: 18px; }
+/* los grados de libertad: la fórmula, la sustitución y el resultado, una línea cada uno, con los = alineados */
+.ejcorr .ejcorr-gl { display: flex; align-items: baseline; gap: 30px; }
+.ejcorr .ejcorr-formula { display: grid; grid-template-columns: auto auto; column-gap: 12px; row-gap: 2px;
+  font: 400 34px/1.25 var(--serif); color: var(--tinta); white-space: nowrap; }
+.ejcorr .ejcorr-formula .f-lado { text-align: right; }
+.ejcorr-d18 > h2 { margin-bottom: 16px; }
+.ejcorr-d18 .ejcorr-formula { line-height: 1.15; }
+.ejcorr-d18 .ejcorr-parrafo { margin-top: 12px; }
+/* la nota «no es normal» no debe tocar el rótulo del eje de la nube: tabla un poco más angosta */
+.ejcorr-d18 .tabla { font-size: 28px; }
+.ejcorr-d18 .tabla th, .ejcorr-d18 .tabla td { padding: 10px 12px; }

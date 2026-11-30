@@ -1,0 +1,92 @@
+<!-- 04-causalidad: D13 y D14 del Word (dos diapositivas sueltas, C4).
+     D13 · el diagrama de la variable de confusión (svg.diagrama): Helados y Ahogamientos, la línea punteada «van juntos»,
+           la flecha «¿causa?» que se niega y Calor con sus dos flechas.
+     D14 · dos .serie del motor (DATOS.espuria, valores SIMULADOS con el patrón de Vigen) con el mismo eje de años;
+           las guías de 2004 y 2005 las pone 04-causalidad.js. -->
+
+<section class="diapositiva arriba" id="causalidad-confusion" data-composicion="C4">
+  <h2>Correlación no es causalidad</h2>
+  <div class="columnas">
+    <svg class="diagrama" id="causalidad-diag" viewBox="0 0 900 650" role="img"
+         aria-label="Diagrama: el calor causa las ventas de helados y los ahogamientos; entre helados y ahogamientos, una línea punteada sin flecha">
+      <g id="causalidad-helados">
+        <rect x="10" y="420" width="270" height="130"/>
+        <text x="145" y="485">Helados</text>
+      </g>
+      <g id="causalidad-ahogamientos">
+        <rect x="590" y="420" width="300" height="130"/>
+        <text x="740" y="485">Ahogamientos</text>
+      </g>
+      <!-- 1 · van juntos: puntos sueltos (el trazo de APARECER borra el punteado), sin puntas -->
+      <g id="causalidad-juntos" data-paso="1" data-verbo="aparecer">
+        <circle class="gota" cx="300" cy="446" r="4"/><circle class="gota" cx="320" cy="446" r="4"/><circle class="gota" cx="340" cy="446" r="4"/>
+        <circle class="gota" cx="360" cy="446" r="4"/><circle class="gota" cx="380" cy="446" r="4"/><circle class="gota" cx="400" cy="446" r="4"/>
+        <circle class="gota" cx="420" cy="446" r="4"/><circle class="gota" cx="440" cy="446" r="4"/><circle class="gota" cx="460" cy="446" r="4"/>
+        <circle class="gota" cx="480" cy="446" r="4"/><circle class="gota" cx="500" cy="446" r="4"/><circle class="gota" cx="520" cy="446" r="4"/>
+        <circle class="gota" cx="540" cy="446" r="4"/><circle class="gota" cx="560" cy="446" r="4"/><circle class="gota" cx="580" cy="446" r="4"/>
+        <text class="rotulo" x="435" y="412">van juntos</text>
+      </g>
+      <!-- 2 · ¿causa?: la flecha en el principal, debajo de la punteada -->
+      <g id="causalidad-causa" data-paso="2" data-verbo="conectar">
+        <path class="flecha principal grueso" id="causalidad-flecha" d="M294 520 L576 520"/>
+        <text class="rotulo principal" x="435" y="604">¿causa?</text>
+      </g>
+      <!-- 4 · Calor y sus dos flechas -->
+      <g id="causalidad-calor" data-paso="4" data-verbo="aparecer">
+        <rect x="335" y="70" width="230" height="96"/>
+        <text x="450" y="118">Calor</text>
+      </g>
+      <g id="causalidad-efectos" data-paso="4" data-verbo="conectar">
+        <path class="flecha" d="M400 176 L190 408"/>
+        <path class="flecha" d="M500 176 L700 408"/>
+      </g>
+    </svg>
+    <ul class="lista">
+      <li class="causalidad-v1">Que dos variables estén <b>relacionadas</b> no significa que una <b>cause</b> la otra.</li>
+      <li class="causalidad-v2" data-paso="1">Los días en que se venden más helados también hay más ahogamientos en las playas y piscinas.</li>
+      <li class="causalidad-v3" data-paso="3">Los helados no causan ahogamientos.</li>
+      <li class="causalidad-v3" data-paso="3">El <b>calor</b> aumenta las dos cosas.</li>
+      <li class="causalidad-v4" data-paso="5">El calor es una <b>variable de confusión</b>, una tercera variable que explica la relación entre las otras dos.</li>
+    </ul>
+  </div>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".causalidad-v2" data-entre=".lista > li"></i>
+  <!-- 3 · NEGAR: la cruz sobre la flecha -->
+  <i data-paso="3" data-verbo="negar" data-como="cruz" data-atenuar="no" data-de="#causalidad-flecha"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".causalidad-v3" data-entre=".lista > li"></i>
+  <!-- 4 · la flecha tachada baja al 60 % -->
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#causalidad-calor, #causalidad-efectos" data-entre="#causalidad-causa"></i>
+  <!-- 5 · Calor toma el principal -->
+  <i data-paso="5" data-verbo="señalar" data-de="#causalidad-calor" data-entre="#causalidad-causa" data-nota="variable de confusión" data-lado="arriba"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de=".causalidad-v4" data-entre=".lista > li"></i>
+</section>
+
+<section class="diapositiva arriba" id="causalidad-espuria" data-composicion="C4">
+  <h2>Correlación espuria</h2>
+  <div class="columnas">
+    <div class="figura">
+      <figure class="serie" id="causalidad-queso" data-y="DATOS.espuria.queso" data-x="DATOS.espuria.anios" data-estilos="principal"
+              data-eje-y="Queso por persona (libras)" data-dominio-y="29 33" data-ancho="800" data-alto="200" data-radio="7"
+              data-estados="entra=1" data-pasos-en="1"
+              aria-label="Serie anual del consumo de queso por persona, de 2000 a 2009 (valores simulados)"></figure>
+      <div class="banda">
+        <p class="nota-par" data-paso="2" data-sale="ocultar">suben y bajan a la par</p>
+        <p class="cifra-r" id="causalidad-r" data-paso="3"><i class="sim">r</i> = 0,95</p>
+      </div>
+      <figure class="serie" id="causalidad-sabanas" data-y="DATOS.espuria.sabanas" data-x="DATOS.espuria.anios" data-estilos="secundario"
+              data-eje-y="Muertes por enredarse en las sábanas" data-dominio-y="300 800" data-ancho="800" data-alto="200" data-radio="7"
+              data-estados="entra=1" data-pasos-en="2"
+              aria-label="Serie anual de las muertes por enredarse en las sábanas, de 2000 a 2009 (valores simulados)"></figure>
+      <p class="rotulo-fig">Estados Unidos, 2000-2009 · simulación con el mismo patrón (Vigen, 2015)</p>
+    </div>
+    <ul class="lista">
+      <li class="causalidad-e1" data-paso="4">Una <b>correlación espuria</b> es una relación entre dos variables que no tienen ninguna conexión real.</li>
+      <li class="causalidad-e2" data-paso="4">Aparece por una variable de confusión o por pura <b>coincidencia</b>.</li>
+      <li class="causalidad-e3" data-paso="1">De 2000 a 2009, el <b class="x">queso</b> consumido por persona y las <b class="y">muertes por enredarse en las sábanas</b> variaron casi a la par, <i class="sim">r</i> = 0,95.</li>
+      <li class="causalidad-e4" data-paso="5">Con muchas variables, algunas se van a relacionar por azar.</li>
+      <li class="causalidad-e4" data-paso="5">Por eso una correlación necesita una <b>explicación teórica</b>.</li>
+    </ul>
+  </div>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".causalidad-e1, .causalidad-e2" data-entre=".lista > li"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#causalidad-r" data-atenuar="no" data-nota="coincidencia" data-lado="izquierda"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de=".causalidad-e4" data-entre=".lista > li, figure.serie"></i>
+</section>

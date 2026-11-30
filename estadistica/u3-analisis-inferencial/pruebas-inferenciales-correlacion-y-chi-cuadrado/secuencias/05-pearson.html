@@ -1,0 +1,55 @@
+<!-- 05-pearson: D15 y D16 (sueltas, C9). Una tabla APA por diapositiva; cada paso señala una fila.
+     D15: 0 la tabla · 1 la fila «Sin dirección» y recuadro en H1: r ≠ 0 («dos colas») · 2 la fila «Con dirección» y recuadro
+          en H1: r > 0 («una cola»), la anterior al 60 % · 3 la línea de JAMOVI. Las hipótesis van con r (decisión del docente).
+     D16: 0 los encabezados · 1 a 4 cada fila entra y se señala (la anterior al 60 %) · 5 la regla práctica en recuadro,
+          la tabla al 60 %. Pearson en el principal y Spearman en el secundario (solo los encabezados). -->
+<section class="diapositiva arriba pearson" id="pearson-d15" data-composicion="C9">
+  <h2>Hipótesis de correlación</h2>
+  <table class="tabla pearson-tabla" id="pearson-t15">
+    <thead><tr><th>Tipo</th><th>Hipótesis</th><th>H<sub>0</sub> y H<sub>1</sub></th></tr></thead>
+    <tbody>
+      <tr id="pearson-f-sin">
+        <td>Sin dirección (bilateral)</td>
+        <td>Existe relación entre las horas de entrenamiento y la autoconfianza</td>
+        <td class="pearson-h"><span>H<sub>0</sub>: <span class="sim">r</span> = 0</span> <span id="pearson-h1-sin">H<sub>1</sub>: <span class="sim">r</span> ≠ 0</span></td>
+      </tr>
+      <tr id="pearson-f-con">
+        <td>Con dirección (unilateral)</td>
+        <td>A más horas de entrenamiento, mayor autoconfianza</td>
+        <td class="pearson-h"><span>H<sub>0</sub>: <span class="sim">r</span> = 0</span> <span id="pearson-h1-con">H<sub>1</sub>: <span class="sim">r</span> &gt; 0</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="pearson-linea" data-paso="3">En JAMOVI, la hipótesis <b>con dirección</b> se marca como «<b>Correlación positiva</b>» o «<b>Correlacionado negativamente</b>».</p>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#pearson-f-sin td" data-entre="#pearson-t15 td"></i>
+  <i data-paso="1" data-verbo="señalar" data-de="#pearson-h1-sin" data-atenuar="no" data-nota="dos colas" data-lado="derecha"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#pearson-f-con td" data-entre="#pearson-t15 td"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#pearson-h1-con" data-atenuar="no" data-nota="una cola" data-lado="derecha"></i>
+</section>
+
+<section class="diapositiva arriba pearson" id="pearson-d16" data-composicion="C9">
+  <h2>¿Pearson o Spearman?</h2>
+  <table class="tabla pearson-tabla" id="pearson-t16">
+    <thead><tr><th></th><th class="x">Pearson (<span class="sim">r</span>)</th><th class="y">Spearman (<span class="sim">ρ</span>)</th></tr></thead>
+    <tbody>
+      <tr id="pearson-f-var" data-paso="1">
+        <td>Variables</td><td>Dos cuantitativas (intervalo o razón)</td><td>Cuantitativas u ordinales (como el nivel competitivo)</td>
+      </tr>
+      <tr id="pearson-f-nor" data-paso="2">
+        <td>Normalidad</td><td>Las dos deben ser normales</td><td>No la necesita</td>
+      </tr>
+      <tr id="pearson-f-rel" data-paso="3">
+        <td>Relación</td><td>Lineal</td><td>Monótona (siempre sube o siempre baja)</td>
+      </tr>
+      <tr id="pearson-f-tra" data-paso="4">
+        <td>Trabaja con</td><td>Los valores originales</td><td>Los rangos (el orden de los datos)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="pearson-regla" id="pearson-regla" data-paso="5"><b>Regla práctica.</b> Pearson solo si las dos son <b>cuantitativas y normales</b> (Shapiro-Wilk con <span class="sim">p</span> ≥ 0,05).<span class="pearson-renglon">Si alguna es ordinal o no es normal, Spearman.</span></p>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#pearson-f-var td" data-entre="#pearson-t16 td"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#pearson-f-nor td" data-entre="#pearson-t16 td"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#pearson-f-rel td" data-entre="#pearson-t16 td"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#pearson-f-tra td" data-entre="#pearson-t16 td"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#pearson-regla" data-entre="#pearson-t16 td, #pearson-t16 th"></i>
+</section>

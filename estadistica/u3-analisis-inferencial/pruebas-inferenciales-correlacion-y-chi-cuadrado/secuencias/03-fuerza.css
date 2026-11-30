@@ -1,0 +1,47 @@
+/* 03-fuerza.css: la secuencia S3-fuerza (D11 y D12). Todo bajo #fuerza y solo con la paleta.
+   El escenario mide siempre 1640 × 750 (140 230 1640 750). La nube va a su tamaño natural (03-fuerza.js le pone el
+   ancho y el alto de su viewBox, así su letra no se achica) y lo demás se coloca respecto a ella:
+   --fuerza-dx  cuánto se corre el bloque de la nube (0 en la D11; en la D12 se centra en su mitad)
+   --fuerza-fx, --fuerza-fy  el extremo derecho de la recta, en px de la nube (la nota de la D11 lo sigue) */
+#fuerza .escenario { --fuerza-x: 800px; --fuerza-dx: 0px; --fuerza-fx: 520px; --fuerza-fy: 260px; --fuerza-w: 606px; }
+#fuerza .escenario > :is(figure, svg, p, div) { position: absolute; margin: 0; }
+#fuerza .escenario > #fuerza-nube { inset: auto; left: calc(var(--fuerza-x) + var(--fuerza-dx)); top: 0; }
+#fuerza .escenario > #fuerza-area { left: calc(var(--fuerza-x) + var(--fuerza-dx) - 4px); top: 6px; width: calc(var(--fuerza-w) + 8px); height: 548px; pointer-events: none; }
+
+#fuerza .fuerza-rotulo { left: calc(var(--fuerza-x) + var(--fuerza-dx) + 64px); top: 524px; font: 400 26px/1.35 var(--sans); color: var(--tinta-2); }
+
+/* la nota de la recta: flecha corta y una palabra, a la derecha del extremo (ahí no hay puntos) */
+#fuerza .fuerza-flecha { left: calc(var(--fuerza-x) + var(--fuerza-dx) + var(--fuerza-fx) + 8px); top: calc(var(--fuerza-fy) - 12px); width: 70px; height: 24px; overflow: visible; }
+#fuerza .fuerza-flecha path { fill: none; stroke: var(--principal); stroke-width: 3; stroke-linecap: round; }
+#fuerza .fuerza-flecha polygon { fill: var(--principal); stroke: none; }
+#fuerza .fuerza-sigue { left: calc(var(--fuerza-x) + var(--fuerza-dx) + var(--fuerza-fx) + 88px); top: calc(var(--fuerza-fy) - 19px);
+  font: 600 28px/38px var(--sans); color: var(--principal); white-space: nowrap; max-width: none; }
+
+/* las notas de la D12, centradas bajo la nube */
+#fuerza .fuerza-nota { left: calc(var(--fuerza-x) + var(--fuerza-dx) - 60px); top: 572px; width: calc(var(--fuerza-w) + 120px); max-width: none;
+  text-align: center; font: 600 28px/1.3 var(--sans); color: var(--principal); white-space: nowrap; }
+#fuerza .fuerza-nota .sim { font-weight: 600; }
+
+/* la perilla (D11) y el selector (D12), bajo la nube */
+#fuerza .escenario > #fuerza-perilla { left: calc(var(--fuerza-x) + var(--fuerza-dx) - 40px); top: 650px; width: calc(var(--fuerza-w) + 80px); gap: 18px; }
+#fuerza #fuerza-perilla.fuera { pointer-events: none; visibility: hidden; }
+#fuerza .fuerza-tope { flex: none; font: 400 28px/1 var(--mono); color: var(--tinta-2); }
+#fuerza .escenario > #fuerza-signo { left: calc(var(--fuerza-x) + var(--fuerza-dx)); top: 644px; width: var(--fuerza-w); justify-content: center; }
+#fuerza #fuerza-signo:not(.dentro) { pointer-events: none; }
+
+/* ---------- los textos ---------- */
+#fuerza-d11 .panel { width: 640px; gap: 26px; }
+#fuerza-d11 .panel p.definicion { margin: 0; max-width: none; font: 400 32px/1.36 var(--sans); }
+#fuerza-d11 .panel .lista > li { font-size: 32px; line-height: 1.36; }
+#fuerza-d11 .panel .lista > li + li { margin-top: 16px; }
+#fuerza-d12 .panel { width: 760px; gap: 40px; }
+#fuerza-d12 .panel .lista > li { font-size: 34px; }
+
+/* la tabla enlazada: la fila de la r de la nube toma el principal; las que ya pasaron bajan al 60 % */
+#fuerza-tabla { table-layout: fixed; }
+#fuerza-tabla :is(th, td) { white-space: nowrap; }
+#fuerza-tabla td { transition: background-color .35s, color .35s, opacity .35s; }
+#fuerza-tabla td:first-child { font-family: var(--mono); font-size: 32px; letter-spacing: -.02em; white-space: nowrap; }
+#fuerza-tabla tr.es-foco td { color: var(--principal); }
+#fuerza-tabla tr.fuerza-vista td { opacity: var(--atenuado, .6); }
+:is(body.imprimir, body.desplazar) #fuerza-tabla tr.fuerza-vista td { opacity: 1; }

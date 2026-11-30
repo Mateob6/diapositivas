@@ -1,0 +1,101 @@
+<!-- 10-jamovi-chi: D24 (suelta, C4). Galería de JAMOVI: la tira de cinco miniaturas numeradas abajo, con una flecha entre cada par
+     (al 60 %), y el visor arriba. Cada miniatura es el recorte fijo del paso (receta recorte-captura: viewBox en píxeles de la
+     captura de 2880 × 1658, data-recuadro-en, data-rotulos, data-lados y data-velo). En el paso k, TRANSFORMAR lleva la
+     miniatura k hasta el visor (#…-visor, el molde) y devuelve la k − 1 a su ranura (#…-sN); la flecha k − 1 → k toma el
+     principal (SEÑALAR) y el paso k del texto toma el foco (SEÑALAR en tinta, lo demás al 60 %). Paso 6: en la misma captura, el recuadro pasa de la esperada más baja
+     al valor p. La captura 5 junta dos recortes: la tabla de contingencia (hasta la fila Esperado de Sí) y, debajo, la
+     tabla de pruebas de χ².
+     Todos los recortes tienen la proporción del visor (16:9; 1040 × 585, miniatura 176 × 99). -->
+<section class="diapositiva arriba jgal" id="jchi-d24" data-composicion="C4">
+  <h2>Chi cuadrado en JAMOVI, paso a paso</h2>
+  <div class="jg-texto">
+    <ul class="lista jg-pasos">
+      <li class="jg-v1">1. <b>Recuento</b> → Tablas de contingencia → Muestras independientes.</li>
+      <li class="jg-v2">2. Una variable en <b>Filas</b> y la otra en <b>Columnas</b>.</li>
+      <li class="jg-v3">3. En Estadísticas, χ² viene marcado.</li>
+      <li class="jg-v4">4. En Celdas, las <b>frecuencias esperadas</b> y los porcentajes por columna.</li>
+      <li class="jg-v5">5. Revisar el supuesto, que ninguna frecuencia esperada sea menor que 5, y leer el valor <span class="sim">p</span> debajo de la tabla.</li>
+    </ul>
+  </div>
+  <div class="jg-visor" id="jchi-visor"></div>
+  <svg class="jg-tira" id="jchi-tira" viewBox="0 0 1040 146" aria-hidden="true">
+    <text class="jg-num" x="88" y="32">1</text>
+    <rect class="jg-ranura-marco" x="0" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jchi-f1" d="M182 95 H208 M200 87 L209 95 L200 103"/>
+    <text class="jg-num" x="304" y="32">2</text>
+    <rect class="jg-ranura-marco" x="216" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jchi-f2" d="M398 95 H424 M416 87 L425 95 L416 103"/>
+    <text class="jg-num" x="520" y="32">3</text>
+    <rect class="jg-ranura-marco" x="432" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jchi-f3" d="M614 95 H640 M632 87 L641 95 L632 103"/>
+    <text class="jg-num" x="736" y="32">4</text>
+    <rect class="jg-ranura-marco" x="648" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jchi-f4" d="M830 95 H856 M848 87 L857 95 L848 103"/>
+    <text class="jg-num" x="952" y="32">5</text>
+    <rect class="jg-ranura-marco" x="864" y="46" width="176" height="99"/>
+  </svg>
+  <div class="jg-ranura" id="jchi-s1" style="left:740px"></div>
+  <div class="jg-ranura" id="jchi-s2" style="left:956px"></div>
+  <div class="jg-ranura" id="jchi-s3" style="left:1172px"></div>
+  <div class="jg-ranura" id="jchi-s4" style="left:1388px"></div>
+  <div class="jg-ranura" id="jchi-s5" style="left:1604px"></div>
+  <div class="jg-mini" id="jchi-m1" style="left:740px">
+    <svg class="jg-recorte" viewBox="400 150 960 540" role="img" aria-label="El menú Recuento de JAMOVI abierto, con Tablas de Contingencia, Muestras Independientes" data-velo
+         data-regiones="indep 650 590 526 82" data-recuadro-en="1:indep 2:-"
+         data-rotulos="indep=aquí" data-lados="indep=derecha">
+      <svg x="400" y="150" width="960" height="540" viewBox="400 150 960 540"><image href="medios/jamovi/chi-1-menu.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="400" y="150" width="960" height="540"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jchi-m2" style="left:956px">
+    <svg class="jg-recorte" viewBox="560 415 640 360" role="img" aria-label="Tablas de Contingencia en JAMOVI: Titular en Filas y Nivel competitivo en Columnas" data-velo
+         data-regiones="filas 662 474 516 200" data-recuadro-en="2:filas 3:-"
+         data-rotulos="filas=una en cada uno" data-lados="filas=arriba">
+      <svg x="560" y="415" width="640" height="360" viewBox="560 415 640 360"><image href="medios/jamovi/chi-2-variables.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="560" y="415" width="640" height="360"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jchi-m3" style="left:1172px">
+    <svg class="jg-recorte" viewBox="0 1150 640 360" role="img" aria-label="Estadísticas de Tablas de Contingencia en JAMOVI: en Pruebas, la casilla χ² marcada" data-velo
+         data-regiones="chi 82 1210 104 52" data-recuadro-en="3:chi 4:-"
+         data-rotulos="chi=ya viene marcado" data-lados="chi=derecha">
+      <svg x="0" y="1150" width="640" height="360" viewBox="0 1150 640 360"><image href="medios/jamovi/chi-3-estadisticas.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="0" y="1150" width="640" height="360"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jchi-m4" style="left:1388px">
+    <svg class="jg-recorte" viewBox="20 1180 840 473" role="img" aria-label="Celdas de Tablas de Contingencia en JAMOVI: Frecuencias esperadas y el porcentaje por Columna marcados" data-velo
+         data-regiones="esp 82 1334 344 48; col 650 1334 172 48" data-recuadro-en="4:esp+col 5:-"
+         data-rotulos="esp=activar" data-lados="esp=derecha">
+      <svg x="20" y="1180" width="840" height="473" viewBox="20 1180 840 473"><image href="medios/jamovi/chi-4-celdas.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="20" y="1180" width="840" height="473"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jchi-m5" style="left:1604px">
+    <svg class="jg-recorte" viewBox="1262 536 970 546" role="img" aria-label="Resultados de JAMOVI: la tabla de contingencia de titular por nivel competitivo con lo observado y lo esperado, y debajo la prueba de χ²" data-velo
+         data-regiones="esperada 1978 826 76 48; p 1666 973 92 46" data-recuadro-en="5:esperada 6:p"
+         data-rotulos="esperada=19,8: mayor que 5; p=p < 0,001" data-lados="esperada=abajo; p=derecha">
+      <svg x="1262" y="536" width="970" height="336" viewBox="1262 536 970 336"><image href="medios/jamovi/chi-5-resultado.png" x="0" y="0" width="2880" height="1658"/></svg><svg x="1262" y="878" width="530" height="204" viewBox="1262 1128 530 204"><image href="medios/jamovi/chi-5-resultado.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="1262" y="536" width="970" height="546"/>
+    </svg>
+  </div>
+  <i data-paso="1" data-verbo="transformar" data-de="#jchi-m1" data-hacia="#jchi-visor"></i>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#jchi-d24 .jg-v1" data-entre="#jchi-d24 .jg-pasos > li"></i>
+  <i data-paso="2" data-verbo="transformar" data-de="#jchi-m1" data-hacia="#jchi-s1"></i>
+  <i data-paso="2" data-verbo="transformar" data-de="#jchi-m2" data-hacia="#jchi-visor"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#jchi-d24 .jg-v2" data-entre="#jchi-d24 .jg-pasos > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#jchi-f1" data-entre="#jchi-tira .jg-flecha"></i>
+  <i data-paso="3" data-verbo="transformar" data-de="#jchi-m2" data-hacia="#jchi-s2"></i>
+  <i data-paso="3" data-verbo="transformar" data-de="#jchi-m3" data-hacia="#jchi-visor"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#jchi-d24 .jg-v3" data-entre="#jchi-d24 .jg-pasos > li"></i>
+  <i data-paso="3" data-verbo="señalar" data-de="#jchi-f2" data-entre="#jchi-tira .jg-flecha"></i>
+  <i data-paso="4" data-verbo="transformar" data-de="#jchi-m3" data-hacia="#jchi-s3"></i>
+  <i data-paso="4" data-verbo="transformar" data-de="#jchi-m4" data-hacia="#jchi-visor"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#jchi-d24 .jg-v4" data-entre="#jchi-d24 .jg-pasos > li"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#jchi-f3" data-entre="#jchi-tira .jg-flecha"></i>
+  <i data-paso="5" data-verbo="transformar" data-de="#jchi-m4" data-hacia="#jchi-s4"></i>
+  <i data-paso="5" data-verbo="transformar" data-de="#jchi-m5" data-hacia="#jchi-visor"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#jchi-d24 .jg-v5" data-entre="#jchi-d24 .jg-pasos > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#jchi-f4" data-entre="#jchi-tira .jg-flecha"></i>
+  <i data-paso="6" data-verbo="señalar" data-color="tinta" data-de="#jchi-d24 .jg-v5" data-entre="#jchi-d24 .jg-pasos > li"></i>
+</section>

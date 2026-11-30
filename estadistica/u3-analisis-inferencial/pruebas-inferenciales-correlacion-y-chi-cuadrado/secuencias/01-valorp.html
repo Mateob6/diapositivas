@@ -1,0 +1,186 @@
+<!-- 01-valorp: S1-valorp, D2 a D7 del Word (puerta 3, 30 nov: salió la zona de rechazo y la D5 se rehízo). Un solo caso:
+     horas de entrenamiento y autoconfianza de 180 deportistas.
+     D2 · C2: la pregunta y la nube real (DATOS.deportes): ejes vacíos → 180 puntos → un deportista → la recta y r = 0,50 → ¿todos?
+     D3 · C4: la misma nube en dos estados: la autoconfianza repartida al azar (H0, r = 0,00) y la real (H1, r = 0,50).
+     D4 · C3: la curva de r (figure.curva, DATOS.valorp): 200 muestras simuladas → la curva bajo H0 → la curva bajo H1.
+     D5 · C4: arriba, una nube simulada (DATOS.nubesim, una columna por r); abajo, la curva del azar bajo H0 con el r
+          marcado, sus dos colas y el valor p. Una barra mueve r de 0 a 0,6: guiada a 0,10 y a 0,50, y después libre.
+     D6 · C7: α = 0,05 y la recta del valor p de 0 a 1, con sus dos zonas (en la capa; el escenario se oculta).
+     D7 · C8: solo texto.
+     El escenario ocupa siempre la misma caja (140 230 1640 770) y cada figura se coloca dentro, en px (01-valorp.css).
+     Las notas (.valorp-nota) se ven con la clase «ver» (data-clase-en). La nube real oculta sus puntos y su recta con
+     las clases sin-puntos y sin-recta. 01-valorp.js: la cascada de los puntos, la cifra de r que cuenta (D2, paso 3) y
+     la barra de la D5, que elige la columna de la nube simulada. -->
+<section class="secuencia" id="valorp">
+  <div class="escenario">
+
+    <!-- la nube real: 180 deportistas (columnas: horas, autoconfianza y la autoconfianza repartida al azar) -->
+    <figure class="nube sin-puntos sin-recta" id="valorp-nube" data-puntos="DATOS.deportes.puntos" data-claves="DATOS.deportes.claves"
+            data-x="horas" data-y="autoconfianza" data-eje-x="Horas de entrenamiento semanal" data-eje-y="Autoconfianza"
+            data-dominio-x="0 25" data-dominio-y="10 40" data-ancho="640" data-alto="440" data-radio="6"
+            data-estados="par=horas azar | par=horas autoconfianza" data-pasos-en="2.1 2.2"
+            data-clase-en="1.1:-sin-puntos 1.3:-sin-recta 2.3:m-atenuado 3.0:fuera" data-sale-en="3.0" data-sale="ocultar"
+            role="img" aria-label="Nube de puntos de 180 deportistas: horas de entrenamiento semanal y autoconfianza"></figure>
+
+    <!-- D2 · paso 2: un deportista (fila 3 de la base); paso 3: se suelta; paso 4: la cifra de r en foco; D3: se suelta -->
+    <i data-en="1.2" data-verbo="señalar" data-de="#valorp-nube .punto.p3" data-recinto="circulo" data-nota="un deportista"></i>
+    <i data-en="1.3" data-verbo="señalar" data-como="soltar" data-de="#valorp-nube .punto.p3"></i>
+    <i data-en="1.4" data-verbo="señalar" data-de="#valorp-nube .valor-r"></i>
+    <i data-en="2.0" data-verbo="señalar" data-como="soltar" data-de="#valorp-nube .valor-r"></i>
+
+    <!-- las notas de la nube real -->
+    <div class="valorp-nota en-nube n-180" data-clase-en="1.1:ver 1.2:-ver"><p>180 deportistas</p></div>
+    <div class="valorp-nota en-nube n-suben" data-clase-en="1.3:ver 1.4:-ver"><p>suben juntas</p></div>
+    <div class="valorp-nota en-nube n-todos" data-clase-en="1.4:ver 2.0:-ver"><span class="valorp-marco"></span><p>¿todos o solo estos 180?</p></div>
+    <div class="valorp-nota en-nube n-h0" data-clase-en="2.1:ver 2.2:-ver"><p>H<sub>0</sub>: sin relación</p></div>
+    <div class="valorp-nota en-nube n-h1" data-clase-en="2.2:ver 2.3:-ver"><p>H<sub>1</sub>: hay relación</p></div>
+
+    <!-- D4 · la curva de r con 180 deportistas: el montón simulado, la curva bajo H0 y la de H1 -->
+    <figure class="curva" id="valorp-curva" data-en="3.0"
+            data-curvas="h0=DATOS.valorp.h0; h1=DATOS.valorp.h1" data-estilos="h0=tinta; h1=secundario"
+            data-nombres="h0=H<sub>0</sub>; h1=H<sub>1</sub>" data-lado-nombres="h0=izquierda; h1=derecha"
+            data-monton="DATOS.valorp.simulados.pila" data-clase="0,02"
+            data-dominio="−0,7 0,8" data-marcas="−0,6 −0,4 −0,2 0 0,2 0,4 0,6 0,8"
+            data-simbolo="r" data-eje-x="r de cada muestra de 180 deportistas"
+            data-ancho="700" data-alto="300"
+            data-estados="monton=todo | entra=h0; atenuar=monton | entra=h1; sale=monton"
+            data-pasos-en="3.1 3.2 3.3"
+            data-clase-en="4.0:fuera" data-sale-en="4.0" data-sale="ocultar"
+            role="img" aria-label="Distribución de r con 180 deportistas si H0 fuera cierta y si no lo fuera"></figure>
+    <div class="valorp-nota en-curva n-200" data-clase-en="3.1:ver 3.2:-ver"><p>200 muestras si H<sub>0</sub> fuera cierta</p></div>
+    <div class="valorp-nota en-curva n-cerca" data-clase-en="3.2:ver 3.3:-ver"><p>casi siempre cerca de 0</p></div>
+    <div class="valorp-nota en-curva n-nocierta" data-clase-en="3.3:ver 4.0:-ver"><p>si H<sub>0</sub> no fuera cierta</p></div>
+
+    <!-- D5 · arriba, la nube simulada (una columna de Y por cada r); en medio, la barra de r; abajo, la curva del azar -->
+    <figure class="nube" id="valorp-sim" data-en="4.0" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
+            data-x="x" data-y="p000" data-eje-x="Horas de entrenamiento" data-eje-y="Autoconfianza"
+            data-dominio-x="−2,5 2,5" data-dominio-y="−2,5 2,5" data-ancho="480" data-alto="200" data-radio="6" data-r="no"
+            role="img" aria-label="Nube de puntos simulada cuya correlación se elige con la barra, de 0 a 0,6"></figure>
+    <p class="valorp-rotulo" data-en="4.0">Simulación</p>
+    <div class="perilla" id="valorp-r" data-en="4.0" data-de="0" data-a="0,6" data-salto="0,01" data-valor="0"
+         data-tutorial="0,1; 0,5" data-pasos-en="4.1 4.3" aria-label="Correlación observada">
+      <span class="rotulo-control"><i class="sim">r</i> observado</span>
+    </div>
+    <figure class="curva" id="valorp-azar" data-en="4.0"
+            data-curvas="h0=DATOS.valorp.h0" data-estilos="h0=tinta"
+            data-dominio="−0,7 0,7" data-marcas="−0,6 −0,4 −0,2 0 0,2 0,4 0,6"
+            data-simbolo="r" data-eje-x="r de cada muestra de 180 deportistas"
+            data-ancho="600" data-alto="170" data-perilla="#valorp-r"
+            data-estados="marca=perilla; colas=dos; espejo=no; cifras=no | cifras=si"
+            data-pasos-en="4.1 4.2"
+            role="img" aria-label="Curva de los r que daría el azar si H0 fuera cierta, con el r observado y el área de sus dos colas, el valor p"></figure>
+    <div class="valorp-nota n-area" data-clase-en="4.1:ver 4.2:-ver"><p>el área de las colas</p></div>
+  </div>
+
+  <!-- D2 · La pregunta de hoy -->
+  <div class="diapositiva arriba" id="valorp-d2" data-composicion="C2" data-escenario="140 230 1640 770">
+    <h2>La pregunta de hoy</h2>
+    <p class="pregunta">¿Los deportistas que <span class="subraya x">entrenan más horas a la semana</span> <span class="subraya y">confían más en sí mismos</span>?</p>
+    <ul class="lista">
+      <li data-paso="1" data-sale="atenuar"><b>180 deportistas</b> de fútbol, natación, atletismo y voleibol reportaron sus <b class="x">horas de entrenamiento</b> y respondieron una escala de <b class="y">autoconfianza</b>.</li>
+      <li data-paso="2" data-sale="atenuar">Cada punto es <b>un deportista</b>.</li>
+      <li data-paso="3" data-sale="atenuar">El <b>coeficiente <i class="sim">r</i></b>, entre <span class="nq">−1 y 1</span>, resume qué tan juntas se mueven dos variables.</li>
+      <li data-paso="3" data-sale="atenuar">Aquí, <span class="nq"><i class="sim">r</i> = 0,50</span>.</li>
+      <li data-paso="4">¿Pasa en <b>todos los deportistas</b> o salió así por azar en estos 180?</li>
+    </ul>
+  </div>
+
+  <!-- D3 · Las hipótesis estadísticas -->
+  <div class="diapositiva arriba" id="valorp-d3" data-composicion="C4" data-escenario="140 230 1640 770">
+    <h2>Las hipótesis estadísticas</h2>
+    <ul class="lista">
+      <li class="valorp-h0" data-paso="1"><b>H<sub>0</sub>, hipótesis nula.</b> En la población <b>no hay relación</b> entre las horas de entrenamiento y la autoconfianza <span class="nq">(<i class="sim">r</i> = 0)</span>.</li>
+      <li class="valorp-h0" data-paso="1">Se supone cierta al inicio.</li>
+      <li class="valorp-h1" data-paso="2"><b>H<sub>1</sub>, hipótesis alternativa.</b> En la población <b>sí hay relación</b> <span class="nq">(<i class="sim">r</i> ≠ 0)</span>.</li>
+      <li class="valorp-h1" data-paso="2">Es lo que el investigador espera respaldar con los datos.</li>
+    </ul>
+    <p class="recuadro" data-paso="3">Como en un juicio, H<sub>0</sub> es <b>inocente</b> hasta que los datos muestren lo contrario.</p>
+    <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#valorp-d3 .valorp-h1" data-entre="#valorp-d3 .valorp-h0"></i>
+    <i data-paso="3" data-verbo="señalar" data-de="#valorp-d3 .valorp-h0" data-entre="#valorp-d3 .valorp-h1"></i>
+  </div>
+
+  <!-- D4 · Lo que daría el azar -->
+  <div class="diapositiva arriba" id="valorp-d4" data-composicion="C3" data-escenario="140 230 1640 770">
+    <h2>Lo que daría el azar</h2>
+    <ul class="lista valorp-franja">
+      <li id="valorp-azar-h0" data-paso="1">Si H<sub>0</sub> <span class="principal">fuera cierta</span> y se sacaran muchas muestras de 180 deportistas, los <i class="sim">r</i> saldrían <b>alrededor de 0</b> por puro azar, casi siempre.</li>
+      <li id="valorp-azar-h1" data-paso="3">Si H<sub>0</sub> <span class="principal">no fuera cierta</span>, los <i class="sim">r</i> de muchas muestras de 180 deportistas saldrían casi siempre alrededor de un <b>valor mayor que 0</b>.</li>
+    </ul>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#valorp-azar-h1" data-entre="#valorp-azar-h0"></i>
+  </div>
+
+  <!-- D5 · El valor p -->
+  <div class="diapositiva arriba" id="valorp-d5" data-composicion="C4" data-escenario="140 230 1640 770">
+    <h2>El valor <i class="sim">p</i></h2>
+    <ul class="lista">
+      <li data-paso="1" data-sale="atenuar">El <b>valor <i class="sim">p</i></b> es la probabilidad de un <i class="sim">r</i> igual o más extremo que el observado si H<sub>0</sub> fuera cierta (el <b class="principal">área de las colas</b>).</li>
+      <li data-paso="2">Con <span class="nq"><i class="sim">r</i> = 0,10</span>, el área es <b>0,18</b>.</li>
+      <li data-paso="2">Es un resultado común bajo H<sub>0</sub>.</li>
+      <li data-paso="3">Con <span class="nq"><i class="sim">r</i> = 0,50</span>, el área es <b>menor que 0,001</b>.</li>
+      <li data-paso="3">Menos de 1 de cada 1.000 muestras daría algo así.</li>
+    </ul>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#valorp-d5 li:nth-child(n+4)" data-entre="#valorp-d5 li:nth-child(-n+3)"></i>
+  </div>
+
+  <!-- D6 · El nivel de significación (la cifra y la recta del valor p van en la capa) -->
+  <div class="diapositiva arriba" id="valorp-d6" data-composicion="C7" data-escenario="oculto">
+    <h2>El nivel de significación</h2>
+    <div class="valorp-alfa">
+      <p class="cifra principal valorp-cifra"><em>α</em> = 0,05</p>
+      <ul class="lista">
+        <li>Antes de mirar los datos se fija el límite de lo «demasiado raro».</li>
+        <li>En psicología se usa <b class="nq">α = 0,05</b>, 5 de cada 100 muestras.</li>
+        <li data-paso="2">Si <span class="nq"><i class="sim">p</i> &lt; 0,05</span>, <b>se rechaza H<sub>0</sub></b>.</li>
+        <li data-paso="2">La relación es <b>estadísticamente significativa</b>. (Hay evidencia a favor de H<sub>1</sub>).</li>
+        <li data-paso="3">Si <span class="nq"><i class="sim">p</i> ≥ 0,05</span>, <b>no se rechaza H<sub>0</sub></b>.</li>
+        <li data-paso="3">No hay evidencia suficiente de relación.</li>
+      </ul>
+    </div>
+    <svg class="valorp-recta" id="valorp-recta" viewBox="0 0 1640 250" role="img"
+         aria-label="Recta del valor p de 0 a 1 con dos zonas: de 0 a 0,05 se rechaza H0 y de 0,05 a 1 no se rechaza; el valor menor que 0,001 cae en la primera y 0,18 en la segunda">
+      <g data-paso="1">
+        <rect class="vr-zona" x="60" y="92" width="69" height="56"/>
+        <rect class="vr-zona vr-no" x="129" y="92" width="1311" height="56"/>
+        <line class="vr-eje" x1="60" y1="120" x2="1440" y2="120"/>
+        <line class="vr-marca" x1="60" y1="105" x2="60" y2="135"/>
+        <line class="vr-marca vr-alfa" x1="129" y1="88" x2="129" y2="152"/>
+        <line class="vr-marca" x1="405" y1="105" x2="405" y2="135"/>
+        <line class="vr-marca" x1="750" y1="105" x2="750" y2="135"/>
+        <line class="vr-marca" x1="1095" y1="105" x2="1095" y2="135"/>
+        <line class="vr-marca" x1="1440" y1="105" x2="1440" y2="135"/>
+        <text class="vr-num" x="60" y="186">0</text>
+        <text class="vr-num vr-alfa vr-inicio" x="114" y="186"><tspan class="vr-simb">α</tspan> = 0,05</text>
+        <text class="vr-num" x="405" y="186">0,25</text>
+        <text class="vr-num" x="750" y="186">0,50</text>
+        <text class="vr-num" x="1095" y="186">0,75</text>
+        <text class="vr-num" x="1440" y="186">1</text>
+        <text class="vr-nombre" x="1640" y="186">valor <tspan class="vr-simb">p</tspan></text>
+        <text class="vr-rotulo vr-inicio" x="46" y="236">se rechaza H<tspan class="vr-sub" dy="8">0</tspan></text>
+        <text class="vr-rotulo vr-no" x="785" y="236">no se rechaza H<tspan class="vr-sub" dy="8">0</tspan></text>
+      </g>
+      <g data-paso="2" data-sale="atenuar">
+        <circle class="vr-punto" cx="62" cy="120" r="15"/>
+        <text class="vr-valor" x="44" y="74"><tspan class="vr-simb">p</tspan> &lt; 0,001</text>
+        <text class="vr-valor" x="44" y="34"><tspan class="vr-simb">r</tspan> = 0,50</text>
+      </g>
+      <g data-paso="3">
+        <circle class="vr-punto vr-fuera" cx="311" cy="120" r="15"/>
+        <text class="vr-valor vr-fuera vr-medio" x="311" y="74"><tspan class="vr-simb">p</tspan> = 0,18</text>
+        <text class="vr-valor vr-fuera vr-medio" x="311" y="34"><tspan class="vr-simb">r</tspan> = 0,10</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- D7 · Muchas pruebas, una misma lógica (solo texto) -->
+  <div class="diapositiva arriba" id="valorp-d7" data-composicion="C8" data-escenario="oculto">
+    <h2>Muchas pruebas, una misma lógica</h2>
+    <ul class="lista">
+      <li data-paso="0" data-sale="atenuar">Hay <b>muchas pruebas estadísticas</b>, como <i class="sim">t</i> de Student, <i class="sim">U</i> de Mann-Whitney, correlación, chi cuadrado y ANOVA.</li>
+      <li data-paso="1" data-sale="atenuar">Cada una calcula un número, el <b>estadístico de prueba</b>, que mide qué tan lejos están los datos de lo que dice H<sub>0</sub>.</li>
+      <li data-paso="2" data-sale="atenuar"><i class="sim">t</i> compara dos medias, <i class="sim">r</i> mide la fuerza de una relación y <span class="nq"><i class="sim">χ</i>²</span> compara lo observado con lo esperado.</li>
+      <li data-paso="3" data-sale="atenuar">Cada estadístico trae su <b>valor <i class="sim">p</i></b>.</li>
+      <li data-paso="3" data-sale="atenuar">En este curso la decisión se toma con el valor <i class="sim">p</i>, que JAMOVI calcula y se compara con 0,05.</li>
+      <li data-paso="4">Las pruebas entregan otros resultados, como los <b>intervalos de confianza</b> y el <b>tamaño del efecto</b>, que se estudian a fondo en investigación o en posgrado.</li>
+    </ul>
+  </div>
+</section>

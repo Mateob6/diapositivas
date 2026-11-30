@@ -1,0 +1,37 @@
+<!-- 09-sueno: S9-sueno, D22 y D23 del Word. Un solo caso (ejercicio y sueño, inventado; DATOS.sueno).
+     D22 · C2: la tabla de 2 × 2 con los totales → las cuatro celdas → la celda del 70 % → la del 30 % → el selector
+          pasa a «Barras» (cada celda crece hasta su barra) y queda libre.
+     D22 (antes D23) · C4, simplificada en la puerta 3 (30 nov): solo las dos barras de «duerme bien» (35 y 15), a la
+          izquierda; una línea en 25 con la nota «lo que tendría que pasar»; a la derecha, dos viñetas y la cifra del χ².
+          Sin «duerme mal», sin tramos, sin flechas y sin tabla.
+     La figura (GAP-local) la dibuja 09-sueno.js en función del selector. El escenario ocupa la misma caja en las dos. -->
+<section class="secuencia" id="sueno">
+  <div class="escenario">
+    <svg id="sueno-figura" viewBox="0 0 940 600" role="img"
+         aria-label="Tabla de ejercicio por sueño de 100 personas, que se vuelve un gráfico de barras por grupo"></svg>
+
+    <div class="perilla" id="sueno-selector" data-valor="tabla" data-tutorial="barras" data-pasos-en="1.4"
+         data-sale-en="2.0" data-sale="ocultar">
+      <button data-valor="tabla">Tabla</button>
+      <button data-valor="barras">Barras</button>
+    </div>
+  </div>
+
+  <!-- D22 · ¿Hacer ejercicio tiene que ver con dormir bien? -->
+  <div class="diapositiva arriba" id="sueno-d22" data-composicion="C2" data-escenario="140 270 1640 720">
+    <h2>¿Hacer ejercicio tiene que ver con dormir bien?</h2>
+    <p class="bajada">100 personas (datos inventados para el ejemplo).</p>
+  </div>
+
+  <!-- D22 (antes D23) · Lo observado frente a lo esperado (simplificada en la puerta 3, 30 nov) -->
+  <div class="diapositiva arriba" id="sueno-d23" data-composicion="C4" data-escenario="140 270 1640 720">
+    <h2>Lo observado frente a lo esperado</h2>
+    <div class="sueno-col">
+      <ul class="lista">
+        <li data-paso="1" data-sale="atenuar"><b>Lo esperado.</b> Sin asociación, en cada grupo dormirían bien 25 de 50 (la <b>frecuencia esperada</b>).</li>
+        <li data-paso="2"><b>Lo observado.</b> 35 y 15, <b>lejos de 25</b>.</li>
+      </ul>
+      <p class="sueno-chi" data-paso="2"><span data-contar>χ<sup>2</sup>(1) = 16,00</span>, <i class="sim">p</i> &lt; 0,001</p>
+    </div>
+  </div>
+</section>

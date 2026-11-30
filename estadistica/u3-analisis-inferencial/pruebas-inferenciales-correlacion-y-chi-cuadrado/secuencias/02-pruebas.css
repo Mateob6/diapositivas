@@ -1,0 +1,9 @@
+/* 02-pruebas.css: D9 y D10 (sueltas, C9). Todo bajo .pruebas y solo con la paleta.
+   La tabla deja libre la franja derecha del área útil para la nota de cada fila señalada. */
+.pruebas .pruebas-linea { font: 400 36px/1.35 var(--sans); max-width: 1300px; margin: 0 0 44px; }
+.pruebas .pruebas-tabla { width: 1300px; margin: 0; }
+.pruebas .pruebas-tabla td:first-child { white-space: nowrap; font-weight: 600; }
+.pruebas .pruebas-tabla td:nth-child(2) > span { display: block; }
+#pruebas-t9 td:nth-child(2) { width: 600px; }
+#pruebas-t10 td { padding-block: 24px; }
+.pruebas .pruebas-instruccion { font: 400 36px/1.35 var(--sans); max-width: 1300px; margin: 48px 0 0; }

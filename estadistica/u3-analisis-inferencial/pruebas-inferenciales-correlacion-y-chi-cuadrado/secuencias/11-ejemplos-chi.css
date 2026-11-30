@@ -1,0 +1,60 @@
+/* 11-ejemplos-chi: los dos ejemplos de chi cuadrado (D25 y D26). Todo bajo .ejchi; los colores, de paleta.css. */
+.ejchi { --ej-letra: 28px; --ej-talon: 180px; --ej-col: 224px; --ej-fila: 90px; --ej-der: 470px; }
+#ejchi-lesion { --ej-letra: 26px; --ej-talon: 170px; --ej-col: 205px; --ej-fila: 70px; --ej-der: 520px; }
+.ejchi > h2 { margin-bottom: 44px; }
+.ejchi .ejchi-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) var(--ej-der); column-gap: 30px; align-items: start; }
+.ejchi .ejchi-izq > * + * { margin-top: 34px; }
+.ejchi .ejchi-marco { position: relative; width: calc(var(--ej-talon) + 3 * var(--ej-col)); }
+
+/* la tabla de contingencia: medidas fijas, para que el recinto y las notas caigan siempre en el mismo sitio */
+.ejchi .ejchi-tabla { table-layout: fixed; width: 100%; font-size: var(--ej-letra); line-height: 1; }
+.ejchi .ejchi-tabla :is(th, td) { height: var(--ej-fila); padding: 0 12px; vertical-align: middle; white-space: nowrap; }
+.ejchi .ejchi-tabla tr > :first-child { width: var(--ej-talon); text-align: left; }
+.ejchi .ejchi-tabla thead th:not(:first-child), .ejchi .ejchi-tabla td { text-align: center; }
+.ejchi .ejchi-tabla td { font-family: var(--mono); letter-spacing: -.02em; }
+.ejchi .ejchi-tabla tbody th { border-bottom: 0; font-weight: 600; }
+.ejchi .ejchi-tabla .ejchi-fila td { font-weight: 500; }
+.ejchi .ejchi-tabla .ejchi-total :is(th, td) { border-top: 2px solid var(--tinta); font-weight: 400; }
+
+/* D25, paso 2: el recinto de las 2 filas × 3 columnas de datos, con su rótulo a la derecha */
+.ejchi .ejchi-recinto { position: absolute; left: calc(var(--ej-talon) + 6px); top: calc(var(--ej-fila) + 12px);
+  width: calc(3 * var(--ej-col) - 12px); height: calc(2 * var(--ej-fila) - 10px);
+  border: 3px solid var(--principal); border-radius: 14px; pointer-events: none; }
+.ejchi .ejchi-recinto span { position: absolute; left: calc(100% + 26px); top: 50%; transform: translateY(-50%);
+  font: 600 28px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
+
+/* la cifra y su p */
+.ejchi .ejchi-cifra, .ejchi .ejchi-grande { display: flex; align-items: baseline; gap: 36px; }
+.ejchi .ejchi-grande { flex-direction: column; gap: 18px; }
+.ejchi .ejchi-grande .cifra { font-size: 72px; white-space: nowrap; }
+.ejchi .ejchi-p { font: 500 40px/1 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+.ejchi .ejchi-p em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.ejchi .lista { font-size: 32px; }
+.ejchi .ejchi-izq .lista { max-width: 900px; }
+.ejchi .recuadro { max-width: none; margin-top: auto; margin-bottom: 20px; }
+.ejchi .ejchi-nq { white-space: nowrap; }
+.ejchi .recuadro b { white-space: nowrap; }
+
+/* D26: la recta del valor p, a todo el ancho: eje de 4 px, números en mono de 30 px sobre el eje y alfa en su propia fila */
+.ejchi .ejchi-recta { display: block; width: 1640px; height: 210px; margin-top: 22px; overflow: visible; }
+.ejchi .ejchi-recta .zona { fill: var(--principal-tinte); }
+.ejchi .ejchi-recta .eje { stroke: var(--tinta); stroke-width: 4; }
+.ejchi .ejchi-recta .marcas line { stroke: var(--tinta); stroke-width: 4; }
+.ejchi .ejchi-recta text { font: 400 30px var(--mono); fill: var(--tinta); text-anchor: middle; letter-spacing: -.02em; }
+.ejchi .ejchi-recta :is(.alfa, .valor) { fill: var(--principal); font-weight: 500; }
+.ejchi .ejchi-recta .simb { font-family: var(--serif); font-style: italic; }
+.ejchi .ejchi-recta text.eje-p { font: italic 400 34px var(--serif); }
+.ejchi .ejchi-recta .punto { fill: var(--principal); stroke: var(--fondo); stroke-width: 3; }
+.ejchi .ejchi-recta .guia { stroke: var(--principal); stroke-width: 3; }
+.ejchi .ejchi-recta text.aviso { font: 600 32px var(--sans); fill: var(--principal); text-anchor: start; letter-spacing: 0; }
+.ejchi .ejchi-recta .sub { font-size: 26px; }
+.ejchi .ejchi-der .lista { margin-top: 30px; }
+
+/* Puerta 3 (30 nov): D24, los grados de libertad en líneas (fórmula, sustitución y resultado), con los = alineados.
+   El panel se ensancha y la tabla se angosta para que el rótulo del recinto no lo toque. */
+#ejchi-titular { --ej-letra: 26px; --ej-talon: 170px; --ej-col: 205px; --ej-der: 540px; }
+#ejchi-titular .ejchi-recinto span { left: calc(100% + 16px); }
+.ejchi .ejchi-formula { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 12px; row-gap: 2px;
+  margin: 18px 0 0 42px; max-width: none; font: 400 32px/1.25 var(--serif); color: var(--tinta); white-space: nowrap; }
+.ejchi .ejchi-formula .f-lado { text-align: right; }
+#ejchi-titular .ejchi-recinto span { top: auto; bottom: 2px; transform: none; }

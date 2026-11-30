@@ -1,0 +1,99 @@
+<!-- 06-jamovi-corr: D17 (suelta, C4). Galería de JAMOVI: la tira de cinco miniaturas numeradas abajo, con una flecha entre cada par
+     (al 60 %), y el visor arriba. Cada miniatura es el recorte fijo del paso (receta recorte-captura: viewBox en píxeles de la
+     captura de 2880 × 1658, data-recuadro-en, data-rotulos, data-lados y data-velo). En el paso k, TRANSFORMAR lleva la
+     miniatura k hasta el visor (#…-visor, el molde) y devuelve la k − 1 a su ranura (#…-sN); la flecha k − 1 → k toma el
+     principal (SEÑALAR) y el paso k del texto toma el foco (SEÑALAR en tinta, lo demás al 60 %). corr-3 y corr-4 son la misma captura con dos recortes
+     (Coeficientes e Hipótesis).
+     Todos los recortes tienen la proporción del visor (16:9; 1040 × 585, miniatura 176 × 99). -->
+<section class="diapositiva arriba jgal" id="jcorr-d17" data-composicion="C4">
+  <h2>Correlación en JAMOVI, paso a paso</h2>
+  <div class="jg-texto">
+    <ul class="lista jg-pasos">
+      <li class="jg-v1">1. <b>Normalidad.</b> Exploración → Descriptivas, con las dos variables.<span class="jg-renglon">En Estadísticas, Normalidad, se marca Shapiro-Wilk.</span></li>
+      <li class="jg-v2">2. <b>Diagrama de dispersión.</b> Exploración → Gráfico de dispersión, con una variable en X y otra en Y.</li>
+      <li class="jg-v3">3. <b>Correlación.</b> Regresión → Matriz de correlación, con las dos variables.<span class="jg-renglon">Se marca Pearson o Spearman.</span></li>
+      <li class="jg-v4">4. <b>Hipótesis.</b> «Correlacionada» si no tiene dirección, y «Correlación positiva» o «Correlacionado negativamente» si la tiene.</li>
+      <li class="jg-v5">5. <b>Opciones.</b> «Mostrar significación» y «Marcar correlaciones significativas».</li>
+    </ul>
+  </div>
+  <div class="jg-visor" id="jcorr-visor"></div>
+  <svg class="jg-tira" id="jcorr-tira" viewBox="0 0 1040 146" aria-hidden="true">
+    <text class="jg-num" x="88" y="32">1</text>
+    <rect class="jg-ranura-marco" x="0" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jcorr-f1" d="M182 95 H208 M200 87 L209 95 L200 103"/>
+    <text class="jg-num" x="304" y="32">2</text>
+    <rect class="jg-ranura-marco" x="216" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jcorr-f2" d="M398 95 H424 M416 87 L425 95 L416 103"/>
+    <text class="jg-num" x="520" y="32">3</text>
+    <rect class="jg-ranura-marco" x="432" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jcorr-f3" d="M614 95 H640 M632 87 L641 95 L632 103"/>
+    <text class="jg-num" x="736" y="32">4</text>
+    <rect class="jg-ranura-marco" x="648" y="46" width="176" height="99"/>
+    <path class="jg-flecha" id="jcorr-f4" d="M830 95 H856 M848 87 L857 95 L848 103"/>
+    <text class="jg-num" x="952" y="32">5</text>
+    <rect class="jg-ranura-marco" x="864" y="46" width="176" height="99"/>
+  </svg>
+  <div class="jg-ranura" id="jcorr-s1" style="left:740px"></div>
+  <div class="jg-ranura" id="jcorr-s2" style="left:956px"></div>
+  <div class="jg-ranura" id="jcorr-s3" style="left:1172px"></div>
+  <div class="jg-ranura" id="jcorr-s4" style="left:1388px"></div>
+  <div class="jg-ranura" id="jcorr-s5" style="left:1604px"></div>
+  <div class="jg-mini" id="jcorr-m1" style="left:740px">
+    <svg class="jg-recorte" viewBox="660 1290 640 360" role="img" aria-label="Estadísticas de Descriptivas en JAMOVI: en Normalidad, la casilla Shapiro-Wilk marcada" data-velo
+         data-regiones="shapiro 734 1538 214 56" data-recuadro-en="1:shapiro 2:-"
+         data-rotulos="shapiro=marcar" data-lados="shapiro=derecha">
+      <svg x="660" y="1290" width="640" height="360" viewBox="660 1290 640 360"><image href="medios/jamovi/corr-1-normalidad.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="660" y="1290" width="640" height="360"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jcorr-m2" style="left:956px">
+    <svg class="jg-recorte" viewBox="560 415 640 360" role="img" aria-label="Gráfico de dispersión en JAMOVI: las horas de entrenamiento en el Eje X y la autoconfianza en el Eje Y" data-velo
+         data-regiones="ejes 662 474 516 200" data-recuadro-en="2:ejes 3:-"
+         data-rotulos="ejes=una en X, otra en Y" data-lados="ejes=arriba">
+      <svg x="560" y="415" width="640" height="360" viewBox="560 415 640 360"><image href="medios/jamovi/corr-2-dispersion.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="560" y="415" width="640" height="360"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jcorr-m3" style="left:1172px">
+    <svg class="jg-recorte" viewBox="0 880 640 360" role="img" aria-label="Matriz de correlación en JAMOVI: Coeficientes de Correlación, con Pearson y Spearman" data-velo
+         data-regiones="coef 82 956 190 98" data-recuadro-en="3:coef 4:-"
+         data-rotulos="coef=uno de los dos" data-lados="coef=derecha">
+      <svg x="0" y="880" width="640" height="360" viewBox="0 880 640 360"><image href="medios/jamovi/corr-3-matriz.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="0" y="880" width="640" height="360"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jcorr-m4" style="left:1388px">
+    <svg class="jg-recorte" viewBox="0 1210 640 360" role="img" aria-label="Matriz de correlación en JAMOVI: Hipótesis, con Correlacionada, Correlación positiva y Correlacionado negativamente" data-velo
+         data-regiones="hip 82 1280 432 140" data-recuadro-en="4:hip 5:-"
+         data-rotulos="hip=con o sin dirección" data-lados="hip=abajo">
+      <svg x="0" y="1210" width="640" height="360" viewBox="0 1210 640 360"><image href="medios/jamovi/corr-4-hipotesis.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="0" y="1210" width="640" height="360"/>
+    </svg>
+  </div>
+  <div class="jg-mini" id="jcorr-m5" style="left:1604px">
+    <svg class="jg-recorte" viewBox="420 880 800 450" role="img" aria-label="Matriz de correlación en JAMOVI: Opciones Adicionales, con Mostrar significación y Marcar correlaciones significativas" data-velo
+         data-regiones="marcadas 656 958 476 94" data-recuadro-en="5:marcadas"
+         data-rotulos="marcadas=activar las dos" data-lados="marcadas=izquierda">
+      <svg x="420" y="880" width="800" height="450" viewBox="420 880 800 450"><image href="medios/jamovi/corr-5-opciones.png" x="0" y="0" width="2880" height="1658"/></svg>
+      <rect class="jg-marco" x="420" y="880" width="800" height="450"/>
+    </svg>
+  </div>
+  <i data-paso="1" data-verbo="transformar" data-de="#jcorr-m1" data-hacia="#jcorr-visor"></i>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#jcorr-d17 .jg-v1" data-entre="#jcorr-d17 .jg-pasos > li"></i>
+  <i data-paso="2" data-verbo="transformar" data-de="#jcorr-m1" data-hacia="#jcorr-s1"></i>
+  <i data-paso="2" data-verbo="transformar" data-de="#jcorr-m2" data-hacia="#jcorr-visor"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#jcorr-d17 .jg-v2" data-entre="#jcorr-d17 .jg-pasos > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#jcorr-f1" data-entre="#jcorr-tira .jg-flecha"></i>
+  <i data-paso="3" data-verbo="transformar" data-de="#jcorr-m2" data-hacia="#jcorr-s2"></i>
+  <i data-paso="3" data-verbo="transformar" data-de="#jcorr-m3" data-hacia="#jcorr-visor"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#jcorr-d17 .jg-v3" data-entre="#jcorr-d17 .jg-pasos > li"></i>
+  <i data-paso="3" data-verbo="señalar" data-de="#jcorr-f2" data-entre="#jcorr-tira .jg-flecha"></i>
+  <i data-paso="4" data-verbo="transformar" data-de="#jcorr-m3" data-hacia="#jcorr-s3"></i>
+  <i data-paso="4" data-verbo="transformar" data-de="#jcorr-m4" data-hacia="#jcorr-visor"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#jcorr-d17 .jg-v4" data-entre="#jcorr-d17 .jg-pasos > li"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#jcorr-f3" data-entre="#jcorr-tira .jg-flecha"></i>
+  <i data-paso="5" data-verbo="transformar" data-de="#jcorr-m4" data-hacia="#jcorr-s4"></i>
+  <i data-paso="5" data-verbo="transformar" data-de="#jcorr-m5" data-hacia="#jcorr-visor"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#jcorr-d17 .jg-v5" data-entre="#jcorr-d17 .jg-pasos > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#jcorr-f4" data-entre="#jcorr-tira .jg-flecha"></i>
+</section>

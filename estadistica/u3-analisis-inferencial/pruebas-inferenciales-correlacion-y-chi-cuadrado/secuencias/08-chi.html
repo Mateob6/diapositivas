@@ -1,0 +1,45 @@
+<!-- 08-chi: la intuición y la definición del chi cuadrado (D20 y D21), sueltas y de texto solo.
+     D20 · C8: el ejemplo de la carrera como bajada y cuatro viñetas, una por paso; la actual en tinta y las anteriores al 60 %.
+     D21 · C9: la definición arriba, H0 y H1 en dos columnas paralelas y la línea de la dirección abajo. Sin curva ni zona de rechazo. -->
+<section class="diapositiva arriba chidef" id="chidef-intuicion" data-composicion="C8">
+  <h2>¿Qué hace la prueba de chi cuadrado?</h2>
+  <p class="bajada">Si la carrera no tuviera que ver con el sexo, en cada carrera habría el <b>mismo porcentaje</b> de mujeres que en toda la universidad.</p>
+  <ul class="lista ancho">
+    <li class="chidef-v1" data-paso="1">Sirve para <b>variables cualitativas</b>, como el sexo o el deporte.</li>
+    <li class="chidef-v1" data-paso="1">Con ellas no hay medias, solo <b>frecuencias</b>.</li>
+    <li class="chidef-v2" data-paso="2">Mide si dos variables cualitativas están <b>asociadas</b>, es decir, si conocer la categoría de alguien en una cambia lo esperable en la otra.</li>
+    <li class="chidef-v3" data-paso="3">Compara dos tablas. La de lo <b class="principal">observado</b>, lo que dieron los datos, y la de lo <b>esperado</b>, lo que habría si no hubiera asociación.</li>
+    <li class="chidef-v4" data-paso="4">Si las dos tablas se parecen, no hay asociación.</li>
+    <li class="chidef-v4" data-paso="4">Si se alejan mucho, el <span class="chidef-nq"><span class="sim">χ</span>² crece</span> y el <span class="chidef-nq">valor <span class="sim">p</span></span> se achica.</li>
+  </ul>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".chidef-v1" data-entre=".lista > li"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".chidef-v2" data-entre=".lista > li"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".chidef-v3" data-entre=".lista > li"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".chidef-v4" data-entre=".lista > li"></i>
+</section>
+
+<section class="diapositiva arriba chidef" id="chidef-definicion" data-composicion="C9">
+  <h2>La prueba de chi cuadrado</h2>
+  <ul class="lista ancho chidef-def">
+    <li>La <b>prueba de chi cuadrado</b> (<span class="sim">χ</span>²) indica si hay relación entre dos <b>variables cualitativas</b>, nominales u ordinales.</li>
+    <li>Trabaja con <b>frecuencias</b>.</li>
+  </ul>
+  <div class="chidef-dos">
+    <div class="chidef-col chidef-h0" data-paso="1">
+      <p class="chidef-h">H<sub>0</sub></p>
+      <p>Las variables son <b>independientes</b>, no hay relación entre ellas.</p>
+    </div>
+    <div class="chidef-col chidef-h1" data-paso="2">
+      <p class="chidef-h">H<sub>1</sub></p>
+      <p>Las variables son <b>dependientes</b>, sí hay relación.</p>
+    </div>
+  </div>
+  <ul class="lista ancho chidef-dir">
+    <li class="chidef-d" data-paso="3">No lleva hipótesis con dirección.</li>
+    <li class="chidef-d" data-paso="3">Cómo es la relación se ve en los <b>porcentajes</b> de la tabla.</li>
+  </ul>
+  <!-- Guía de mirada (aviso de Gemini, 30 nov): cada paso enfoca lo que entra y baja lo demás al 60 %, como en la D20. -->
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".chidef-h0" data-entre=".chidef-def > li, .chidef-col, .chidef-d"></i>
+  <i data-paso="2" data-verbo="señalar" data-color="principal" data-de=".chidef-h1" data-entre=".chidef-def > li, .chidef-col, .chidef-d"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".chidef-d" data-entre=".chidef-def > li, .chidef-col, .chidef-d"></i>
+</section>

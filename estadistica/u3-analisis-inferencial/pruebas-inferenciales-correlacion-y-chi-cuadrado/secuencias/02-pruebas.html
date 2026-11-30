@@ -1,0 +1,46 @@
+<!-- 02-pruebas: D9 y D10 (sueltas, C9). Una tabla APA por diapositiva; cada paso señala una fila con su nota a la derecha. -->
+<section class="diapositiva pruebas" id="pruebas-d9" data-composicion="C9">
+  <h2>¿Qué prueba uso?</h2>
+  <p class="pruebas-linea">Hoy veremos <b>pruebas de relación</b>, es decir, pruebas que relacionan dos variables (<b>análisis bivariados</b>). Dependiendo del tipo de variables, tenemos:</p>
+  <table class="tabla pruebas-tabla" id="pruebas-t9">
+    <thead><tr><th>Variables</th><th>Pregunta</th><th>Prueba</th></tr></thead>
+    <tbody>
+      <tr id="pruebas-f-cuanti" data-paso="1">
+        <td>Dos cuantitativas</td>
+        <td><span>¿Hay relación entre las variables?</span> <span>¿Si una sube, la otra también?</span> <span>¿Si una baja, la otra sube?</span></td>
+        <td><b>Correlación</b> de Pearson o de Spearman</td>
+      </tr>
+      <tr id="pruebas-f-cuali" data-paso="2">
+        <td>Dos cualitativas</td>
+        <td><span>¿Hay relación entre las variables?</span></td>
+        <td><b>Chi cuadrado</b> (<span class="sim">χ</span><sup>2</sup>)</td>
+      </tr>
+    </tbody>
+  </table>
+  <i data-paso="1" data-verbo="señalar" data-de="#pruebas-f-cuanti td" data-entre="#pruebas-t9 td" data-nota="primero" data-lado="derecha"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#pruebas-f-cuali td" data-entre="#pruebas-t9 td" data-nota="después" data-lado="derecha"></i>
+</section>
+
+<section class="diapositiva pruebas" id="pruebas-d10" data-composicion="C9">
+  <h2>La base de hoy</h2>
+  <p class="pruebas-linea"><b>180 deportistas</b> respondieron un cuestionario sobre su práctica deportiva y su estado psicológico.</p>
+  <table class="tabla pruebas-tabla" id="pruebas-t10">
+    <thead><tr><th>Tipo</th><th>Variables</th></tr></thead>
+    <tbody>
+      <tr id="pruebas-f-cualis">
+        <td>Cualitativas</td>
+        <td>Deporte, sexo, titular, lesión en el último año, nivel competitivo, frecuencia de entrenamiento y nivel de experiencia</td>
+      </tr>
+      <tr id="pruebas-f-cuantis">
+        <td>Cuantitativas</td>
+        <td>Ansiedad precompetitiva, motivación deportiva, autoconfianza, edad, horas de entrenamiento semanal, años de práctica y frecuencia cardiaca en reposo</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="pruebas-instruccion" data-paso="3">Abran la base en JAMOVI y revisen el <b>tipo de medida</b> de cada variable (nominal, ordinal o continua).</p>
+  <i data-paso="1" data-verbo="señalar" data-de="#pruebas-f-cualis td" data-entre="#pruebas-t10 td" data-nota="para chi cuadrado" data-lado="derecha"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#pruebas-f-cuantis td" data-entre="#pruebas-t10 td" data-nota="para correlación" data-lado="derecha"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#pruebas-f-cuantis td" data-entre="#pruebas-t10 td"></i>
+  <!-- 3 · guía de mirada: recuadro en la instrucción (la tabla queda legible para revisar los tipos) -->
+  <i data-paso="3" data-verbo="contener" data-de="#pruebas-d10 .pruebas-instruccion" data-margen="12"></i>
+</section>

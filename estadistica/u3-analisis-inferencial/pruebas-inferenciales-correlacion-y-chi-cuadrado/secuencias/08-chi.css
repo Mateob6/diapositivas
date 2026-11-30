@@ -1,0 +1,15 @@
+/* 08-chi: la intuición y la definición del chi cuadrado (D20 y D21). Todo bajo .chidef; los colores, de paleta.css. */
+.chidef .chidef-nq { white-space: nowrap; }
+
+/* D20: la bajada es la intuición (el recuadro del Word), a 32 px para que se lea desde el fondo de la sala */
+#chidef-intuicion > .bajada { font-size: 32px; line-height: 1.4; max-width: 1500px; padding-left: 30px; border-left: 8px solid var(--principal); }
+#chidef-intuicion > .lista > li + li { margin-top: 26px; }
+
+/* D21: la definición, las dos hipótesis en columnas paralelas y la línea de la dirección */
+#chidef-definicion > .chidef-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; margin-top: 56px; }
+#chidef-definicion .chidef-col { border-top: 6px solid var(--tinta); padding-top: 26px; }
+#chidef-definicion .chidef-col > p { font: 400 36px/1.4 var(--sans); margin-top: 14px; }
+#chidef-definicion .chidef-col > .chidef-h { font: 600 64px/1.1 var(--serif); margin-top: 0; }
+#chidef-definicion .chidef-h1 { border-top-color: var(--principal); }
+#chidef-definicion .chidef-h1 :is(.chidef-h, b) { color: var(--principal); }
+#chidef-definicion > .chidef-dir { margin-top: 64px; }

@@ -1,0 +1,81 @@
+<!-- 07-ejemplos-corr: D18 y D19 · sueltas · C7 (número grande): la cifra grande sobre la nube real (DATOS.deportes),
+     la tabla de normalidad de apoyo y el párrafo de interpretación (modelo de reporte, excepción aprobada al tope de palabras) al pie.
+     D17 (antes D18): 0 nube y Paso 1 · 1 SEÑALAR la fila de las horas · 2 ESCALAR ρ y Paso 2 (gl = n − 2) · 3 = 180 − 2 ·
+          4 = 178 · 5 APARECER el párrafo; la tabla y los gl al 60 % (puerta 3: operaciones en líneas, una idea por viñeta).
+     D19: 0 nube y tabla · 1 SEÑALAR la columna p · 2 ESCALAR r y la viñeta · 3 APARECER el párrafo · 4 círculo en r y el segundo recuadro. -->
+<section class="diapositiva ejcorr ejcorr-d18" id="ejcorr-d18" data-composicion="C7">
+  <h2>Ejemplo 1. Horas y autoconfianza</h2>
+  <div class="ejcorr-cuerpo">
+    <div class="ejcorr-texto">
+      <h3>Paso 1. Normalidad</h3>
+      <table class="tabla" id="ejcorr-t1">
+        <thead><tr><th>Variable</th><th class="num"><span class="sim">W</span></th><th class="num"><span class="sim">p</span></th><th>¿Normal?</th></tr></thead>
+        <tbody>
+          <tr><td class="x">Horas de entrenamiento semanal</td><td class="num">0,964</td><td class="num" id="ejcorr-t1-p">&lt; 0,001</td><td id="ejcorr-t1-no">No</td></tr>
+          <tr><td class="y">Autoconfianza</td><td class="num">0,990</td><td class="num">0,229</td><td>Sí</td></tr>
+        </tbody>
+      </table>
+      <p class="ejcorr-linea" data-paso="1">Las horas <b>no son normales</b>, así que se usa <b>Spearman</b>.</p>
+      <h3 data-paso="2">Paso 2. Resultado</h3>
+      <ul class="lista">
+        <li data-paso="2"><b><span class="sim">ρ</span> = 0,49</b>, <span class="sim">p</span> &lt; 0,001.</li>
+        <li data-paso="2">Se <b>rechaza H<sub>0</sub></b>.</li>
+        <li class="ejcorr-gl" data-paso="2"><span>Los <b>grados de libertad</b> son:</span>
+          <span class="ejcorr-formula" aria-label="gl = n − 2 = 180 − 2 = 178">
+            <span class="f-lado"><span class="sim">gl</span></span><span>= <span class="sim">n</span> − 2</span>
+            <span class="f-lado"></span><span id="ejcorr-gl-3" data-paso="3">= 180 − 2</span>
+            <span class="f-lado"></span><span id="ejcorr-gl-4" data-paso="4">= 178</span>
+          </span></li>
+      </ul>
+    </div>
+    <div class="ejcorr-figura">
+      <p class="cifra ejcorr-cifra" id="ejcorr-c1" data-paso="2" data-contar><span class="sim">ρ</span> = 0,49</p>
+      <p class="ejcorr-nota" data-paso="2"><span class="sim">p</span> &lt; 0,001: se rechaza H<sub>0</sub></p>
+      <figure class="nube" id="ejcorr-n1" data-x="DATOS.deportes.horas" data-y="DATOS.deportes.autoconfianza"
+        data-eje-x="Horas de entrenamiento semanal" data-eje-y="Autoconfianza" data-dominio-x="0 26" data-dominio-y="8 38"
+        data-r="no" data-ancho="470" data-alto="280" data-radio="5"></figure>
+    </div>
+  </div>
+  <p class="recuadro ejcorr-parrafo" id="ejcorr-r1" data-paso="5">Se encontró una correlación <b>positiva, moderada</b> y <b>estadísticamente significativa</b> entre las <b class="x">horas de entrenamiento semanal</b> y la <b class="y">autoconfianza</b>, <span class="sim">ρ</span>(178) = 0,49, <span class="sim">p</span> &lt; 0,001. Los deportistas que entrenan más horas a la semana tienden a reportar más autoconfianza.</p>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-t1-p, #ejcorr-t1-no" data-entre="#ejcorr-t1 th, #ejcorr-t1 td" data-nota="no es normal" data-lado="derecha"></i>
+  <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#ejcorr-t1-p, #ejcorr-t1-no" data-entre="#ejcorr-t1 th, #ejcorr-t1 td"></i>
+  <!-- 3 y 4 · guía de mirada en cada línea de la fórmula: la nueva al frente, lo demás del panel al 60 % -->
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-gl-3" data-entre="#ejcorr-d18 .ejcorr-formula > span, #ejcorr-d18 .ejcorr-gl > span:first-child, #ejcorr-d18 .lista > li:not(.ejcorr-gl)"></i>
+  <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-gl-4" data-entre="#ejcorr-d18 .ejcorr-formula > span, #ejcorr-d18 .ejcorr-gl > span:first-child, #ejcorr-d18 .lista > li:not(.ejcorr-gl)"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-r1" data-entre="#ejcorr-t1, #ejcorr-d18 .ejcorr-gl > span:first-child, #ejcorr-d18 .ejcorr-formula > span"></i>
+</section>
+
+<section class="diapositiva ejcorr ejcorr-d19" id="ejcorr-d19" data-composicion="C7">
+  <h2>Ejemplo 2. Motivación y autoconfianza</h2>
+  <div class="ejcorr-cuerpo">
+    <div class="ejcorr-texto">
+      <table class="tabla" id="ejcorr-t2">
+        <thead><tr><th>Variable</th><th class="num"><span class="sim">W</span></th><th class="num"><span class="sim">p</span></th><th>¿Normal?</th></tr></thead>
+        <tbody>
+          <tr><td class="x">Motivación deportiva</td><td class="num">0,992</td><td class="num" id="ejcorr-t2-p1">0,470</td><td>Sí</td></tr>
+          <tr><td class="y">Autoconfianza</td><td class="num">0,990</td><td class="num" id="ejcorr-t2-p2">0,229</td><td>Sí</td></tr>
+        </tbody>
+      </table>
+      <p class="ejcorr-linea" data-paso="1">Las dos <b>son normales</b>, así que se usa <b>Pearson</b>.</p>
+      <ul class="lista">
+        <li data-paso="2"><b><span class="sim">r</span> = 0,24</b>, <span class="sim">p</span> &lt; 0,001.</li>
+        <li data-paso="2">Se <b>rechaza H<sub>0</sub></b>.</li>
+      </ul>
+    </div>
+    <div class="ejcorr-figura">
+      <div class="ejcorr-arriba">
+        <p class="cifra ejcorr-cifra" id="ejcorr-c2" data-paso="2" data-contar><span class="sim">r</span> = 0,24</p>
+        <p class="recuadro secundario ejcorr-aviso" data-paso="4"><b>Significativa no quiere decir fuerte.</b> Con 180 personas, una relación débil puede salir significativa.</p>
+      </div>
+      <p class="ejcorr-nota" data-paso="2">puntos muy dispersos</p>
+      <figure class="nube" id="ejcorr-n2" data-x="DATOS.deportes.motivacion" data-y="DATOS.deportes.autoconfianza"
+        data-eje-x="Motivación deportiva" data-eje-y="Autoconfianza" data-dominio-x="40 200" data-dominio-y="8 38"
+        data-r="no" data-ancho="560" data-alto="240" data-radio="5"></figure>
+    </div>
+  </div>
+  <p class="recuadro ejcorr-parrafo" id="ejcorr-r2" data-paso="3">Se encontró una correlación <b>positiva, débil</b> y <b>estadísticamente significativa</b> entre la <b class="x">motivación deportiva</b> y la <b class="y">autoconfianza</b>, <span class="sim">r</span>(178) = 0,24, <span class="sim">p</span> &lt; 0,001. Los deportistas más motivados tienden a confiar un poco más en sí mismos, aunque la relación es débil.</p>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td" data-nota="las dos normales" data-lado="abajo"></i>
+  <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-r2" data-entre="#ejcorr-t2"></i>
+  <i data-paso="4" data-verbo="contener" data-color="principal" data-de="#ejcorr-c2" data-como="elipse" data-margen="4"></i>
+</section>

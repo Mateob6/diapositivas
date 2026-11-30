@@ -1,0 +1,85 @@
+<!-- 03-fuerza: S3-fuerza, D11 y D12 del Word. Un solo objeto, la nube simulada (DATOS.nubesim, una columna por r).
+     D11 · C4: la nube con r = 0 → la perilla la lleva a 0,50, a −0,57 y a −0,06 (los tres casos del texto) → la definición,
+          y la perilla queda libre de −1 a 1.
+     D12 · C5: la misma nube junto a la tabla de fuerza; r crece despacio de 0 a 1 y la fila de la tabla la sigue;
+          el selector la pasa a negativa y después queda libre.
+     GAP-local (03-fuerza.js): la perilla y el selector eligen la columna de la nube. El escenario ocupa siempre la
+     misma caja (140 230 1640 750) y cada pieza se coloca dentro, en px. -->
+<section class="secuencia" id="fuerza">
+  <div class="escenario">
+
+    <!-- la nube: 100 puntos simulados; X fija y una columna de Y por cada r -->
+    <figure class="nube" id="fuerza-nube" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
+            data-x="x" data-y="p000" data-eje-x="X" data-eje-y="Y" data-ancho="520" data-alto="420" data-radio="6"
+            role="img" aria-label="Nube de 100 puntos simulados cuya correlación se elige de −1 a 1"></figure>
+    <p class="fuerza-rotulo">Simulación</p>
+
+    <!-- D11 · la nota que sigue al extremo de la recta -->
+    <svg class="fuerza-flecha" viewBox="0 0 70 24" data-en="1.1" data-sale-en="1.4" data-sale="ocultar" aria-hidden="true">
+      <path d="M68 12 L20 12"/><polygon points="4,12 24,3 24,21"/>
+    </svg>
+    <p class="fuerza-sigue" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">sube</p>
+    <p class="fuerza-sigue" data-en="1.2" data-sale-en="1.3" data-sale="ocultar">baja</p>
+    <p class="fuerza-sigue" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">sin patrón</p>
+
+    <!-- D11, paso 4 · SEÑALAR: recuadro en la nube con su nombre -->
+    <div class="fuerza-area" id="fuerza-area"></div>
+    <i data-en="1.4" data-verbo="señalar" data-de="#fuerza-area" data-nota="diagrama de dispersión" data-lado="abajo" data-atenuar="no"></i>
+
+    <!-- D11 · la perilla de r: guiada en los pasos 1 a 3 y libre desde el 4 -->
+    <div class="perilla" id="fuerza-perilla" data-de="-1" data-a="1" data-salto="0,01" data-valor="0" data-cifra="no"
+         data-tutorial="0,5; -0,57; -0,06; -0,06" data-pasos-en="1.1 1.2 1.3 1.4"
+         data-sale-en="2.0" data-sale="ocultar" data-clase-en="2.0:fuera" aria-label="Correlación">
+      <span class="fuerza-tope">−1</span>
+      <input type="range">
+      <span class="fuerza-tope">1</span>
+    </div>
+
+    <!-- D12 · el selector del signo: guiado en el paso 5 y libre desde el 6 -->
+    <div class="perilla" id="fuerza-signo" data-valor="positiva" data-tutorial="negativa; negativa" data-pasos-en="2.5 2.6"
+         data-en="2.0" data-clase-en="2.0:dentro">
+      <button data-valor="positiva">Positiva</button>
+      <button data-valor="negativa">Negativa</button>
+    </div>
+
+    <!-- D12 · las notas, bajo la nube -->
+    <p class="fuerza-nota" data-en="2.4" data-sale-en="2.5" data-sale="ocultar"><i class="sim">r</i> = 1: todos sobre la recta</p>
+    <p class="fuerza-nota" data-en="2.5" data-sale-en="2.6" data-sale="ocultar">la misma fuerza, otra dirección</p>
+    <p class="fuerza-nota" data-en="2.6">−0,60: fuerte; 0,40 era moderada</p>
+  </div>
+
+  <!-- D11 · ¿Qué mide la correlación? -->
+  <div class="diapositiva arriba" id="fuerza-d11" data-composicion="C4" data-escenario="140 230 1640 750">
+    <h2>¿Qué mide la correlación?</h2>
+    <div class="pila panel">
+      <p class="definicion" data-paso="4">La <b>correlación</b> resume en un valor la <b>dirección</b> y la <b>fuerza</b> de la relación lineal entre dos variables cuantitativas.</p>
+      <ul class="lista">
+        <li data-paso="1" data-sale="atenuar"><b>Positiva.</b> Cuando una aumenta, la otra tiende a aumentar. Horas y autoconfianza, <i class="sim">r</i> = 0,50.</li>
+        <li data-paso="2" data-sale="atenuar"><b>Negativa.</b> Cuando una aumenta, la otra tiende a disminuir. Ansiedad y autoconfianza, <i class="sim">r</i> = −0,57.</li>
+        <li data-paso="3"><b>Cercana a cero.</b> Los puntos no siguen un patrón. Edad y años de práctica, <i class="sim">r</i> = −0,06.</li>
+      </ul>
+      <p class="definicion" data-paso="4">El <b>diagrama de dispersión</b> muestra esa relación.</p>
+    </div>
+  </div>
+
+  <!-- D12 · ¿Qué tan fuerte es la relación? -->
+  <div class="diapositiva arriba" id="fuerza-d12" data-composicion="C5" data-escenario="140 230 1640 750">
+    <h2>¿Qué tan fuerte es la relación?</h2>
+    <div class="pila panel">
+      <table class="tabla" id="fuerza-tabla">
+        <colgroup><col style="width: 56%"><col></colgroup>
+        <thead><tr><th>Valor de <i class="sim">r</i> (sin el signo)</th><th>Fuerza</th></tr></thead>
+        <tbody>
+          <tr><td>Menos de 0,10</td><td>Prácticamente nula</td></tr>
+          <tr><td>0,10 a 0,29</td><td>Débil</td></tr>
+          <tr><td>0,30 a 0,49</td><td>Moderada</td></tr>
+          <tr><td>0,50 o más</td><td>Fuerte</td></tr>
+        </tbody>
+      </table>
+      <ul class="lista">
+        <li data-paso="5">El <b>signo</b> indica la dirección y el <b>número</b> indica la fuerza.</li>
+        <li data-paso="6">Una correlación de −0,6 es <b>más fuerte</b> que una de 0,4.</li>
+      </ul>
+    </div>
+  </div>
+</section>

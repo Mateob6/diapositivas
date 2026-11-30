@@ -1,0 +1,31 @@
+/* 04-causalidad.css: D13 (#causalidad-confusion) y D14 (#causalidad-espuria). Todo bajo su id y solo con la paleta. */
+
+/* ---------- D13 · el diagrama a la izquierda y las cuatro viñetas a la derecha (columna lateral: 32 px) ---------- */
+#causalidad-confusion .columnas { display: grid; grid-template-columns: 900px 680px; column-gap: 60px; align-items: center; margin-top: 0; }
+#causalidad-diag { width: 900px; height: 650px; }
+#causalidad-diag text { font: 500 40px var(--sans); }
+#causalidad-diag text.rotulo { font: 500 30px var(--sans); fill: var(--tinta-2); }
+#causalidad-diag text.rotulo.principal { fill: var(--principal); }
+#causalidad-diag circle.gota { fill: var(--tinta-2); stroke: none; }
+#causalidad-confusion .lista > li { font-size: 32px; line-height: 1.35; padding-left: 36px; }
+#causalidad-confusion .lista > li + li { margin-top: 26px; }
+
+/* ---------- D14 · las dos series apiladas con el mismo eje de años; el texto, a la derecha ---------- */
+#causalidad-espuria .columnas { display: grid; grid-template-columns: 930px 660px; column-gap: 50px; align-items: start; margin-top: -10px; }
+#causalidad-espuria .figura { position: relative; }
+#causalidad-espuria figure.serie { margin: 0; }
+#causalidad-espuria figure.serie svg { display: block; }
+/* la franja vacía de cada serie (donde iría el nombre del eje x) la ocupan la banda y el rótulo */
+#causalidad-queso { margin-bottom: -30px !important; }
+#causalidad-sabanas { margin-bottom: -30px !important; }
+#causalidad-espuria .banda { position: relative; height: 84px; }
+#causalidad-espuria .banda > p { position: absolute; right: 30px; top: 14px; margin: 0; white-space: nowrap; }
+#causalidad-espuria .nota-par { font: italic 400 30px/62px var(--sans); color: var(--tinta-2); }
+#causalidad-espuria .cifra-r { font: 500 46px/62px var(--mono); letter-spacing: -.02em; }
+#causalidad-espuria .rotulo-fig { margin: 0; font: 400 26px/1.25 var(--sans); color: var(--tinta-2); max-width: none; white-space: nowrap; }
+#causalidad-espuria line.causalidad-guia { stroke: var(--tinta-2); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; fill: none; }
+:is(body.imprimir, body.desplazar) #causalidad-espuria line.causalidad-guia { opacity: 1 !important; }
+#causalidad-espuria .lista > li { font-size: 32px; line-height: 1.32; padding-left: 36px; }
+#causalidad-espuria .lista > li + li { margin-top: 20px; }
+#causalidad-espuria .lista b.x { color: var(--principal); }
+#causalidad-espuria .lista b.y { color: var(--secundario); }

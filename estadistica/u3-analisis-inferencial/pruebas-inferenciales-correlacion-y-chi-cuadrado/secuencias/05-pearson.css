@@ -1,0 +1,16 @@
+/* 05-pearson.css: D15 y D16 (sueltas, C9). Todo bajo .pearson y solo con la paleta.
+   En la D15 la tabla deja libre la franja derecha del área útil para la nota de cada H1 señalada. */
+.pearson .pearson-tabla td:first-child { font-weight: 600; }
+.pearson .sim { font-style: italic; }
+#pearson-t15 { width: 1340px; }
+#pearson-t15 td:first-child { width: 300px; }
+#pearson-t15 td.pearson-h { width: 330px; white-space: nowrap; }
+#pearson-t15 td.pearson-h > span { display: block; }
+#pearson-t15 td.pearson-h > span#pearson-h1-sin, #pearson-t15 td.pearson-h > span#pearson-h1-con { display: inline-block; margin-top: 14px; }
+.pearson .pearson-linea { font: 400 36px/1.35 var(--sans); max-width: 1340px; margin: 48px 0 0; }
+#pearson-t16 { width: 1640px; }
+#pearson-t16 td:first-child { width: 260px; white-space: nowrap; }
+#pearson-t16 td { padding-block: 16px; }
+.pearson .pearson-regla { font: 400 34px/1.4 var(--sans); margin: 44px 0 0; max-width: 1640px; padding: 22px 30px;
+  border: 3px solid var(--tinta); border-radius: 10px; }
+.pearson .pearson-regla .pearson-renglon { display: block; }

@@ -1,0 +1,300 @@
+/* motor.css: el estilo base de todas las clases (DESIGN-v3.md y DECISIONES.md).
+   Una clase solo enlaza este archivo; él trae la paleta, las fuentes y los objetos.
+   Referencia de uso: MOTOR.md. */
+
+@import url("paleta.css");
+@import url("fuentes.css");
+@import url("objetos.css");
+@import url("verbos.css");
+@import url("datos.css");
+@import url("senderos.css");
+@import url("camara.css");
+@import url("interaccion.css");
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--fondo); }
+body { color: var(--tinta); font-family: var(--sans); -webkit-font-smoothing: antialiased; touch-action: manipulation; }
+
+/* ---------- lienzo: 1920 × 1080, escalado a la ventana ---------- */
+#lienzo { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: var(--fondo); transform-origin: center; overflow: hidden; }
+.sin-transicion *, .sin-transicion *::before, .sin-transicion *::after { transition: none !important; }
+
+/* ---------- diapositiva: 140 px a los lados, título a 96 px, nada por debajo de 980 px ---------- */
+.diapositiva { position: absolute; inset: 0; width: 1920px; height: 1080px; visibility: hidden; display: flex; flex-direction: column; padding: 96px 140px 100px; }
+.diapositiva.on { visibility: visible; }
+.diapositiva.centrada { justify-content: center; }
+
+/* separación entre bloques (sin especificidad: cualquier clase la cambia) */
+:where(.diapositiva) > :where(* + *) { margin-top: 40px; }
+:where(.diapositiva) > :where(h2 + .bajada) { margin-top: 20px; }
+:where(.diapositiva) > :where(h2, .bajada) { margin-bottom: 64px; }
+:where(.diapositiva) > :where(h2 + .bajada) { margin-bottom: 56px; }
+:where(.diapositiva) > :where(h2:has(+ .bajada)) { margin-bottom: 0; }
+:where(.diapositiva) > :where(h2 + :not(.bajada), .bajada + *) { margin-top: 0; }
+/* el contenido bajo el título se centra en el espacio que queda; .arriba lo deja pegado al título */
+:where(.diapositiva:not(.arriba):not(.portada)) > :where(h2 + :not(.bajada), .bajada + *, p.pregunta:first-child) { margin-top: auto; }
+:where(.diapositiva:not(.arriba):not(.portada)) > :where(:last-child) { margin-bottom: auto; }
+:where(.diapositiva) > :where(h2:last-child, .bajada:last-child) { margin-bottom: 64px; }
+/* centro óptico: un poco por encima del centro geométrico (el espaciador cede si falta espacio) */
+.diapositiva:not(.arriba):not(.portada)::after { content: ""; flex: 0 1 120px; }
+
+/* ---------- texto ---------- */
+:where(.diapositiva) > h2 { font: 600 72px/1.1 var(--serif); letter-spacing: -.012em; max-width: 1640px; }
+:where(.diapositiva, .escenario) p { font: 400 36px/1.4 var(--sans); max-width: 1320px; }
+:where(.diapositiva, .escenario) h3 { font: 600 40px/1.2 var(--serif); letter-spacing: -.005em; }
+b, strong { font-weight: 700; }
+.bajada { font: 400 28px/1.3 var(--sans); color: var(--tinta-2); }
+.bajada b { color: var(--tinta); font-weight: 600; }
+.bajada code { font: 400 25px/1 var(--mono); }
+.nota { font: 400 28px/1.35 var(--sans); color: var(--tinta-2); }
+:where(.diapositiva, .escenario) p.nota { font: 400 28px/1.35 var(--sans); }
+.nota b { color: var(--tinta); font-weight: 600; }
+.ancho { max-width: none; }
+.mono { font-family: var(--mono); font-weight: 500; letter-spacing: -.02em; }
+/* subíndices (H<sub>0</sub>, μ<sub>1</sub>): las fuentes no traen los subíndices Unicode (₀, ₁) */
+sub { font-size: .62em; line-height: 0; position: relative; vertical-align: baseline; top: .32em; }
+
+/* color con significado: X en el principal, Y en el secundario */
+.x { color: var(--principal); }
+.y { color: var(--secundario); }
+:is(b, strong, span, em).principal { color: var(--principal); }
+:is(b, strong, span, em).secundario { color: var(--secundario); }
+
+/* símbolos estadísticos: r, ρ, p en Source Serif itálica */
+.sim, .cifra em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+/* máscara de los títulos: el texto sube desde abajo sin mover la composición */
+.mascara { clip-path: inset(-.2em -1em -.28em -1em); }
+.mascara > .m { display: inline-block; }
+
+/* ---------- portada ---------- */
+/* botón de modo claro u oscuro: lo pone el motor arriba a la derecha de la portada */
+.botones-portada { position: absolute; top: 64px; right: 140px; display: flex; gap: 14px; }
+.boton-portada { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px;
+  border: 2px solid var(--linea); border-radius: 999px; background: transparent; color: var(--tinta-2);
+  font: 500 24px/1 var(--sans); cursor: pointer; transition: color .2s, border-color .2s; }
+.boton-portada:hover, .boton-portada:focus-visible { color: var(--tinta); border-color: var(--tinta-2); outline: none; }
+.boton-tema > .icono-tema { width: 22px; height: 22px; border-radius: 50%; border: 2px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.boton-idioma > .icono-idioma { font: 600 16px/1 var(--mono); letter-spacing: .04em; border: 2px solid currentColor; border-radius: 6px; padding: 3px 5px; }
+body.desplazar .botones-portada { top: 24px; right: 24px; }
+
+/* el menú «Apariencia» (apariencia.js, 30 nov): idioma, pareja de color, fondo y colores propios. Usa la misma paleta,
+   así que cambia con lo que se elige */
+.boton-apariencia > .icono-apariencia { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fondo);
+  box-shadow: 0 0 0 2px var(--linea); background: linear-gradient(90deg, var(--principal) 50%, var(--secundario) 50%); }
+.apariencia-panel { position: absolute; top: calc(100% + 14px); right: 0; z-index: 40; width: 620px; padding: 26px 28px 24px;
+  display: flex; flex-direction: column; gap: 20px; text-align: left; cursor: default;
+  background: var(--fondo); color: var(--tinta); border: 2px solid var(--linea); border-radius: 20px;
+  box-shadow: 0 20px 44px color-mix(in srgb, #000 22%, transparent); font: 400 22px/1.3 var(--sans); }
+.apariencia-panel[hidden] { display: none; }
+.apariencia-fila { display: flex; flex-direction: column; gap: 12px; }
+.apariencia-fila > .rotulo { margin: 0; display: flex; gap: 14px; align-items: baseline;
+  font: 600 17px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.apariencia-fila > .rotulo > .actual { font: 400 20px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.apariencia-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.apariencia-opciones > .sep { width: 10px; }
+.apariencia-muestra { width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 2px solid var(--linea); cursor: pointer; }
+.apariencia-fondo { border-radius: 12px; }
+.apariencia-muestra[aria-pressed="true"] { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.apariencia-muestra:focus-visible, .apariencia-texto:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; }
+.apariencia-texto { padding: 10px 20px; border: 2px solid var(--linea); border-radius: 999px; background: transparent;
+  color: var(--tinta-2); font: 500 21px/1 var(--sans); cursor: pointer; }
+.apariencia-texto:hover { color: var(--tinta); border-color: var(--tinta-2); }
+.apariencia-texto[aria-pressed="true"] { color: var(--sobre-principal); background: var(--principal); border-color: var(--principal); }
+.apariencia-propia > summary { cursor: pointer; color: var(--tinta-2); font: 600 17px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.apariencia-propia[open] > summary { margin-bottom: 14px; }
+.apariencia-propia label { display: inline-flex; align-items: center; gap: 10px; margin-right: 14px; cursor: pointer; }
+.apariencia-propia input[type="color"] { width: 60px; height: 40px; padding: 2px; border: 2px solid var(--linea); border-radius: 10px;
+  background: transparent; cursor: pointer; }
+.apariencia-aviso { margin: 10px 0 0; color: var(--principal); font-size: 20px; }
+.apariencia-aviso:empty { display: none; }
+.apariencia-restablecer { align-self: flex-start; }
+.diapositiva.portada { justify-content: center; padding-top: 40px; }
+.portada > .antetitulo { font: 500 28px/1 var(--mono); color: var(--principal); letter-spacing: .01em; }
+.portada > h1 { font: 600 196px/1 var(--serif); letter-spacing: -.035em; margin-left: -8px; max-width: 1150px; }
+.portada > h1.largo { font-size: 132px; line-height: 1.04; }
+:where(.portada) > :where(.antetitulo + h1) { margin-top: 30px; }
+:where(.portada) > :where(hr.regla) { margin-top: 56px; }
+:where(.portada) > :where(hr.regla + *) { margin-top: 40px; }
+.portada > .sub { font: 400 46px/1.3 var(--sans); color: var(--tinta-2); max-width: 1000px; }
+.portada > .sub b { color: var(--tinta); }
+:where(.portada) > :where(.pie) { margin-top: 110px; }
+.portada > .pie { font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+/* títulos abreviados del autor, debajo del nombre (regla del 22 nov; los pone clase.py portada desde herramientas/autor.json) */
+.portada > .titulos { font: 400 22px/1.3 var(--sans); color: var(--tinta-2); letter-spacing: .01em; }
+:where(.portada) > :where(.pie + .titulos) { margin-top: 8px; }
+.portada > .motivo { position: absolute; right: 110px; top: 240px; width: 560px; height: 600px; margin: 0; }
+hr.regla { border: 0; height: 4px; width: 1010px; background: var(--principal); border-radius: 2px; transform-origin: left; }
+
+/* ---------- pregunta grande (palabra por palabra) ---------- */
+:where(.diapositiva) p.pregunta { font: 400 92px/1.18 var(--serif); letter-spacing: -.015em; max-width: 1640px; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
+.w > span { display: inline-block; }
+
+/* subrayado que se dibuja bajo una palabra o una variable */
+.subraya { position: relative; display: inline-block; white-space: nowrap; }
+.subraya > .trazo-sub { position: absolute; left: 0; right: 0; bottom: 4px; height: 8px; border-radius: 4px; background: currentColor; transform-origin: left; }
+.pregunta .subraya > .trazo-sub { bottom: 6px; }
+
+/* ---------- etiquetas de variable ---------- */
+.etiquetas { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.etiqueta { display: inline-flex; align-items: center; gap: 18px; padding: 14px 30px; border-radius: 999px; font: 600 34px/1 var(--sans); background: var(--principal-tinte); color: var(--principal); }
+.etiqueta[data-letra] { padding-left: 14px; }
+.etiqueta > i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font: 700 30px/1 var(--sans); font-style: normal; color: var(--sobre-principal); background: var(--principal); }
+.etiqueta.y { background: var(--secundario-tinte); color: var(--secundario); }
+.etiqueta.y > i { background: var(--secundario); }
+
+/* ---------- lista con viñetas: ideas una por línea, con la misma letra del texto ---------- */
+.lista { list-style: none; max-width: 1400px; }
+.lista.ancho { max-width: none; }
+:where(.diapositiva, .escenario) .lista > li { position: relative; padding-left: 42px; font: 400 36px/1.4 var(--sans); }
+.lista > li + li { margin-top: 14px; }
+.lista > li::before { content: ""; position: absolute; left: 6px; top: .7em; width: 12px; height: 12px; border-radius: 50%; background: var(--principal); transform: translateY(-50%); }
+.lista b { font-weight: 700; }
+.bloque .lista > li { font: inherit; padding-left: 30px; }
+.bloque .lista > li::before { left: 3px; width: 10px; height: 10px; }
+.flechas > li > .lista { margin-top: 26px; padding: 0 44px 0 36px; }
+
+/* ---------- recuadro de idea clave ---------- */
+.recuadro { background: var(--principal-tinte); border-left: 8px solid var(--principal); border-radius: 0 10px 10px 0; padding: 22px 30px; max-width: 1320px; }
+:where(.diapositiva, .escenario) .recuadro, :where(.diapositiva, .escenario) p.recuadro { font: 400 32px/1.4 var(--sans); }
+.recuadro.secundario { background: var(--secundario-tinte); border-left-color: var(--secundario); }
+/* debajo de una fila de cajas, flechas, etapas, anillos o línea de tiempo, el recuadro va centrado (decisión del 22 nov) */
+:where(.bloque.cajas, .bloque.etapas, .bloque.flechas, .bloque.anillos, .bloque.linea-tiempo:not(.vertical)) ~ .recuadro { margin-inline: auto; }
+
+/* ---------- cifra grande ---------- */
+.cifra { font: 500 112px/1 var(--mono); letter-spacing: -.03em; }
+.cifra.mediana { font-size: 64px; }
+.cifra.principal { color: var(--principal); }
+.cifra.secundario { color: var(--secundario); }
+
+/* ---------- fracción: numerador sobre denominador ---------- */
+.fraccion { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .15em; text-align: center; }
+.fraccion > * { display: block; padding: .04em .25em; }
+.fraccion > * + * { border-top: .06em solid currentColor; }
+.cifra .fraccion { font: 500 .4em/1.2 var(--sans); letter-spacing: 0; }
+
+/* ---------- burbuja explicativa: data-explica="…" sobre un signo o una palabra ---------- */
+[data-explica] { position: relative; cursor: help; text-decoration: underline dotted var(--tinta-2); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+[data-explica]::after { content: attr(data-explica); position: absolute; left: 50%; bottom: calc(100% + 14px); z-index: 5;
+  padding: 10px 18px; border-radius: 10px; background: var(--tinta); color: var(--fondo); white-space: nowrap;
+  font: 400 26px/1.3 var(--sans); font-style: normal; letter-spacing: 0;
+  opacity: 0; transform: translate(-50%, 6px); pointer-events: none; transition: opacity .2s, transform .2s; }
+[data-explica]:hover::after, [data-explica]:focus::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- deslizador: <input type="range" class="deslizador"> ---------- */
+input.deslizador { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: transparent; cursor: ew-resize; }
+input.deslizador:focus { outline: none; }
+input.deslizador::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--linea); }
+input.deslizador::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--tinta); }
+input.deslizador::-moz-range-track { height: 6px; border-radius: 3px; background: var(--linea); }
+input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--tinta); }
+.control { display: flex; flex-direction: column; gap: 6px; }
+.control > .rotulo-control { font: 600 24px/1.2 var(--sans); color: var(--tinta-2); }
+
+/* ---------- composición ---------- */
+.columnas { display: grid; grid-template-columns: var(--plantilla, repeat(var(--n, 2), minmax(0, 1fr))); gap: 40px 72px; align-items: start; }
+.columnas.centradas { align-items: center; }
+.columnas > * { min-width: 0; }
+:where(.columnas) > :where(* + *) { margin-top: 0; }
+.pila { display: flex; flex-direction: column; gap: 32px; }
+:where(.pila) > :where(* + *) { margin-top: 0; }
+.relevo { display: grid; }
+.relevo > * { grid-area: 1 / 1; }
+:where(.relevo) > :where(* + *) { margin-top: 0; }
+.abajo { margin-top: auto !important; }
+
+/* ---------- tabla APA: solo líneas horizontales ---------- */
+.tabla { border-collapse: collapse; width: 100%; font: 400 34px/1.35 var(--sans); border-top: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); }
+.tabla th { font-weight: 600; text-align: left; vertical-align: bottom; padding: 20px 24px; border-bottom: 2px solid var(--tinta); }
+.tabla td { padding: 20px 24px; vertical-align: top; transition: background-color .35s; }
+.tabla th.x, .tabla td.x { color: var(--principal); }
+.tabla th.y, .tabla td.y { color: var(--secundario); }
+.tabla tr.es-foco td { background: var(--principal-tinte); }
+.tabla .num { font-family: var(--mono); text-align: right; }
+
+/* ---------- medios: figura del motor, video publicado, lámina ---------- */
+.medio { display: flex; flex-direction: column; gap: 14px; }
+.medio img, .medio video, .medio iframe { display: block; max-width: 100%; max-height: 640px; border: 0; border-radius: 6px; }
+.medio figcaption { font: 400 26px/1.35 var(--sans); color: var(--tinta-2); }
+
+/* ---------- actividad ---------- */
+.instrucciones { list-style: none; counter-reset: paso; max-width: 1320px; }
+.instrucciones > li { counter-increment: paso; position: relative; padding-left: 64px; font: 400 36px/1.4 var(--sans); }
+.instrucciones > li::before { content: counter(paso); position: absolute; left: 0; top: 0; font: 500 36px/1.4 var(--mono); color: var(--principal); }
+.instrucciones > li + li { margin-top: 28px; }
+
+/* ---------- referencias APA (sangría francesa) ---------- */
+.referencias { list-style: none; max-width: 1500px; }
+.referencias > li { font: 400 28px/1.45 var(--sans); padding-left: 1.5em; text-indent: -1.5em; }
+.referencias > li + li { margin-top: 18px; }
+
+/* ---------- secuencias (SISTEMA.md §2): varias diapositivas (capas) que comparten un escenario ----------
+   El escenario va debajo de las capas y su caja la pone el motor según la composición de la capa a la vista
+   (C3 completa; C4 a un lado; C5 mitad y mitad; C8 reducido). Las medidas se cambian aquí o en la secuencia
+   (#id { --capa-c4: 700px; }). */
+.secuencia { position: absolute; inset: 0; width: 1920px; height: 1080px; visibility: hidden;
+  --esc-arriba: 230px; --esc-abajo: 980px; --esc-hueco: 80px; --capa-c4: 620px; --capa-c5: 780px; --capa-c8: 1000px; }
+.secuencia.on { visibility: visible; }
+/* la capa no tapa el escenario: solo su contenido recibe el clic (una perilla o un punto que se arrastra en el escenario) */
+.secuencia > .diapositiva { pointer-events: none; }
+.secuencia > .diapositiva > * { pointer-events: auto; }
+.escenario { position: absolute; left: 140px; top: var(--esc-arriba); width: 1640px; height: calc(var(--esc-abajo) - var(--esc-arriba)); }
+.escenario > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* el texto de la capa va en su columna (--capa, la pone el motor) y el título sigue a todo el ancho */
+.secuencia > .diapositiva[data-m-lado="derecha"] { padding-right: calc(1780px - var(--capa)); }
+.secuencia > .diapositiva[data-m-lado="izquierda"] { padding-left: calc(1780px - var(--capa)); }
+.secuencia > .diapositiva[data-m-lado="derecha"] > :is(h1, h2, .bajada) { margin-right: calc(var(--capa) - 1640px); }
+.secuencia > .diapositiva[data-m-lado="izquierda"] > :is(h1, h2, .bajada) { margin-left: calc(var(--capa) - 1640px); }
+
+/* foco y atenuado del escenario. Van por filter: opacity(), otro canal que la opacidad que usan las entradas,
+   así lo que todavía no entró no aparece al atenuar y lo atenuado vuelve entero al tomar el foco. */
+.escenario [data-m-hoja], .escenario .m-atenuado { transition: filter .45s; }
+.escenario .m-atenuado { filter: opacity(var(--atenuado)); }
+.escenario.hay-foco [data-m-hoja]:not(.es-foco, .es-foco *, .m-atenuado, .m-atenuado *) { filter: opacity(var(--atenuado)); }
+.escenario :is(.es-foco, .es-foco *).m-atenuado { filter: none; }
+.escenario :is(.es-foco, .es-foco *):is(rect, path, line, circle, ellipse, polyline, polygon):not(.relleno, .punta) { stroke: var(--principal); }
+.escenario :is(.es-foco, .es-foco *):is(text, .punta) { fill: var(--principal); }
+.escenario :is(.es-foco, .es-foco *).relleno { fill: var(--principal-relleno); }
+.escenario .es-foco:not(svg *) { color: var(--principal); }
+
+/* ---------- marco: pie, contador y barra de progreso ---------- */
+#pie-izq, #pie-der { position: absolute; bottom: 40px; font: 400 22px/1 var(--sans); color: var(--tinta-2); opacity: .75; pointer-events: none; }
+#pie-izq { left: 140px; }
+#pie-der { right: 140px; font-family: var(--mono); }
+#progreso { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: var(--principal); pointer-events: none; }
+
+/* ---------- celular en vertical (o ?movil): todas las diapositivas, una debajo de otra ---------- */
+/* ---------- ?imprimir: una diapositiva por página de 1920 × 1080 (clase.py pdf) ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+html.imprimir, body.imprimir { overflow: visible; height: auto; width: 1920px; background: var(--fondo); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body.imprimir #lienzo { position: static; transform: none !important; width: 1920px; height: auto; overflow: visible; }
+body.imprimir .diapositiva { position: relative; visibility: visible; transform: none !important; break-after: page; page-break-after: always; overflow: hidden; }
+body.imprimir .diapositiva:last-child { break-after: auto; page-break-after: auto; }
+body.imprimir #pie-izq, body.imprimir #pie-der, body.imprimir #progreso, body.imprimir .botones-portada { display: none; }
+
+html.desplazar, body.desplazar { overflow: auto; height: auto; }
+body.desplazar { overflow-x: hidden; }
+body.desplazar #lienzo { position: static; transform: none !important; width: auto; height: auto; overflow: visible; }
+body.desplazar .diapositiva { position: relative; visibility: visible; transform-origin: top left; border-bottom: 1px solid var(--linea); }
+body.desplazar #pie-izq, body.desplazar #pie-der, body.desplazar #progreso { display: none; }
+
+/* ---------- lectura de una secuencia (?imprimir y celular): cada copia es una diapositiva con su escenario ---------- */
+body.imprimir .secuencia { position: relative; visibility: visible; overflow: hidden; break-after: page; page-break-after: always; }
+body.imprimir .secuencia > .diapositiva { position: absolute; break-after: auto; page-break-after: auto; }
+body.desplazar .secuencia { position: relative; visibility: visible; transform-origin: top left; border-bottom: 1px solid var(--linea); }
+body.desplazar .secuencia > .diapositiva { position: absolute; border-bottom: 0; }
+.secuencia > .diapositiva.m-oculta { visibility: hidden !important; }
+/* 29 nov: lo que un verbo dejó con visibility: visible en línea no se escapa de una secuencia o diapositiva que no está
+   a la vista (la figura de la D6 del taller de AFE se veía sobre la D7). Lo vigila ?prueba («se ven elementos de otra diapositiva») */
+body:not(.imprimir):not(.desplazar) .secuencia:not(.on) *,
+body:not(.imprimir):not(.desplazar) #lienzo > .diapositiva:not(.on) * { visibility: hidden !important; }
+:is(body.imprimir, body.desplazar) .escenario :is(.m-atenuado, [data-m-hoja]) { filter: none !important; }
+
+/* Marcas de paso de un verbo (<i data-paso data-verbo …>): no ocupan lugar en la composición (26 nov) */
+.diapositiva i[data-verbo]:empty { position: absolute; margin: 0; width: 0; height: 0; }
+
+/* Lo que todavía no entra (o ya salió con «ocultar») queda con opacidad 0 en línea, y no debe tapar los clics de lo que está
+   debajo (el clic de la D7 y el arrastre de fichas del taller fallaban por eso; 27 nov). Lo atenuado (filter) sigue activo. */
+[style*="opacity: 0;"], [style*="opacity: 0;"] * { pointer-events: none !important; }
