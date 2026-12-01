@@ -52,6 +52,7 @@
 #valorp .escenario > #valorp-sim { left: 880px; top: 0; }
 #valorp .escenario > #valorp-azar { left: 827px; top: 404px; }
 #valorp .escenario > .valorp-rotulo { position: absolute; left: 1456px; top: 150px; margin: 0; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+#valorp .escenario > .valorp-rotulo.valorp-simulados { left: 810px; top: 728px; }
 #valorp .escenario > #valorp-r { position: absolute; left: 800px; top: 336px; width: 740px; margin: 0; gap: 22px; }
 /* fuera: la figura ya no está (después de su fundido de salida), también para las medidas */
 #valorp-nube.fuera, #valorp-curva.fuera { visibility: hidden; transition: visibility 0s .35s; }
