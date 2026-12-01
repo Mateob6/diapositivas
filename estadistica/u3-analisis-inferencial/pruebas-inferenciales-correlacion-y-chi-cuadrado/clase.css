@@ -1,2 +1,13 @@
 /* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
    motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* Título de sección (1 dic, segunda mirada del docente): una diapositiva grande, solo con el título, en el centro óptico,
+   con una raya del principal encima. Abre el bloque de la correlación (D10) y el del chi cuadrado. */
+.diapositiva.titulo-seccion { justify-content: center; }
+.diapositiva.titulo-seccion > h2 { font-size: 104px; line-height: 1.08; letter-spacing: -.015em; max-width: 1500px; margin: 0; }
+.diapositiva.titulo-seccion > h2::before { content: ""; display: block; width: 140px; height: 10px; border-radius: 5px; background: var(--principal); margin-bottom: 48px; }
+
+/* Los pasos de cada ejemplo (1 dic): «Paso 1. Normalidad», «Paso 2. Resultado», «Paso 3. Descripción», con «Paso N.» resaltado */
+.paso-titulo { font: 600 32px/1.2 var(--sans); color: var(--tinta); margin: 0 0 12px; letter-spacing: 0; }
+.paso-n { color: var(--principal); background: var(--principal-tinte); border-radius: 6px; padding: 0 10px; margin-right: 4px; }
+

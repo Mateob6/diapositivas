@@ -13,7 +13,7 @@
 /* D2: la pregunta ancla y sus viñetas, en la columna de la izquierda */
 #valorp-d2 > .pregunta { width: 650px; max-width: none; font-size: 40px; line-height: 1.28; letter-spacing: -.01em; }
 #valorp-d2 > .pregunta .subraya > .trazo-sub { height: 5px; bottom: 1px; }
-#valorp-d2 > .lista { width: 640px; margin-top: 34px; }
+#valorp-d2 > .lista { width: 640px; margin-top: 24px; }
 
 /* D3 */
 #valorp-d3 > .lista { width: 640px; }
@@ -26,18 +26,28 @@
 /* D5: la columna de texto a la izquierda de las figuras */
 #valorp-d5 > .lista { width: 600px; }
 
-/* D7: solo texto */
-#valorp-d7 > .lista { width: 1400px; }
-#valorp-d7 > .lista > li { font-size: 36px; line-height: 1.4; }
-#valorp-d7 > .lista > li + li { margin-top: 20px; }
+/* D3: el marco que encierra las viñetas de H0 y se desplaza a las de H1 (1 dic; lo mueve 01-valorp.js) */
+#valorp-d3 > .valorp-caja { position: absolute; left: 0; top: 0; width: 0; height: 0; box-sizing: border-box;
+  border: 3px solid var(--principal); border-radius: 12px; pointer-events: none; visibility: hidden; }
+
+/* D7: la frase de entrada y el flujo de tres chevrones (el primero, más ancho: lleva los tres estadísticos) */
+#valorp-d7 > .lista { max-width: none; }
+#valorp-d7 > .lista > li { font-size: 32px; line-height: 1.36; }
+#valorp-d7 > .valorp-flujo { grid-template-columns: 1.55fr 1fr 1fr; margin-top: 40px; }
+#valorp-d7 > .valorp-flujo .forma h3 { font-size: 36px; }
+#valorp-d7 > .valorp-flujo > li > .cuerpo, #valorp-d7 > .valorp-flujo > li > p { font: 400 30px/1.36 var(--sans); }
+#valorp-d7 > .valorp-flujo .lista { margin-top: 14px; padding: 0; }
+#valorp-d7 > .valorp-flujo .lista > li { font: 400 30px/1.36 var(--sans); padding-left: 34px; }
+#valorp-d7 > .valorp-flujo .lista > li + li { margin-top: 8px; }
+#valorp-d7 > .recuadro { margin-top: 40px; }
 
 /* ---------- el escenario: cada figura en su lugar ---------- */
 #valorp .escenario > figure { inset: auto; margin: 0; }
 #valorp .escenario > #valorp-nube { left: 700px; top: 60px; width: 940px; height: 700px; }
 #valorp .escenario > #valorp-curva { left: 0; top: 70px; width: 1640px; height: 700px; }
-/* H₀ va al flanco izquierdo (aviso de Gemini, 30 nov: arriba tocaba el pico y el montón). Sin nombres arriba, el motor
+/* H0 va al flanco izquierdo (aviso de Gemini, 30 nov: arriba tocaba el pico y el montón). Sin nombres arriba, el motor
    quita 40 de margen superior y la curva crece; esta caja (más baja, con el mismo piso) deja la curva donde estaba,
-   así las notas siguen en su lugar y el pico de H₁ no toca la viñeta de la D4.3 */
+   así las notas siguen en su lugar y el pico de H1 no toca la viñeta de la D4.3 */
 #valorp .escenario > #valorp-curva { top: 132px; height: 638px; }
 #valorp .escenario > #valorp-sim { left: 880px; top: 0; }
 #valorp .escenario > #valorp-azar { left: 827px; top: 404px; }
@@ -96,7 +106,7 @@
 #valorp-d6 .valorp-alfa .lista { max-width: none; }
 #valorp-d6 .valorp-alfa .lista > li { font-size: 32px; line-height: 1.36; }
 #valorp-d6 .valorp-alfa .lista > li + li { margin-top: 10px; }
-#valorp-d6 .valorp-recta { display: block; width: 1640px; height: 250px; margin-top: 60px; overflow: visible; }
+#valorp-d6 .valorp-recta { display: block; width: 1640px; height: 250px; margin-top: 40px; overflow: visible; }
 #valorp-d6 .vr-zona { fill: var(--principal-tinte); stroke: none; }
 #valorp-d6 .vr-zona.vr-no { fill: var(--linea); }
 #valorp-d6 .vr-eje, #valorp-d6 .vr-marca { stroke: var(--tinta); stroke-width: 4; fill: none; }

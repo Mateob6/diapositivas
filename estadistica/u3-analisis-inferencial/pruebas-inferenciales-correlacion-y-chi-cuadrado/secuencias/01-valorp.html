@@ -74,20 +74,21 @@
 
   <!-- D2 · La pregunta de hoy -->
   <div class="diapositiva arriba" id="valorp-d2" data-composicion="C2" data-escenario="140 230 1640 770">
-    <h2>La pregunta de hoy</h2>
+    <h2>¿Cómo sabemos si dos variables están relacionadas?</h2>
     <p class="pregunta">¿Los deportistas que <span class="subraya x">entrenan más horas a la semana</span> <span class="subraya y">confían más en sí mismos</span>?</p>
     <ul class="lista">
       <li data-paso="1" data-sale="atenuar"><b>180 deportistas</b> de fútbol, natación, atletismo y voleibol reportaron sus <b class="x">horas de entrenamiento</b> y respondieron una escala de <b class="y">autoconfianza</b>.</li>
       <li data-paso="2" data-sale="atenuar">Cada punto es <b>un deportista</b>.</li>
-      <li data-paso="3" data-sale="atenuar">El <b>coeficiente <i class="sim">r</i></b>, entre <span class="nq">−1 y 1</span>, resume qué tan juntas se mueven dos variables.</li>
-      <li data-paso="3" data-sale="atenuar">Aquí, <span class="nq"><i class="sim">r</i> = 0,50</span>.</li>
+      <li data-paso="3" data-sale="atenuar">Los análisis de <b>correlación</b> y la prueba de <b>chi cuadrado</b> permiten estudiar <b>relaciones bivariadas</b>.</li>
+      <li data-paso="3" data-sale="atenuar">Nos indican su <b>dirección</b> (hacia dónde va) y su <b>magnitud</b> (cuánto es).</li>
       <li data-paso="4">¿Pasa en <b>todos los deportistas</b> o salió así por azar en estos 180?</li>
     </ul>
   </div>
 
   <!-- D3 · Las hipótesis estadísticas -->
   <div class="diapositiva arriba" id="valorp-d3" data-composicion="C4" data-escenario="140 230 1640 770">
-    <h2>Las hipótesis estadísticas</h2>
+    <h2>Hipótesis estadísticas y relación entre variables</h2>
+    <span class="valorp-caja" aria-hidden="true"></span>
     <ul class="lista">
       <li class="valorp-h0" data-paso="1"><b>H<sub>0</sub>, hipótesis nula.</b> En la población <b>no hay relación</b> entre las horas de entrenamiento y la autoconfianza <span class="nq">(<i class="sim">r</i> = 0)</span>.</li>
       <li class="valorp-h0" data-paso="1">Se supone cierta al inicio.</li>
@@ -113,13 +114,14 @@
   <div class="diapositiva arriba" id="valorp-d5" data-composicion="C4" data-escenario="140 230 1640 770">
     <h2>El valor <i class="sim">p</i></h2>
     <ul class="lista">
+      <li data-paso="0" data-sale="atenuar">En estadística, el <b>valor <i class="sim">p</i></b> se usa para tomar una <b>decisión</b> sobre la prueba de hipótesis.</li>
       <li data-paso="1" data-sale="atenuar">El <b>valor <i class="sim">p</i></b> es la probabilidad de un <i class="sim">r</i> igual o más extremo que el observado si H<sub>0</sub> fuera cierta (el <b class="principal">área de las colas</b>).</li>
       <li data-paso="2">Con <span class="nq"><i class="sim">r</i> = 0,10</span>, el área es <b>0,18</b>.</li>
       <li data-paso="2">Es un resultado común bajo H<sub>0</sub>.</li>
       <li data-paso="3">Con <span class="nq"><i class="sim">r</i> = 0,50</span>, el área es <b>menor que 0,001</b>.</li>
       <li data-paso="3">Menos de 1 de cada 1.000 muestras daría algo así.</li>
     </ul>
-    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#valorp-d5 li:nth-child(n+4)" data-entre="#valorp-d5 li:nth-child(-n+3)"></i>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#valorp-d5 li:nth-child(n+5)" data-entre="#valorp-d5 li:nth-child(-n+4)"></i>
   </div>
 
   <!-- D6 · El nivel de significación (la cifra y la recta del valor p van en la capa) -->
@@ -128,6 +130,7 @@
     <div class="valorp-alfa">
       <p class="cifra principal valorp-cifra"><em>α</em> = 0,05</p>
       <ul class="lista">
+        <li>El <b>nivel de significación</b> es una convención en la academia sobre el nivel de tolerancia de dar una <b>falsa alarma</b>.</li>
         <li>Antes de mirar los datos se fija el límite de lo «demasiado raro».</li>
         <li>En psicología se usa <b class="nq">α = 0,05</b>, 5 de cada 100 muestras.</li>
         <li data-paso="2">Si <span class="nq"><i class="sim">p</i> &lt; 0,05</span>, <b>se rechaza H<sub>0</sub></b>.</li>
@@ -171,16 +174,27 @@
     </svg>
   </div>
 
-  <!-- D7 · Muchas pruebas, una misma lógica (solo texto) -->
+  <!-- D7 · Muchas pruebas, una misma lógica (1 dic, segunda mirada del docente: de lista plana a flujo de tres
+       chevrones, estadístico → valor p → decisión; un chevrón por paso con data-foco, pasos 1 a 3; el recuadro, paso 4) -->
   <div class="diapositiva arriba" id="valorp-d7" data-composicion="C8" data-escenario="oculto">
     <h2>Muchas pruebas, una misma lógica</h2>
     <ul class="lista">
       <li data-paso="0" data-sale="atenuar">Hay <b>muchas pruebas estadísticas</b>, como <i class="sim">t</i> de Student, <i class="sim">U</i> de Mann-Whitney, correlación, chi cuadrado y ANOVA.</li>
-      <li data-paso="1" data-sale="atenuar">Cada una calcula un número, el <b>estadístico de prueba</b>, que mide qué tan lejos están los datos de lo que dice H<sub>0</sub>.</li>
-      <li data-paso="2" data-sale="atenuar"><i class="sim">t</i> compara dos medias, <i class="sim">r</i> mide la fuerza de una relación y <span class="nq"><i class="sim">χ</i>²</span> compara lo observado con lo esperado.</li>
-      <li data-paso="3" data-sale="atenuar">Cada estadístico trae su <b>valor <i class="sim">p</i></b>.</li>
-      <li data-paso="3" data-sale="atenuar">En este curso la decisión se toma con el valor <i class="sim">p</i>, que JAMOVI calcula y se compara con 0,05.</li>
-      <li data-paso="4">Las pruebas entregan otros resultados, como los <b>intervalos de confianza</b> y el <b>tamaño del efecto</b>, que se estudian a fondo en investigación o en posgrado.</li>
     </ul>
+    <ol class="bloque flechas valorp-flujo" data-foco>
+      <li><h3>Estadístico de prueba</h3>
+        <p>Un número que mide qué tan lejos están los datos de lo que dice H<sub>0</sub>.</p>
+        <ul class="lista">
+          <li><i class="sim">t</i> compara dos medias.</li>
+          <li><i class="sim">r</i> mide la fuerza de una relación.</li>
+          <li><span class="nq"><i class="sim">χ</i>²</span> compara lo observado con lo esperado.</li>
+        </ul></li>
+      <li><h3>Valor <i class="sim">p</i></h3>
+        <p>Cada estadístico trae el suyo.</p>
+        <p>JAMOVI lo calcula.</p></li>
+      <li><h3>Decisión</h3>
+        <p>En este curso se toma con el valor <i class="sim">p</i>, que se compara con <b class="nq">0,05</b>.</p></li>
+    </ol>
+    <p class="recuadro" data-paso="4">Las pruebas entregan otros resultados, como los <b>intervalos de confianza</b> y el <b>tamaño del efecto</b>, que se estudian a fondo en investigación o en posgrado.</p>
   </div>
 </section>

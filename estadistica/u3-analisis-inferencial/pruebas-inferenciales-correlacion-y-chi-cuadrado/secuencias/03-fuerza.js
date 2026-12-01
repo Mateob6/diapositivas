@@ -9,7 +9,7 @@
   if (!M || !window.gsap) return;
   const D = (window.DATOS || {}).nubesim || {};
   const PASOS = D.pasos_d11 || [0.2, 0.4, 0.7, 1, -1, -0.6];     // 0,20 · 0,40 · 0,70 · 1,00 · −1,00 · −0,60
-  const DX = 137;                                                // la nube, al centro de su mitad en la D12
+  const DX = 117;                                                // la nube, al centro de la columna «Dirección» en la D12 (1 dic)
   const estados = new WeakMap();                                 // section.secuencia (o su copia de lectura) → estado
 
   const clave = k => (k < 0 ? 'n' : 'p') + String(Math.abs(k)).padStart(3, '0');

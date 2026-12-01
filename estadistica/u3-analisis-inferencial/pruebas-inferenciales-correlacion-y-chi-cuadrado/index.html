@@ -119,20 +119,21 @@
 
   <!-- D2 · La pregunta de hoy -->
   <div class="diapositiva arriba" id="valorp-d2" data-composicion="C2" data-escenario="140 230 1640 770">
-    <h2>La pregunta de hoy</h2>
+    <h2>¿Cómo sabemos si dos variables están relacionadas?</h2>
     <p class="pregunta">¿Los deportistas que <span class="subraya x">entrenan más horas a la semana</span> <span class="subraya y">confían más en sí mismos</span>?</p>
     <ul class="lista">
       <li data-paso="1" data-sale="atenuar"><b>180 deportistas</b> de fútbol, natación, atletismo y voleibol reportaron sus <b class="x">horas de entrenamiento</b> y respondieron una escala de <b class="y">autoconfianza</b>.</li>
       <li data-paso="2" data-sale="atenuar">Cada punto es <b>un deportista</b>.</li>
-      <li data-paso="3" data-sale="atenuar">El <b>coeficiente <i class="sim">r</i></b>, entre <span class="nq">−1 y 1</span>, resume qué tan juntas se mueven dos variables.</li>
-      <li data-paso="3" data-sale="atenuar">Aquí, <span class="nq"><i class="sim">r</i> = 0,50</span>.</li>
+      <li data-paso="3" data-sale="atenuar">Los análisis de <b>correlación</b> y la prueba de <b>chi cuadrado</b> permiten estudiar <b>relaciones bivariadas</b>.</li>
+      <li data-paso="3" data-sale="atenuar">Nos indican su <b>dirección</b> (hacia dónde va) y su <b>magnitud</b> (cuánto es).</li>
       <li data-paso="4">¿Pasa en <b>todos los deportistas</b> o salió así por azar en estos 180?</li>
     </ul>
   </div>
 
   <!-- D3 · Las hipótesis estadísticas -->
   <div class="diapositiva arriba" id="valorp-d3" data-composicion="C4" data-escenario="140 230 1640 770">
-    <h2>Las hipótesis estadísticas</h2>
+    <h2>Hipótesis estadísticas y relación entre variables</h2>
+    <span class="valorp-caja" aria-hidden="true"></span>
     <ul class="lista">
       <li class="valorp-h0" data-paso="1"><b>H<sub>0</sub>, hipótesis nula.</b> En la población <b>no hay relación</b> entre las horas de entrenamiento y la autoconfianza <span class="nq">(<i class="sim">r</i> = 0)</span>.</li>
       <li class="valorp-h0" data-paso="1">Se supone cierta al inicio.</li>
@@ -158,13 +159,14 @@
   <div class="diapositiva arriba" id="valorp-d5" data-composicion="C4" data-escenario="140 230 1640 770">
     <h2>El valor <i class="sim">p</i></h2>
     <ul class="lista">
+      <li data-paso="0" data-sale="atenuar">En estadística, el <b>valor <i class="sim">p</i></b> se usa para tomar una <b>decisión</b> sobre la prueba de hipótesis.</li>
       <li data-paso="1" data-sale="atenuar">El <b>valor <i class="sim">p</i></b> es la probabilidad de un <i class="sim">r</i> igual o más extremo que el observado si H<sub>0</sub> fuera cierta (el <b class="principal">área de las colas</b>).</li>
       <li data-paso="2">Con <span class="nq"><i class="sim">r</i> = 0,10</span>, el área es <b>0,18</b>.</li>
       <li data-paso="2">Es un resultado común bajo H<sub>0</sub>.</li>
       <li data-paso="3">Con <span class="nq"><i class="sim">r</i> = 0,50</span>, el área es <b>menor que 0,001</b>.</li>
       <li data-paso="3">Menos de 1 de cada 1.000 muestras daría algo así.</li>
     </ul>
-    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#valorp-d5 li:nth-child(n+4)" data-entre="#valorp-d5 li:nth-child(-n+3)"></i>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#valorp-d5 li:nth-child(n+5)" data-entre="#valorp-d5 li:nth-child(-n+4)"></i>
   </div>
 
   <!-- D6 · El nivel de significación (la cifra y la recta del valor p van en la capa) -->
@@ -173,6 +175,7 @@
     <div class="valorp-alfa">
       <p class="cifra principal valorp-cifra"><em>α</em> = 0,05</p>
       <ul class="lista">
+        <li>El <b>nivel de significación</b> es una convención en la academia sobre el nivel de tolerancia de dar una <b>falsa alarma</b>.</li>
         <li>Antes de mirar los datos se fija el límite de lo «demasiado raro».</li>
         <li>En psicología se usa <b class="nq">α = 0,05</b>, 5 de cada 100 muestras.</li>
         <li data-paso="2">Si <span class="nq"><i class="sim">p</i> &lt; 0,05</span>, <b>se rechaza H<sub>0</sub></b>.</li>
@@ -216,26 +219,42 @@
     </svg>
   </div>
 
-  <!-- D7 · Muchas pruebas, una misma lógica (solo texto) -->
+  <!-- D7 · Muchas pruebas, una misma lógica (1 dic, segunda mirada del docente: de lista plana a flujo de tres
+       chevrones, estadístico → valor p → decisión; un chevrón por paso con data-foco, pasos 1 a 3; el recuadro, paso 4) -->
   <div class="diapositiva arriba" id="valorp-d7" data-composicion="C8" data-escenario="oculto">
     <h2>Muchas pruebas, una misma lógica</h2>
     <ul class="lista">
       <li data-paso="0" data-sale="atenuar">Hay <b>muchas pruebas estadísticas</b>, como <i class="sim">t</i> de Student, <i class="sim">U</i> de Mann-Whitney, correlación, chi cuadrado y ANOVA.</li>
-      <li data-paso="1" data-sale="atenuar">Cada una calcula un número, el <b>estadístico de prueba</b>, que mide qué tan lejos están los datos de lo que dice H<sub>0</sub>.</li>
-      <li data-paso="2" data-sale="atenuar"><i class="sim">t</i> compara dos medias, <i class="sim">r</i> mide la fuerza de una relación y <span class="nq"><i class="sim">χ</i>²</span> compara lo observado con lo esperado.</li>
-      <li data-paso="3" data-sale="atenuar">Cada estadístico trae su <b>valor <i class="sim">p</i></b>.</li>
-      <li data-paso="3" data-sale="atenuar">En este curso la decisión se toma con el valor <i class="sim">p</i>, que JAMOVI calcula y se compara con 0,05.</li>
-      <li data-paso="4">Las pruebas entregan otros resultados, como los <b>intervalos de confianza</b> y el <b>tamaño del efecto</b>, que se estudian a fondo en investigación o en posgrado.</li>
     </ul>
+    <ol class="bloque flechas valorp-flujo" data-foco>
+      <li><h3>Estadístico de prueba</h3>
+        <p>Un número que mide qué tan lejos están los datos de lo que dice H<sub>0</sub>.</p>
+        <ul class="lista">
+          <li><i class="sim">t</i> compara dos medias.</li>
+          <li><i class="sim">r</i> mide la fuerza de una relación.</li>
+          <li><span class="nq"><i class="sim">χ</i>²</span> compara lo observado con lo esperado.</li>
+        </ul></li>
+      <li><h3>Valor <i class="sim">p</i></h3>
+        <p>Cada estadístico trae el suyo.</p>
+        <p>JAMOVI lo calcula.</p></li>
+      <li><h3>Decisión</h3>
+        <p>En este curso se toma con el valor <i class="sim">p</i>, que se compara con <b class="nq">0,05</b>.</p></li>
+    </ol>
+    <p class="recuadro" data-paso="4">Las pruebas entregan otros resultados, como los <b>intervalos de confianza</b> y el <b>tamaño del efecto</b>, que se estudian a fondo en investigación o en posgrado.</p>
   </div>
 </section>
 
 
 <!-- secuencias/02-pruebas.html -->
-<!-- 02-pruebas: D9 y D10 (sueltas, C9). Una tabla APA por diapositiva; cada paso señala una fila con su nota a la derecha. -->
+<!-- 02-pruebas: D9 y D10 (sueltas, C9). Una tabla APA por diapositiva, centrada; cada paso señala una fila con su nota a la derecha.
+     1 dic (segunda mirada del docente): el texto de la D9 en viñetas, las tablas centradas y, al final, el título de sección
+     de la correlación (C1), antes de 03-fuerza. -->
 <section class="diapositiva pruebas" id="pruebas-d9" data-composicion="C9">
   <h2>¿Qué prueba uso?</h2>
-  <p class="pruebas-linea">Hoy veremos <b>pruebas de relación</b>, es decir, pruebas que relacionan dos variables (<b>análisis bivariados</b>). Dependiendo del tipo de variables, tenemos:</p>
+  <ul class="lista pruebas-linea">
+    <li>Hoy veremos <b>pruebas de relación</b>, es decir, pruebas que relacionan dos variables (<b>análisis bivariados</b>).</li>
+    <li>Dependiendo del tipo de variables, tenemos:</li>
+  </ul>
   <table class="tabla pruebas-tabla" id="pruebas-t9">
     <thead><tr><th>Variables</th><th>Pregunta</th><th>Prueba</th></tr></thead>
     <tbody>
@@ -279,23 +298,30 @@
   <i data-paso="3" data-verbo="contener" data-de="#pruebas-d10 .pruebas-instruccion" data-margen="12"></i>
 </section>
 
+<!-- Título de sección (1 dic, pedido del docente): abre el bloque de la correlación -->
+<section class="diapositiva titulo-seccion" id="pruebas-seccion-corr" data-composicion="C1">
+  <h2>Pruebas de correlación lineal de Pearson y Spearman</h2>
+</section>
+
 
 <!-- secuencias/03-fuerza.html -->
 <!-- 03-fuerza: S3-fuerza, D11 y D12 del Word. Un solo objeto, la nube simulada (DATOS.nubesim, una columna por r).
      D11 · C4: la nube con r = 0 → la perilla la lleva a 0,50, a −0,57 y a −0,06 (los tres casos del texto) → la definición,
           y la perilla queda libre de −1 a 1.
      D12 · C5: la misma nube junto a la tabla de fuerza; r crece despacio de 0 a 1 y la fila de la tabla la sigue;
-          el selector la pasa a negativa y después queda libre.
+          el selector la pasa a negativa y después queda libre. 1 dic (segunda mirada del docente): arriba, la frase del
+          signo y el número; debajo, dos columnas, «Fuerza» con la tabla y «Dirección» con la nube (baja con la clase
+          «abajo») y el selector; sin las notas bajo la nube ni la viñeta de −0,6 frente a 0,4.
      GAP-local (03-fuerza.js): la perilla y el selector eligen la columna de la nube. El escenario ocupa siempre la
      misma caja (140 230 1640 750) y cada pieza se coloca dentro, en px. -->
 <section class="secuencia" id="fuerza">
   <div class="escenario">
 
     <!-- la nube: 100 puntos simulados; X fija y una columna de Y por cada r -->
-    <figure class="nube" id="fuerza-nube" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
+    <figure class="nube" id="fuerza-nube" data-clase-en="2.0:abajo" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
             data-x="x" data-y="p000" data-eje-x="X" data-eje-y="Y" data-ancho="520" data-alto="420" data-radio="6"
             role="img" aria-label="Nube de 100 puntos simulados cuya correlación se elige de −1 a 1"></figure>
-    <p class="fuerza-rotulo">Simulación</p>
+    <p class="fuerza-rotulo" data-clase-en="2.0:abajo">Simulación</p>
 
     <!-- D11 · la nota que sigue al extremo de la recta -->
     <svg class="fuerza-flecha" viewBox="0 0 70 24" data-en="1.1" data-sale-en="1.4" data-sale="ocultar" aria-hidden="true">
@@ -325,10 +351,6 @@
       <button data-valor="negativa">Negativa</button>
     </div>
 
-    <!-- D12 · las notas, bajo la nube -->
-    <p class="fuerza-nota" data-en="2.4" data-sale-en="2.5" data-sale="ocultar"><i class="sim">r</i> = 1: todos sobre la recta</p>
-    <p class="fuerza-nota" data-en="2.5" data-sale-en="2.6" data-sale="ocultar">la misma fuerza, otra dirección</p>
-    <p class="fuerza-nota" data-en="2.6">−0,60: fuerte; 0,40 era moderada</p>
   </div>
 
   <!-- D11 · ¿Qué mide la correlación? -->
@@ -348,7 +370,10 @@
   <!-- D12 · ¿Qué tan fuerte es la relación? -->
   <div class="diapositiva arriba" id="fuerza-d12" data-composicion="C5" data-escenario="140 230 1640 750">
     <h2>¿Qué tan fuerte es la relación?</h2>
-    <div class="pila panel">
+    <p class="fuerza-clave">El <b>signo</b> indica la dirección y el <b>número</b> indica la fuerza.</p>
+    <div class="fuerza-columnas">
+      <div class="fuerza-col">
+      <h3>Fuerza</h3>
       <table class="tabla" id="fuerza-tabla">
         <colgroup><col style="width: 56%"><col></colgroup>
         <thead><tr><th>Valor de <i class="sim">r</i> (sin el signo)</th><th>Fuerza</th></tr></thead>
@@ -359,10 +384,8 @@
           <tr><td>0,50 o más</td><td>Fuerte</td></tr>
         </tbody>
       </table>
-      <ul class="lista">
-        <li data-paso="5">El <b>signo</b> indica la dirección y el <b>número</b> indica la fuerza.</li>
-        <li data-paso="6">Una correlación de −0,6 es <b>más fuerte</b> que una de 0,4.</li>
-      </ul>
+      </div>
+      <div class="fuerza-col"><h3>Dirección</h3></div>
     </div>
   </div>
 </section>
@@ -633,7 +656,7 @@
   <h2>Ejemplo 1. Horas y autoconfianza</h2>
   <div class="ejcorr-cuerpo">
     <div class="ejcorr-texto">
-      <h3>Paso 1. Normalidad</h3>
+      <h3><span class="paso-n">Paso 1.</span> Normalidad</h3>
       <table class="tabla" id="ejcorr-t1">
         <thead><tr><th>Variable</th><th class="num"><span class="sim">W</span></th><th class="num"><span class="sim">p</span></th><th>¿Normal?</th></tr></thead>
         <tbody>
@@ -642,7 +665,7 @@
         </tbody>
       </table>
       <p class="ejcorr-linea" data-paso="1">Las horas <b>no son normales</b>, así que se usa <b>Spearman</b>.</p>
-      <h3 data-paso="2">Paso 2. Resultado</h3>
+      <h3 data-paso="2"><span class="paso-n">Paso 2.</span> Resultado</h3>
       <ul class="lista">
         <li data-paso="2"><b><span class="sim">ρ</span> = 0,49</b>, <span class="sim">p</span> &lt; 0,001.</li>
         <li data-paso="2">Se <b>rechaza H<sub>0</sub></b>.</li>
@@ -662,6 +685,7 @@
         data-r="no" data-ancho="470" data-alto="280" data-radio="5"></figure>
     </div>
   </div>
+  <h3 class="ejcorr-paso3" data-paso="5"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro ejcorr-parrafo" id="ejcorr-r1" data-paso="5">Se encontró una correlación <b>positiva, moderada</b> y <b>estadísticamente significativa</b> entre las <b class="x">horas de entrenamiento semanal</b> y la <b class="y">autoconfianza</b>, <span class="sim">ρ</span>(178) = 0,49, <span class="sim">p</span> &lt; 0,001. Los deportistas que entrenan más horas a la semana tienden a reportar más autoconfianza.</p>
   <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-t1-p, #ejcorr-t1-no" data-entre="#ejcorr-t1 th, #ejcorr-t1 td" data-nota="no es normal" data-lado="derecha"></i>
   <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#ejcorr-t1-p, #ejcorr-t1-no" data-entre="#ejcorr-t1 th, #ejcorr-t1 td"></i>
@@ -675,6 +699,7 @@
   <h2>Ejemplo 2. Motivación y autoconfianza</h2>
   <div class="ejcorr-cuerpo">
     <div class="ejcorr-texto">
+      <h3 class="paso-titulo"><span class="paso-n">Paso 1.</span> Normalidad</h3>
       <table class="tabla" id="ejcorr-t2">
         <thead><tr><th>Variable</th><th class="num"><span class="sim">W</span></th><th class="num"><span class="sim">p</span></th><th>¿Normal?</th></tr></thead>
         <tbody>
@@ -683,6 +708,7 @@
         </tbody>
       </table>
       <p class="ejcorr-linea" data-paso="1">Las dos <b>son normales</b>, así que se usa <b>Pearson</b>.</p>
+      <h3 class="paso-titulo" data-paso="2"><span class="paso-n">Paso 2.</span> Resultado</h3>
       <ul class="lista">
         <li data-paso="2"><b><span class="sim">r</span> = 0,24</b>, <span class="sim">p</span> &lt; 0,001.</li>
         <li data-paso="2">Se <b>rechaza H<sub>0</sub></b>.</li>
@@ -699,6 +725,7 @@
         data-r="no" data-ancho="560" data-alto="240" data-radio="5"></figure>
     </div>
   </div>
+  <h3 class="paso-titulo ejcorr-paso3" data-paso="3"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro ejcorr-parrafo" id="ejcorr-r2" data-paso="3">Se encontró una correlación <b>positiva, débil</b> y <b>estadísticamente significativa</b> entre la <b class="x">motivación deportiva</b> y la <b class="y">autoconfianza</b>, <span class="sim">r</span>(178) = 0,24, <span class="sim">p</span> &lt; 0,001. Los deportistas más motivados tienden a confiar un poco más en sí mismos, aunque la relación es débil.</p>
   <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td" data-nota="las dos normales" data-lado="abajo"></i>
   <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td"></i>
@@ -708,12 +735,17 @@
 
 
 <!-- secuencias/08-chi.html -->
-<!-- 08-chi: la intuición y la definición del chi cuadrado (D20 y D21), sueltas y de texto solo.
-     D20 · C8: el ejemplo de la carrera como bajada y cuatro viñetas, una por paso; la actual en tinta y las anteriores al 60 %.
+<!-- 08-chi: el título de sección del chi cuadrado (1 dic), la intuición y la definición (D20 y D21), sueltas.
+     D20 · C8: cuatro viñetas, una por paso, la actual en tinta y las anteriores al 60 %; al final (paso 5), el ejemplo de la
+          carrera con barras al 100 % (1 dic, segunda mirada: antes era la bajada, «algo sosa»).
      D21 · C9: la definición arriba, H0 y H1 en dos columnas paralelas y la línea de la dirección abajo. Sin curva ni zona de rechazo. -->
+<!-- Título de sección (1 dic, pedido del docente): el puente antes del chi cuadrado -->
+<section class="diapositiva titulo-seccion" id="chidef-seccion" data-composicion="C1">
+  <h2>Prueba de chi cuadrado (<span class="sim">χ</span>²)</h2>
+</section>
+
 <section class="diapositiva arriba chidef" id="chidef-intuicion" data-composicion="C8">
   <h2>¿Qué hace la prueba de chi cuadrado?</h2>
-  <p class="bajada">Si la carrera no tuviera que ver con el sexo, en cada carrera habría el <b>mismo porcentaje</b> de mujeres que en toda la universidad.</p>
   <ul class="lista ancho">
     <li class="chidef-v1" data-paso="1">Sirve para <b>variables cualitativas</b>, como el sexo o el deporte.</li>
     <li class="chidef-v1" data-paso="1">Con ellas no hay medias, solo <b>frecuencias</b>.</li>
@@ -725,7 +757,22 @@
   <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".chidef-v1" data-entre=".lista > li"></i>
   <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".chidef-v2" data-entre=".lista > li"></i>
   <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".chidef-v3" data-entre=".lista > li"></i>
+  <!-- 5 · el ejemplo: el mismo porcentaje de mujeres en toda la universidad y en cada carrera (la guía punteada) -->
+  <div class="chidef-ejemplo" data-paso="5">
+    <div class="chidef-ej-texto">
+      <p class="chidef-ej-rotulo">Ejemplo</p>
+      <p>Si la carrera no tuviera que ver con el sexo, en cada carrera habría el <b>mismo porcentaje</b> de mujeres que en toda la universidad.</p>
+    </div>
+    <div class="chidef-barras" role="img" aria-label="Barras al 100 %: 60 % de mujeres en toda la universidad y el mismo 60 % en Psicología, Ingeniería y Medicina">
+      <div class="chidef-fila chidef-total"><span class="chidef-rot">Toda la universidad</span><span class="chidef-barra"><span class="m">60 % mujeres</span><span class="h">40 % hombres</span></span></div>
+      <div class="chidef-fila"><span class="chidef-rot">Psicología</span><span class="chidef-barra"><span class="m">60 %</span><span class="h">40 %</span></span></div>
+      <div class="chidef-fila"><span class="chidef-rot">Ingeniería</span><span class="chidef-barra"><span class="m">60 %</span><span class="h">40 %</span></span></div>
+      <div class="chidef-fila"><span class="chidef-rot">Medicina</span><span class="chidef-barra"><span class="m">60 %</span><span class="h">40 %</span></span></div>
+      <span class="chidef-guia" aria-hidden="true"></span>
+    </div>
+  </div>
   <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".chidef-v4" data-entre=".lista > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#chidef-intuicion .chidef-ejemplo" data-entre="#chidef-intuicion .lista > li"></i>
 </section>
 
 <section class="diapositiva arriba chidef" id="chidef-definicion" data-composicion="C9">
@@ -779,6 +826,13 @@
   <div class="diapositiva arriba" id="sueno-d22" data-composicion="C2" data-escenario="140 270 1640 720">
     <h2>¿Hacer ejercicio tiene que ver con dormir bien?</h2>
     <p class="bajada">100 personas (datos inventados para el ejemplo).</p>
+    <!-- 1 dic (segunda mirada del docente): la idea de la prueba, en sencillo, a la izquierda de la figura -->
+    <div class="sueno-col22">
+      <ul class="lista">
+        <li>La prueba de chi cuadrado compara lo <b>observado</b> con lo <b>esperado</b>.</li>
+        <li>Lo <b>esperado</b> es que, sin relación, los datos se repartan <b>igual o muy parecido</b> entre los grupos.</li>
+      </ul>
+    </div>
   </div>
 
   <!-- D22 (antes D23) · Lo observado frente a lo esperado (simplificada en la puerta 3, 30 nov) -->
@@ -911,6 +965,7 @@
   <h2>Ejemplo 1. Titular y nivel competitivo</h2>
   <div class="ejchi-cuerpo">
     <div class="ejchi-izq">
+      <h3 class="paso-titulo"><span class="paso-n">Paso 1.</span> Tabla de contingencia</h3>
       <div class="ejchi-marco">
         <table class="tabla ejchi-tabla">
           <thead><tr><th></th><th>Recreativo</th><th>Departamental</th><th>Nacional</th></tr></thead>
@@ -925,6 +980,7 @@
       <p class="ejchi-cifra" data-paso="1"><span class="cifra mediana principal" data-contar><em>χ</em>²(2) = 19,36</span><span class="ejchi-p"><em>p</em> &lt; 0,001</span></p>
     </div>
     <div class="ejchi-panel">
+    <h3 class="paso-titulo" data-paso="1"><span class="paso-n">Paso 2.</span> Resultado</h3>
     <ul class="lista">
       <li data-paso="1"><span class="ejchi-nq"><span class="sim">χ</span>²(2) = 19,36,</span> <span class="ejchi-nq"><span class="sim">p</span> &lt; 0,001.</span></li>
       <li data-paso="1"><b>Se rechaza H<sub>0</sub>.</b></li>
@@ -937,6 +993,7 @@
     </p>
     </div>
   </div>
+  <h3 class="paso-titulo ejchi-paso3" data-paso="5"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro" data-paso="5">Se encontró una <b>relación estadísticamente significativa</b> entre ser titular y el nivel competitivo, <span class="sim">χ</span>²(2, <span class="sim">N</span> = 180) = 19,36, <span class="sim">p</span> &lt; 0,001. El <b>76&nbsp;%</b> de los deportistas de nivel nacional son titulares, frente al <b>33&nbsp;%</b> de los de nivel recreativo.</p>
   <!-- 3 y 4 · guía de mirada en cada línea de la fórmula: la nueva al frente, la lista y las otras líneas al 60 % -->
   <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#ejchi-gl-3" data-entre="#ejchi-titular .ejchi-formula > span, #ejchi-titular .lista"></i>
@@ -950,6 +1007,7 @@
   <h2>Ejemplo 2. Lesiones y nivel competitivo</h2>
   <div class="ejchi-cuerpo">
     <div class="ejchi-izq">
+      <h3 class="paso-titulo"><span class="paso-n">Paso 1.</span> Tabla de contingencia</h3>
       <div class="ejchi-marco">
         <table class="tabla ejchi-tabla">
           <thead><tr><th></th><th>Recreativo</th><th>Departamental</th><th>Nacional</th></tr></thead>
@@ -962,6 +1020,7 @@
       </div>
     </div>
     <div class="ejchi-der">
+      <h3 class="paso-titulo" data-paso="1"><span class="paso-n">Paso 2.</span> Resultado</h3>
       <p class="ejchi-grande" data-paso="1"><span class="cifra principal" data-contar><em>χ</em>²(2) = 6,73</span><span class="ejchi-p"><em>p</em> = 0,035</span></p>
       <ul class="lista">
         <li data-paso="1"><span class="ejchi-nq"><span class="sim">χ</span>²(2) = 6,73,</span> <span class="ejchi-nq"><span class="sim">p</span> = 0,035.</span></li>
@@ -986,6 +1045,7 @@
     <line class="guia" x1="312" y1="138" x2="312" y2="164"/>
     <text class="aviso" x="290" y="198">menor que 0,05: se rechaza H<tspan class="sub" dy="8">0</tspan></text>
   </svg>
+  <h3 class="paso-titulo ejchi-paso3" data-paso="3"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro" data-paso="3">Se encontró una <b>relación estadísticamente significativa</b> entre haber tenido una lesión en el último año y el nivel competitivo, <span class="sim">χ</span>²(2, <span class="sim">N</span> = 180) = 6,73, <span class="sim">p</span> = 0,035. Las lesiones son más frecuentes a medida que sube el nivel, del <b>22&nbsp;%</b> en el recreativo al <b>45&nbsp;%</b> en el nacional.</p>
   <i data-paso="3" data-verbo="señalar" data-de="#ejchi-l-nac" data-entre="#ejchi-lesion .ejchi-tabla :is(th, td):not(:has(#ejchi-l-rec)), #ejchi-lesion .lista, #ejchi-lesion .ejchi-grande, #ejchi-recta" data-nota="del 22 % al 45 %" data-lado="derecha"></i>
   <i data-paso="3" data-verbo="contener" data-de="#ejchi-l-rec" data-margen="12"></i>

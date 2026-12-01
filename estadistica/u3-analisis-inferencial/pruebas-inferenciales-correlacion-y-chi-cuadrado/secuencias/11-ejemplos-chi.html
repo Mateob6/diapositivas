@@ -9,6 +9,7 @@
   <h2>Ejemplo 1. Titular y nivel competitivo</h2>
   <div class="ejchi-cuerpo">
     <div class="ejchi-izq">
+      <h3 class="paso-titulo"><span class="paso-n">Paso 1.</span> Tabla de contingencia</h3>
       <div class="ejchi-marco">
         <table class="tabla ejchi-tabla">
           <thead><tr><th></th><th>Recreativo</th><th>Departamental</th><th>Nacional</th></tr></thead>
@@ -23,6 +24,7 @@
       <p class="ejchi-cifra" data-paso="1"><span class="cifra mediana principal" data-contar><em>χ</em>²(2) = 19,36</span><span class="ejchi-p"><em>p</em> &lt; 0,001</span></p>
     </div>
     <div class="ejchi-panel">
+    <h3 class="paso-titulo" data-paso="1"><span class="paso-n">Paso 2.</span> Resultado</h3>
     <ul class="lista">
       <li data-paso="1"><span class="ejchi-nq"><span class="sim">χ</span>²(2) = 19,36,</span> <span class="ejchi-nq"><span class="sim">p</span> &lt; 0,001.</span></li>
       <li data-paso="1"><b>Se rechaza H<sub>0</sub>.</b></li>
@@ -35,6 +37,7 @@
     </p>
     </div>
   </div>
+  <h3 class="paso-titulo ejchi-paso3" data-paso="5"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro" data-paso="5">Se encontró una <b>relación estadísticamente significativa</b> entre ser titular y el nivel competitivo, <span class="sim">χ</span>²(2, <span class="sim">N</span> = 180) = 19,36, <span class="sim">p</span> &lt; 0,001. El <b>76&nbsp;%</b> de los deportistas de nivel nacional son titulares, frente al <b>33&nbsp;%</b> de los de nivel recreativo.</p>
   <!-- 3 y 4 · guía de mirada en cada línea de la fórmula: la nueva al frente, la lista y las otras líneas al 60 % -->
   <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#ejchi-gl-3" data-entre="#ejchi-titular .ejchi-formula > span, #ejchi-titular .lista"></i>
@@ -48,6 +51,7 @@
   <h2>Ejemplo 2. Lesiones y nivel competitivo</h2>
   <div class="ejchi-cuerpo">
     <div class="ejchi-izq">
+      <h3 class="paso-titulo"><span class="paso-n">Paso 1.</span> Tabla de contingencia</h3>
       <div class="ejchi-marco">
         <table class="tabla ejchi-tabla">
           <thead><tr><th></th><th>Recreativo</th><th>Departamental</th><th>Nacional</th></tr></thead>
@@ -60,6 +64,7 @@
       </div>
     </div>
     <div class="ejchi-der">
+      <h3 class="paso-titulo" data-paso="1"><span class="paso-n">Paso 2.</span> Resultado</h3>
       <p class="ejchi-grande" data-paso="1"><span class="cifra principal" data-contar><em>χ</em>²(2) = 6,73</span><span class="ejchi-p"><em>p</em> = 0,035</span></p>
       <ul class="lista">
         <li data-paso="1"><span class="ejchi-nq"><span class="sim">χ</span>²(2) = 6,73,</span> <span class="ejchi-nq"><span class="sim">p</span> = 0,035.</span></li>
@@ -84,6 +89,7 @@
     <line class="guia" x1="312" y1="138" x2="312" y2="164"/>
     <text class="aviso" x="290" y="198">menor que 0,05: se rechaza H<tspan class="sub" dy="8">0</tspan></text>
   </svg>
+  <h3 class="paso-titulo ejchi-paso3" data-paso="3"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro" data-paso="3">Se encontró una <b>relación estadísticamente significativa</b> entre haber tenido una lesión en el último año y el nivel competitivo, <span class="sim">χ</span>²(2, <span class="sim">N</span> = 180) = 6,73, <span class="sim">p</span> = 0,035. Las lesiones son más frecuentes a medida que sube el nivel, del <b>22&nbsp;%</b> en el recreativo al <b>45&nbsp;%</b> en el nacional.</p>
   <i data-paso="3" data-verbo="señalar" data-de="#ejchi-l-nac" data-entre="#ejchi-lesion .ejchi-tabla :is(th, td):not(:has(#ejchi-l-rec)), #ejchi-lesion .lista, #ejchi-lesion .ejchi-grande, #ejchi-recta" data-nota="del 22 % al 45 %" data-lado="derecha"></i>
   <i data-paso="3" data-verbo="contener" data-de="#ejchi-l-rec" data-margen="12"></i>

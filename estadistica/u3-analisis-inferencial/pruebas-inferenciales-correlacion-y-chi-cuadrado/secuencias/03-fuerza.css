@@ -5,10 +5,13 @@
    --fuerza-fx, --fuerza-fy  el extremo derecho de la recta, en px de la nube (la nota de la D11 lo sigue) */
 #fuerza .escenario { --fuerza-x: 800px; --fuerza-dx: 0px; --fuerza-fx: 520px; --fuerza-fy: 260px; --fuerza-w: 606px; }
 #fuerza .escenario > :is(figure, svg, p, div) { position: absolute; margin: 0; }
-#fuerza .escenario > #fuerza-nube { inset: auto; left: calc(var(--fuerza-x) + var(--fuerza-dx)); top: 0; }
+#fuerza .escenario > #fuerza-nube { inset: auto; left: calc(var(--fuerza-x) + var(--fuerza-dx)); top: 0; transition: top .8s cubic-bezier(.65, 0, .35, 1); }
+/* D12 (1 dic): la nube baja bajo el título de su columna, «Dirección» */
+#fuerza .escenario > #fuerza-nube.abajo { top: 118px; }
 #fuerza .escenario > #fuerza-area { left: calc(var(--fuerza-x) + var(--fuerza-dx) - 4px); top: 6px; width: calc(var(--fuerza-w) + 8px); height: 548px; pointer-events: none; }
 
-#fuerza .fuerza-rotulo { left: calc(var(--fuerza-x) + var(--fuerza-dx) + 64px); top: 524px; font: 400 26px/1.35 var(--sans); color: var(--tinta-2); }
+#fuerza .fuerza-rotulo { left: calc(var(--fuerza-x) + var(--fuerza-dx) + 64px); top: 524px; font: 400 26px/1.35 var(--sans); color: var(--tinta-2); transition: top .8s cubic-bezier(.65, 0, .35, 1); }
+#fuerza .fuerza-rotulo.abajo { top: 642px; }
 
 /* la nota de la recta: flecha corta y una palabra, a la derecha del extremo (ahí no hay puntos) */
 #fuerza .fuerza-flecha { left: calc(var(--fuerza-x) + var(--fuerza-dx) + var(--fuerza-fx) + 8px); top: calc(var(--fuerza-fy) - 12px); width: 70px; height: 24px; overflow: visible; }
@@ -26,7 +29,7 @@
 #fuerza .escenario > #fuerza-perilla { left: calc(var(--fuerza-x) + var(--fuerza-dx) - 40px); top: 650px; width: calc(var(--fuerza-w) + 80px); gap: 18px; }
 #fuerza #fuerza-perilla.fuera { pointer-events: none; visibility: hidden; }
 #fuerza .fuerza-tope { flex: none; font: 400 28px/1 var(--mono); color: var(--tinta-2); }
-#fuerza .escenario > #fuerza-signo { left: calc(var(--fuerza-x) + var(--fuerza-dx)); top: 644px; width: var(--fuerza-w); justify-content: center; }
+#fuerza .escenario > #fuerza-signo { left: calc(var(--fuerza-x) + var(--fuerza-dx)); top: 694px; width: var(--fuerza-w); justify-content: center; }
 #fuerza #fuerza-signo:not(.dentro) { pointer-events: none; }
 
 /* ---------- los textos ---------- */
@@ -34,8 +37,11 @@
 #fuerza-d11 .panel p.definicion { margin: 0; max-width: none; font: 400 32px/1.36 var(--sans); }
 #fuerza-d11 .panel .lista > li { font-size: 32px; line-height: 1.36; }
 #fuerza-d11 .panel .lista > li + li { margin-top: 16px; }
-#fuerza-d12 .panel { width: 760px; gap: 40px; }
-#fuerza-d12 .panel .lista > li { font-size: 34px; }
+/* D12 (1 dic): la frase arriba y dos columnas, Fuerza (la tabla) y Dirección (la nube, en el escenario) */
+#fuerza-d12 > h2 { margin-bottom: 30px; }
+#fuerza-d12 > .fuerza-clave { margin: 0; max-width: none; font: 400 34px/1.36 var(--sans); }
+#fuerza-d12 > .fuerza-columnas { display: grid; grid-template-columns: 760px minmax(0, 1fr); column-gap: 40px; margin-top: 26px; }
+#fuerza-d12 .fuerza-col > h3 { text-align: center; margin: 0 0 18px; }
 
 /* la tabla enlazada: la fila de la r de la nube toma el principal; las que ya pasaron bajan al 60 % */
 #fuerza-tabla { table-layout: fixed; }

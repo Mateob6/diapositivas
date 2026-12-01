@@ -79,7 +79,17 @@ uv run $C estado                             # lista las clases y si su motor es
   - copia `diapositivas/`, los dos PDF (español y `-en.pdf`) y cuatro miniaturas (`miniatura.webp`, `miniatura-oscura.webp`, `miniatura-en.webp` y `miniatura-en-oscura.webp`, 960 × 540, de la diapositiva que dice `miniatura` en `publicacion.json`; por defecto la 2) a `curso/unidad/clase/` del repositorio público [Mateob6/diapositivas](https://github.com/Mateob6/diapositivas) (copia local en `diapositivas-web/publicacion/`). Cada semestre la clase se reemplaza en la misma dirección;
   - rehace `clases.json` y copia `cursos.json`, deja un desvío en cada ruta anterior y en la portada del sitio, que lleva a https://mateob6.github.io/materials;
   - sube los cambios, espera a que GitHub Pages sirva el índice nuevo y pide la reconstrucción del perfil (`gh workflow run deploy.yml -R Mateob6/Mateob6.github.io`). La página Materiales del perfil lee esos dos archivos al construirse.
-  La dirección no lleva la universidad ni el semestre, y antes de publicar se revisa que no haya datos de estudiantes ni rutas del disco. Lo que se publica es la presentación y su PDF; el `.html` único no se ofrece para descargar.
+  La dirección no lleva la universidad ni el semestre. **Ojo:** `publicar` no revisa por código los datos de estudiantes ni las rutas del disco (lo revisa la sesión; `zenodo` sí comprueba rutas y correos en el `.html` único). Lo que se publica es la presentación y su PDF; el `.html` único no se ofrece para descargar.
+- **`zenodo`** (30 nov, `herramientas/zenodo_admin.py`, registro en `herramientas/zenodo.json`). **Un DOI por presentación, más el registro del curso.**
+  - **`clase.py zenodo <carpeta>`** arma el borrador (privado) del registro de la presentación, o una versión nueva si ya existe y cambiaron los archivos.
+  - **`--simular`** muestra los metadatos y los archivos sin tocar Zenodo.
+  - **`--publicar`**, solo con el sí del docente, publica el borrador, anota el DOI y lo escribe en `clases.json` del sitio.
+  - **`clase.py zenodo-curso <curso>`** hace lo mismo con la versión del semestre del curso, al cierre. Los talleres no tienen registro de curso.
+  - **Archivos:** los dos PDF y el `.html` único (`empaquetar`).
+  - **Metadatos:** tipo lesson y CC BY 4.0, con el autor y su ORCID, la descripción en los dos idiomas y `palabras_clave` de `publicacion.json`, y las relaciones `isVariantFormOf` (web), `isPartOf` y `hasPart` (curso ↔ clases).
+  - **La versión** es el semestre («2026-2»; «2026-2.1» si se corrige en el mismo semestre).
+  - **Antes de enviar** imprime el filtro del perfil para que el docente lo confirme.
+  - **El token** es `ZENODO_TOKEN` (`~/.zshrc`), y nunca se imprime.
 - **El Word no se pierde al regenerarlo.** Si ya existe, el generador lo copia antes a `fuente/respaldos/` con la fecha, por si tenía notas del docente.
 
 ## Archivos del motor
@@ -165,7 +175,7 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | fórmula con fracción | `<span class="fraccion"><span>numerador</span><span>denominador</span></span>`, dentro de una cifra o de un texto |
 | burbuja explicativa | `<span data-explica="las medias son iguales">=</span>`: al pasar el puntero sale la burbuja (solo CSS). **En SVG (29 nov)**, `data-explica` en cualquier elemento de la figura (una casilla, un nodo): la burbuja la arma `interaccion.js` (encima del elemento, con la letra escalada al lienzo; no sale en `?estatico`, el PDF ni el celular). Solo para información complementaria (`DECISIONES.md`, «Burbujas al pasar el puntero») |
 | deslizador | `<div class="control"><span class="rotulo-control">…</span><input type="range" class="deslizador"></div>`; lo conecta el `clase.js` |
-| tabla | `<table class="tabla">` (APA, solo líneas horizontales) |
+| tabla | `<table class="tabla">` (APA, solo líneas horizontales). **Siempre centrada en su espacio** (regla del 1 dic): el motor le pone `margin-inline: auto`, así que una tabla más angosta que su caja queda al centro de la página o de su columna. Una secuencia nunca le pone `margin: 0`; si necesita una nota a la derecha, se angosta la tabla |
 | dos columnas | `<div class="columnas">` |
 | cita de autor | `<blockquote class="cita"><p>…</p><cite>Autor (año, p. N)</cite></blockquote>` |
 | burbujas de diálogo | `<ol class="bloque burbujas">` con `data-quien` en cada `li` |

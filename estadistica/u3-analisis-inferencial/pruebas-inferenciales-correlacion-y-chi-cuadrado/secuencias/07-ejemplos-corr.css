@@ -50,3 +50,23 @@
 /* la nota «no es normal» no debe tocar el rótulo del eje de la nube: tabla un poco más angosta */
 .ejcorr-d18 .tabla { font-size: 28px; }
 .ejcorr-d18 .tabla th, .ejcorr-d18 .tabla td { padding: 10px 12px; }
+
+/* Segunda mirada (1 dic): «Paso 1.», «Paso 2.» y «Paso 3.» resaltados, y el Paso 3 (Descripción) sobre el párrafo.
+   Para que el párrafo siga sobre los 1000 px, se aprietan los espacios de la columna de texto. */
+.ejcorr-d18 .ejcorr-texto h3[data-paso] { margin-top: 14px; }
+.ejcorr-d18 .ejcorr-linea { margin-top: 12px; }
+.ejcorr-d18 .ejcorr-formula { line-height: 1.08; }
+.ejcorr > .ejcorr-paso3 { margin: 14px 0 0; }
+/* D19 (1 dic): los pasos también en el Ejemplo 2; la nota «las dos normales» va bajo la tabla, así que el Paso 2 queda donde
+   estaba la viñeta y la lista se pega a su título */
+.ejcorr-d19 .ejcorr-linea { margin-top: 84px; }
+.ejcorr-d19 .ejcorr-texto h3[data-paso] { margin-top: 22px; }
+.ejcorr-d19 .ejcorr-texto h3[data-paso] + .lista { margin-top: 0; }
+.ejcorr-d19 .ejcorr-parrafo { margin-top: 10px; padding: 12px 26px; }
+.ejcorr-d19 > h2 { margin-bottom: 14px; }
+.ejcorr-d19 > .ejcorr-paso3 { margin-top: 8px; }
+/* el nombre de la variable en una línea (como en la D18), para que el párrafo no pase de los 1000 px */
+.ejcorr-d19 .tabla { font-size: 28px; }
+.ejcorr-d19 .tabla td:first-child { white-space: nowrap; }
+.ejcorr-d19 .tabla th, .ejcorr-d19 .tabla td { padding: 10px 12px; }
+.ejcorr-d18 .ejcorr-parrafo { margin-top: 10px; padding: 12px 26px; }

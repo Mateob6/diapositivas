@@ -2,8 +2,9 @@
    El escenario mide 1640 × 720 (140 270 1640 720); la figura mide 940 × 600 a escala 1 (la letra es la del lienzo). */
 
 #sueno .escenario > :is(svg, div) { position: absolute; margin: 0; }
-#sueno .escenario > #sueno-figura { left: 350px; top: 0; width: 940px; height: 600px; overflow: visible; }
-#sueno .escenario > #sueno-selector { left: 350px; top: 632px; width: 940px; justify-content: center; }
+/* la x de la figura la pone 09-sueno.js (X_FIGURA): 690 en la D22 (1 dic: a la derecha del texto) y 0 en la D23 */
+#sueno .escenario > #sueno-figura { left: 690px; top: 0; width: 940px; height: 600px; overflow: visible; }
+#sueno .escenario > #sueno-selector { left: 690px; top: 632px; width: 940px; justify-content: center; }
 
 /* ---------- la figura: tabla (selector en 0) ↔ barras (selector en 1) ---------- */
 #sueno-figura text { stroke: none; fill: var(--tinta); dominant-baseline: central; text-anchor: middle; }
@@ -29,6 +30,12 @@
 #sueno-figura .esp-num { font: 500 30px var(--mono); letter-spacing: -.02em; text-anchor: start; }
 #sueno-figura .nota { font: 600 30px var(--sans); fill: var(--tinta); }
 #sueno-figura .nota.der { text-anchor: end; }
+
+/* ---------- D22 (1 dic): la idea de la prueba, a la izquierda de la figura ---------- */
+#sueno-d22 .sueno-col22 { position: absolute; left: 140px; top: 330px; width: 620px; }
+#sueno-d22 .sueno-col22 .lista { max-width: none; }
+#sueno-d22 .sueno-col22 .lista > li { font-size: 32px; line-height: 1.36; }
+#sueno-d22 .sueno-col22 .lista > li + li { margin-top: 26px; }
 
 /* ---------- D22: la columna de texto, a la derecha de las barras ---------- */
 #sueno-d23 .sueno-col { position: absolute; left: 1120px; top: 300px; width: 660px; }

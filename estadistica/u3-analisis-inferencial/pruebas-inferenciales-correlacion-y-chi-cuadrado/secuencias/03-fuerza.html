@@ -2,17 +2,19 @@
      D11 · C4: la nube con r = 0 → la perilla la lleva a 0,50, a −0,57 y a −0,06 (los tres casos del texto) → la definición,
           y la perilla queda libre de −1 a 1.
      D12 · C5: la misma nube junto a la tabla de fuerza; r crece despacio de 0 a 1 y la fila de la tabla la sigue;
-          el selector la pasa a negativa y después queda libre.
+          el selector la pasa a negativa y después queda libre. 1 dic (segunda mirada del docente): arriba, la frase del
+          signo y el número; debajo, dos columnas, «Fuerza» con la tabla y «Dirección» con la nube (baja con la clase
+          «abajo») y el selector; sin las notas bajo la nube ni la viñeta de −0,6 frente a 0,4.
      GAP-local (03-fuerza.js): la perilla y el selector eligen la columna de la nube. El escenario ocupa siempre la
      misma caja (140 230 1640 750) y cada pieza se coloca dentro, en px. -->
 <section class="secuencia" id="fuerza">
   <div class="escenario">
 
     <!-- la nube: 100 puntos simulados; X fija y una columna de Y por cada r -->
-    <figure class="nube" id="fuerza-nube" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
+    <figure class="nube" id="fuerza-nube" data-clase-en="2.0:abajo" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
             data-x="x" data-y="p000" data-eje-x="X" data-eje-y="Y" data-ancho="520" data-alto="420" data-radio="6"
             role="img" aria-label="Nube de 100 puntos simulados cuya correlación se elige de −1 a 1"></figure>
-    <p class="fuerza-rotulo">Simulación</p>
+    <p class="fuerza-rotulo" data-clase-en="2.0:abajo">Simulación</p>
 
     <!-- D11 · la nota que sigue al extremo de la recta -->
     <svg class="fuerza-flecha" viewBox="0 0 70 24" data-en="1.1" data-sale-en="1.4" data-sale="ocultar" aria-hidden="true">
@@ -42,10 +44,6 @@
       <button data-valor="negativa">Negativa</button>
     </div>
 
-    <!-- D12 · las notas, bajo la nube -->
-    <p class="fuerza-nota" data-en="2.4" data-sale-en="2.5" data-sale="ocultar"><i class="sim">r</i> = 1: todos sobre la recta</p>
-    <p class="fuerza-nota" data-en="2.5" data-sale-en="2.6" data-sale="ocultar">la misma fuerza, otra dirección</p>
-    <p class="fuerza-nota" data-en="2.6">−0,60: fuerte; 0,40 era moderada</p>
   </div>
 
   <!-- D11 · ¿Qué mide la correlación? -->
@@ -65,7 +63,10 @@
   <!-- D12 · ¿Qué tan fuerte es la relación? -->
   <div class="diapositiva arriba" id="fuerza-d12" data-composicion="C5" data-escenario="140 230 1640 750">
     <h2>¿Qué tan fuerte es la relación?</h2>
-    <div class="pila panel">
+    <p class="fuerza-clave">El <b>signo</b> indica la dirección y el <b>número</b> indica la fuerza.</p>
+    <div class="fuerza-columnas">
+      <div class="fuerza-col">
+      <h3>Fuerza</h3>
       <table class="tabla" id="fuerza-tabla">
         <colgroup><col style="width: 56%"><col></colgroup>
         <thead><tr><th>Valor de <i class="sim">r</i> (sin el signo)</th><th>Fuerza</th></tr></thead>
@@ -76,10 +77,8 @@
           <tr><td>0,50 o más</td><td>Fuerte</td></tr>
         </tbody>
       </table>
-      <ul class="lista">
-        <li data-paso="5">El <b>signo</b> indica la dirección y el <b>número</b> indica la fuerza.</li>
-        <li data-paso="6">Una correlación de −0,6 es <b>más fuerte</b> que una de 0,4.</li>
-      </ul>
+      </div>
+      <div class="fuerza-col"><h3>Dirección</h3></div>
     </div>
   </div>
 </section>

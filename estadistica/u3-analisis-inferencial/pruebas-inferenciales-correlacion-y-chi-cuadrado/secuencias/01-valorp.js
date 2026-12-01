@@ -49,8 +49,34 @@
     }
   }
 
+  /* D3 (1 dic): el marco encierra las viñetas de H0 (2.1), se desplaza a las de H1 (2.2) y vuelve a H0 con el juicio
+     (2.3). La caja se mide con offset* (sin transformaciones), relativa al padre posicionado del marco. */
+  const MARGEN = { izq: 18, der: 18, arr: 12, aba: 12 };
+  function cajaDe(marco, sel) {
+    const ref = marco.offsetParent, els = [...marco.parentNode.querySelectorAll(sel)];
+    if (!ref || !els.length) return null;
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    els.forEach(e => {
+      let x = 0, y = 0, n = e;
+      while (n && n !== ref) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x + e.offsetWidth); y2 = Math.max(y2, y + e.offsetHeight);
+    });
+    return { left: x1 - MARGEN.izq, top: y1 - MARGEN.arr, width: x2 - x1 + MARGEN.izq + MARGEN.der, height: y2 - y1 + MARGEN.arr + MARGEN.aba };
+  }
+  function marcoA(sec, tl, at, sel, entra) {
+    const m = sec.querySelector('#valorp-d3 > .valorp-caja'), c = m && cajaDe(m, sel);
+    if (!c) return;
+    if (entra) {
+      /* «inherit» y no «visible»: así el marco se oculta con su diapositiva (con «visible» se veía en la D4 a la D7) */
+      tl.set(m, Object.assign({ visibility: 'inherit' }, c), at);
+      tl.fromTo(m, { clipPath: 'inset(0 100% 0 0 round 12px)' }, { clipPath: 'inset(0 0% 0 0 round 12px)', duration: .6, ease: 'power2.out', immediateRender: false }, at);
+    } else tl.to(m, Object.assign({ duration: .6, ease: 'power2.inOut' }, c), at);
+  }
+
   M.secuencia('valorp', {
     reiniciar(sec) {
+      const m = sec.querySelector('#valorp-d3 > .valorp-caja');
+      if (m) gsap.set(m, { visibility: 'hidden', clipPath: 'none', left: 0, top: 0, width: 0, height: 0 });
       const s = estadoDe(sec);
       if (!s) return;
       s.r = 0; nubeEn(s);
@@ -65,7 +91,10 @@
         const o = { v: 0 }, r = rReal();
         tl.fromTo(o, { v: 0 }, { v: r, duration: .9, ease: 'power2.out', immediateRender: false,
           onUpdate: () => { t.textContent = ' = ' + M.fmt(o.v, 2); } }, at + .3);
-      }
+      },
+      '2.1': (sec, tl, at = 0) => marcoA(sec, tl, at + .2, '.valorp-h0', true),
+      '2.2': (sec, tl, at = 0) => marcoA(sec, tl, at, '.valorp-h1', false),
+      '2.3': (sec, tl, at = 0) => marcoA(sec, tl, at, '.valorp-h0', false)
     }
   });
 })();

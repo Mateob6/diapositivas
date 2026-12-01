@@ -1,9 +1,14 @@
-<!-- 08-chi: la intuición y la definición del chi cuadrado (D20 y D21), sueltas y de texto solo.
-     D20 · C8: el ejemplo de la carrera como bajada y cuatro viñetas, una por paso; la actual en tinta y las anteriores al 60 %.
+<!-- 08-chi: el título de sección del chi cuadrado (1 dic), la intuición y la definición (D20 y D21), sueltas.
+     D20 · C8: cuatro viñetas, una por paso, la actual en tinta y las anteriores al 60 %; al final (paso 5), el ejemplo de la
+          carrera con barras al 100 % (1 dic, segunda mirada: antes era la bajada, «algo sosa»).
      D21 · C9: la definición arriba, H0 y H1 en dos columnas paralelas y la línea de la dirección abajo. Sin curva ni zona de rechazo. -->
+<!-- Título de sección (1 dic, pedido del docente): el puente antes del chi cuadrado -->
+<section class="diapositiva titulo-seccion" id="chidef-seccion" data-composicion="C1">
+  <h2>Prueba de chi cuadrado (<span class="sim">χ</span>²)</h2>
+</section>
+
 <section class="diapositiva arriba chidef" id="chidef-intuicion" data-composicion="C8">
   <h2>¿Qué hace la prueba de chi cuadrado?</h2>
-  <p class="bajada">Si la carrera no tuviera que ver con el sexo, en cada carrera habría el <b>mismo porcentaje</b> de mujeres que en toda la universidad.</p>
   <ul class="lista ancho">
     <li class="chidef-v1" data-paso="1">Sirve para <b>variables cualitativas</b>, como el sexo o el deporte.</li>
     <li class="chidef-v1" data-paso="1">Con ellas no hay medias, solo <b>frecuencias</b>.</li>
@@ -15,7 +20,22 @@
   <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de=".chidef-v1" data-entre=".lista > li"></i>
   <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de=".chidef-v2" data-entre=".lista > li"></i>
   <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de=".chidef-v3" data-entre=".lista > li"></i>
+  <!-- 5 · el ejemplo: el mismo porcentaje de mujeres en toda la universidad y en cada carrera (la guía punteada) -->
+  <div class="chidef-ejemplo" data-paso="5">
+    <div class="chidef-ej-texto">
+      <p class="chidef-ej-rotulo">Ejemplo</p>
+      <p>Si la carrera no tuviera que ver con el sexo, en cada carrera habría el <b>mismo porcentaje</b> de mujeres que en toda la universidad.</p>
+    </div>
+    <div class="chidef-barras" role="img" aria-label="Barras al 100 %: 60 % de mujeres en toda la universidad y el mismo 60 % en Psicología, Ingeniería y Medicina">
+      <div class="chidef-fila chidef-total"><span class="chidef-rot">Toda la universidad</span><span class="chidef-barra"><span class="m">60 % mujeres</span><span class="h">40 % hombres</span></span></div>
+      <div class="chidef-fila"><span class="chidef-rot">Psicología</span><span class="chidef-barra"><span class="m">60 %</span><span class="h">40 %</span></span></div>
+      <div class="chidef-fila"><span class="chidef-rot">Ingeniería</span><span class="chidef-barra"><span class="m">60 %</span><span class="h">40 %</span></span></div>
+      <div class="chidef-fila"><span class="chidef-rot">Medicina</span><span class="chidef-barra"><span class="m">60 %</span><span class="h">40 %</span></span></div>
+      <span class="chidef-guia" aria-hidden="true"></span>
+    </div>
+  </div>
   <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de=".chidef-v4" data-entre=".lista > li"></i>
+  <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#chidef-intuicion .chidef-ejemplo" data-entre="#chidef-intuicion .lista > li"></i>
 </section>
 
 <section class="diapositiva arriba chidef" id="chidef-definicion" data-composicion="C9">

@@ -36,7 +36,7 @@ const B = {                                                       // las barras
   dato: (i, j, s) => [barraX(i, j, s) + ANCHO / 2, BASE - alto(S.observados[i][j]) - 22],
   col: j => [345 + 280 * j, 56], fila: i => [228 + 484 * i, 545]
 };
-const X_FIGURA = [350, 0];                                        // la figura en el escenario: D22 (centrada) y D23
+const X_FIGURA = [690, 0];                                        // la figura en el escenario: D22 (a la derecha del texto, 1 dic) y D23
 
 const estados = new WeakMap();
 function construir(sec) {

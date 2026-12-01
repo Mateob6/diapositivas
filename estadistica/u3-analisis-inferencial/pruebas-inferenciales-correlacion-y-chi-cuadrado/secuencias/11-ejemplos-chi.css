@@ -58,3 +58,15 @@
   margin: 18px 0 0 42px; max-width: none; font: 400 32px/1.25 var(--serif); color: var(--tinta); white-space: nowrap; }
 .ejchi .ejchi-formula .f-lado { text-align: right; }
 #ejchi-titular .ejchi-recinto span { top: auto; bottom: 2px; transform: none; }
+
+/* Segunda mirada (1 dic): los pasos de cada ejemplo. El Paso 3 se pega al pie con su párrafo; en la D26 se aprietan
+   el título, las filas de la tabla y el párrafo para que todo quede sobre los 1000 px. */
+.ejchi .ejchi-izq > .paso-titulo + * { margin-top: 0; }
+.ejchi .ejchi-panel > .paso-titulo, .ejchi .ejchi-der > .paso-titulo { margin-bottom: 14px; }
+.ejchi .ejchi-der > .paso-titulo + .ejchi-grande { margin-top: 0; }
+.ejchi > .ejchi-paso3 { margin: auto 0 10px; }
+.ejchi > .ejchi-paso3 + .recuadro { margin-top: 0; }
+#ejchi-lesion > h2 { margin-bottom: 26px; }
+#ejchi-lesion { --ej-fila: 62px; }
+#ejchi-lesion .recuadro { font-size: 30px; padding: 16px 28px; }
+

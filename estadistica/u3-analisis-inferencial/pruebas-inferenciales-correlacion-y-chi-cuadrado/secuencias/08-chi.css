@@ -1,9 +1,24 @@
 /* 08-chi: la intuición y la definición del chi cuadrado (D20 y D21). Todo bajo .chidef; los colores, de paleta.css. */
 .chidef .chidef-nq { white-space: nowrap; }
 
-/* D20: la bajada es la intuición (el recuadro del Word), a 32 px para que se lea desde el fondo de la sala */
-#chidef-intuicion > .bajada { font-size: 32px; line-height: 1.4; max-width: 1500px; padding-left: 30px; border-left: 8px solid var(--principal); }
-#chidef-intuicion > .lista > li + li { margin-top: 26px; }
+/* D20 (1 dic): las viñetas a 32 px y, al pie, el ejemplo de la carrera en una franja: el texto a la izquierda y las
+   barras al 100 % a la derecha, con una guía punteada en el 60 % que cruza las cuatro (el mismo porcentaje) */
+#chidef-intuicion > .lista > li { font-size: 32px; line-height: 1.36; }
+#chidef-intuicion > .lista > li + li { margin-top: 16px; }
+#chidef-intuicion > .chidef-ejemplo { display: grid; grid-template-columns: 520px minmax(0, 1fr); column-gap: 56px; align-items: center;
+  margin-top: 44px; padding: 26px 0 0; border-top: 3px solid var(--linea); }
+#chidef-intuicion .chidef-ej-texto > p { margin: 0; max-width: none; font: 400 30px/1.4 var(--sans); }
+#chidef-intuicion .chidef-ej-texto > .chidef-ej-rotulo { font: 600 28px/1.2 var(--sans); color: var(--principal); margin-bottom: 10px; }
+#chidef-intuicion .chidef-barras { --rot: 290px; --hueco: 20px; position: relative; display: grid; row-gap: 12px; }
+#chidef-intuicion .chidef-fila { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); column-gap: var(--hueco); align-items: center; }
+#chidef-intuicion .chidef-rot { font: 400 28px/1.2 var(--sans); text-align: right; white-space: nowrap; }
+#chidef-intuicion .chidef-total .chidef-rot { font-weight: 600; }
+#chidef-intuicion .chidef-total { margin-bottom: 10px; }
+#chidef-intuicion .chidef-barra { display: flex; height: 46px; border-radius: 6px; overflow: hidden; font: 500 26px/46px var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+#chidef-intuicion .chidef-barra > .m { flex: 0 0 60%; background: var(--principal); color: var(--sobre-principal); padding-left: 14px; }
+#chidef-intuicion .chidef-barra > .h { flex: 1 1 auto; background: var(--linea); color: var(--tinta); padding-left: 14px; }
+#chidef-intuicion .chidef-guia { position: absolute; top: -10px; bottom: -10px; width: 0;
+  left: calc(var(--rot) + var(--hueco) + (100% - var(--rot) - var(--hueco)) * .6 - 2px); border-left: 4px dotted var(--tinta); }
 
 /* D21: la definición, las dos hipótesis en columnas paralelas y la línea de la dirección */
 #chidef-definicion > .chidef-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; margin-top: 56px; }
