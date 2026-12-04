@@ -1022,7 +1022,7 @@ function firma(S, capa) {
     .map(x => describir(x) + ' ' + uno(x));
 }
 function prueba() {
-  const res = { diapositivas: slides.length, pasos: [], ida: 0, vuelta: 0, fuera: [], palabras: [], errores };
+  const res = { diapositivas: slides.length, pasos: [], ida: 0, vuelta: 0, fuera: [], palabras: [], repetidas: [], errores };
   try {
     /* primero el recorrido, con la clase recién cargada: en cada estado de una secuencia, lo que deja avanzar (ida)
        debe ser lo mismo que reconstruirlo (vuelta). Así se nota también lo que un momento propio no devuelve al reiniciar. */
@@ -1086,6 +1086,19 @@ function prueba() {
          números de las figuras SVG */
       const fuera = [...el.querySelectorAll('svg'), ...el.querySelectorAll(':scope > h2, :scope > .titulos')];
       res.palabras.push(cuenta(el.innerText) - fuera.reduce((n, s) => n + cuenta(s.textContent), 0));
+      /* 3 dic: las cifras repetidas (STYLE.md, «Cantidad de información», regla 6: cada cifra en un solo lugar). El mismo
+         número con decimales o con % escrito dos veces o más en el texto que se ve de la capa, sin el título, las
+         referencias ni las figuras SVG. Es un aviso: un umbral repetido («< 0,05» y «≥ 0,05») también sale. */
+      const veces = new Map();
+      const tapado = n => { for (let q = n.parentElement; q && q !== el.parentElement; q = q.parentElement) { const cs = getComputedStyle(q); if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0' || /opacity\(0\)/.test(cs.filter)) return true; } return false; };
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) {
+        const n = tw.currentNode, q = n.parentElement;
+        if (!q || q.closest('svg, h1, h2, .titulos, .referencias, cite, script, style') || tapado(n)) continue;
+        (n.textContent.match(/[−-]?\d+[,.]\d+(?:[\s\u00a0\u202f]?%)?|\d+[\s\u00a0\u202f]?%/g) || [])
+          .forEach(c => { const k = c.replace(/[\s\u00a0\u202f]/g, '').replace('-', '−'); veces.set(k, (veces.get(k) || 0) + 1); });
+      }
+      res.repetidas.push([...veces].filter(([, n]) => n > 1).map(([c, n]) => `${c} (${n} veces)`));
     });
   } catch (err) { errores.push('prueba: ' + (err && err.stack || err)); }
   res.textos = [...pedidos];

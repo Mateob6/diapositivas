@@ -356,6 +356,22 @@ const ponerPapel = (e, papel, tl, at) => cambiarPapel(e, papel, tl, at);
 const quitarPapel = (e, tl, at) => cambiarPapel(e, null, tl, at);
 /* entrar: visible en «at»; los trazos se dibujan y lo demás aparece (SVG), o sube 20 px y aparece (HTML) */
 function mostrarEl(e, tl, at) { conPuntas(e).forEach(x => { guardarEstilo(x, 'visibility'); tl.set(x, { visibility: 'visible' }, at); }); }
+/* 3 dic: las tweens de este clic que mueven a los actores (o a algo dentro de ellos) y que siguen después de at: dónde
+   terminan y cómo medir a los actores ya en su final (se llevan esas tweens a su fin, se mide y se devuelven). */
+function alTerminar(tl, els, at) {
+  const nada = { fin: at, medir: f => f() };
+  if (!tl || typeof tl.getTweensOf !== 'function') return nada;
+  const objetivos = [...new Set(els.flatMap(e => [e, ...e.querySelectorAll('*')]))];
+  const tws = tl.getTweensOf(objetivos).filter(t => t.parent === tl && t.startTime() + t.duration() > at + 1e-6)
+    .sort((p, q) => p.startTime() - q.startTime());
+  if (!tws.length) return nada;
+  const fin = Math.max(...tws.map(t => t.startTime() + t.duration()));
+  return { fin, medir: f => {
+    const antes = tws.map(t => t.progress());
+    tws.forEach(t => t.progress(1, true));
+    try { return f(); } finally { for (let i = tws.length - 1; i >= 0; i--) tws[i].progress(antes[i], true); }
+  } };
+}
 function aparecerEl(e, tl, at, d) {
   d = d || .8;
   mostrarEl(e, tl, at);
@@ -761,8 +777,12 @@ const DEF = {
       const els = actores(n, o);
       if (els.length === 1 && els[0] === n) return aparecerEl(n, tl, at, d);
       if (!els.length) return;
+      /* 3 dic: si los actores se mueven en este mismo clic (UNIR, ORDENAR…), el recinto espera a que terminen y los mide
+         ya en su lugar (antes medía al armar el paso, con los actores todavía en el comienzo) */
+      const T = alTerminar(tl, els, at);
+      at = T.fin;
       const f = marco(els, n), raiz = f.capa(), k = f.k();
-      const b = union(els.map(f.caja)), m = num(o.margen, 24), col = colorDe(n, o, 'principal');
+      const b = T.medir(() => union(els.map(f.caja))), m = num(o.margen, 24), col = colorDe(n, o, 'principal');
       const cls = `v-dib v-c-${col}`;
       let fig, lx, ly, anc;
       if (o.como === 'elipse') {

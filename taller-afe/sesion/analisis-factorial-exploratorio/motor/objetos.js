@@ -39,7 +39,13 @@ const columnas = n => n <= 4 ? n : n <= 6 ? 3 : 4;
 const PIELES = {};
 const MODO = { burbujas: 'acumular', anillos: 'acumular', barras: 'acumular', puntos: 'acumular' };
 const BASE = {
-  reset(x) { gsap.set(x.celdas, { opacity: 0 }); },
+  /* 3 dic: el número (.marca) y la barra de cada celda vuelven a como estaban antes de entrar (con data-foco, al
+     reconstruir quedaban con el estilo de la vez anterior y el estado era distinto al ir que al volver) */
+  reset(x) {
+    gsap.set(x.celdas, { opacity: 0 });
+    const piezas = x.celdas.flatMap(li => [...li.querySelectorAll(':scope > .marca, :scope > .barra')]);
+    if (piezas.length) gsap.set(piezas, { clearProps: 'all' });
+  },
   celda(x, i, tl, at) { A.sube(x.celdas[i], tl, at); },
   todo(x, tl, at, cada = .12) { x.orden.forEach((i, k) => x.piel.celda(x, i, tl, at + k * cada)); }
 };

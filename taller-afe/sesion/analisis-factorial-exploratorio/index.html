@@ -48,7 +48,7 @@
 <!-- secuencias/01-pregunta.html -->
 <!-- 01-pregunta: D2 y D3 del Word (dos diapositivas sueltas).
      D2 · C5: la matriz verbal 5 × 5 (motor/datos.js) y la nube del par elegido, enlazadas: un clic en una celda lleva
-          los mismos 301 puntos a ese par. La pregunta ancla entra en el paso 1.
+          los mismos 301 puntos a ese par. La pregunta ancla (la meta del taller, sin nombrar el caso; 3 dic) entra en el paso 1.
      D3 · C4: el glifo, un diagrama de senderos pequeño (motor/senderos.js) que cambia con cada hito, sobre el eje del
           tiempo; a la derecha, los cinco hitos con foco. Los estados del glifo están en 01-pregunta.js. -->
 
@@ -66,7 +66,7 @@
             data-nombres="DATOS.nombres" data-enlace="#pregunta-m" data-ancho="580" data-alto="440"
             aria-label="Diagrama de dispersión del par de pruebas elegido, un punto por estudiante"></figure>
   </div>
-  <p class="pregunta" data-paso>¿Por qué un estudiante que puntúa alto en <span class="subraya y">significado de palabras</span> tiende a puntuar alto también en <span class="subraya x">comprensión de párrafos</span>?</p>
+  <p class="pregunta" data-paso>¿Cómo podemos organizar en <span class="subraya x">dimensiones</span> las correlaciones en un conjunto de pruebas? ¿Qué posibles organizaciones tendría?</p>
 </section>
 
 <section class="diapositiva arriba" id="pregunta-hitos" data-composicion="C4">
@@ -636,18 +636,12 @@
         <p class="afe-cab">Cómo se saca</p>
         <p class="afe-jamovi" data-paso="1">Exploración → Descriptivas; mover las 9 pruebas y activar <b>Asimetría</b> y <b>Curtosis</b>.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="420 1185 735 290" role="img" aria-label="jamovi: en Descriptivas, las casillas de Asimetría y Curtosis" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 900px; height: 355px"
-               data-regiones="opcion 836 1215 300 177" data-recuadro-en="1:opcion">
-            <svg x="420" y="1185" width="735" height="290" viewBox="420 1185 735 290"><image href="medios/jamovi/p22_descriptivos.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="420" y="1185" width="735" height="290"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1500 760 1440 790" role="img" aria-label="jamovi: la tabla de descriptivos, con las columnas de asimetría y curtosis" data-velo data-paso="2"
-               style="width: 900px; height: 494px"
-               data-regiones="salida 2330 930 610 600" data-recuadro-en="2:salida">
-            <svg x="1500" y="760" width="1440" height="790" viewBox="1500 760 1440 790"><image href="medios/jamovi/p22_descriptivos.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1500" y="760" width="1440" height="790"/>
-          </svg>
+          <figure class="pantalla" data-recorte="420 1185 735 290" style="width: 900px" aria-label="jamovi: en Descriptivas, las casillas de Asimetría y Curtosis" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 836 1215 300 177" data-recuadro-en="1:opcion">
+            <img src="medios/jamovi/p22_descriptivos.png" width="2940" height="1660" alt="jamovi: en Descriptivas, las casillas de Asimetría y Curtosis">
+          </figure>
+          <figure class="pantalla" data-recorte="1500 760 1440 790" style="width: 900px" aria-label="jamovi: la tabla de descriptivos, con las columnas de asimetría y curtosis" data-velo data-paso="2" data-regiones="salida 2330 930 610 600" data-recuadro-en="2:salida">
+            <img src="medios/jamovi/p22_descriptivos.png" width="2940" height="1660" alt="jamovi: la tabla de descriptivos, con las columnas de asimetría y curtosis">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -656,21 +650,8 @@
           <li data-paso="3">Con asimetría y curtosis <b>entre −1 y 1</b>, la correlación de Pearson es una estimación aceptable (Ferrando et al., 2022).</li>
           <li data-paso="3">Si no, hacen falta correlaciones policóricas, que el AFE de jamovi no ofrece.</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala de −2 a 2: entre −1 y 1, Pearson; fuera, policóricas">
-            <text class="eje-t" x="24" y="30">asimetría y curtosis</text>
-            <rect class="zona gris" x="24.0" y="96" width="138.0" height="40"/>
-            <text class="zona-t gris" x="93.0" y="80">policóricas</text>
-            <rect class="zona " x="162.0" y="96" width="276.0" height="40"/>
-            <text class="zona-t " x="300.0" y="80">Pearson</text>
-            <rect class="zona gris" x="438.0" y="96" width="138.0" height="40"/>
-            <text class="zona-t gris" x="507.0" y="80">policóricas</text>
-            <path class="eje" d="M24 116 H576"/>
-            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">−2</text>
-            <path class="marca" d="M162.0 104 V128"/><text class="num" x="162.0" y="166">−1</text>
-            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0</text>
-            <path class="marca" d="M438.0 104 V128"/><text class="num" x="438.0" y="166">1</text>
-            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">2</text>
-          </svg>
+        <figure class="decision" data-paso="3" data-ancho="676" data-eje="asimetría y curtosis" data-de="−2" data-a="2" data-cortes="−1 1" data-marcas="0" data-zonas="policóricas | Pearson | policóricas" data-tonos="tenue | principal | tenue"
+                aria-label="Escala de −2 a 2: entre −1 y 1, Pearson; fuera, policóricas"></figure>
       </div>
     </div>
   </div>
@@ -683,18 +664,12 @@
         <p class="afe-cab">Cómo se saca</p>
         <p class="afe-jamovi" data-paso="1">Comprobaciones de Supuestos: activar <b>Prueba de esfericidad de Bartlett</b> y <b>Medida de idoneidad del muestreo KMO</b>.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="745 735 735 290" role="img" aria-label="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 900px; height: 355px"
-               data-regiones="opcion 812 826 636 104" data-recuadro-en="1:opcion">
-            <svg x="745" y="735" width="735" height="290" viewBox="745 735 735 290"><image href="medios/jamovi/p23_factorabilidad.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="745" y="735" width="735" height="290"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1490 560 820 560" role="img" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2"
-               style="width: 791px; height: 540px"
-               data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
-            <svg x="1490" y="560" width="820" height="560" viewBox="1490 560 820 560"><image href="medios/jamovi/p23_factorabilidad.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1490" y="560" width="820" height="560"/>
-          </svg>
+          <figure class="pantalla" data-recorte="745 735 735 290" style="width: 900px" aria-label="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 812 826 636 104" data-recuadro-en="1:opcion">
+            <img src="medios/jamovi/p23_factorabilidad.png" width="2940" height="1660" alt="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO">
+          </figure>
+          <figure class="pantalla" data-recorte="1490 560 820 560" style="width: 791px" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2" data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
+            <img src="medios/jamovi/p23_factorabilidad.png" width="2940" height="1660" alt="jamovi: la prueba de Bartlett y la medida KMO">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -703,19 +678,8 @@
           <li data-paso="3">Bartlett significativo: las correlaciones no son todas cero.</li>
           <li data-paso="3">KMO global de <b>0,70 o más</b>; por prueba, de <b>0,50 o más</b> (Lloret-Segura et al., 2014).</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala del KMO de 0 a 1: por prueba desde 0,50, global desde 0,70">
-            <text class="eje-t" x="24" y="30">KMO</text>
-            <rect class="zona " x="300.0" y="96" width="110.4" height="40"/>
-            <text class="zona-t " x="355.2" y="80"></text>
-            <rect class="zona fuerte" x="410.4" y="96" width="165.6" height="40"/>
-            <text class="zona-t fuerte" x="493.2" y="80">global</text>
-            <path class="eje" d="M24 116 H576"/>
-            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
-            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0,5</text>
-            <path class="marca" d="M410.4 104 V128"/><text class="num" x="410.4" y="166">0,7</text>
-            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
-            <path class="guia" d="M299 96 V58"/><text class="zona-t" x="306" y="54" style="text-anchor: start">por prueba</text>
-          </svg>
+        <figure class="decision" data-paso="3" data-ancho="676" data-eje="KMO" data-de="0" data-a="1" data-cortes="0,5 0,7" data-zonas=" | por prueba | global" data-tonos="no | principal | fuerte"
+                aria-label="Escala del KMO de 0 a 1: por prueba desde 0,50, global desde 0,70"></figure>
       </div>
     </div>
   </div>
@@ -728,18 +692,12 @@
         <p class="afe-cab">Cómo se saca</p>
         <p class="afe-jamovi" data-paso="1">El análisis paralelo viene por defecto. En Resultados Adicionales, activar <b>Gráfica de sedimentación</b> y <b>Valores propios iniciales</b>.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="680 1166 773 359" role="img" aria-label="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 900px; height: 418px"
-               data-regiones="opcion 812 1396 440 108" data-recuadro-en="1:opcion">
-            <svg x="680" y="1166" width="773" height="359" viewBox="680 1166 773 359"><image href="medios/jamovi/p24_numero_factores_opciones.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="680" y="1166" width="773" height="359"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1500 810 1300 750" role="img" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2"
-               style="width: 900px; height: 519px"
-               data-regiones="leyenda 2380 900 330 110" data-recuadro-en="2:leyenda">
-            <svg x="1500" y="810" width="1300" height="750" viewBox="1500 810 1300 750"><image href="medios/jamovi/p24_numero_factores_salida.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1500" y="810" width="1300" height="750"/>
-          </svg>
+          <figure class="pantalla" data-recorte="680 1166 773 359" style="width: 900px" aria-label="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 812 1396 440 108" data-recuadro-en="1:opcion">
+            <img src="medios/jamovi/p24_numero_factores_opciones.png" width="2940" height="1660" alt="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios">
+          </figure>
+          <figure class="pantalla" data-recorte="1500 810 1300 750" style="width: 900px" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2" data-regiones="leyenda 2380 900 330 110" data-recuadro-en="2:leyenda">
+            <img src="medios/jamovi/p24_numero_factores_salida.png" width="2940" height="1660" alt="jamovi: la gráfica de sedimentación con los datos y las simulaciones">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -763,18 +721,12 @@
         <p class="afe-cab">Cómo se saca</p>
         <p class="afe-jamovi" data-paso="1">Método → Extracción: <b>Residuos mínimos</b> viene por defecto.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="40 735 735 290" role="img" aria-label="jamovi: en Método, la extracción por residuos mínimos" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 900px; height: 355px"
-               data-regiones="opcion 100 826 540 60" data-recuadro-en="1:opcion">
-            <svg x="40" y="735" width="735" height="290" viewBox="40 735 735 290"><image href="medios/jamovi/p25_extraccion.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="40" y="735" width="735" height="290"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1500 440 860 700" role="img" aria-label="jamovi: la tabla de cargas con la columna de unicidad" data-velo data-paso="2"
-               style="width: 663px; height: 540px"
-               data-regiones="unicidad 2180 545 170 550" data-recuadro-en="2:unicidad">
-            <svg x="1500" y="440" width="860" height="700" viewBox="1500 440 860 700"><image href="medios/jamovi/p25_extraccion.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1500" y="440" width="860" height="700"/>
-          </svg>
+          <figure class="pantalla" data-recorte="40 735 735 290" style="width: 900px" aria-label="jamovi: en Método, la extracción por residuos mínimos" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 100 826 540 60" data-recuadro-en="1:opcion">
+            <img src="medios/jamovi/p25_extraccion.png" width="2940" height="1660" alt="jamovi: en Método, la extracción por residuos mínimos">
+          </figure>
+          <figure class="pantalla" data-recorte="1500 440 860 700" style="width: 663px" aria-label="jamovi: la tabla de cargas con la columna de unicidad" data-velo data-paso="2" data-regiones="unicidad 2180 545 170 550" data-recuadro-en="2:unicidad">
+            <img src="medios/jamovi/p25_extraccion.png" width="2940" height="1660" alt="jamovi: la tabla de cargas con la columna de unicidad">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -784,9 +736,7 @@
           <li data-paso="3">Máxima verosimilitud exige normalidad para sus pruebas de ajuste (Ferrando et al., 2022; Lloret-Segura et al., 2014).</li>
           <li data-paso="3">El análisis de componentes principales no es un método de extracción del AFE.</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 134" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad y unicidad">
-            <text class="eje-t" x="24" y="30">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="24" y="50" width="330" height="40"/><rect class="zona gris" x="354" y="50" width="222" height="40"/><rect class="contorno" x="24" y="50" width="552" height="40"/><text class="zona-t" x="189" y="124">comunalidad</text><text class="zona-t gris" x="465" y="124">unicidad</text>
-          </svg>
+        <svg class="afe-escala" viewBox="0 0 676 150" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad, lo que comparte con las demás pruebas, y unicidad, lo propio de la prueba y el error"><text class="eje-t" x="24" y="22">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="24" y="36" width="376" height="42"/><rect class="zona gris" x="400" y="36" width="252" height="42"/><rect class="contorno" x="24" y="36" width="628" height="42"/><text class="zona-t" x="212" y="66">comunalidad</text><text class="zona-t gris" x="526" y="66">unicidad</text><text class="def" x="212" y="110">lo que la prueba comparte</text><text class="def" x="212" y="140">con las demás (los factores)</text><text class="def" x="526" y="110">lo propio de la prueba</text><text class="def" x="526" y="140">y el error</text></svg>
       </div>
     </div>
   </div>
@@ -842,24 +792,15 @@
         <p class="afe-jamovi" data-paso="1" data-sale="atenuar">Método → Rotación: <b>Oblimin</b> viene por defecto.</p>
         <p class="afe-jamovi" data-paso="2" data-sale="atenuar">En Resultados Adicionales, activar <b>Correlaciones de los factores</b>.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="40 762 728 228" role="img" aria-label="jamovi: en Método, la rotación Oblimin" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 900px; height: 282px"
-               data-regiones="rot 59 895 431 62" data-recuadro-en="1:rot">
-            <svg x="40" y="762" width="728" height="228" viewBox="40 762 728 228"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="40" y="762" width="728" height="228"/>
-          </svg>
-          <svg class="afe-rec" viewBox="772 1162 740 230" role="img" aria-label="jamovi: en Resultados Adicionales, Correlaciones de los factores" data-velo data-paso="2" data-sale="ocultar"
-               style="width: 900px; height: 280px"
-               data-regiones="corr 790 1285 515 37" data-recuadro-en="2:corr">
-            <svg x="772" y="1162" width="740" height="230" viewBox="772 1162 740 230"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="772" y="1162" width="740" height="230"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1500 1290 620 340" role="img" aria-label="jamovi: la tabla de correlaciones entre factores" data-velo data-paso="3"
-               style="width: 868px; height: 476px"
-               data-regiones="tabla 1515 1395 600 230" data-recuadro-en="3:tabla">
-            <svg x="1500" y="1290" width="620" height="340" viewBox="1500 1290 620 340"><image href="medios/jamovi/p28_rotacion.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1500" y="1290" width="620" height="340"/>
-          </svg>
+          <figure class="pantalla" data-recorte="40 762 728 228" style="width: 900px" aria-label="jamovi: en Método, la rotación Oblimin" data-velo data-paso="1" data-sale="ocultar" data-regiones="rot 59 895 431 62" data-recuadro-en="1:rot">
+            <img src="medios/jamovi/p28_rotacion.png" width="2940" height="1660" alt="jamovi: en Método, la rotación Oblimin">
+          </figure>
+          <figure class="pantalla" data-recorte="772 1162 740 230" style="width: 900px" aria-label="jamovi: en Resultados Adicionales, Correlaciones de los factores" data-velo data-paso="2" data-sale="ocultar" data-regiones="corr 790 1285 515 37" data-recuadro-en="2:corr">
+            <img src="medios/jamovi/p28_rotacion.png" width="2940" height="1660" alt="jamovi: en Resultados Adicionales, Correlaciones de los factores">
+          </figure>
+          <figure class="pantalla" data-recorte="1500 1290 620 340" style="width: 868px" aria-label="jamovi: la tabla de correlaciones entre factores" data-velo data-paso="3" data-regiones="tabla 1515 1395 600 230" data-recuadro-en="3:tabla">
+            <img src="medios/jamovi/p28_rotacion.png" width="2940" height="1660" alt="jamovi: la tabla de correlaciones entre factores">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -868,17 +809,8 @@
           <li data-paso="4">Empezar siempre con una rotación <b>oblicua</b>.</li>
           <li data-paso="4">Si las correlaciones entre factores quedaran por debajo de 0,20 o 0,30, se podría probar una ortogonal (Lloret-Segura et al., 2014).</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="4" role="img" aria-label="Escala de la correlación entre factores: bajo 0,30 se podría probar una ortogonal; desde ahí, oblicua">
-            <text class="eje-t" x="24" y="30">correlación entre factores</text>
-            <rect class="zona gris" x="24.0" y="96" width="165.6" height="40"/>
-            <text class="zona-t gris" x="106.8" y="80">ortogonal</text>
-            <rect class="zona " x="189.6" y="96" width="386.4" height="40"/>
-            <text class="zona-t " x="382.8" y="80">oblicua</text>
-            <path class="eje" d="M24 116 H576"/>
-            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
-            <path class="marca" d="M189.6 104 V128"/><text class="num" x="189.6" y="166">0,3</text>
-            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
-          </svg>
+        <figure class="decision" data-paso="4" data-ancho="676" data-eje="correlación entre factores" data-de="0" data-a="1" data-cortes="0,3" data-zonas="ortogonal | oblicua" data-tonos="tenue | principal"
+                aria-label="Escala de la correlación entre factores: bajo 0,30 se podría probar una ortogonal; desde ahí, oblicua"></figure>
       </div>
     </div>
   </div>
@@ -911,18 +843,12 @@
         <p class="afe-cab">Cómo se saca</p>
         <p class="afe-jamovi" data-paso="1">Cargas de los Factores: Oculta los pesos menores a 0,3 viene por defecto; activar <b>Ordena las cargas por tamaño</b>.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="752 938 620 350" role="img" aria-label="jamovi: en Cargas de los Factores, ordenar por tamaño" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 868px; height: 490px"
-               data-regiones="ordena 790 1083 520 54" data-recuadro-en="1:ordena">
-            <svg x="752" y="938" width="620" height="350" viewBox="752 938 620 350"><image href="medios/jamovi/p29_cargas.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="752" y="938" width="620" height="350"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1500 450 860 640" role="img" aria-label="jamovi: la tabla de cargas de los factores" data-velo data-paso="2"
-               style="width: 726px; height: 540px"
-               data-regiones="factores 1870 500 280 590" data-recuadro-en="2:factores">
-            <svg x="1500" y="450" width="860" height="640" viewBox="1500 450 860 640"><image href="medios/jamovi/p29_cargas.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1500" y="450" width="860" height="640"/>
-          </svg>
+          <figure class="pantalla" data-recorte="752 938 620 350" style="width: 868px" aria-label="jamovi: en Cargas de los Factores, ordenar por tamaño" data-velo data-paso="1" data-sale="ocultar" data-regiones="ordena 790 1083 520 54" data-recuadro-en="1:ordena">
+            <img src="medios/jamovi/p29_cargas.png" width="2940" height="1660" alt="jamovi: en Cargas de los Factores, ordenar por tamaño">
+          </figure>
+          <figure class="pantalla" data-recorte="1500 450 860 640" style="width: 726px" aria-label="jamovi: la tabla de cargas de los factores" data-velo data-paso="2" data-regiones="factores 1870 500 280 590" data-recuadro-en="2:factores">
+            <img src="medios/jamovi/p29_cargas.png" width="2940" height="1660" alt="jamovi: la tabla de cargas de los factores">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -931,15 +857,8 @@
           <li data-paso="3">Cargas de <b>0,40 o más</b>; al menos 3 indicadores por factor (Ferrando et al., 2022).</li>
           <li data-paso="3">Cada factor se nombra por lo que comparten sus indicadores.</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 180" data-paso="3" role="img" aria-label="Escala de la carga de 0 a 1: relevante desde 0,40">
-            <text class="eje-t" x="24" y="30">carga</text>
-            <rect class="zona " x="244.8" y="96" width="331.2" height="40"/>
-            <text class="zona-t " x="410.4" y="80">relevante</text>
-            <path class="eje" d="M24 116 H576"/>
-            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
-            <path class="marca" d="M244.8 104 V128"/><text class="num" x="244.8" y="166">0,4</text>
-            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">1</text>
-          </svg>
+        <figure class="decision" data-paso="3" data-ancho="676" data-eje="carga" data-de="0" data-a="1" data-cortes="0,4" data-zonas=" | relevante" data-tonos="no | principal"
+                aria-label="Escala de la carga de 0 a 1: relevante desde 0,40"></figure>
       </div>
     </div>
   </div>
@@ -952,18 +871,12 @@
         <p class="afe-cab">Cómo se saca</p>
         <p class="afe-jamovi" data-paso="1">Resultados Adicionales: activar <b>Medidas de ajuste del modelo</b> y <b>Resumen de los factores</b>.</p>
         <div class="afe-capturas">
-          <svg class="afe-rec" viewBox="762 1152 560 300" role="img" aria-label="jamovi: en Resultados Adicionales, medidas de ajuste y resumen" data-velo data-paso="1" data-sale="ocultar"
-               style="width: 784px; height: 420px"
-               data-regiones="resumen 790 1226 446 44; medidas 790 1340 524 44" data-recuadro-en="1:resumen+medidas">
-            <svg x="762" y="1152" width="560" height="300" viewBox="762 1152 560 300"><image href="medios/jamovi/p30_ajuste.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="762" y="1152" width="560" height="300"/>
-          </svg>
-          <svg class="afe-rec" viewBox="1500 1180 1340 360" role="img" aria-label="jamovi: la tabla de medidas de ajuste del modelo" data-velo data-paso="2"
-               style="width: 900px; height: 242px"
-               data-regiones="medidas 1540 1395 830 120" data-recuadro-en="2:medidas">
-            <svg x="1500" y="1180" width="1340" height="360" viewBox="1500 1180 1340 360"><image href="medios/jamovi/p30_ajuste.png" x="0" y="0" width="2940" height="1660"/></svg>
-            <rect class="afe-marco" x="1500" y="1180" width="1340" height="360"/>
-          </svg>
+          <figure class="pantalla" data-recorte="762 1152 560 300" style="width: 784px" aria-label="jamovi: en Resultados Adicionales, medidas de ajuste y resumen" data-velo data-paso="1" data-sale="ocultar" data-regiones="resumen 790 1226 446 44; medidas 790 1340 524 44" data-recuadro-en="1:resumen+medidas">
+            <img src="medios/jamovi/p30_ajuste.png" width="2940" height="1660" alt="jamovi: en Resultados Adicionales, medidas de ajuste y resumen">
+          </figure>
+          <figure class="pantalla" data-recorte="1500 1180 1340 360" style="width: 900px" aria-label="jamovi: la tabla de medidas de ajuste del modelo" data-velo data-paso="2" data-regiones="medidas 1540 1395 830 120" data-recuadro-en="2:medidas">
+            <img src="medios/jamovi/p30_ajuste.png" width="2940" height="1660" alt="jamovi: la tabla de medidas de ajuste del modelo">
+          </figure>
         </div>
       </div>
       <div class="afe-col">
@@ -973,19 +886,8 @@
           <li data-paso="3">El RMSR (aceptable en 0,05 o menos) no aparece en jamovi (Ferrando et al., 2022).</li>
           <li data-paso="3">El porcentaje de varianza no sirve para decidir cuántos factores retener.</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 216" data-paso="3" role="img" aria-label="Escala del RMSEA de 0 a 0,10: excelente bajo 0,05; insuficiente sobre 0,08">
-            <text class="eje-t" x="24" y="30">RMSEA</text>
-            <rect class="zona " x="24.0" y="96" width="276.0" height="40"/>
-            <text class="zona-t " x="162.0" y="80">excelente</text>
-            <rect class="zona gris" x="465.6" y="96" width="110.4" height="40"/>
-            <text class="zona-t gris" x="520.8" y="80">insuficiente</text>
-            <path class="eje" d="M24 116 H576"/>
-            <path class="marca" d="M24.0 104 V128"/><text class="num inicio" x="24.0" y="166">0</text>
-            <path class="marca" d="M300.0 104 V128"/><text class="num" x="300.0" y="166">0,05</text>
-            <path class="marca" d="M465.6 104 V128"/><text class="num" x="465.6" y="166">0,08</text>
-            <path class="marca" d="M576.0 104 V128"/><text class="num fin" x="576.0" y="166">0,10</text>
-            <text class="fuente" x="24" y="206">(Lloret-Segura et al., 2014)</text>
-          </svg>
+        <figure class="decision" data-paso="3" data-ancho="676" data-eje="RMSEA" data-de="0" data-a="0,10" data-cortes="0,05 0,08" data-zonas="excelente | | insuficiente" data-tonos="principal | no | tenue" data-fuente="(Lloret-Segura et al., 2014)"
+                aria-label="Escala del RMSEA de 0 a 0,10: excelente bajo 0,05; insuficiente sobre 0,08"></figure>
       </div>
     </div>
   </div>

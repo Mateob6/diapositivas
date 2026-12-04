@@ -1,4 +1,5 @@
-/* motor/datos.js — matriz (F), gráficos de datos: nube con recta y serie de puntos (G), campo de marcas (I).
+/* motor/datos.js — matriz (F), gráficos de datos: nube con recta y serie de puntos (G), campo de marcas (I), curva con
+   áreas (J) y los esquemas de la meta (3 dic 2026): recta de decisión (K) y marco de hipótesis (L).
    Módulo del motor (27 nov 2026; GAP del taller de AFE). Contrato: SISTEMA.md. Uso: MOTOR.md («Figuras de datos»).
    Se carga después de verbos.js:  gsap → motor.js → objetos.js → verbos.js → datos.js → (la clase)
 
@@ -14,6 +15,9 @@
                                      escenario, en los momentos de data-pasos-en="1.1 2.0 2.2" (uno por estado).
      data-caja="x y ancho alto"       en un escenario, el lugar de la figura en % de su caja (por defecto, toda la caja).
      data-interactivo                 lo pone el objeto en lo que recibe clics (el clic no avanza la diapositiva).
+     data-esquema="DATOS.esquemas.x"  (3 dic) un objeto con opciones (las mismas claves, en camelCase) escrito una vez en
+                                     datos/esquemas.js: el esquema de la meta vuelve con el mismo dibujo en cada recorrido.
+                                     Manda data-*, después el JSON del <script> y al final el esquema.
    Todo se reconstruye: reset() vuelve al estado inicial con valores absolutos y cada estado se arma con tweens
    absolutos en la línea de tiempo del paso. Sin línea de tiempo (un clic, una perilla), anima solo o, con
    Motor.instantaneo, queda al instante. En ?imprimir y en el celular cada estado queda en su final y nada atenuado.
@@ -131,6 +135,42 @@
               text.valor-marca, g.espejo. Sirven de actores para SEÑALAR (data-de="#c .cola.derecha").
      JS:      aplicar('marca=0,5; colas=dos', tl, at) · marca(v, tl, at) · calculo() → { marca, colas, zona, entre,
               potencia } · area(clave, a, b) · evento «curva:cambio» con calculo() al terminar cada cambio.
+
+   DECISIÓN <figure class="decision" data-esquema="DATOS.esquemas.valorp" data-puntos="a=0,035"> (3 dic 2026; esquema de
+            la meta). Una recta con cortes que la dividen en zonas, cada una con su veredicto, y puntos o tramos que caen en
+            ellas: p contra α, KMO, RMSEA, cargas, asimetría. Geometría fija (nombre del eje, fila de valores, banda con el
+            eje, cifras, nombres de zona y su segunda línea, fuente), así vuelve igual en cada recorrido. svg.decision
+            dentro de un svg.diagrama.
+     data-de · data-a       el rango (por defecto 0 y 1)
+     data-cortes            uno o más cortes («0,05» o «0,05 0,08»): raya alta y cifra en tinta; n cortes, n + 1 zonas
+     data-simbolo-corte     la letra del corte («α»: «α = 0,05»)
+     data-partida="v f"     tramo partido: hasta v ocupa la fracción f del eje («0,10 0,5»), con «//» en el eje
+     data-marcas            rayas extra con su número (los números que no caben se callan; los cortes primero)
+     data-zonas · data-subzonas   el nombre de cada zona y su segunda línea, con «|» («se rechaza H<sub>0</sub> | …»);
+                            si un nombre choca con el de al lado, el de la zona más angosta sube con una línea guía
+     data-tonos             principal | secundario | tenue | fuerte | no (sin banda), uno por zona con «|»
+     data-eje               el nombre de la recta, arriba a la izquierda («valor <i>p</i>»)
+     data-simbolo           el de los valores («p»: «p = 0,035»; en cursiva si es una letra, derecho si es un nombre)
+     data-decimales         los de las cifras de los puntos (por defecto, los escritos; bajo 0,001 con 3 o más: «< 0,001»)
+     data-puntos="a=0,0004; b=0,18" · data-tramos="ic=0,031 0,059" (un punto y un tramo pueden compartir clave)
+     data-fuente            la cita, debajo · data-ancho (960) · data-zona (auto) · data-pasos-en
+     Estados: entra=<claves> · sale · atenuar · realzar · <clave>=v (el punto viaja y su cifra cuenta) ·
+              tramo=<clave> a b (el tramo cambia; al entrar crece desde su punto) · zona=auto|k|no (auto: la zona del
+              último punto queda entera y en negrilla; las demás al 60 %) · ver=si|no
+     Partes:  g.zona.z<k> (.tono-…, .activa) > rect.banda, text.nombre-zona, text.subzona, path.guia · line.corte ·
+              text.numero.cifra-corte · g.punto.k-<clave> > circle.punto, text.valor · g.tramo.k-<clave> > line.tramo
+     JS:      aplicar('b=0,20', tl, at) · calculo() → { zona, nombre, puntos } · evento «decision:cambio».
+
+   HIPÓTESIS <figure class="hipotesis" data-h0="…" data-h1="…" data-simbolos="<i>r</i> = 0 | <i>r</i> ≠ 0"> (3 dic 2026;
+            esquema de la meta). Dos cajas en HTML (el texto se acomoda solo) con el nombre, el enunciado y la forma
+            simbólica, y un sello debajo de cada una con la decisión. Sin tachar (decisión del docente, 3 dic).
+     data-nombres («H<sub>0</sub> | H<sub>1</sub>») · data-forma="lado|pila" · data-sellos (cuatro, con «|»: «se rechaza |
+     los datos la respaldan | no se rechaza | sin evidencia suficiente») · data-foco · data-decision (el estado inicial)
+     Estados: foco=h0|h1|no (la otra al 60 %) · decision=rechaza|mantiene|no (rechaza: H0 al 60 % con «se rechaza» y H1
+              en el principal con «los datos la respaldan»; mantiene: H0 con «no se rechaza» y H1 al 60 % con «sin
+              evidencia suficiente») · h0=… · h1=… · s0=… · s1=… (otro caso, el mismo dibujo: el texto cambia con un
+              fundido) · ver=si|no
+     Partes:  .h-col.h0 > .h-caja (.es-foco) > .h-nombre, .h-enunciado, .h-simbolo; .h-sello (.gana)
 */
 (() => {
 'use strict';
@@ -212,12 +252,21 @@ function clavesDe(v, n) {
 const nombreClase = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'x';
 
-/* las opciones del objeto: data-* (manda) o el JSON de su <script type="application/json"> */
+/* las opciones del objeto: data-* (manda), el JSON de su <script type="application/json"> y, al final, su esquema.
+   data-esquema="DATOS.esquemas.valorp" (3 dic 2026, STYLE.md principio 12): un objeto con las mismas claves en camelCase,
+   escrito una vez en datos/esquemas.js; cada aparición del esquema de la meta pone solo lo propio del caso, así el dibujo
+   vuelve igual en cada recorrido. Sirve para cualquier figura de este módulo (decisión, hipótesis, curva, nube…). */
 function opciones(fig) {
-  let json = {};
+  let json = {}, esquema = {};
   const sc = [...fig.children].find(c => c.matches('script[type="application/json"]'));
   if (sc) { try { json = JSON.parse(sc.textContent) || {}; } catch (e) { avisar(`${quienEs('figura', fig)}: el JSON de su <script> no se puede leer`); } }
-  return nombre => fig.dataset[nombre] !== undefined ? fig.dataset[nombre] : json[nombre];
+  const e = fig.dataset.esquema !== undefined ? fig.dataset.esquema : json.esquema;
+  if (e != null && String(e).trim()) {
+    const v = typeof e === 'object' ? e : leer(String(e));
+    if (v && typeof v === 'object' && !Array.isArray(v)) esquema = v;
+    else if (v !== undefined) avisar(`${quienEs('figura', fig)}: data-esquema="${e}" no es un objeto con opciones (DATOS.esquemas.…)`);
+  }
+  return nombre => fig.dataset[nombre] !== undefined ? fig.dataset[nombre] : json[nombre] !== undefined ? json[nombre] : esquema[nombre];
 }
 /* estados: «a=1; b=2 | c=3» → [{a: '1', b: '2'}, {c: '3'}] (o un arreglo de objetos en el JSON) */
 /* «a=1; b=2» → {a: '1', b: '2'}. Un trozo sin «=» sigue al valor anterior: así una matriz escrita con «;» entre filas
@@ -2028,6 +2077,465 @@ M.componente('figure.curva, svg.curva', fig => {
     },
     /* la densidad acumulada de una curva (para JavaScript propio) */
     area(clave, a, b) { const c = porK[clave] || AREA; return c.cdf(b ?? d1) - c.cdf(a ?? d0); }
+  });
+  return x;
+});
+
+/* ======================= utilidades de los esquemas de la meta (K y L) ======================= */
+/* texto con <sub> e <i> dentro de un <text> de SVG (los demás tags se quitan) */
+function ricoSVG(el, html) {
+  el.textContent = '';
+  String(html).split(/(<sub>.*?<\/sub>|<i>.*?<\/i>)/).filter(Boolean).forEach(p => {
+    const m = p.match(/^<(sub|i)>(.*)<\/\1>$/);
+    const t = M.svg('tspan', m ? { class: m[1] === 'sub' ? 'sub' : 'sim' } : {}, el);
+    t.textContent = (m ? m[2] : p).replace(/<[^>]+>/g, '');
+  });
+}
+const sinTags = s => String(s).replace(/<[^>]+>/g, '');
+/* lista con «|» (o un arreglo, o una ruta) */
+const listaBarra = v => { v = leer(v); if (v == null) return []; if (Array.isArray(v)) return v.map(x => String(x).trim()); return String(v).split('|').map(s => s.trim()); };
+/* «a=1; b=2», o un objeto (desde un esquema o el JSON) */
+const paresDe = v => { v = leer(v); if (v == null) return {}; if (typeof v === 'object' && !Array.isArray(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, String(x)])); return pares(String(v)); };
+/* números con los decimales con que se escribieron: «0,05 0,10» → [{v: 0.05, d: 2}, {v: 0.1, d: 2}] */
+const conDecimales = v => {
+  v = leer(v);
+  if (v == null) return [];
+  const l = Array.isArray(v) ? v.map(String) : typeof v === 'number' ? [String(v)] : String(v).trim().split(/\s+/);
+  return l.filter(Boolean).map(s => ({ v: M.numero(s), d: M.decimales(s) })).filter(o => Number.isFinite(o.v));
+};
+const ATEN_D = () => (M.lectura || M.leyendo) ? 1 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--atenuado')) || .6);
+/* una tween absoluta sobre un objeto: pinta ya el final (los verbos del mismo clic miden la figura en su estado nuevo) y,
+   antes de que el navegador pinte, vuelve al comienzo para animar desde ahí. Al reconstruir, la tween ya terminó. */
+function moverDatos(tl, at, desde, hasta, pinta, dur = .8) {
+  const o = Object.assign({}, desde);
+  let empezo = false;
+  pinta(hasta);
+  queueMicrotask(() => { if (!empezo) pinta(desde); });
+  tl.fromTo(o, Object.assign({}, desde), Object.assign({}, hasta, { duration: dur, ease: MOV.cambio, immediateRender: false,
+    onUpdate: () => { empezo = true; pinta(o); } }), at);
+}
+
+/* ======================= K. recta de decisión (esquema de la meta) ======================= */
+/* figure.decision (o svg.decision dentro de un svg.diagrama). 3 dic 2026: una recta con cortes que la dividen en zonas,
+   cada zona con su veredicto, y puntos o tramos que caen en ellas (p contra α, KMO, RMSEA, cargas, asimetría…). La
+   geometría es fija, así la misma recta vuelve igual en cada recorrido de la meta (con data-esquema). */
+M.componente('figure.decision, svg.decision', fig => {
+  const op = base(fig, 'decision');
+  if (!op) return null;
+  const quien = quienEs('decision', fig);
+  const deTxt = String(op('de') ?? '0'), aTxt = String(op('a') ?? '1');
+  const de = num(deTxt, 0), a = num(aTxt, 1);
+  if (!(a > de)) { avisar(`${quien}: data-a (${aTxt}) debe ser mayor que data-de (${deTxt})`); return null; }
+  const cortes = conDecimales(op('cortes')).filter(c => c.v > de && c.v < a).sort((p, q) => p.v - q.v);
+  const extra = conDecimales(op('marcas')).filter(c => c.v >= de && c.v <= a);
+  const nZ = cortes.length + 1;
+  const nombres = listaBarra(op('zonas')), subs = listaBarra(op('subzonas')), tonos = listaBarra(op('tonos'));
+  if (nombres.length > nZ) avisar(`${quien}: hay ${nombres.length} nombres de zona y solo ${nZ} zonas (${cortes.length} cortes)`);
+  const TONOS = ['principal', 'secundario', 'tenue', 'fuerte', 'no'];
+  const tonoDe = k => { const t = (tonos[k] || (k === 0 && nZ > 1 ? 'principal' : 'tenue')).toLowerCase(); if (!TONOS.includes(t)) { avisar(`${quien}: tono «${t}» (${TONOS.join(', ')})`); return 'tenue'; } return t; };
+  const eje = op('eje') != null ? M.t(String(op('eje'))) : '';
+  const simbolo = op('simbolo') != null ? String(op('simbolo')) : '';
+  const simCorte = op('simboloCorte') != null ? String(op('simboloCorte')) : '';
+  const fuente = op('fuente') != null ? M.t(String(op('fuente'))) : '';
+  const decFijo = op('decimales') != null ? Math.max(0, Math.round(num(op('decimales'), 2))) : null;
+  const partida = conDecimales(op('partida'));
+  const [pv, pf] = partida.length === 2 && partida[0].v > de && partida[0].v < a && partida[1].v > 0 && partida[1].v < 1 ? [partida[0].v, partida[1].v] : [NaN, NaN];
+  if (partida.length && !Number.isFinite(pv)) avisar(`${quien}: data-partida="${op('partida')}" necesita «valor fracción», con el valor dentro de la recta y la fracción entre 0 y 1`);
+
+  /* los puntos («a=0,035») y los tramos («ic=0,04 0,07») */
+  const puntos = Object.entries(paresDe(op('puntos'))).map(([k, s]) => { const c = conDecimales(s)[0]; if (!c) { avisar(`${quien}: el punto «${k}» no tiene un número`); return null; } return { k, cls: nombreClase(k), v: c.v, d: c.d }; }).filter(Boolean);
+  const tramos = Object.entries(paresDe(op('tramos'))).map(([k, s]) => { const c = numeros(s); if (c.length !== 2) { avisar(`${quien}: el tramo «${k}» necesita dos números`); return null; } return { k, cls: nombreClase(k), a: Math.min(...c), b: Math.max(...c) }; }).filter(Boolean);
+  const porP = Object.fromEntries(puntos.map(p => [p.k, p])), porT = Object.fromEntries(tramos.map(t => [t.k, t]));
+
+  /* ---------- la escala: lineal o partida (hasta pv ocupa la fracción pf del eje) ---------- */
+  const W = num(op('ancho'), 960), MG = 8, izq = MG + 18, Wa = W - 2 * izq;
+  const fr = v => { v = Math.max(de, Math.min(a, v)); return Number.isFinite(pv) ? (v <= pv ? (v - de) / (pv - de) * pf : pf + (v - pv) / (a - pv) * (1 - pf)) : (v - de) / (a - de); };
+  const X = v => izq + fr(v) * Wa;
+  const limites = [de, ...cortes.map(c => c.v), a];
+  const zonaDe = v => { for (let k = 0; k < nZ; k++) if (v < limites[k + 1] || k === nZ - 1) return k; return nZ - 1; };
+  const fmtN = (v, d) => (Math.abs(v) < 1e-12 ? '0' : M.fmt(v, d));
+
+  /* ---------- los nombres de las zonas: centrados en su zona; si chocan con el vecino, el de la zona más angosta sube ---------- */
+  const FN = SANS(28, 600), FS = SANS(26);
+  const zonas = Array.from({ length: nZ }, (_, k) => {
+    const x0 = X(limites[k]), x1 = X(limites[k + 1]);
+    const nombre = nombres[k] ? M.t(nombres[k]) : '', sub = subs[k] ? M.t(subs[k]) : '';
+    const w = Math.max(nombre ? ancho(sinTags(nombre), FN) : 0, sub ? ancho(sinTags(sub), FS) : 0);
+    const c = Math.max(MG + w / 2, Math.min(W - MG - w / 2, (x0 + x1) / 2));
+    return { k, x0, x1, nombre, sub, w, c, tono: tonoDe(k), arriba: false };
+  });
+  for (let k = 0; k + 1 < nZ; k++) {
+    const p = zonas[k], q = zonas[k + 1];
+    if (!p.w || !q.w || p.arriba || q.arriba) continue;
+    if (p.c + p.w / 2 + 16 > q.c - q.w / 2) { const n = (p.x1 - p.x0) <= (q.x1 - q.x0) ? p : q; n.arriba = true; }
+  }
+  zonas.forEach(z => { if (z.arriba && z.sub) avisar(`${quien}: la zona ${z.k + 1} es muy angosta para su nombre y su segunda línea; la segunda línea no se muestra`); });
+
+  /* ---------- las rayas y sus números: los cortes primero, después los extremos, el valor de la partida y las marcas ---------- */
+  const rayas = [];
+  const agregar = (v, d, prio, corte) => { if (!rayas.some(r => Math.abs(r.v - v) < 1e-9)) rayas.push({ v, d, prio, corte }); else if (corte) Object.assign(rayas.find(r => Math.abs(r.v - v) < 1e-9), { corte: true, prio, d }); };
+  cortes.forEach(c => agregar(c.v, c.d, 3, true));
+  agregar(de, M.decimales(deTxt), 2, false); agregar(a, M.decimales(aTxt), 2, false);
+  if (Number.isFinite(pv)) agregar(pv, partida[0].d, 1, false);
+  extra.forEach(c => agregar(c.v, c.d, 0, false));
+  const FNUM = MONO(26);
+  rayas.forEach(r => {
+    r.x = X(r.v);
+    r.txt = fmtN(r.v, r.d);
+    r.sim = r.corte && simCorte ? simCorte : '';
+    r.w = (r.sim ? ancho(r.sim, SERIF(30)) + ancho(' = ', FNUM) : 0) + ancho(r.txt, FNUM);
+    r.ancla = Math.abs(r.v - de) < 1e-9 ? 'inicio' : Math.abs(r.v - a) < 1e-9 ? 'fin' : '';
+    r.l = r.ancla === 'inicio' ? r.x : r.ancla === 'fin' ? r.x - r.w : r.x - r.w / 2;
+  });
+  const conNumero = [];
+  [...rayas].sort((p, q) => q.prio - p.prio).forEach(r => { if (!conNumero.some(o => r.l < o.l + o.w + 14 && o.l < r.l + r.w + 14)) conNumero.push(r); });
+
+  /* ---------- las filas, de arriba abajo ---------- */
+  const conPuntos = puntos.length > 0 || tramos.length > 0, conArriba = zonas.some(z => z.arriba);
+  let y = MG;
+  const yEje = eje ? y + 16 : null; if (eje) y += 46;
+  const yArr = (conPuntos || conArriba) ? y + 20 : null; if (conPuntos || conArriba) y += 52;
+  const yB = y, yA = yB + 22; y = yB + 44;
+  const yNum = y + 30; y = yNum + 18;
+  const hayNombres = zonas.some(z => z.nombre && !z.arriba), haySubs = zonas.some(z => z.sub && !z.arriba);
+  const yZ = hayNombres ? y + 34 : null; if (hayNombres) y += 50;
+  const yS = haySubs ? y + 22 : null; if (haySubs) y += 44;
+  const yF = fuente ? y + 26 : null; if (fuente) y += 44;
+  const H = y + MG;
+
+  /* ---------- el SVG ---------- */
+  const svg = lienzoSVG(fig, W, H, 'd-decision');
+  const raiz = M.svg('g', { class: 'd-raiz' }, svg);
+  const fijos = [];
+  if (eje) { const t = texto(raiz, MG, yEje, '', 'nombre-eje inicio'); ricoSVG(t, eje); fijos.push(t); }
+  const gZonas = zonas.map(z => {
+    const g = M.svg('g', { class: `zona z${z.k + 1} tono-${z.tono}` }, raiz);
+    if (z.tono !== 'no') z.banda = M.svg('rect', { class: 'banda', x: r1(z.x0), y: r1(yB), width: r1(Math.max(0, z.x1 - z.x0)), height: 44 }, g);
+    if (z.nombre) {
+      if (z.arriba) {
+        const der = z.x0 + 8 + z.w > W - MG, gx = der ? z.x1 : z.x0;
+        M.svg('path', { class: 'guia', d: `M${r1(gx)} ${r1(yB)} V${r1(yArr + 16)}` }, g);
+        z.tNombre = texto(g, der ? gx - 8 : gx + 8, yArr, '', 'nombre-zona ' + (der ? 'fin' : 'inicio'));
+      } else z.tNombre = texto(g, z.c, yZ, '', 'nombre-zona');
+      ricoSVG(z.tNombre, z.nombre);
+    }
+    if (z.sub && !z.arriba) { z.tSub = texto(g, z.c, yS, '', 'subzona'); ricoSVG(z.tSub, z.sub); }
+    z.g = g;
+    return g;
+  });
+  const gEje = M.svg('g', { class: 'ejes' }, raiz);
+  const linea = M.svg('line', { class: 'eje', x1: r1(izq), y1: r1(yA), x2: r1(izq + Wa), y2: r1(yA) }, gEje);
+  rayas.forEach(r => {
+    const raya = r.corte ? M.svg('line', { class: 'corte', x1: r1(r.x), y1: r1(yB - 10), x2: r1(r.x), y2: r1(yB + 54) }, gEje)
+      : M.svg('line', { class: 'marca-eje', x1: r1(r.x), y1: r1(yA - 12), x2: r1(r.x), y2: r1(yA + 12) }, gEje);
+    fijos.push(raya);
+    if (!conNumero.includes(r)) return;
+    const t = M.svg('text', { class: 'numero' + (r.corte ? ' cifra-corte' : '') + (r.ancla ? ' ' + r.ancla : ''), x: r1(r.x), y: r1(yNum) }, gEje);
+    if (r.sim) { M.svg('tspan', { class: 'sim' }, t).textContent = r.sim; M.svg('tspan', {}, t).textContent = ' = ' + r.txt; }
+    else t.textContent = r.txt;
+    fijos.push(t);
+  });
+  if (Number.isFinite(pv)) {
+    /* la marca del tramo partido: el eje se corta un poco a la derecha del valor y lleva dos barras */
+    const xb = X(pv) + Math.min(18, (X(a) - X(pv)) / 4);
+    fijos.push(M.svg('rect', { class: 'corte-eje', x: r1(xb - 7), y: r1(yA - 4), width: 14, height: 8 }, gEje));
+    fijos.push(M.svg('path', { class: 'partida', d: `M${r1(xb - 13)} ${r1(yA + 11)} L${r1(xb - 3)} ${r1(yA - 11)} M${r1(xb + 3)} ${r1(yA + 11)} L${r1(xb + 13)} ${r1(yA - 11)}` }, gEje));
+  }
+  if (fuente) fijos.push(texto(raiz, MG, yF, fuente, 'fuente inicio'));
+  zonas.forEach(z => { if (z.tNombre) fijos.push(z.tNombre); if (z.tSub) fijos.push(z.tSub); });
+  const guias = [...svg.querySelectorAll('path.guia')];
+  fijos.push(...guias);
+
+  /* los tramos, debajo de los puntos */
+  tramos.forEach(t => {
+    t.g = M.svg('g', { class: `tramo k-${t.cls}` }, raiz);
+    t.linea = M.svg('line', { class: 'tramo', y1: r1(yA), y2: r1(yA) }, t.g);
+    t.bordes = [M.svg('line', { class: 'borde-tramo', y1: r1(yA - 16), y2: r1(yA + 16) }, t.g), M.svg('line', { class: 'borde-tramo', y1: r1(yA - 16), y2: r1(yA + 16) }, t.g)];
+  });
+  const FV = MONO(28);
+  puntos.forEach(p => {
+    p.g = M.svg('g', { class: `punto k-${p.cls}` }, raiz);
+    p.c = M.svg('circle', { class: 'punto', cx: r1(X(p.v)), cy: r1(yA), r: 15 }, p.g);
+    p.t = M.svg('text', { class: 'valor', x: 0, y: r1(yArr) }, p.g);
+    p.ts = M.svg('tspan', { class: 'sim' }, p.t); p.tr = M.svg('tspan', {}, p.t);
+  });
+  const pintarTramo = (t, o) => {
+    const x1 = X(o.a), x2 = X(o.b);
+    Object.entries({ x1, x2 }).forEach(([k, n]) => t.linea.setAttribute(k, r1(n)));
+    [x1, x2].forEach((xx, i) => { t.bordes[i].setAttribute('x1', r1(xx)); t.bordes[i].setAttribute('x2', r1(xx)); });
+  };
+  const etiqueta = (p, v) => {
+    const d = decFijo ?? p.d ?? 2;
+    const resto = v >= 0 && v < .001 && de >= 0 && d >= 3 ? '< ' + M.fmt(.001, 3) : (simbolo ? '= ' : '') + fmtN(v, d);
+    return { sim: simbolo, resto: (simbolo ? ' ' : '') + resto };
+  };
+  const cursiva = /^\p{L}[\d²]?$/u.test(simbolo);
+  const anchoEt = e => (e.sim ? ancho(e.sim, cursiva ? SERIF(32) : SANS(28, 600)) : 0) + ancho(e.resto, FV);
+  const pintarPunto = (p, o) => {
+    const x = X(o.v), e = etiqueta(p, o.v), w = anchoEt(e);
+    p.c.setAttribute('cx', r1(x));
+    p.ts.textContent = e.sim; p.tr.textContent = e.resto;
+    p.ts.setAttribute('class', cursiva ? 'sim' : 'nom');
+    p.t.setAttribute('x', r1(Math.max(MG + w / 2, Math.min(W - MG - w / 2, x))));
+    p.lx = [Math.max(MG, Math.min(W - MG - w, x - w / 2)), w];
+  };
+
+  /* ---------- los estados ---------- */
+  const claves = [...puntos.map(p => p.k), ...tramos.map(t => t.k)];
+  const lista = v => {
+    const l = String(v ?? '').trim().split(/[\s,|]+/).filter(Boolean);
+    if (l.some(k => /^tod[oa]s?$/i.test(k))) return claves;
+    return l.filter(k => { if (porP[k] || porT[k]) return true; avisar(`${quien}: «${k}» no es un punto ni un tramo (${claves.join(', ') || 'no hay'})`); return false; });
+  };
+  const CLAVES_E = ['entra', 'sale', 'atenuar', 'realzar', 'tramo', 'zona', 'ver'];
+  const normal = e => {
+    const o = { mover: {} };
+    for (const k0 in e) {
+      const k = k0.trim(), v = String(e[k0] ?? '').trim();
+      if (porP[k]) { const n = num(v, NaN); if (Number.isFinite(n)) o.mover[k] = n; else avisar(`${quien}: ${k}=«${v}» no es un número`); continue; }
+      if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')} o el nombre de un punto)`); continue; }
+      if (k === 'entra' || k === 'sale' || k === 'atenuar' || k === 'realzar') o[k] = lista(v);
+      else if (k === 'tramo') { const p = v.split(/\s+/), c = numeros(p.slice(1).join(' ')); if (porT[p[0]] && c.length === 2) o.tramo = [p[0], Math.min(...c), Math.max(...c)]; else avisar(`${quien}: tramo=«${v}» (clave a b)`); }
+      else if (k === 'zona') { if (/^(auto|no)$/i.test(v)) o.zona = v.toLowerCase(); else { const n = Math.round(num(v, NaN)); if (n >= 1 && n <= nZ) o.zona = n; else avisar(`${quien}: zona=«${v}» (auto, no o de 1 a ${nZ})`); } }
+      else if (k === 'ver') o.ver = si(v, true);
+    }
+    return o;
+  };
+  const estados = estadosDe(op).map(normal);
+  const entran = new Set(estados.flatMap(e => e.entra || []));
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const valido = (s, k) => k && s.p[k] && s.p[k].ver && !s.p[k].aten;
+  const inicial = {
+    ver: true, zona: op('zona') != null ? String(op('zona')).trim().toLowerCase() : 'auto', ultimo: null,
+    p: Object.fromEntries(puntos.map(p => [p.k, { ver: !entran.has(p.k), aten: false, v: p.v }])),
+    t: Object.fromEntries(tramos.map(t => [t.k, { ver: !entran.has(t.k), aten: false, a: t.a, b: t.b }]))
+  };
+  if (/^\d+$/.test(inicial.zona)) inicial.zona = +inicial.zona;
+  inicial.ultimo = puntos.map(p => p.k).filter(k => inicial.p[k].ver).pop() || null;
+  function siguiente(s0, e) {
+    const s = clon(s0);
+    /* un punto y un tramo pueden compartir clave (el RMSEA y su intervalo): entran, salen y se atenúan juntos */
+    const ambos = (k, f) => [s.p[k], s.t[k]].filter(Boolean).forEach(f);
+    (e.entra || []).forEach(k => { ambos(k, o => { o.ver = true; }); if (s.p[k]) s.ultimo = k; });
+    (e.sale || []).forEach(k => ambos(k, o => { o.ver = false; }));
+    (e.atenuar || []).forEach(k => ambos(k, o => { o.aten = true; }));
+    (e.realzar || []).forEach(k => ambos(k, o => { o.aten = false; }));
+    Object.entries(e.mover || {}).forEach(([k, v]) => { s.p[k].v = v; s.ultimo = k; });
+    if (e.tramo) { const [k, x0, x1] = e.tramo; Object.assign(s.t[k], { a: x0, b: x1 }); }
+    if (e.zona != null) s.zona = e.zona;
+    if (e.ver != null) s.ver = e.ver;
+    if (!valido(s, s.ultimo)) s.ultimo = puntos.map(p => p.k).filter(k => valido(s, k)).pop() || null;
+    return s;
+  }
+  /* la zona encendida: la del último punto (zona=auto), una fija o ninguna; las demás bajan al 60 % */
+  const activa = s => s.zona === 'no' ? -1 : typeof s.zona === 'number' ? s.zona - 1 : s.ultimo ? zonaDe(s.p[s.ultimo].v) : -1;
+  /* dos rótulos de valor que chocan: se queda el del punto que no está atenuado (o el último) */
+  const tapados = s => {
+    const vis = puntos.filter(p => s.p[p.k].ver);
+    const caja = p => { const e = etiqueta(p, s.p[p.k].v), w = anchoEt(e), x = X(s.p[p.k].v); const l = Math.max(MG, Math.min(W - MG - w, x - w / 2)); return [l, l + w]; };
+    const out = new Set();
+    vis.forEach((p, i) => vis.slice(i + 1).forEach(q => {
+      const [a0, a1] = caja(p), [b0, b1] = caja(q);
+      if (a0 < b1 + 12 && b0 < a1 + 12) out.add(s.p[p.k].aten && !s.p[q.k].aten ? p.k : s.p[q.k].aten && !s.p[p.k].aten ? q.k : (p.k === s.ultimo ? q.k : p.k));
+    }));
+    return out;
+  };
+
+  let st = null;
+  const oculto = s => { const o = clon(s); puntos.forEach(p => { o.p[p.k].ver = false; }); tramos.forEach(t => { o.t[t.k].ver = false; }); o.ultimo = null; return o; };
+  const fundir = (els, a, b, tl, at, dur = .45) => { if (a === b) return; tl.fromTo(els, { opacity: a }, { opacity: b, duration: dur, immediateRender: false }, at); };
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const n = ATEN_D();
+    if (s0.ver !== s1.ver) fundir(raiz, s0.ver ? 1 : 0, s1.ver ? 1 : 0, tl, at);
+    /* las zonas: la encendida queda entera y su nombre en negrilla; las demás bajan al 60 % */
+    const z0 = activa(s0), z1 = activa(s1);
+    zonas.forEach(z => {
+      const a0 = z0 >= 0 && z.k !== z0 ? n : 1, a1 = z1 >= 0 && z.k !== z1 ? n : 1;
+      fundir(z.g, a0, a1, tl, at);
+      if ((z0 === z.k) !== (z1 === z.k)) tl.call(() => z.g.classList.toggle('activa', z1 === z.k), null, at + .2);
+    });
+    /* los tramos: el que entra crece desde su punto (o desde su centro); el que cambia viaja */
+    tramos.forEach(t => {
+      const a0 = s0.t[t.k], b = s1.t[t.k];
+      if (!a0.ver && b.ver) {
+        const p = porP[t.k], c = p && s1.p[t.k] && s1.p[t.k].ver ? s1.p[t.k].v : (b.a + b.b) / 2;
+        tl.set(t.g, { opacity: 1 }, at);
+        moverDatos(tl, at + .1, { a: c, b: c }, { a: b.a, b: b.b }, o => pintarTramo(t, o), .8);
+      } else if (a0.ver && b.ver && (a0.a !== b.a || a0.b !== b.b)) moverDatos(tl, at, { a: a0.a, b: a0.b }, { a: b.a, b: b.b }, o => pintarTramo(t, o));
+      else if (a0.ver && !b.ver) fundir(t.g, 1, 0, tl, at, .35);
+      if (b.ver) fundir(t.g, a0.ver && a0.aten ? n : 1, b.aten ? n : 1, tl, at + (a0.ver ? 0 : .1));
+    });
+    /* los puntos: el que entra crece en su lugar; el que cambia viaja y su cifra cuenta (ESCALAR) */
+    const tap0 = tapados(s0), tap1 = tapados(s1);
+    puntos.forEach(p => {
+      const a0 = s0.p[p.k], b = s1.p[p.k];
+      if (!a0.ver && b.ver) {
+        pintarPunto(p, { v: b.v });
+        tl.call(() => pintarPunto(p, { v: b.v }), null, at);
+        tl.fromTo(p.g, { opacity: 0 }, { opacity: b.aten ? n : 1, duration: .4, immediateRender: false }, at);
+        tl.fromTo(p.c, { attr: { r: 4 } }, { attr: { r: 15 }, duration: .45, ease: 'power3.out', immediateRender: false }, at);
+      } else if (a0.ver && !b.ver) fundir(p.g, a0.aten ? n : 1, 0, tl, at, .35);
+      else if (b.ver) {
+        if (a0.v !== b.v) moverDatos(tl, at, { v: a0.v }, { v: b.v }, o => pintarPunto(p, o));
+        fundir(p.g, a0.aten ? n : 1, b.aten ? n : 1, tl, at);
+      }
+      const r0 = a0.ver && !tap0.has(p.k) ? 1 : 0, r1_ = b.ver && !tap1.has(p.k) ? 1 : 0;
+      if (b.ver && r0 !== r1_) fundir(p.t, a0.ver ? r0 : 1, r1_, tl, at, .3);
+    });
+    tl.call(() => fig.dispatchEvent(new CustomEvent('decision:cambio', { bubbles: true, detail: Object.assign(x.calculo(), { figura: fig }) })), null, at + .8);
+  };
+
+  const x = { libre: null };
+  Object.assign(x, {
+    reset() {
+      pararLibre(x);
+      st = oculto(inicial);
+      A.ocultarTrazo(linea);
+      gsap.set(fijos, { opacity: 0 });
+      gsap.set([raiz, ...zonas.map(z => z.g)], { opacity: 1 });
+      zonas.forEach(z => z.g.classList.remove('activa'));
+      if (zonas.some(z => z.banda)) gsap.set(zonas.filter(z => z.banda).map(z => z.banda), { opacity: 0 });
+      puntos.forEach(p => { gsap.set(p.g, { opacity: 0 }); gsap.set(p.t, { opacity: 1 }); p.c.setAttribute('r', 15); pintarPunto(p, { v: p.v }); });
+      tramos.forEach(t => { gsap.set(t.g, { opacity: 0 }); pintarTramo(t, { a: t.a, b: t.b }); });
+    },
+    /* el eje se dibuja, las zonas se tiñen, después las rayas, los números y los nombres; al final, el estado inicial */
+    entrada(tl, at) {
+      A.dibujar(linea, tl, at, .7);
+      const bandas = zonas.filter(z => z.banda).map(z => z.banda);
+      if (bandas.length) tl.fromTo(bandas, { opacity: 0 }, { opacity: 1, duration: .5, stagger: .1, immediateRender: false }, at + .3);
+      tl.fromTo(fijos, { opacity: 0 }, { opacity: 1, duration: .4, stagger: .02, immediateRender: false }, at + .4);
+      _ir(clon(inicial), tl, at + .8);
+    },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    detener() { revisarLetra(fig, svg, quien); },
+    aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a2) => _ir(siguiente(st, nn), t, a2)); },
+    estado: () => clon(st),
+    /* la zona encendida y la de cada punto (para una frase viva o un texto propio) */
+    calculo() {
+      const k = st ? activa(st) : -1;
+      return { zona: k >= 0 ? k + 1 : null, nombre: k >= 0 ? sinTags(zonas[k].nombre) : null,
+        puntos: Object.fromEntries(puntos.map(p => [p.k, st ? { v: st.p[p.k].v, zona: zonaDe(st.p[p.k].v) + 1, ver: st.p[p.k].ver } : null])) };
+    }
+  });
+  return x;
+});
+
+/* ======================= L. marco de hipótesis (esquema de la meta) ======================= */
+/* figure.hipotesis (3 dic 2026): dos afirmaciones en competencia, H0 y H1, en dos cajas con su enunciado y su forma
+   simbólica, y la decisión entre ellas. Sin tachar (decisión del docente, 3 dic): si se rechaza, H0 baja al 60 % con
+   «se rechaza» y H1 toma el principal con «los datos la respaldan»; si no se rechaza, H0 queda con «no se rechaza» y H1
+   baja al 60 % con «sin evidencia suficiente». Es HTML, así el texto se acomoda solo. */
+M.componente('figure.hipotesis', fig => {
+  const op = base(fig, 'hipotesis');
+  if (!op) return null;
+  const quien = quienEs('hipotesis', fig);
+  const nombres = listaBarra(op('nombres') ?? 'H<sub>0</sub> | H<sub>1</sub>');
+  const simbolos = listaBarra(op('simbolos') ?? '');
+  const SELLOS = ['se rechaza', 'los datos la respaldan', 'no se rechaza', 'sin evidencia suficiente'];
+  const sellosOp = listaBarra(op('sellos') ?? '');
+  const sello = i => M.t(sellosOp[i] || SELLOS[i]);
+  const forma = /^pila$/i.test(String(op('forma') ?? '').trim()) ? 'pila' : 'lado';
+  fig.classList.add('d-hip', 'forma-' + forma);
+  const textoIni = { h0: String(op('h0') ?? ''), h1: String(op('h1') ?? ''), s0: simbolos[0] || '', s1: simbolos[1] || '' };
+  if (!textoIni.h0 || !textoIni.h1) avisar(`${quien}: faltan los enunciados (data-h0 y data-h1)`);
+  const nuevo = (tag, cls, padre) => { const e = document.createElement(tag); e.className = cls; padre.append(e); return e; };
+  [...fig.children].forEach(c => { if (!c.matches('script, figcaption')) c.remove(); });
+  const cols = ['h0', 'h1'].map((h, i) => {
+    const col = nuevo('div', `h-col ${h}`, fig);
+    const caja = nuevo('div', 'h-caja', col);
+    nuevo('p', 'h-nombre', caja).innerHTML = M.t(nombres[i] || (i ? 'H<sub>1</sub>' : 'H<sub>0</sub>'));
+    const en = nuevo('p', 'h-enunciado', caja), si_ = nuevo('p', 'h-simbolo', caja), se = nuevo('p', 'h-sello', col);
+    return { h, col, caja, en, si: si_, se };
+  });
+  const figcap = fig.querySelector(':scope > figcaption');
+  if (figcap) fig.append(figcap);
+
+  const CLAVES_E = ['foco', 'decision', 'h0', 'h1', 's0', 's1', 'ver'];
+  const normal = e => {
+    const o = {};
+    for (const k0 in e) {
+      const k = k0.trim(), v = String(e[k0] ?? '').trim();
+      if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
+      if (k === 'foco') { if (/^(h0|h1|no)$/i.test(v)) o.foco = v.toLowerCase(); else avisar(`${quien}: foco=«${v}» (h0, h1 o no)`); }
+      else if (k === 'decision') { if (/^(rechaza|mantiene|no)$/i.test(v)) o.decision = v.toLowerCase(); else avisar(`${quien}: decision=«${v}» (rechaza, mantiene o no)`); }
+      else if (k === 'ver') o.ver = si(v, true);
+      else o[k] = v;
+    }
+    return o;
+  };
+  const estados = estadosDe(op).map(normal);
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const inicial = Object.assign({ ver: true, foco: 'no', decision: 'no' }, textoIni);
+  {
+    const e = {};
+    if (op('foco') != null) e.foco = op('foco');
+    if (op('decision') != null) e.decision = op('decision');
+    Object.assign(inicial, normal(e));
+  }
+  const siguiente = (s0, e) => Object.assign(clon(s0), e);
+  /* lo que se ve en cada caja: atenuada, en foco y su sello */
+  const vista = s => {
+    const d = s.decision;
+    return {
+      h0: { aten: d === 'rechaza' || (d === 'no' && s.foco === 'h1'), foco: d === 'no' && s.foco === 'h0', sello: d === 'rechaza' ? sello(0) : d === 'mantiene' ? sello(2) : '' },
+      h1: { aten: d === 'mantiene' || (d === 'no' && s.foco === 'h0'), foco: d === 'rechaza' || (d === 'no' && s.foco === 'h1'), sello: d === 'rechaza' ? sello(1) : d === 'mantiene' ? sello(3) : '' }
+    };
+  };
+  const pintarTexto = (c, s) => {
+    c.en.innerHTML = M.t(s[c.h]);
+    const sim = s[c.h === 'h0' ? 's0' : 's1'];
+    c.si.innerHTML = sim ? M.t(sim) : '';
+    c.si.hidden = !sim;
+  };
+  let st = null;
+  const fundir = (els, a, b, tl, at, dur = .45) => { if (a === b) return; tl.fromTo(els, { opacity: a }, { opacity: b, duration: dur, immediateRender: false }, at); };
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const n = ATEN_D(), v0 = vista(s0), v1 = vista(s1);
+    if (s0.ver !== s1.ver) fundir(fig, s0.ver ? 1 : 0, s1.ver ? 1 : 0, tl, at);
+    cols.forEach(c => {
+      const a0 = v0[c.h], b = v1[c.h];
+      /* un caso nuevo con el mismo dibujo: el enunciado y el símbolo cambian con un fundido */
+      const k = c.h === 'h0' ? 's0' : 's1';
+      if (s0[c.h] !== s1[c.h] || s0[k] !== s1[k]) {
+        tl.fromTo([c.en, c.si], { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, at);
+        tl.call(() => pintarTexto(c, s1), null, at + .25);
+        tl.fromTo([c.en, c.si], { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, at + .25);
+      }
+      fundir(c.caja, a0.aten ? n : 1, b.aten ? n : 1, tl, at);
+      if (a0.foco !== b.foco) tl.call(() => c.caja.classList.toggle('es-foco', b.foco), null, at + .1);
+      if (a0.sello !== b.sello) {
+        if (a0.sello) fundir(c.se, 1, 0, tl, at, .25);
+        tl.call(() => { c.se.textContent = b.sello; c.se.classList.toggle('gana', c.h === 'h1' && s1.decision === 'rechaza'); }, null, at + .25);
+        if (b.sello) tl.fromTo(c.se, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out', immediateRender: false }, at + .3);
+      }
+    });
+  };
+  const x = { libre: null };
+  Object.assign(x, {
+    reset() {
+      pararLibre(x);
+      st = Object.assign(clon(inicial), { foco: 'no', decision: 'no' });
+      gsap.set(fig, { opacity: 1 });
+      cols.forEach(c => {
+        pintarTexto(c, inicial);
+        c.caja.classList.remove('es-foco');
+        c.se.textContent = ''; c.se.classList.remove('gana');
+        gsap.set([c.en, c.si, c.caja], { opacity: 1 });
+        gsap.set(c.se, { opacity: 0, y: 0 });
+        gsap.set(c.col, { opacity: 0, y: 0 });
+      });
+    },
+    entrada(tl, at) {
+      cols.forEach((c, i) => A.sube(c.col, tl, at + i * .15));
+      _ir(clon(inicial), tl, at + .5);
+    },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a2) => _ir(siguiente(st, nn), t, a2)); },
+    estado: () => clon(st)
   });
   return x;
 });

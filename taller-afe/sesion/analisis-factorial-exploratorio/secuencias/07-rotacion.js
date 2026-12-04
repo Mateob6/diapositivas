@@ -145,19 +145,6 @@ function pintar(E) {
   [enVar || enObl, enObl, enVar, enObl].forEach((on, k) => E.vivas[k].classList.toggle('on', on));
 }
 
-/* ---------- D27: los recortes fijos de jamovi ----------
-   La pantalla del motor conserva la proporción de la captura entera; aquí cada figura es una ventana de otra proporción:
-   el marco (svg.m-pantalla) toma como viewBox la ventana y la figura, su tamaño a la escala pedida. */
-function recortes(sec) {
-  sec.querySelectorAll('figure.recorte[data-ventana]').forEach(f => {
-    const v = f.dataset.ventana.trim().split(/\s+/).map(Number), s = +f.dataset.escala || 1, marco = f.querySelector(':scope > svg.m-pantalla');
-    if (v.length !== 4 || !marco) return;
-    f.style.setProperty('--s', s);
-    f.style.width = r1(v[2] * s) + 'px'; f.style.height = r1(v[3] * s) + 'px';
-    if (marco.getAttribute('viewBox') !== v.join(' ')) marco.setAttribute('viewBox', v.join(' '));
-  });
-}
-
 /* ---------- piezas de los momentos ---------- */
 const ver = (tl, els, at, d = .45) => tl.fromTo(els, { autoAlpha: 0 }, { autoAlpha: 1, duration: d, ease: 'power1.out', immediateRender: false }, at);
 const quitar = (tl, els, at, d = .3) => tl.to(els, { autoAlpha: 0, duration: d, ease: 'power1.out' }, at);
@@ -178,8 +165,6 @@ M.secuencia('rotacion', {
       pintar(E);
     });
     pintar(E);
-    /* las pantallas se arman después de preparar(): los recortes se ponen enseguida (y en cada reinicio) */
-    Promise.resolve().then(() => recortes(sec));
   },
   momentos: {
     /* 29 nov: sale la D25; la D26 (ahora la primera) empieza con el plano en su lugar y la perilla en Sin rotar */
@@ -188,7 +173,6 @@ M.secuencia('rotacion', {
     /* 29 nov: la D27 pasó a dos columnas en su capa; el plano sale con data-sale-en="2.0" en el HTML */
   },
   reiniciar(sec) {
-    recortes(sec);
     const E = estados.get(sec);
     if (!E) return;
     gsap.killTweensOf(E.t);

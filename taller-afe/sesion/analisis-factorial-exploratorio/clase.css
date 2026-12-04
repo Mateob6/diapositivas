@@ -9,8 +9,7 @@
 .afe-paso .afe-jamovi + .afe-jamovi { margin-top: -8px; }
 .afe-paso .afe-capturas { display: grid; justify-items: start; }
 .afe-paso .afe-capturas > * { grid-area: 1 / 1; }   /* las capturas, una a la vez en el mismo lugar (cada una sale en el paso siguiente) */
-.afe-paso .afe-rec { display: block; overflow: hidden; }
-.afe-paso .afe-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.afe-paso .afe-col figure.decision { margin-top: 14px; }   /* 3 dic: la recta de decisión del motor, donde iban las escalas */
 .afe-paso .afe-col .lista { font-size: 32px; }
 .afe-paso .afe-col .lista li + li { margin-top: 6px; }
 .afe-escala { display: block; width: 100%; height: auto; margin-top: 14px; overflow: visible; }
@@ -34,4 +33,5 @@
 .afe-escala .recinto { fill: none; stroke: var(--principal); stroke-width: 3; }
 .afe-escala .leyenda { fill: var(--tinta-2); }
 .afe-escala .datos-t { fill: var(--principal); font-weight: 600; }
+.afe-escala .def { font-weight: 400; fill: var(--tinta-2); }   /* 3 dic: qué significa cada parte de la barra (D21) */
 .afe-escala .fuente { font-weight: 400; fill: var(--tinta-2); text-anchor: start; }

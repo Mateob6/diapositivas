@@ -233,8 +233,6 @@ M.diapositiva('caso-d4', {
   entrada(el, tl) {
     const f = el.querySelector('.lamina');
     if (f) tl.set(f, { display: 'block' }, 0);
-    /* el número de cada caja vuelve a su estado de antes de entrar (el bloque no lo devuelve al reconstruir) */
-    gsap.set(el.querySelectorAll('.panel .marca'), { clearProps: 'all' });
   },
   pasos: { 1: (el, tl) => { const f = el.querySelector('.lamina'); if (f) tl.set(f, { display: 'none' }, .35); } }
 });

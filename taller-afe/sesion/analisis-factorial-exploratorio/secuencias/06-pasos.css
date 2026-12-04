@@ -25,64 +25,9 @@
 #pasos-etapas .etapa.actual h3 { color: var(--principal); }
 :is(body.imprimir, body.desplazar) #pasos-etapas * { transition: none !important; }
 
-/* ---------- los recortes de jamovi: todos en el mismo lugar (el del paso 3, más angosto y a menor escala) ---------- */
-#pasos .escenario > svg.pasos-recorte { left: 650px; top: 0; width: 660px; height: 260px; overflow: visible; pointer-events: none; }
-#pasos .escenario > svg#pasos-rec3 { width: 560px; }
-#pasos .pasos-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
-/* cuando todo el recorte baja al 60 %, el velo no lo atenúa dos veces */
-#pasos .pasos-recorte .m-velo { transition: fill-opacity .45s; }
-#pasos .pasos-recorte.m-atenuado .m-velo { fill-opacity: 0; }
-/* la nota del recuadro: afuera de la captura, con su flecha (dibujada en #pasos-fig) */
-#pasos .escenario > .pasos-notas { left: 0; top: 0; width: 100%; height: 0; pointer-events: none; }
-#pasos .nota-rec { position: absolute; left: 1380px; margin: 0; max-width: 260px;
-  font: 600 26px/1.25 var(--sans); color: var(--principal); }
-#pasos .nota-rec.n1 { top: 90px; }
-#pasos .nota-rec.n2 { top: 112px; }
-#pasos .nota-rec.n3 { top: 190px; }
-#pasos .nota-rec.n4 { top: 93px; }
-#pasos .nota-rec.n4[data-en="5.3"] { top: 77px; }
-
-/* ---------- las figuras con los datos ---------- */
-#pasos .escenario > #pasos-fig { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-#pasos-fig text { font: 400 26px var(--sans); }
-#pasos-fig text.nombre { font: 600 30px var(--serif); }
-#pasos-fig text.numero { font: 400 26px var(--mono); fill: var(--tinta-2); }
-#pasos-fig text.fuerte { font-weight: 600; }
-#pasos-fig text.cifra { font: 500 28px var(--mono); letter-spacing: -.02em; }
-#pasos-fig text.criterio { font: 600 28px var(--sans); fill: var(--principal); }
-#pasos-fig text.verbal { fill: var(--principal); font-weight: 600; }
-#pasos-fig text.espacial { fill: var(--secundario); font-weight: 600; }
-#pasos-fig text.tenue { fill: var(--tinta-2); }
-/* la recta, como la del motor (figure.recta): eje de 3 px, marcas mayores de ±13, números en mono arriba */
-#pasos-fig .menor { stroke: var(--tinta-2); stroke-width: 2; }
-#pasos-fig .guia { stroke: var(--tinta-2); stroke-width: 2; }
-#pasos-fig circle.marca { stroke: var(--fondo); stroke-width: 2; fill: var(--tinta); }
-#pasos-fig circle.marca.verbal { fill: var(--principal); }
-#pasos-fig circle.marca.espacial { fill: var(--secundario); }
-#pasos-fig circle.marca.global { fill: var(--principal); stroke: none; }
-/* las barras: la comunalidad llena del color de su factor; la unicidad, vacía */
-#pasos-fig rect.barra { stroke-width: 3; rx: 3px; }
-#pasos-fig rect.barra.verbal { stroke: var(--principal); }
-#pasos-fig rect.barra.espacial { stroke: var(--secundario); }
-#pasos-fig rect.comun { stroke: none; rx: 3px; }
-#pasos-fig rect.comun.verbal { fill: var(--principal); }
-#pasos-fig rect.comun.espacial { fill: var(--secundario); }
-
-/* D22: la cifra grande, sobre la marca del global */
-#pasos-kmo { right: 30px; top: 296px; max-width: none; white-space: nowrap; font: 500 104px/1.15 var(--mono); letter-spacing: -.03em; color: var(--tinta); }
-#pasos-kmo b { font-weight: 500; color: var(--principal); }
-
-/* D23: la gráfica de sedimentación, bajo el recorte; en el paso 6, lo que no son los dos primeros puntos baja al 60 % */
-#pasos .escenario > #pasos-sedim { inset: auto; left: 650px; top: 280px; width: 990px; height: 470px; }
-#pasos-sedim :is(.s2, .s1 .linea, .s1 .punto, .s1 .nombre-serie) { transition: filter .45s; }
-#pasos-sedim.dos :is(.s2, .s1 .linea, .s1 .punto:not(.p1, .p2), .s1 .nombre-serie) { filter: opacity(var(--atenuado)); }
-:is(body.imprimir, body.desplazar) #pasos-sedim.dos * { filter: none !important; }
-
 /* ---------- el texto: columna lateral (32 px), tres bloques ---------- */
 #pasos .panel { position: absolute; left: 140px; top: 226px; width: 600px; margin: 0; }
 #pasos .panel .lista > li { font-size: 32px; line-height: 1.3; }
 #pasos .panel .lista > li + li { margin-top: 14px; }
-#pasos .panel .lista > li.ingles { margin-top: 0; color: var(--tinta-2); }
-#pasos .panel .lista > li.ingles::before { display: none; }
 #pasos .panel .renglon { display: block; font: 500 30px/1.4 var(--mono); letter-spacing: -.03em; white-space: nowrap; }
 #pasos .panel > i { display: none; }
