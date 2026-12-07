@@ -1,0 +1,41 @@
+/* 01-apertura.css: D2 a D4 (sueltas). Todo bajo .apertura y solo con la paleta. */
+
+/* ---------- D2: la pregunta y los dos grupos ---------- */
+#apertura-d2 .pregunta { font-size: 58px; line-height: 1.2; max-width: 1640px; margin: 0 0 22px; }
+#apertura-d2 .apertura-selector { margin: 0 0 8px; }
+#apertura-d2 figure.grupos { margin: 0; }
+#apertura-d2 .apertura-vineta { font: 400 32px/1.3 var(--sans); margin: 8px 0 0; }
+
+/* ---------- D3: ¿Qué prueba uso? ---------- */
+#apertura-d3 .apertura-lineas { max-width: 1640px; margin: 0 0 30px; }
+#apertura-d3 .apertura-lineas > li { font-size: 34px; line-height: 1.3; }
+#apertura-d3 .apertura-tabla { width: 1300px; font-size: 32px; }
+#apertura-d3 .apertura-tabla td { padding-block: 14px; vertical-align: middle; }
+#apertura-d3 .apertura-tabla td:first-child { width: 420px; }
+#apertura-d3 .apertura-tabla td:nth-child(2) { width: 440px; }
+#apertura-d3 .apertura-tabla td > span { display: inline-block; }
+#apertura-d3 .apertura-final { font: 400 34px/1.3 var(--sans); margin: 92px 0 0; text-align: center; }
+
+/* ---------- D4: El estudio ---------- */
+#apertura-d4 .apertura-figura { position: absolute; left: 140px; top: 230px; width: 840px; height: 770px; }
+#apertura-d4 .apertura-figura > figure.campo { position: absolute; left: 0; top: 56px; width: 840px; height: 300px; margin: 0; }
+#apertura-d4 .apertura-azar { position: absolute; left: 0; top: 0; width: 840px; height: 340px; pointer-events: none; overflow: visible; }
+#apertura-d4 .apertura-azar text { font: italic 400 28px var(--sans); fill: var(--tinta-2); text-anchor: middle; dominant-baseline: central; }
+#apertura-d4 .apertura-azar text.ap-x { font: 600 28px var(--sans); fill: var(--principal); }
+#apertura-d4 .apertura-azar text.ap-y { font: 600 28px var(--sans); fill: var(--secundario); }
+#apertura-d4 .apertura-vars { position: absolute; left: 34px; top: 410px; width: 716px; height: 270px; overflow: visible; }
+#apertura-d4 .apertura-vars .var rect { fill: var(--fondo); stroke: var(--tinta); stroke-width: 3; rx: 8px; }
+#apertura-d4 .apertura-vars .var text { font: 400 28px var(--sans); fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+#apertura-d4 .apertura-vars .var { cursor: help; }
+/* las tres de hoy se engruesan al señalarlas */
+#apertura-d4 .var:has(> text.v-tinta) rect { stroke-width: 6; }
+#apertura-d4 .apertura-panel { position: absolute; left: 1030px; top: 230px; width: 750px; margin: 0; gap: 6px; }
+#apertura-d4 .apertura-panel h3 { font: 600 32px/1.2 var(--serif); margin: 10px 0 0; }
+#apertura-d4 .apertura-panel h3:first-child { margin-top: 0; }
+#apertura-d4 .apertura-panel .lista > li { font-size: 32px; line-height: 1.28; }
+#apertura-d4 .apertura-panel b.x { color: var(--principal); }
+#apertura-d4 .apertura-panel b.y { color: var(--secundario); }
+
+/* revisión 6 dic: en la lista de la D3 el trazo de .subraya cruzaba las letras con descendente (g, p) y a 960 px
+   parecía un tachado; aquí va más delgado y por debajo de los descendentes (candidato al motor para listas) */
+#apertura-d3 .apertura-lineas .subraya > .trazo-sub { bottom: -3px; height: 4px; }

@@ -1,0 +1,18 @@
+/* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
+   motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* ---------- 7 dic (docente): cada ruta del árbol con su color, para que se diferencien ----------
+   t de Student en el principal, t de Welch en el secundario y U de Mann-Whitney en tinta. La última rama y la hoja de
+   cada ruta llevan siempre su color; el camino que se recorre (.ruta-… en la figura) se pinta entero del color de su hoja. */
+figure.arbol .rama.a-student path, figure.arbol.ruta-student .rama.en-camino path.viva { stroke: var(--principal); }
+figure.arbol .rama.a-welch path, figure.arbol.ruta-welch .rama.en-camino path.viva { stroke: var(--secundario); }
+figure.arbol .rama.a-mw path, figure.arbol.ruta-mw .rama.en-camino path.viva { stroke: var(--tinta); }
+figure.arbol .rama:is(.a-student, .a-welch, .a-mw) path.linea { stroke-width: 4; }
+figure.arbol .rama.a-student text.rotulo-rama, figure.arbol.ruta-student .rama.en-camino text.rotulo-rama { fill: var(--principal); }
+figure.arbol .rama.a-welch text.rotulo-rama, figure.arbol.ruta-welch .rama.en-camino text.rotulo-rama { fill: var(--secundario); }
+figure.arbol .rama.a-mw text.rotulo-rama, figure.arbol.ruta-mw .rama.en-camino text.rotulo-rama { fill: var(--tinta); }
+figure.arbol .hoja.h-student rect { stroke: var(--principal); fill: var(--principal-tinte); }
+figure.arbol .hoja.h-welch rect { stroke: var(--secundario); fill: var(--secundario-tinte); }
+figure.arbol .hoja.h-mw rect { stroke: var(--tinta); fill: var(--linea); }
+figure.arbol.ruta-welch .nodo.en-camino rect { stroke: var(--secundario); }
+figure.arbol.ruta-mw .nodo.en-camino rect { stroke: var(--tinta); }

@@ -1,0 +1,90 @@
+<!-- 05-cierre: D22 a D25 del Word (sueltas). Todo bajo .cierre15 y con ids «cierre-…».
+     D22 · C4: la dirección en JAMOVI. Tres recortes de comp-6-hipotesis.png en el mismo lugar (.relevo): la sección
+          «Hipótesis» (2 recuadro en las opciones), la tabla Descriptivas de Grupo (3 la fila de Control) y la tabla de la
+          prueba (4 el p). Cinco viñetas a la derecha.
+     D23 · C9: el árbol (figure.arbol, esquema de la meta) completo arriba y la tabla de los 5 pasos abajo; una fila por clic.
+     D24 · C12: la práctica (consigna, dos preguntas y entrega). Sin cronómetro.
+     D25 · fija: referencias. -->
+
+<!-- D22 · Hipótesis con dirección en JAMOVI -->
+<section class="diapositiva arriba cierre15" id="cierre-d22" data-composicion="C4">
+  <h2>Hipótesis con dirección en JAMOVI</h2>
+  <div class="cierre-recortes">
+    <figure class="pantalla cierre-r1" data-recorte="40 1340 640 228" data-velo
+            data-regiones="opciones 85 1398 330 168" data-recuadro-en="2:opciones"
+           
+            aria-label="La sección Hipótesis de la prueba t en JAMOVI, con la opción Grupo 1 menor que Grupo 2 marcada">
+      <img src="medios/jamovi/comp-6-hipotesis.png" width="2880" height="1658" alt="Opciones de hipótesis de la prueba t en JAMOVI">
+    </figure>
+    <figure class="pantalla cierre-r2" data-paso="3" data-sale="ocultar" data-recorte="1730 1380 500 170" data-velo
+            data-regiones="fila1 1745 1440 455 50" data-recuadro-en="3:fila1"
+           
+            aria-label="La tabla Descriptivas de Grupo de JAMOVI: Control va en la primera fila">
+      <img src="medios/jamovi/comp-6-hipotesis.png" width="2880" height="1658" alt="Tabla Descriptivas de Grupo con Control en la primera fila">
+    </figure>
+    <figure class="pantalla cierre-r3" data-paso="4" data-recorte="1740 588 640 130" data-velo
+            data-regiones="p 2255 660 110 46" data-recuadro-en="4:p"
+           
+            aria-label="La tabla de la prueba t de Student con dirección: t = −3,50, gl = 58 y p menor que 0,001">
+      <img src="medios/jamovi/comp-6-hipotesis.png" width="2880" height="1658" alt="Tabla de la prueba t con el valor p de la prueba con dirección">
+    </figure>
+  </div>
+  <!-- las notas de los recuadros, en HTML junto al recorte: dentro de la captura no caben sin tapar lo que se lee -->
+  <p class="cierre-nota" id="cierre-n1" data-paso="2" data-sale="ocultar">se marca la que dice H<sub>1</sub></p>
+  <p class="cierre-nota" id="cierre-n2" data-paso="3" data-sale="ocultar">grupo 1</p>
+  <p class="cierre-nota" id="cierre-n3" data-paso="4">la mitad del <i>p</i> sin dirección</p>
+  <ul class="lista cierre-panel">
+    <li>Si la hipótesis de investigación dice qué grupo tiene más, H<sub>1</sub> lleva &gt; o &lt;.</li>
+    <li data-paso="1"><b>Ejemplo.</b> Si el tratamiento aumenta el rendimiento (H<sub>1</sub>: μ<sub>E</sub> &gt; μ<sub>C</sub>) y el grupo 1 es Control, se marca «Grupo 1 &lt; Grupo 2».</li>
+    <li data-paso="3">El <b>grupo 1</b> es el primero en la tabla de descriptivas de JAMOVI.</li>
+    <li data-paso="4">Si la diferencia va hacia donde se predijo, el <i>p</i> con dirección es la <b>mitad</b> del <i>p</i> sin dirección.</li>
+  </ul>
+</section>
+
+<!-- D23 · Resumen (consulta) -->
+<section class="diapositiva arriba cierre15" id="cierre-d23" data-composicion="C9">
+  <h2>Resumen</h2>
+  <figure class="arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.arbol"
+          aria-label="Árbol de decisión para elegir entre la t de Student, la t de Welch y la U de Mann-Whitney"></figure>
+  <table class="tabla cierre-tabla" id="cierre-t23">
+    <thead><tr><th>Paso</th><th>Qué se hace</th><th>Qué se lee</th></tr></thead>
+    <tbody>
+      <tr id="cierre-f1"><td>1. Hipótesis</td><td>Variable independiente y dependiente; H<sub>0</sub> y H<sub>1</sub></td><td>—</td></tr>
+      <tr id="cierre-f2"><td>2. Supuestos</td><td>Shapiro-Wilk en cada grupo; Levene</td><td>Se cumplen si <i>p</i> &gt; 0,05</td></tr>
+      <tr id="cierre-f3"><td>3. Elección</td><td>El árbol</td><td>Student, Welch o Mann-Whitney</td></tr>
+      <tr id="cierre-f4"><td>4. Decisión</td><td>La prueba en JAMOVI</td><td>Es significativo si <i>p</i> &lt; 0,05</td></tr>
+      <tr id="cierre-f5"><td>5. Reporte</td><td>Un párrafo con las salidas de JAMOVI</td><td><i>W</i>, <i>F</i>, <i>M</i> y <i>DE</i> (o <i>Mdn</i>), el estadístico, <i>gl</i> y <i>p</i></td></tr>
+    </tbody>
+  </table>
+  <i data-paso="1" data-verbo="señalar" data-de="#cierre-f1 td" data-entre="#cierre-t23 td, #cierre-arbol"></i>
+  <i data-paso="2" data-verbo="señalar" data-de="#cierre-f2 td" data-entre="#cierre-t23 td, #cierre-arbol"></i>
+  <i data-paso="3" data-verbo="señalar" data-de="#cierre-f3 td" data-entre="#cierre-t23 td"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#cierre-arbol"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#cierre-f4 td" data-entre="#cierre-t23 td, #cierre-arbol"></i>
+  <i data-paso="5" data-verbo="señalar" data-de="#cierre-f5 td" data-entre="#cierre-t23 td, #cierre-arbol"></i>
+  <!-- 6 · se suelta el foco: el resumen queda entero para consultar -->
+  <i data-paso="6" data-verbo="señalar" data-como="soltar" data-de="#cierre-f5 td" data-entre="#cierre-t23 td, #cierre-arbol"></i>
+</section>
+
+<!-- D24 · Práctica con la base de deportistas -->
+<section class="diapositiva arriba cierre15" id="cierre-d24" data-composicion="C12">
+  <h2>Práctica con la base de deportistas</h2>
+  <p class="cierre-consigna">Por equipos. Para cada pregunta, hagan los <b>5 pasos</b> en JAMOVI y escriban el <b>párrafo de resultados</b>.</p>
+  <ol class="instrucciones cierre-preguntas">
+    <li id="cierre-q1" data-paso="1">¿Titulares y suplentes difieren en autoconfianza?</li>
+    <li id="cierre-q2" data-paso="2">¿Titulares y suplentes difieren en horas de entrenamiento semanal?</li>
+  </ol>
+  <p class="cierre-entrega" data-paso="3">Entreguen un documento por equipo, por correo, hasta el <b>viernes 11 de diciembre</b>. Sus integrantes reciben <b>dos décimas</b> en la E4.</p>
+  <!-- 2 · guía de mirada: la pregunta nueva en foco, la anterior al 60 % -->
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#cierre-q2" data-entre="#cierre-q1"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#cierre-q2"></i>
+  <i data-paso="3" data-verbo="contener" data-de="#cierre-d24 .cierre-entrega" data-margen="12"></i>
+</section>
+
+<!-- D25 · Referencias -->
+<section class="diapositiva arriba cierre15 referencias" id="cierre-d25" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias cierre-refs">
+    <li>Navarro, D. J., Foxcroft, D. R., Gervilla, E. y Leguizamo, F. (2025). <i>Aprendiendo estadística con jamovi. Un tutorial para estudiantes de psicología y las ciencias de la salud y el comportamiento</i> (versión 0.75).</li>
+  </ul>
+</section>

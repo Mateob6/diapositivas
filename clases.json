@@ -40,6 +40,25 @@
   "doi_concepto": "10.5281/zenodo.24729540"
  },
  {
+  "curso": "estadistica",
+  "unidad": "u3-analisis-inferencial",
+  "clase": "pruebas-inferenciales-comparacion-de-dos-grupos",
+  "ruta": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos",
+  "titulo": "Comparación de dos grupos",
+  "titulo_en": "Comparing two groups",
+  "resumen": "Hipótesis, normalidad y homogeneidad de varianzas, y la elección entre la t de Student, la t de Welch y la U de Mann-Whitney para comparar dos grupos independientes, con JAMOVI.",
+  "resumen_en": "Hypotheses, normality and homogeneity of variance, and the choice between Student's t, Welch's t and the Mann-Whitney U test to compare two independent groups, with JAMOVI.",
+  "orden": 3,
+  "pdf": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos/pruebas-inferenciales-comparacion-de-dos-grupos.pdf",
+  "diapositivas": 24,
+  "miniatura": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos/miniatura.webp",
+  "miniatura_oscura": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos/miniatura-oscura.webp",
+  "miniatura_en": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos/miniatura-en.webp",
+  "miniatura_en_oscura": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos/miniatura-en-oscura.webp",
+  "pdf_en": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-comparacion-de-dos-grupos/pruebas-inferenciales-comparacion-de-dos-grupos-en.pdf",
+  "actualizada": "2026-12-07"
+ },
+ {
   "curso": "taller-afe",
   "unidad": "sesion",
   "clase": "analisis-factorial-exploratorio",

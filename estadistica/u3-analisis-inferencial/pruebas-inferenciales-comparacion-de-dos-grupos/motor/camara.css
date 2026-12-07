@@ -1,0 +1,52 @@
+/* motor/camara.css — estilos de motor/camara.js (los importa motor.css): la cámara, las pantallas y el mapa de la secuencia.
+   Solo la paleta (paleta.css); sirve en modo oscuro. */
+
+/* ---------- A · cámara: el marco recorta lo que queda fuera del encuadre ---------- */
+svg.m-camara { overflow: hidden; }
+svg.m-camara > g.m-ref { display: none; }
+
+/* recuadro y nota: --u (lo pone la cámara) son las unidades de la figura que hay en una milésima del ancho visible, así
+   que miden lo mismo en pantalla con cualquier acercamiento (un marco de 940 px: trazo de 5 px y nota de 26 px) */
+.m-recuadros { pointer-events: none; }
+.m-recuadros .m-recuadro { fill: none; stroke: var(--principal); stroke-width: calc(5.5 * var(--u, 1px)); rx: calc(10 * var(--u, 1px));
+  stroke-linejoin: round; stroke-linecap: butt; }
+/* la nota: una pastilla del principal con el texto encima (sirve igual sobre una captura clara y en modo oscuro) */
+.m-recuadros .m-rotulo { font: 600 calc(28 * var(--u, 1px)) var(--sans); fill: var(--sobre-principal); stroke: none; text-anchor: middle; }
+.m-recuadros .m-rotulo-fondo { fill: var(--principal); stroke: none; rx: calc(8 * var(--u, 1px)); }
+.m-recuadros :is(.m-rotulo, .m-rotulo-fondo).abajo { transform: translateY(calc(20 * var(--u, 1px))); }
+.m-recuadros :is(.m-rotulo, .m-rotulo-fondo).arriba { transform: translateY(calc(-20 * var(--u, 1px))); }
+.m-recuadros :is(.m-rotulo, .m-rotulo-fondo).derecha { transform: translateX(calc(24 * var(--u, 1px))); }
+.m-recuadros :is(.m-rotulo, .m-rotulo-fondo).izquierda { transform: translateX(calc(-24 * var(--u, 1px))); }
+.m-recuadros .m-rotulo:is(.derecha, .izquierda) { dominant-baseline: central; }
+.m-recuadros .m-rotulo.abajo { dominant-baseline: hanging; }
+.m-recuadros .m-rotulo.arriba { dominant-baseline: alphabetic; }
+.m-recuadros .m-rotulo.inicio { text-anchor: start; }
+.m-recuadros .m-rotulo.fin { text-anchor: end; }
+
+/* data-velo (28 nov): con recuadros a la vista, lo demás de la figura queda al 60 % (el fondo al 40 % encima, con huecos).
+   En la lectura (PDF y celular) nada queda atenuado, como en verbos.css */
+.m-velo { fill: var(--fondo); fill-opacity: .4; stroke: none; pointer-events: none; }
+:is(body.imprimir, body.desplazar) .m-velo { display: none; }
+
+/* ---------- B · pantalla: la captura llena su caja sin deformarse; en el escenario, la caja de la composición ---------- */
+figure.pantalla { margin: 0; width: var(--ancho, 100%); }
+figure.pantalla > svg.m-pantalla { display: block; width: 100%; height: auto; overflow: visible; }
+.escenario > figure.pantalla { position: absolute; inset: 0; width: auto; }
+.escenario > figure.pantalla > svg.m-pantalla { height: 100%; }
+/* el borde del marco: una línea fina que separa la captura del fondo (sin sombra: STYLE §1) */
+svg.m-pantalla > .m-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+/* ---------- C · mapa de la secuencia: arriba a la derecha, discreto ---------- */
+.mapa-pasos { display: none !important; }
+.mapa-secuencia { display: block; overflow: visible; pointer-events: none; }
+#lienzo > .mapa-secuencia.m-vivo { position: absolute; top: 36px; right: 140px; z-index: 3; }
+.diapositiva > .mapa-secuencia.m-copia { position: absolute; top: 36px; right: 140px; margin: 0; }
+/* la copia (solo en el PDF y el celular) va de último: la que era la última pieza conserva su margen automático */
+:where(.diapositiva:not(.arriba):not(.portada)) > :has(+ .mapa-secuencia.m-copia:last-child) { margin-bottom: auto; }
+:is(body.imprimir, body.desplazar) #lienzo > .mapa-secuencia.m-vivo { display: none; }
+.m-mapa-aros circle { fill: none; stroke: var(--linea); stroke-width: 2.5; }
+.m-mapa-aros circle.hecho { fill: var(--linea); }
+.m-mapa-marca { fill: var(--principal); }
+.m-mapa-cifras text { font: 500 26px var(--mono); fill: var(--tinta-2); text-anchor: middle; dominant-baseline: central; }
+.m-mapa-cifras text.actual { fill: var(--sobre-principal); font-weight: 600; }
+.m-mapa-rotulo { font: 500 26px var(--sans); fill: var(--tinta-2); text-anchor: end; dominant-baseline: central; }

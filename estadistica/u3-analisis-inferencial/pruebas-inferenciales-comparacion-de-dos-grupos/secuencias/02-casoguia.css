@@ -1,0 +1,146 @@
+/* 02-casoguia.css: la secuencia S2-casoguia (D5 a D13). Todo bajo #casoguia y solo con la paleta.
+   El escenario mide siempre 1640 × 770 (140 230 1640 770). El texto va en la capa, a la izquierda (780 px).
+   Puerta 3 (6 dic): la columna de figuras va de 860 a 1640 y todo lo que vive en ella (GruposR, la recta, el marco y
+   los recortes) comparte el borde izquierdo y el ancho, 780 px. GruposR mide 780 a su tamaño natural (data-ancho 549);
+   la recta (700 en el esquema) se ve a 780 × 334.
+   02-casoguia.js mide GruposR y deja en el escenario:
+     --gw, --gh   el ancho y el alto naturales de la figura      --gx0   dónde empieza el área de datos
+     --cg-e0 … --cg-c1   los extremos del diagrama de cajas de cada grupo (de bigote a bigote) */
+
+#casoguia .escenario { --gw: 780px; --gh: 394px; --gx0: 205px; --gl: calc(1640px - var(--gw));
+  --cg-e0: 338px; --cg-e1: 721px; --cg-c0: 250px; --cg-c1: 643px; }
+#casoguia .sim { font-family: var(--serif); font-style: italic; }
+#casoguia .cg-e { color: var(--principal); font-weight: 600; }
+#casoguia .cg-c { color: var(--secundario); font-weight: 600; }
+
+/* ---------- los textos (capa) ---------- */
+#casoguia .diapositiva > .lista { max-width: none; margin: 0; }
+#casoguia .diapositiva > .cg-col { width: 780px; }
+#casoguia .diapositiva > .cg-col > li { font-size: 32px; line-height: 1.36; }
+#casoguia .cg-formula { display: block; margin: 6px 0 4px; font: 500 34px/1.3 var(--mono); white-space: nowrap; }
+#casoguia .cg-formula .sim { font-size: 1.08em; }
+#casoguia .cg-renglon { display: block; margin-top: 6px; }
+#casoguia .cg-pie { width: 780px; max-width: none; margin: 22px 0 0; font: 400 26px/1.32 var(--sans); color: var(--tinta-2); }
+#casoguia .cg-pie b { color: var(--tinta); font-weight: 600; }
+/* D8 y D9 (7 dic): el texto en 680 px, porque la columna de las figuras empieza en 743 (tabla arriba, figura abajo) */
+#casoguia .cg-angosta > .cg-col, #casoguia .cg-angosta > .cg-pie { width: 680px; }
+
+/* ---------- el escenario: cada figura en su lugar, con el mismo borde izquierdo (860) y el mismo ancho (780) ---------- */
+#casoguia .escenario > figure { inset: auto; margin: 0; }
+#casoguia .escenario > #casoguia-grupos { left: var(--gl); top: 0; width: var(--gw); height: var(--gh); }
+/* D8 (7 dic): los histogramas abajo, más grandes (× 1,15), bajo la tabla de Shapiro-Wilk */
+#casoguia .escenario > #casoguia-grupos.d8 { left: 743px; top: 312px; width: calc(var(--gw) * 1.15); height: calc(var(--gh) * 1.15); }
+#casoguia .escenario > #casoguia-grupos.d8 > svg { width: 100%; height: 100%; }
+#casoguia .escenario > #casoguia-recta { left: 860px; top: 436px; width: 780px; height: 334px; }
+#casoguia .escenario > #casoguia-recta.arriba { top: 0; }
+#casoguia .escenario > #casoguia-marco { left: 860px; top: 408px; width: 780px; height: auto; }
+#casoguia .escenario > #casoguia-marco.p12 { top: 338px; }
+/* D10 (7 dic): el árbol solo, arriba */
+#casoguia .escenario > #casoguia-arbol { left: 0; top: 0; width: 1640px; height: 496px; }
+#casoguia .escenario > figure.pantalla { left: 860px; width: 780px; }
+/* D8 y D9: la tabla arriba, en la columna de 743 a 1640 */
+#casoguia .escenario > figure.pantalla:is(.cg-r1, .cg-r2) { left: 743px; width: 897px; top: 0; }
+#casoguia .escenario > .cg-r1 { height: 290px; }
+#casoguia .escenario > .cg-r2 { height: 177px; }
+#casoguia .escenario > .cg-r3 { top: 348px; height: 167px; }
+#casoguia .escenario > .cg-r4 { top: 170px; height: 155px; }
+
+/* el rótulo de los datos, abajo a la izquierda de GruposR (bajo los nombres de los grupos) */
+#casoguia .cg-rotulo { position: absolute; margin: 0; left: var(--gl); top: 354px; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); white-space: nowrap; }
+#casoguia .cg-rotulo.d8 { left: 743px; top: 719px; }
+
+/* ---------- las cajas verticales (D7 y D9, 7 dic): un SVG de 780 × 400 ---------- */
+#casoguia .cg-cajasv { position: absolute; left: 860px; top: 0; width: 780px; height: 400px; overflow: visible; }
+#casoguia .cg-cajasv.d9 { left: 743px; top: 230px; width: 897px; height: 460px; }
+#casoguia .cv-eje line { stroke: var(--tinta-2); stroke-width: 3; }
+#casoguia .cv-eje text { font: 400 26px var(--mono); fill: var(--tinta-2); text-anchor: end; }
+#casoguia .cv-eje text.cv-titulo { font: 600 26px var(--sans); fill: var(--tinta); text-anchor: middle; }
+#casoguia .cv-caja :is(line, rect, path) { stroke-width: 3; }
+#casoguia .cv-caja.cv-e :is(line, rect, path) { stroke: var(--principal); }
+#casoguia .cv-caja.cv-c :is(line, rect, path) { stroke: var(--secundario); }
+#casoguia .cv-caja.cv-e rect { fill: var(--principal-tinte); }
+#casoguia .cv-caja.cv-c rect { fill: var(--secundario-tinte); }
+#casoguia .cv-caja line.cv-mediana { stroke-width: 6; }
+#casoguia .cv-caja.cv-e path.cv-rombo { fill: var(--principal); }
+#casoguia .cv-caja.cv-c path.cv-rombo { fill: var(--secundario); }
+#casoguia .cv-grupo { font: 600 28px var(--sans); text-anchor: middle; }
+#casoguia .cv-grupo.cv-e { fill: var(--principal); }
+#casoguia .cv-grupo.cv-c { fill: var(--secundario); }
+#casoguia .cv-datos { font: 400 26px var(--sans); fill: var(--tinta-2); text-anchor: end; }
+
+/* D6: la frase viva, entre los histogramas y la recta (la perilla es el punto de la recta) */
+#casoguia .cg-viva { position: absolute; margin: 0; left: 860px; top: 396px; width: 780px; max-width: none; text-align: center;
+  font: 500 28px/38px var(--sans); color: var(--tinta); white-space: nowrap; }
+#casoguia .cg-viva output { display: inline-block; text-align: left; font: 500 28px/1 var(--mono); color: var(--tinta); }
+#casoguia .cg-viva output:not(.cg-p) { min-width: 72px; }
+#casoguia .cg-viva .cg-p { min-width: 128px; }
+
+/* lo que se muestra con la clase «ver» */
+#casoguia :is(.cg-rotulo, .cg-viva, .cg-nota, .cg-cajasv) { visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s linear .35s; pointer-events: none; }
+#casoguia :is(.cg-rotulo, .cg-viva, .cg-nota, .cg-cajasv).ver { visibility: inherit; opacity: 1; transition: opacity .35s ease; }
+
+/* ---------- las notas: recinto y pastilla ---------- */
+#casoguia .cg-nota { position: absolute; left: 0; top: 0; width: 0; height: 0; margin: 0; }
+#casoguia .cg-nota > * { position: absolute; margin: 0; box-sizing: border-box; }
+#casoguia .cg-nota > p { padding: 4px 14px; border-radius: 6px; background: var(--principal); color: var(--sobre-principal);
+  font: 600 26px/1.3 var(--sans); white-space: nowrap; max-width: none; }
+#casoguia .cg-nota > p .sim { font-weight: 400; font-size: 1.1em; }
+#casoguia .cg-marco { border: 3px solid var(--principal); border-radius: 10px; }
+/* D6 (GruposR arriba; la recta, de 436 a 770, a escala 780 / 700) */
+#casoguia .n61 > .cg-marco { left: calc(var(--gl) + var(--gx0) + 216px); top: 127px; width: 54px; height: 38px; }
+#casoguia .n61 > p { left: calc(var(--gl) + var(--gx0) + 208px); top: 125px; transform: translateX(-100%); }
+#casoguia :is(.n62, .n81, .n91) > .cg-marco { left: calc(var(--gl) + var(--gx0) - 8px); top: 44px; width: 565px; height: 246px; }
+#casoguia :is(.n62, .n91) > p { left: var(--gl); top: 0; }
+#casoguia .n63 > .cg-marco { left: 983px; top: 544px; width: 174px; height: 118px; }
+#casoguia .n63 > p { left: 1168px; top: 500px; }
+/* D7 (las cajas verticales de 860 a 1640 y de 0 a 400; el marco desde 408) */
+#casoguia .n70 > .cg-marco { left: 1160px; top: 352px; width: 440px; height: 48px; }
+#casoguia .n70 > p { left: 1160px; top: 408px; }
+#casoguia .n71 > .cg-marco { left: 876px; top: 22px; width: 56px; height: 320px; }
+#casoguia .n71 > p { left: 882px; top: 408px; }
+#casoguia .n75 > p { left: 1250px; top: 728px; transform: translateX(-50%); }
+/* D8 (los histogramas de 743 a 1640, desde 312, a × 1,15) */
+#casoguia .n81 > .cg-marco { left: 968px; top: 352px; width: 652px; height: 300px; }
+#casoguia .n81 > p { left: 968px; top: 300px; }
+/* D9 (las cajas verticales de 743 a 1640, desde 230, a × 1,15) */
+#casoguia :is(.n91, .n93) > .cg-marco { left: 1078px; top: 266px; width: 492px; height: 342px; }
+/* la pastilla dentro del recinto, arriba a la izquierda (arriba a la derecha está «Datos simulados») */
+#casoguia :is(.n91, .n93) > p { left: 1092px; top: 276px; }
+/* D10: una nota sobre el rótulo de cada rama del camino (sin recuadro: el camino ya va en su color) */
+#casoguia .n111 > p { left: 262px; top: 160px; }
+#casoguia .n112 > p { left: 668px; top: 32px; }
+#casoguia .n113 > p { left: 1100px; top: -44px; }
+/* D11 (la recta arriba, de 0 a 334) */
+#casoguia .n121 > .cg-marco { left: 864px; top: 104px; width: 300px; height: 226px; }
+#casoguia .n121 > p { left: 1176px; top: 64px; }
+#casoguia .n125 > p { left: 1130px; top: 120px; }
+
+/* ---------- D13: el reporte ---------- */
+#casoguia .cg-lista { position: absolute; left: 0; top: 0; width: 520px; margin: 0; padding: 0; list-style: none; counter-reset: cg; }
+#casoguia .cg-lista > li { position: relative; counter-increment: cg; padding-left: 62px; font: 400 30px/1.3 var(--sans);
+  color: color-mix(in srgb, var(--tinta) 60%, var(--fondo)); transition: color .4s; }
+#casoguia .cg-lista > li + li { margin-top: 20px; }
+#casoguia .cg-lista > li::before { content: counter(cg); position: absolute; left: 0; top: -2px; width: 42px; height: 42px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; border: 3px solid currentColor; border-radius: 50%; font: 500 26px/1 var(--mono); }
+#casoguia .cg-lista > li.actual { color: var(--principal); }
+#casoguia .cg-parrafo { position: absolute; left: 610px; top: 0; width: 1030px; box-sizing: border-box; padding: 24px 34px 28px;
+  border: 3px solid var(--linea); border-radius: 14px; }
+#casoguia .cg-parrafo > p { margin: 0; max-width: none; font: 400 32px/1.42 var(--serif); color: var(--tinta); transition: color .45s; }
+#casoguia .cg-parrafo.velo > p { color: color-mix(in srgb, var(--tinta) 60%, var(--fondo)); }
+#casoguia .pas { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
+  background-position: 0 94%; background-size: 0% 4px; transition: background-size .7s ease-in-out, color .45s; }
+#casoguia .pas.sub { background-size: 100% 4px; color: var(--tinta); }
+#casoguia .pas.actual { color: var(--principal); }
+#casoguia .cg-lineas { position: absolute; left: 0; top: 0; width: 1640px; height: 770px; overflow: visible; pointer-events: none; }
+#casoguia .cg-linea { opacity: 0; }
+#casoguia .cg-linea path { fill: none; stroke: var(--principal); stroke-width: 4; stroke-linecap: round; }
+#casoguia .cg-linea circle { fill: var(--principal); stroke: none; }
+#casoguia .n136 > p { left: 1640px; top: 490px; transform: translateX(-100%); }
+#casoguia .cg-final { position: absolute; left: 0; top: 560px; width: 1640px; max-width: none; margin: 0; }
+/* 7 dic: lo del reporte (invisible hasta la D12) no se lleva el clic ni el arrastre de la recta de la D6 */
+#casoguia :is(.cg-lista, .cg-parrafo, .cg-final) { pointer-events: none; }
+#casoguia .cg-final > li { font-size: 32px; line-height: 1.36; }
+
+/* en el PDF y el celular nada queda a medio camino ni atenuado */
+:is(body.imprimir, body.desplazar) #casoguia :is(.pas, .cg-parrafo > p, .cg-lista > li, .cg-nota, .cg-rotulo, .cg-viva, .cg-cajasv) { transition: none !important; }
+:is(body.imprimir, body.desplazar) #casoguia :is(.cg-parrafo.velo > p, .cg-lista > li:not(.actual)) { color: var(--tinta); }

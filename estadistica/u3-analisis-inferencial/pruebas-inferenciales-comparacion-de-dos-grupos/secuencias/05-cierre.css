@@ -1,0 +1,34 @@
+/* 05-cierre.css: D22 a D25 (sueltas). Todo bajo .cierre15 y solo con la paleta. */
+
+/* ---------- D22: la sección «Hipótesis» fija arriba; debajo, la tabla de descriptivas y después la de la prueba en el
+   mismo lugar (revisión 6 dic: así el estado final, el del PDF, conserva dónde se marca). Texto a la derecha (32 px) ---------- */
+#cierre-d22 .cierre-recortes { position: absolute; left: 140px; top: 250px; width: 860px; height: 700px; margin: 0; }
+#cierre-d22 .cierre-recortes > figure.pantalla { position: absolute; left: 0; top: 0; margin: 0; }
+#cierre-d22 .cierre-r1 { width: 860px; }
+#cierre-d22 .cierre-r2 { width: 860px; }
+#cierre-d22 .cierre-r3 { width: 860px; }
+#cierre-d22 .cierre-recortes > figure.pantalla.cierre-r2, #cierre-d22 .cierre-recortes > figure.pantalla.cierre-r3 { top: 330px; }
+#cierre-d22 .cierre-panel { position: absolute; left: 1080px; top: 236px; width: 700px; margin: 0; }
+/* las notas de los recuadros (como la pastilla del motor), en el hueco junto al recorte */
+#cierre-d22 .cierre-nota { position: absolute; margin: 0; padding: 4px 14px; border-radius: 6px; background: var(--principal);
+  color: var(--sobre-principal); font: 600 26px/1.3 var(--sans); white-space: nowrap; }
+#cierre-n1 { left: 670px; top: 418px; }
+#cierre-n2 { left: 962px; top: 706px; }
+#cierre-n3 { left: auto; right: 940px; top: 758px; }
+#cierre-d22 .cierre-panel > li { font-size: 32px; line-height: 1.28; }
+
+/* ---------- D23: el árbol arriba, a todo el ancho, y la tabla abajo ---------- */
+#cierre-d23 figure.arbol { width: 1640px; max-width: none; margin: 0 0 4px; }
+/* el árbol a 1350 px (su tamaño natural: letra de 26 px), alineado a la izquierda con la tabla */
+#cierre-d23 figure.arbol > svg { width: 1350px; height: auto; max-width: none; max-height: none; }
+#cierre-d23 .cierre-tabla { width: 1640px; font-size: 28px; }
+#cierre-d23 .cierre-tabla th, #cierre-d23 .cierre-tabla td { padding: 2px 18px; }
+#cierre-d23 .cierre-tabla td:first-child { width: 260px; font-weight: 600; white-space: nowrap; }
+
+/* ---------- D24: práctica ---------- */
+#cierre-d24 .cierre-consigna { font: 400 36px/1.4 var(--sans); max-width: 1500px; margin: 0 0 32px; }
+#cierre-d24 .cierre-preguntas { max-width: 1500px; }
+#cierre-d24 .cierre-entrega { font: 400 36px/1.4 var(--sans); max-width: 1500px; margin: 44px 0 0; }
+
+/* ---------- D25: referencias ---------- */
+#cierre-d25 .cierre-refs > li { font: 400 30px/1.4 var(--sans); padding-left: 1.6em; text-indent: -1.6em; max-width: 1600px; }

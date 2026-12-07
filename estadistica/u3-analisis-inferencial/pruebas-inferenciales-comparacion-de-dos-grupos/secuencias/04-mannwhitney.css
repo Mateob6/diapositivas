@@ -1,0 +1,66 @@
+/* 04-mannwhitney.css: S4-mannwhitney (D18 a D21). Todo bajo #mannwhitney y solo con la paleta.
+   El escenario tiene una caja fija (140 60 1640 930): las posiciones de abajo son px de esa caja (x − 140, y − 60). */
+
+/* ---------- el escenario: cada figura con su ancho (el alto sale de su dibujo, a escala 1 o más) ---------- */
+#mannwhitney .escenario > figure.d-fig { right: auto; bottom: auto; height: auto; }
+#mannwhitney .escenario > figure.d-fig > svg.d-svg { height: auto; }
+
+/* D19 y D20: la banda de abajo, a todo el ancho (la fila de 60 necesita el ancho) */
+#mannwhitney-grupos { left: 0; top: 470px; width: 1640px; }
+#mannwhitney-arbol { left: 170px; top: 460px; width: 1300px; }
+#mannwhitney-marco { left: 170px; top: 270px; width: 1300px; }
+#mannwhitney-recta { left: 170px; top: 480px; width: 700px; }
+
+/* D21: la recta bajo el recorte (izquierda) y el marco bajo el Paso 4 (derecha) */
+#mannwhitney-recta.mannwhitney-pos-c { left: 0; top: 400px; width: 740px; }
+#mannwhitney-marco.mannwhitney-pos-c { left: 760px; top: 258px; width: 880px; }
+
+/* ---------- D19: la definición, seis viñetas en dos columnas ---------- */
+#mannwhitney-d19 > h2, #mannwhitney-d20 > h2, #mannwhitney-d21 > h2 { margin-bottom: 20px; }
+#mannwhitney-d19 .mannwhitney-def { position: absolute; left: 140px; top: 190px; width: 1640px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-template-columns: 1fr 1fr;
+  column-gap: 60px; row-gap: 10px; max-width: none; margin: 0; }
+#mannwhitney-d19 .mannwhitney-def > li { font-size: 30px; line-height: 1.35; margin-top: 0; }
+
+/* ---------- D20: «Paso 1 | Paso 2 | Paso 3» ---------- */
+#mannwhitney .mannwhitney-franja { position: absolute; left: 140px; top: 190px; width: 1640px; margin: 0; display: grid; grid-template-columns: 400px 780px 380px; column-gap: 40px; align-items: start; }
+#mannwhitney .mannwhitney-col > * { margin-top: 0; }
+#mannwhitney .mannwhitney-col .paso-titulo { margin-bottom: 10px; }
+#mannwhitney .mannwhitney-linea { font: 400 30px/1.35 var(--sans); margin: 0; max-width: none; }
+#mannwhitney .mannwhitney-col .lista { margin: 0; max-width: none; }
+#mannwhitney .mannwhitney-col .lista > li { font-size: 30px; line-height: 1.35; }
+#mannwhitney .mannwhitney-col .lista > li + li { margin-top: 6px; }
+#mannwhitney b.e { color: var(--principal); }
+#mannwhitney b.c { color: var(--secundario); }
+
+/* ---------- D21: recorte y recta | Paso 4, marco y la viñeta de U; el reporte, a todo el ancho ---------- */
+#mannwhitney-d21 .mannwhitney-izq { position: absolute; left: 140px; top: 182px; width: 740px; }
+#mannwhitney-d21 .mannwhitney-pie { font: 400 26px/1.3 var(--sans); color: var(--tinta-2); margin: 54px 0 0; max-width: none; white-space: nowrap; }
+#mannwhitney-d21 .mannwhitney-der { position: absolute; left: 900px; top: 182px; width: 880px; }
+#mannwhitney-d21 .mannwhitney-der .paso-titulo { margin-bottom: 8px; }
+#mannwhitney-d21 .mannwhitney-der .lista { margin: 0; max-width: none; }
+#mannwhitney-d21 .mannwhitney-der .lista > li { font-size: 32px; line-height: 1.35; }
+#mannwhitney-d21 .mannwhitney-u { position: absolute; left: 900px; top: 646px; width: 880px; max-width: none; margin: 0; }
+#mannwhitney-d21 .mannwhitney-u > li { font-size: 28px; line-height: 1.32; }
+#mannwhitney-d21 .mannwhitney-reporte { position: absolute; left: 140px; top: 762px; width: 1640px; }
+#mannwhitney-d21 .mannwhitney-reporte .paso-titulo { margin-bottom: 8px; }
+#mannwhitney-d21 .mannwhitney-reporte .recuadro { max-width: none; margin: 0; font-size: 28px; line-height: 1.32; padding: 12px 28px; }
+
+
+/* la razón de la prueba en el reporte: subrayada, con su nota encima (en el hueco sobre el recuadro) */
+/* 7 dic: la razón (con W y p de cada grupo) es larga y puede partirse; su nota va sobre su comienzo */
+#mannwhitney .mannwhitney-razon { position: relative; white-space: normal; color: var(--principal); border-bottom: 3px solid var(--principal); }
+#mannwhitney .mannwhitney-nota-razon { position: absolute; left: 0; bottom: calc(100% + 16px); font: 600 26px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
+#mannwhitney .mannwhitney-nota-razon::after { content: ""; position: absolute; left: 24px; top: 100%; width: 3px; height: 12px; background: var(--principal); }
+
+/* D21: la nota de la celda de U, bajo el recorte (la nota del recuadro quedaba recortada) */
+#mannwhitney-d21 .mannwhitney-nota-u { position: absolute; left: 439px; top: 170px; width: 180px; margin: 0; text-align: center; font: 600 26px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
+#mannwhitney-d21 .mannwhitney-nota-u::before { content: ""; display: block; width: 3px; height: 10px; margin: 0 auto 2px; background: var(--principal); }
+
+/* D20: la nota de la cola del experimental (GAP-local: un recinto y su rótulo sobre las dos marcas atípicas) */
+#mannwhitney .mannwhitney-cola { position: absolute; left: 1362px; top: 600px; width: 258px; height: 50px; margin: 0; box-sizing: border-box; border: 3px solid var(--principal); border-radius: 12px; }
+#mannwhitney .mannwhitney-cola > span { position: absolute; right: 0; bottom: calc(100% + 8px); font: 600 26px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
+
+#mannwhitney .mannwhitney-junto { white-space: nowrap; }
+
+/* puerta 3 (aviso de Gemini): la captura toma el ancho del eje de la recta de abajo (la recta tiene un margen interno de 26 de 700) */
+#mannwhitney-d21 #mannwhitney-captura { width: 686px; margin-left: 27px; }

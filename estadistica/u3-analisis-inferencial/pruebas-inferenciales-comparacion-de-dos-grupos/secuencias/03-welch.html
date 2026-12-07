@@ -1,0 +1,127 @@
+<!-- 03-welch: S3-welch · D14 a D17 del Word · C1 C8 C3 C5 · caso único: la motivación (DATOS.tratamiento.motivacion).
+     El escenario tiene una caja fija (140 60 1640 930) y cada figura va en px (03-welch.css); las figuras cambian de lugar
+     con data-clase-en mientras están ocultas.
+     D14 (1): título de sección.
+     D15 (2): 0 histogramas de barras con densidad, el control en DE = 4,96, recta con Levene en «se cumple», frase viva, viñeta 1 ·
+              1 ESCALAR perilla a 9 · 2 CONTENER el control «cada grupo con su varianza», viñeta 2 · 3 ESCALAR perilla a 13,62,
+              gl con recuadro «con decimales», «Datos simulados», viñeta 3 · 4 CONTENER los dos histogramas «campana en cada
+              grupo», viñeta 4 · 5 SOSTENER, viñeta 5. (Puerta 3, 6 dic: cinco viñetas; sale la de JAMOVI.)
+     D16 (3): 0 marco · 1 histogramas con densidad y recta con Shapiro-Wilk · 2 TRANSFORMAR a cajas clásicas · 3 Levene ·
+              4 árbol hasta Welch.
+     D17 (4): 0 recorte de JAMOVI · 1 recta en papel de prueba · 2 marco, se rechaza · 3 reporte.
+     GAP-local (03-welch.js): la perilla escala el control con DATOS.simwelch y mueve el punto de Levene y la frase viva. -->
+<section class="secuencia" id="welch">
+  <div class="escenario">
+    <!-- 7 dic (docente): una perilla por grupo. La del control lleva el tutorial (9 y 13,62); la del experimental queda libre -->
+    <div class="perilla" id="welch-perilla" data-de="3" data-a="15" data-salto="0,02" data-valor="4,96"
+         data-tutorial="9; 13,62" data-pasos-en="2.1 2.3" data-sale-en="3.0" data-sale="ocultar">
+      <span class="rotulo-control">DE del control</span>
+    </div>
+    <div class="perilla" id="welch-perilla-e" data-de="3" data-a="15" data-salto="0,02" data-valor="4,96"
+         data-sale-en="3.0" data-sale="ocultar">
+      <span class="rotulo-control">DE del experimental</span>
+    </div>
+    <figure class="grupos" id="welch-grupos"
+            data-valores="DATOS.tratamiento.motivacion" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
+            data-dominio="10 90" data-marcas="10 30 50 70 90" data-clase="5"
+            data-ancho="450" data-alto-franja="100" data-radio="6" data-tope="14"
+            data-vista="histograma" data-media="si" data-cifras="no" data-dispersar="C 0,3641" data-rotulo="Motivación · Simulación"
+            data-estados="rotulo=Motivación · Datos simulados | ver=no | dispersar=no; ver=si | vista=cajas | ver=no"
+            data-pasos-en="2.3 3.0 3.1 3.2 3.4" data-clase-en="3.1:welch-pos-b"
+            aria-label="La motivación de los dos grupos, en histogramas y en diagramas de caja: el experimental arriba y el control abajo"></figure>
+    <figure class="decision" id="welch-recta" data-esquema="DATOS.esquemas.decision" data-subzonas="no se cumple | se cumple"
+            data-puntos="lev=0,6492; t=0,0213"
+            data-tonos-puntos="lev=tinta; t=tinta" data-sin-cifra="todos"
+            data-estados="ver=no | sale=lev; entra=t; subzonas=DATOS.esquemas.subzonasPrueba; ver=si"
+            data-pasos-en="3.0 4.1" data-clase-en="4.0:welch-pos-c 4.3:m-atenuado"
+            aria-label="La recta del valor p con el corte en 0,05: primero Levene y después la prueba"></figure>
+    <figure class="hipotesis" id="welch-marco" data-esquema="DATOS.esquemas.hipotesis" data-en="3.0"
+            data-h0="La media de la motivación es <b>igual</b> en los dos grupos."
+            data-h1="La media de la motivación es <b>distinta</b> en los dos grupos."
+            data-simbolos="μ<sub>E</sub> = μ<sub>C</sub> | μ<sub>E</sub> ≠ μ<sub>C</sub>"
+            data-estados="ver=no | decision=rechaza; ver=si" data-pasos-en="3.1 4.2" data-clase-en="4.0:welch-pos-c 4.3:m-atenuado"
+            aria-label="Las dos hipótesis sobre la motivación media y la decisión entre ellas"></figure>
+    <figure class="arbol ruta-welch" id="welch-arbol" data-esquema="DATOS.esquemas.arbol" data-camino="welch" data-en="3.4"
+            data-estados="ver=no" data-pasos-en="4.0"
+            aria-label="Árbol de elección de la prueba: variable cuantitativa, normal en los dos grupos y con varianzas distintas, t de Welch"></figure>
+  </div>
+
+  <!-- D14 -->
+  <div class="diapositiva titulo-seccion" id="welch-d14" data-composicion="C1">
+    <h2>Ejemplo: motivación</h2>
+  </div>
+
+  <!-- D15 -->
+  <div class="diapositiva" id="welch-d15" data-composicion="C8" data-escenario="140 60 1640 930">
+    <h2>La prueba <i class="sim">t</i> de Welch</h2>
+    <ul class="lista welch-def">
+      <li id="welch-v1">Compara las <b>medias</b> de dos grupos independientes cuando la variable es <b>normal</b> en los dos, pero las <b>varianzas no son iguales</b>.</li>
+      <li id="welch-v2" data-paso="2"><i class="sim">t</i> se calcula igual, pero el <b>error estándar</b> usa la varianza de <b>cada grupo por separado</b>.</li>
+      <li id="welch-v3" data-paso="3">Los <b>grados de libertad</b> se ajustan y pueden tener <b>decimales</b>.</li>
+      <li id="welch-v4" data-paso="4"><b>Supuestos.</b> Grupos independientes y normalidad en cada grupo.</li>
+      <li id="welch-v5" data-paso="5">Algunos autores recomiendan usar Welch <b>siempre</b>, porque casi nunca las varianzas son iguales (Navarro et al., 2025).</li>
+    </ul>
+    <p class="welch-viva" id="welch-viva"><b>Levene</b> (el punto de la recta): <i class="sim">p</i> <span data-vivo="levSigno">=</span> <span data-vivo="levP" data-decimales="3">0,649</span><br><b>Welch:</b> <i class="sim">p</i> <span data-vivo="welchSigno">&lt;</span> <span data-vivo="welchP" data-decimales="3">0,001</span> · <span id="welch-gl"><i class="sim">gl</i> = <span data-vivo="welchGl" data-decimales="1">58,0</span></span></p>
+    <!-- el foco de la definición: la viñeta nueva al frente y las anteriores al 60 % -->
+    <i data-paso="1" data-verbo="contener" data-color="secundario" data-de="#welch-grupos .histograma.g-c, #welch-grupos .media.g-c" data-margen="8"></i>
+    <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#welch-v2" data-entre="#welch-d15 .welch-def > li"></i>
+    
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#welch-v3" data-entre="#welch-d15 .welch-def > li"></i>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#welch-gl" data-atenuar="no" data-nota="con decimales" data-lado="derecha"></i>
+    <i data-paso="4" data-verbo="señalar" data-como="soltar" data-color="tinta" data-de="#welch-gl" data-atenuar="no"></i>
+    <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#welch-v4" data-entre="#welch-d15 .welch-def > li"></i>
+    <i data-paso="4" data-verbo="contener" data-color="tinta" data-de="#welch-grupos .histograma, #welch-grupos .media" data-rotulo="campana en cada grupo" data-margen="8"></i>
+    <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#welch-v5" data-entre="#welch-d15 .welch-def > li"></i>
+  </div>
+
+  <!-- D16 -->
+  <div class="diapositiva" id="welch-d16" data-composicion="C3" data-escenario="140 60 1640 930">
+    <h2>Motivación. Pasos 1 a 3</h2>
+    <div class="welch-franja">
+      <div class="welch-col" id="welch-p1">
+        <p class="paso-titulo"><span class="paso-n">Paso 1.</span> Hipótesis</p>
+        <p class="welch-linea">Las <b>mismas hipótesis</b>, ahora con la <b>motivación</b>.</p>
+      </div>
+      <div class="welch-col" id="welch-p2" data-paso="1">
+        <p class="paso-titulo" id="welch-p2t"><span class="paso-n">Paso 2.</span> Supuestos</p>
+        <ul class="lista">
+          <li id="welch-p2a"><b>Normalidad.</b> Shapiro-Wilk, <b class="e">experimental</b> <i class="sim">p</i> = 0,357 y <b class="c">control</b> <i class="sim">p</i> = 0,157. Se cumple.</li>
+          <li id="welch-p2b" data-paso="2"><b>Varianzas.</b> Desviación estándar de 4,96 en el <b class="e">experimental</b> y de 13,62 en el <b class="c">control</b>.</li>
+          <li id="welch-p2c" data-paso="3">Levene, <i class="sim">F</i>(1, 58) = 8,81, <i class="sim">p</i> = 0,004 &lt; 0,05. <b>No se cumple.</b></li>
+        </ul>
+      </div>
+      <div class="welch-col" id="welch-p3" data-paso="4">
+        <p class="paso-titulo"><span class="paso-n">Paso 3.</span> Elección</p>
+        <p class="welch-linea">Normal, pero con varianzas distintas: <b><i class="sim">t</i> de Welch</b>.</p>
+      </div>
+    </div>
+    <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#welch-p2t, #welch-p2a" data-entre="#welch-p1, #welch-p2t, #welch-p2a, #welch-p2b, #welch-p2c, #welch-p3"></i>
+    <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#welch-p2b" data-entre="#welch-p1, #welch-p2t, #welch-p2a, #welch-p2b, #welch-p2c, #welch-p3"></i>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#welch-p2c" data-entre="#welch-p1, #welch-p2t, #welch-p2a, #welch-p2b, #welch-p2c, #welch-p3"></i>
+    <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#welch-p3" data-entre="#welch-p1, #welch-p2t, #welch-p2a, #welch-p2b, #welch-p2c, #welch-p3"></i>
+  </div>
+
+  <!-- D17 -->
+  <div class="diapositiva" id="welch-d17" data-composicion="C5" data-escenario="140 60 1640 930">
+    <h2>Motivación. Pasos 4 y 5</h2>
+    <div class="welch-izq">
+      <figure class="pantalla" id="welch-captura" data-recorte="1390 462 820 184" data-velo
+              data-regiones="fila 1780 566 400 68" data-recuadro-en="0:fila"
+              aria-label="JAMOVI: la tabla de la prueba t para muestras independientes, con la fila de la t de Welch">
+        <img src="medios/jamovi/comp-4-welch.png" width="2880" height="1658" alt="JAMOVI: la tabla de la prueba t para muestras independientes, con la fila de la t de Welch">
+      </figure>
+      <p class="welch-pie">Pruebas t → Muestras independientes → <b><i class="sim">t</i> de Welch</b></p>
+    </div>
+    <div class="welch-der" id="welch-p4">
+      <p class="paso-titulo"><span class="paso-n">Paso 4.</span> Decisión</p>
+      <ul class="lista">
+        <li><i class="sim">p</i> &lt; 0,05: se <b>rechaza H<sub>0</sub></b>.</li>
+      </ul>
+    </div>
+    <div class="welch-reporte" id="welch-p5" data-paso="3">
+      <p class="paso-titulo"><span class="paso-n">Paso 5.</span> Reporte</p>
+      <p class="recuadro">Como las varianzas no eran iguales <span class="welch-razon" id="welch-levene">(Levene, <i class="sim">F</i>(1, 58) = 8,81, <i class="sim">p</i> = 0,004)<span class="welch-nota-razon">por qué Welch</span></span>, se usó la prueba <b><i class="sim">t</i> de Welch</b>; la normalidad sí se cumplía en cada grupo (Shapiro-Wilk; <b class="e">experimental</b>, <i class="sim">W</i> = 0,962, <i class="sim">p</i> = 0,357; <b class="c">control</b>, <i class="sim">W</i> = 0,949, <i class="sim">p</i> = 0,157). El grupo experimental (<i class="sim">M</i> = 50,07, <i class="sim">DE</i> = 4,96) tuvo una motivación mayor que el grupo control (<i class="sim">M</i> = 43,70, <i class="sim">DE</i> = 13,62), <i class="sim">t</i>(36,5) = 2,41, <i class="sim">p</i> = 0,021.</p>
+    </div>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#welch-p5" data-entre="#welch-captura, #welch-d17 .welch-pie, #welch-p4, #welch-p5"></i>
+  </div>
+</section>

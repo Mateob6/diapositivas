@@ -1,0 +1,117 @@
+<!-- 04-mannwhitney: S4-mannwhitney · D18 a D21 del Word · C1 C3 C3 C5 · caso único: la satisfacción (DATOS.tratamiento.satisfaccion).
+     El escenario tiene una caja fija (140 60 1640 930) y cada figura va en px (04-mannwhitney.css).
+     D18 (1): título de sección.
+     D19 (2): 0 árbol con los dos caminos a la U · 1 los 60 puntos en dos franjas · 2 ORDENAR en una fila · 3 posiciones,
+              «rango: la posición de cada dato» · 4 CONTENER las 30 altas, «27 de 30, del experimental» · 5 SOSTENER ·
+              6 la mediana de cada grupo. (Puerta 3, 6 dic: sale la viñeta de los supuestos.)
+     D20 (3): 0 marco · 1 de la fila a dos histogramas, «cola larga a la derecha» · 2 recta con Shapiro-Wilk ·
+              3 SOSTENER · 4 árbol hasta Mann-Whitney.
+     D21 (4): 0 recorte de JAMOVI · 1 recta en papel de prueba · 2 marco, se rechaza · 3 la celda de U, «cuenta pares» · 4 reporte. -->
+<section class="secuencia" id="mannwhitney">
+  <div class="escenario">
+    <figure class="arbol ruta-mw" id="mannwhitney-arbol" data-esquema="DATOS.esquemas.arbol" data-camino="mw"
+            data-estados="ver=no | camino=mw; ver=si | ver=no" data-pasos-en="2.1 3.4 4.0"
+            aria-label="Árbol de elección de la prueba: la U de Mann-Whitney, cuando la variable no tiene distribución normal (y, en la nota, cuando es ordinal)"></figure>
+    <figure class="grupos" id="mannwhitney-grupos" data-en="2.1"
+            data-valores="DATOS.tratamiento.satisfaccion" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
+            data-eje="Satisfacción" data-dominio="8 32" data-marcas="8 12 16 20 24 28 32" data-clase="2"
+            data-ancho="1380" data-alto-franja="110" data-posiciones="1 5 10 15 20 25 30 35 40 45 50 55 60"
+            data-rotulo="Datos simulados"
+            data-estados="vista=rangos | numeros=si | mediana=si | atenuar=si | vista=histograma; mediana=no; numeros=no; atenuar=no | ver=no"
+            data-pasos-en="2.2 2.3 2.6 3.0 3.1 3.4"
+            aria-label="La satisfacción de los dos grupos: de dos franjas de puntos a una sola fila ordenada del 1 al 60, y después en histogramas"></figure>
+    <figure class="hipotesis" id="mannwhitney-marco" data-esquema="DATOS.esquemas.hipotesis" data-en="3.0"
+            data-h0="La satisfacción se <b>distribuye igual</b> en los dos grupos."
+            data-h1="Un grupo tiende a tener una satisfacción <b>más alta</b>."
+            data-estados="ver=no | decision=rechaza; ver=si" data-pasos-en="3.1 4.2" data-clase-en="4.0:mannwhitney-pos-c 4.4:m-atenuado"
+            aria-label="Las dos hipótesis sobre la distribución de la satisfacción y la decisión entre ellas"></figure>
+    <!-- 7 dic (docente): la recta ya no va en los supuestos (D20); entra en la decisión (D21) -->
+    <figure class="decision" id="mannwhitney-recta" data-esquema="DATOS.esquemas.decision" data-en="4.1"
+            data-puntos="t=0,000000000285" data-tonos-puntos="t=tinta" data-sin-cifra="todos"
+            data-clase-en="4.0:mannwhitney-pos-c 4.4:m-atenuado"
+            aria-label="La recta del valor p con el corte en 0,05 y el p de la prueba en «es significativo»"></figure>
+    <p class="mannwhitney-cola" data-en="3.1" data-sale-en="3.2" data-sale="ocultar"><span>cola larga a la derecha</span></p>
+  </div>
+
+  <!-- D18 -->
+  <div class="diapositiva titulo-seccion" id="mannwhitney-d18" data-composicion="C1">
+    <h2>Ejemplo: satisfacción</h2>
+  </div>
+
+  <!-- D19 -->
+  <div class="diapositiva" id="mannwhitney-d19" data-composicion="C3" data-escenario="140 60 1640 930">
+    <h2>La prueba <i class="sim">U</i> de Mann-Whitney</h2>
+    <ul class="lista mannwhitney-def">
+      <li id="mannwhitney-v1">Se usa cuando la variable dependiente es <b>ordinal</b>, o cuantitativa <b>sin distribución normal</b>.</li>
+      <li id="mannwhitney-v2" data-paso="2">Trabaja con <b>rangos</b>. Ordena todos los datos de menor a mayor y les da su posición.</li>
+      <li id="mannwhitney-v3" data-paso="4">Compara las <b>posiciones</b> de los dos grupos. Si uno ocupa casi siempre las altas, los grupos se diferencian.</li>
+      <li id="mannwhitney-v4" data-paso="5">Su H<sub>0</sub> dice que los dos grupos tienen la <b>misma distribución</b> (ninguno tiende a valores más altos).</li>
+      <li id="mannwhitney-v6" data-paso="6"><b>Reporte.</b> Como trabaja con posiciones, se reportan la <b>mediana</b> de cada grupo, <i class="sim">U</i> y <i class="sim">p</i>.</li>
+    </ul>
+    <i data-paso="1" data-verbo="sostener"></i>
+    <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-v2" data-entre="#mannwhitney-d19 .mannwhitney-def > li"></i>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-grupos .fila-posiciones" data-atenuar="no" data-nota="rango: la posición de cada dato" data-lado="abajo"></i>
+    <i data-paso="4" data-verbo="señalar" data-como="soltar" data-color="tinta" data-de="#mannwhitney-grupos .fila-posiciones" data-atenuar="no"></i>
+    <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-v3" data-entre="#mannwhitney-d19 .mannwhitney-def > li"></i>
+    <i data-paso="4" data-verbo="contener" data-color="principal" data-de="#mannwhitney-grupos .marca.alta" data-rotulo="27 de 30, del experimental" data-margen="12"></i>
+    <i data-paso="5" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-v4" data-entre="#mannwhitney-d19 .mannwhitney-def > li"></i>
+    <i data-paso="6" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-v6" data-entre="#mannwhitney-d19 .mannwhitney-def > li"></i>
+    <i data-paso="6" data-verbo="contener" data-color="principal" data-de="#mannwhitney-grupos .linea-mediana.g-e" data-rotulo="mediana" data-margen="10"></i>
+    <i data-paso="6" data-verbo="contener" data-color="secundario" data-de="#mannwhitney-grupos .linea-mediana.g-c" data-rotulo="mediana" data-margen="10"></i>
+  </div>
+
+  <!-- D20 -->
+  <div class="diapositiva" id="mannwhitney-d20" data-composicion="C3" data-escenario="140 60 1640 930">
+    <h2>Satisfacción. Pasos 1 a 3</h2>
+    <div class="mannwhitney-franja">
+      <div class="mannwhitney-col" id="mannwhitney-p1">
+        <p class="paso-titulo"><span class="paso-n">Paso 1.</span> Hipótesis</p>
+        <p class="mannwhitney-linea">Las hipótesis comparan la <b>distribución</b>.</p>
+      </div>
+      <div class="mannwhitney-col" id="mannwhitney-p2" data-paso="1">
+        <p class="paso-titulo" id="mannwhitney-p2t"><span class="paso-n">Paso 2.</span> Supuestos</p>
+        <ul class="lista">
+          <li id="mannwhitney-p2a" data-paso="2"><b>Normalidad.</b> Shapiro-Wilk, <b class="e">experimental</b> <i class="sim">p</i> = 0,002 y <b class="c">control</b> <i class="sim">p</i> = 0,006. <b>No se cumple.</b></li>
+          <li id="mannwhitney-p2b" data-paso="3">Sin normalidad no hace falta revisar las varianzas.</li>
+        </ul>
+      </div>
+      <div class="mannwhitney-col" id="mannwhitney-p3" data-paso="4">
+        <p class="paso-titulo"><span class="paso-n">Paso 3.</span> Elección</p>
+        <p class="mannwhitney-linea">Sin normalidad: <b><i class="sim">U</i> de Mann-Whitney</b>.</p>
+      </div>
+    </div>
+    <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-p2t" data-entre="#mannwhitney-p1, #mannwhitney-p2t, #mannwhitney-p2a, #mannwhitney-p2b, #mannwhitney-p3"></i>
+    <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-p2a" data-entre="#mannwhitney-p1, #mannwhitney-p2t, #mannwhitney-p2a, #mannwhitney-p2b, #mannwhitney-p3"></i>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-p2b" data-entre="#mannwhitney-p1, #mannwhitney-p2t, #mannwhitney-p2a, #mannwhitney-p2b, #mannwhitney-p3"></i>
+    <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-p3" data-entre="#mannwhitney-p1, #mannwhitney-p2t, #mannwhitney-p2a, #mannwhitney-p2b, #mannwhitney-p3"></i>
+  </div>
+
+  <!-- D21 -->
+  <div class="diapositiva" id="mannwhitney-d21" data-composicion="C5" data-escenario="140 60 1640 930">
+    <h2>Satisfacción. Pasos 4 y 5</h2>
+    <div class="mannwhitney-izq">
+      <figure class="pantalla" id="mannwhitney-captura" data-recorte="1390 462 820 184" data-velo
+              data-regiones="up 1920 566 240 68; u 1924 566 104 68" data-recuadro-en="0:up 3:u"
+              aria-label="JAMOVI: la tabla de la prueba t para muestras independientes, con la fila de la U de Mann-Whitney">
+        <img src="medios/jamovi/comp-5-mann-whitney.png" width="2880" height="1658" alt="JAMOVI: la tabla de la prueba t para muestras independientes, con la fila de la U de Mann-Whitney">
+      </figure>
+      <p class="mannwhitney-nota-u" data-paso="3">cuenta pares</p>
+      <p class="mannwhitney-pie">Pruebas t → Muestras independientes → <b><i class="sim">U</i> de Mann-Whitney</b></p>
+    </div>
+    <div class="mannwhitney-der">
+      <p class="paso-titulo" id="mannwhitney-p4t"><span class="paso-n">Paso 4.</span> Decisión</p>
+      <ul class="lista">
+        <li id="mannwhitney-p4a"><i class="sim">p</i> &lt; 0,05: se <b>rechaza H<sub>0</sub></b>.</li>
+      </ul>
+    </div>
+    <ul class="lista mannwhitney-u">
+      <li id="mannwhitney-p4b" data-paso="3"><i class="sim">U</i> cuenta en cuántos de los <b>900 pares</b> el <b class="c">control</b> supera al <b class="e">experimental</b>: solo en 23.</li>
+    </ul>
+    <div class="mannwhitney-reporte" id="mannwhitney-p5" data-paso="4">
+      <p class="paso-titulo"><span class="paso-n">Paso 5.</span> Reporte</p>
+      <p class="recuadro">Como la satisfacción no tenía distribución normal <span class="mannwhitney-razon" id="mannwhitney-shapiro">(Shapiro-Wilk; experimental, <i class="sim">W</i> = 0,871, <i class="sim">p</i> = 0,002; control, <i class="sim">W</i> = 0,893, <i class="sim">p</i> = 0,006)<span class="mannwhitney-nota-razon">por qué Mann-Whitney</span></span>, se usó la prueba <b><i class="sim">U</i> de Mann-Whitney</b>. El grupo <b class="e">experimental</b> (<i class="sim">Mdn</i> = 17,15) reportó una satisfacción mayor que el grupo <b class="c">control</b> (<i class="sim">Mdn</i> = 10,30), <span class="mannwhitney-junto"><i class="sim">U</i> = 23, <i class="sim">p</i> &lt; 0,001.</span></p>
+    </div>
+    <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-p4b" data-entre="#mannwhitney-p4t, #mannwhitney-p4a, #mannwhitney-p4b"></i>
+    <i data-paso="4" data-verbo="señalar" data-color="tinta" data-de="#mannwhitney-p5" data-entre="#mannwhitney-captura, #mannwhitney-d21 .mannwhitney-pie, #mannwhitney-p4t, #mannwhitney-p4a, #mannwhitney-p4b, #mannwhitney-p5"></i>
+  </div>
+</section>

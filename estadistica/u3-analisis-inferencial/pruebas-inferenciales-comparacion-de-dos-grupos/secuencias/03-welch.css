@@ -1,0 +1,67 @@
+/* 03-welch.css: S3-welch (D14 a D17). Todo bajo #welch y solo con la paleta.
+   El escenario tiene una caja fija (140 60 1640 930): las posiciones de abajo son px de esa caja (x − 140, y − 60). */
+
+/* ---------- el escenario: cada figura con su ancho (el alto sale de su dibujo, a escala 1 o más) ---------- */
+#welch .escenario > figure.d-fig { right: auto; bottom: auto; height: auto; }
+#welch .escenario > figure.d-fig > svg.d-svg { height: auto; }
+
+/* D15: la simulación, a la derecha (700 px): perilla, histogramas, frase viva y recta */
+/* 7 dic: dos perillas lado a lado, la del experimental a la izquierda (principal) y la del control a la derecha */
+#welch-perilla, #welch-perilla-e { position: absolute; top: -10px; width: 330px; flex-wrap: wrap; gap: 0 14px; }
+#welch-perilla-e { left: 940px; }
+#welch-perilla { left: 1310px; }
+/* puerta 3 (aviso de Gemini): la perilla mueve al control, así que va en su color (el secundario), no en el del experimental */
+#welch-perilla { --principal: var(--secundario); --principal-tinte: var(--secundario-tinte); }
+:is(#welch-perilla, #welch-perilla-e) > .rotulo-control { flex: 0 0 100%; }
+:is(#welch-perilla, #welch-perilla-e) > input.deslizador { flex: 1 1 0; min-width: 0; width: auto; }
+#welch-grupos { left: 940px; top: 112px; width: 700px; }
+#welch-d15 .welch-viva { position: absolute; left: 1080px; top: 590px; width: 700px; margin: 0; font: 400 28px/1.6 var(--sans); color: var(--tinta); white-space: nowrap; }
+#welch-recta { left: 940px; top: 626px; width: 700px; }
+
+/* D16: la banda bajo la franja de texto (las franjas con bandas a la izquierda, la recta donde estaba) */
+#welch-grupos.welch-pos-b { left: 0; top: 432px; width: 800px; }
+#welch-marco { left: 170px; top: 480px; width: 1300px; }
+#welch-arbol { left: 170px; top: 440px; width: 1300px; }
+
+/* D17: la recta bajo el recorte (izquierda) y el marco bajo el Paso 4 (derecha) */
+#welch-recta.welch-pos-c { left: 0; top: 392px; width: 740px; }
+#welch-marco.welch-pos-c { left: 760px; top: 264px; width: 880px; }
+
+/* ---------- D15: la definición (860 px) ---------- */
+#welch-d15 > h2 { max-width: 860px; margin-bottom: 28px; }
+#welch-d15 .welch-def { position: absolute; left: 140px; top: 200px; width: 860px; max-width: 860px; margin: 0; }
+#welch-d15 .welch-def > li { font-size: 32px; line-height: 1.38; }
+#welch-d15 .welch-def > li + li { margin-top: 12px; }
+
+/* ---------- D16: «Paso 1 | Paso 2 | Paso 3» ---------- */
+#welch-d16 > h2, #welch-d17 > h2 { margin-bottom: 20px; }
+#welch .welch-franja { position: absolute; left: 140px; top: 190px; width: 1640px; margin: 0; display: grid; grid-template-columns: 400px 780px 380px; column-gap: 40px; align-items: start; }
+#welch .welch-col > * { margin-top: 0; }
+#welch .welch-col .paso-titulo { margin-bottom: 10px; }
+#welch .welch-linea { font: 400 30px/1.35 var(--sans); margin: 0; max-width: none; }
+#welch .welch-col .lista { margin: 0; max-width: none; }
+#welch .welch-col .lista > li { font-size: 30px; line-height: 1.35; }
+#welch .welch-col .lista > li + li { margin-top: 6px; }
+#welch b.e { color: var(--principal); }
+#welch b.c { color: var(--secundario); }
+
+/* ---------- D17: recorte y recta | Paso 4 y marco; el reporte, a todo el ancho ---------- */
+#welch-d17 .welch-izq { position: absolute; left: 140px; top: 182px; width: 740px; }
+#welch-d17 .welch-pie { font: 400 26px/1.3 var(--sans); color: var(--tinta-2); margin: 46px 0 0; max-width: none; white-space: nowrap; }
+#welch-d17 .welch-der { position: absolute; left: 900px; top: 182px; width: 880px; }
+#welch-d17 .welch-der .paso-titulo { margin-bottom: 8px; }
+#welch-d17 .welch-der .lista { margin: 0; max-width: none; }
+#welch-d17 .welch-der .lista > li { font-size: 32px; line-height: 1.35; }
+#welch-d17 .welch-reporte { position: absolute; left: 140px; top: 730px; width: 1640px; }
+#welch-d17 .welch-reporte .paso-titulo { margin-bottom: 8px; }
+#welch-d17 .welch-reporte .recuadro { max-width: none; margin: 0; font-size: 29px; line-height: 1.32; padding: 12px 28px; }
+
+
+/* la razón de la prueba en el reporte: subrayada, con su nota encima (en el hueco sobre el recuadro) */
+#welch .welch-razon { position: relative; white-space: nowrap; color: var(--principal); border-bottom: 3px solid var(--principal); }
+#welch .welch-nota-razon { position: absolute; left: 50%; bottom: calc(100% + 16px); transform: translateX(-50%); font: 600 26px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
+#welch .welch-nota-razon::after { content: ""; position: absolute; left: 50%; top: 100%; width: 3px; height: 12px; background: var(--principal); }
+
+
+/* puerta 3 (aviso de Gemini): la captura toma el ancho del eje de la recta de abajo (la recta tiene un margen interno de 26 de 700) */
+#welch-d17 #welch-captura { width: 686px; margin-left: 27px; }

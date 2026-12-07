@@ -1,0 +1,102 @@
+<!-- 01-apertura: D2 a D4 del Word (sueltas). Todo bajo .apertura y con ids «apertura-…».
+     D2 · C2: la pregunta palabra por palabra y el rendimiento de los dos grupos (figure.grupos, GAP A del motor) con el
+          selector de vistas. 1 los 60 puntos · 2 las medias y el recuadro · 3 y 4 el selector pasa a cajas e histogramas.
+     D3 · C9: las cuatro líneas, la tabla de una fila (como el «¿Qué prueba uso?» de la Clase 14) y la viñeta final.
+     D4 · C4: el campo de 60 marcas que se separa en dos grupos y las seis variables (con burbuja); se resaltan las 3 de hoy. -->
+
+<!-- D2 · La pregunta de hoy -->
+<section class="diapositiva arriba apertura" id="apertura-d2" data-composicion="C2">
+  <h2>La pregunta de hoy</h2>
+  <p class="pregunta">¿Cómo podemos saber si <span class="subraya">dos grupos</span> se diferencian de verdad en <span class="subraya">una variable</span>, y no solo por azar?</p>
+  <div class="perilla apertura-selector" id="apertura-vista" data-valor="puntos" data-tutorial="cajas; histograma" data-pasos="3 4">
+    <button data-valor="puntos">Puntos</button><button data-valor="cajas">Cajas</button><button data-valor="histograma">Histogramas</button>
+  </div>
+  <figure class="grupos" id="apertura-gr" data-perilla="#apertura-vista"
+          data-valores="DATOS.tratamiento.rendimiento" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
+          data-eje="Rendimiento académico" data-dominio="50 90" data-clase="5" data-ancho="1400" data-alto-franja="112"
+          data-vista="perilla" data-puntos="no"
+          data-estados="puntos=si; rotulo=Datos simulados | media=si" data-pasos-en="1 2"
+          aria-label="El rendimiento académico de los grupos experimental y control, un punto por persona, con la media de cada grupo; un selector cambia entre puntos, cajas e histogramas"></figure>
+  <p class="apertura-vineta" data-paso="1">Rendimiento académico de dos grupos de 30 personas.</p>
+  <!-- 2 · el hueco entre las dos medias; se va cuando el selector pasa a cajas -->
+  <i data-paso="2" data-verbo="contener" data-de="#apertura-gr g.media" data-rotulo="¿diferencia real o azar?" data-margen="14"></i>
+</section>
+
+<!-- D3 · ¿Qué prueba uso? -->
+<section class="diapositiva arriba apertura" id="apertura-d3" data-composicion="C9">
+  <h2>¿Qué prueba uso?</h2>
+  <ul class="lista apertura-lineas">
+    <li id="apertura-l1" data-paso="0" data-sale="atenuar">Hay pruebas de comparación de <b>dos o más grupos</b> (por ejemplo, ANOVA).</li>
+    <li id="apertura-l2" data-paso="1">Hoy veremos pruebas de comparación de <b>dos grupos</b>.</li>
+    <li id="apertura-l3" data-paso="2">Trabajan con <span class="subraya">dos grupos independientes</span> y una <span class="subraya">variable dependiente cuantitativa u ordinal</span> (la que se analiza).</li>
+  </ul>
+  <table class="tabla apertura-tabla" id="apertura-t3" data-paso="3">
+    <thead><tr><th>Variables</th><th>Pregunta</th><th>Prueba</th></tr></thead>
+    <tbody>
+      <tr>
+        <td id="apertura-c-var"><span>Una cualitativa de dos grupos y una cuantitativa u ordinal</span></td>
+        <td id="apertura-c-preg"><span>¿Los dos grupos se diferencian en la variable?</span></td>
+        <td id="apertura-c-prueba"><span><i>t</i> de Student, <i>t</i> de Welch o <i>U</i> de Mann-Whitney</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="apertura-final" id="apertura-l5" data-paso="4">Cuál de las tres se usa depende de <b>cómo son los datos</b>.</p>
+  <i data-paso="3" data-verbo="señalar" data-de="#apertura-c-var > span" data-entre="#apertura-c-preg, #apertura-c-prueba, #apertura-l2, #apertura-l3" data-nota="el caso de hoy" data-lado="abajo"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#apertura-c-prueba > span" data-entre="#apertura-c-var, #apertura-c-preg, #apertura-l2, #apertura-l3"></i>
+  <i data-paso="4" data-verbo="contener" data-de="#apertura-c-prueba > span" data-margen="12"></i>
+</section>
+
+<!-- D4 · El estudio -->
+<section class="diapositiva arriba apertura" id="apertura-d4" data-composicion="C4">
+  <h2>El estudio</h2>
+  <div class="apertura-figura">
+    <figure class="campo" id="apertura-campo" data-grupos="DATOS.tratamiento.grupo" data-nombres-grupos="E=Experimental|C=Control"
+            data-columnas="15" data-separacion="120" data-color="tinta"
+            data-estados="separar=si; encender=grupo E; contrastar=grupo C" data-pasos-en="1"
+            aria-label="Los 60 participantes, una marca por persona, asignados al azar al grupo experimental o al control"></figure>
+    <svg class="apertura-azar" viewBox="0 0 840 340" aria-hidden="true">
+      <g data-paso="1">
+        <text class="ap-x" x="179" y="30">Experimental</text>
+        <text class="ap-y" x="607" y="30">Control</text>
+        <text x="394" y="206">al azar</text>
+      </g>
+    </svg>
+    <svg class="apertura-vars" id="apertura-vars" viewBox="0 0 716 270" role="img" aria-label="Las seis variables del estudio; se resaltan las tres de hoy">
+      <g data-paso="2" data-verbo="aparecer" data-cascada="0.08">
+        <g class="var" id="apertura-v-rend" data-explica="Rendimiento académico: calificación promedio del periodo, de 0 a 100.">
+          <rect x="0" y="40" width="220" height="96"/><text x="110" y="74">Rendimiento</text><text x="110" y="106">académico</text></g>
+        <g class="var" id="apertura-v-moti" data-explica="Motivación: puntaje total de una escala de motivación académica.">
+          <rect x="248" y="40" width="220" height="96"/><text x="358" y="90">Motivación</text></g>
+        <g class="var" id="apertura-v-sati" data-explica="Satisfacción: puntaje de satisfacción con el curso.">
+          <rect x="496" y="40" width="220" height="96"/><text x="606" y="90">Satisfacción</text></g>
+        <g class="var" id="apertura-v-auto" data-explica="Autoeficacia: puntaje total de una escala de autoeficacia.">
+          <rect x="0" y="166" width="220" height="96"/><text x="110" y="216">Autoeficacia</text></g>
+        <g class="var" id="apertura-v-estr" data-explica="Estrés percibido: puntaje total de una escala de estrés.">
+          <rect x="248" y="166" width="220" height="96"/><text x="358" y="200">Estrés</text><text x="358" y="232">percibido</text></g>
+        <g class="var" id="apertura-v-hora" data-explica="Horas de estudio: horas que la persona dice estudiar por semana.">
+          <rect x="496" y="166" width="220" height="96"/><text x="606" y="200">Horas de</text><text x="606" y="232">estudio</text></g>
+      </g>
+    </svg>
+  </div>
+  <div class="pila apertura-panel">
+    <h3>1. Quiénes</h3>
+    <ul class="lista">
+      <li><b>60 participantes</b>, asignados <b>al azar</b> a dos grupos.</li>
+      <li data-paso="1"><b class="x">Experimental.</b> 30 personas que recibieron un tratamiento educativo.</li>
+      <li data-paso="1"><b class="y">Control.</b> 30 personas que no lo recibieron.</li>
+    </ul>
+    <h3 data-paso="2">2. Qué se midió</h3>
+    <ul class="lista">
+      <li data-paso="2">Seis variables: rendimiento académico, motivación, satisfacción, autoeficacia, estrés percibido y horas de estudio.</li>
+    </ul>
+    <h3 data-paso="3">3. Qué usamos hoy</h3>
+    <ul class="lista">
+      <li data-paso="3"><b>Rendimiento académico, motivación y satisfacción.</b></li>
+      <li data-paso="3">Son <b>datos simulados</b> para la clase.</li>
+    </ul>
+  </div>
+  <!-- 2 · el campo baja al 60 % y entran las variables · 3 · las tres de hoy en tinta, con su recinto; las otras al 60 % -->
+  <i data-paso="2" data-verbo="señalar" data-color="tinta" data-de="#apertura-vars text" data-entre="#apertura-campo, .apertura-azar"></i>
+  <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#apertura-v-rend text, #apertura-v-moti text, #apertura-v-sati text" data-entre="#apertura-v-auto, #apertura-v-estr, #apertura-v-hora"></i>
+  <i data-paso="3" data-verbo="contener" data-de="#apertura-v-rend, #apertura-v-moti, #apertura-v-sati" data-rotulo="hoy" data-margen="14"></i>
+</section>

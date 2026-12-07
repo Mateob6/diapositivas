@@ -1,0 +1,217 @@
+/* motor/datos.css — estilos de motor/datos.js (los importa motor.css): matriz, nube, serie y campo de marcas.
+   Todo con la paleta (paleta.css), así que sirve igual en modo oscuro. Letra de figura: nunca bajo 26 px.
+   Las reglas llevan dos clases para mandar sobre las del svg.diagrama cuando la figura va dentro de uno. */
+
+/* el tono de una celda se mezcla con el fondo; registrado como color para que el cambio de tono sea un fundido */
+@property --d-c { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+/* ---------- la figura: en una diapositiva, su SVG a su tamaño natural (se achica si no cabe); en un escenario, llena su caja ---------- */
+figure.d-fig { position: relative; margin: 0; min-width: 0; }
+figure.d-fig > svg.d-svg { display: block; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+figure.d-fig > figcaption { font: 400 26px/1.35 var(--sans); color: var(--tinta-2); margin-top: 14px; text-align: center; }
+.escenario > figure.d-fig { position: absolute; inset: 0; }
+.escenario > figure.d-fig.d-caja { inset: auto; }
+.escenario figure.d-fig > svg.d-svg { width: 100%; height: 100%; max-width: none; }
+svg.d-svg { overflow: visible; }
+.d-svg text { stroke: none; font-style: normal; letter-spacing: 0; text-anchor: middle; dominant-baseline: central; }
+.d-svg text.inicio { text-anchor: start; }
+.d-svg text.fin { text-anchor: end; }
+
+/* ---------- ejes (nube y serie) ---------- */
+.d-svg .eje { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-svg .marca-eje { fill: none; stroke: var(--tinta-2); stroke-width: 2; }
+.d-svg .cero { fill: none; stroke: var(--linea); stroke-width: 2; }
+.d-svg text.numero { font: 400 26px var(--mono); fill: var(--tinta-2); }
+.d-svg text.nombre-x { font: 600 28px var(--sans); fill: var(--principal); }
+.d-svg text.nombre-y { font: 600 28px var(--sans); fill: var(--secundario); }
+.d-serie text.nombre-x, .d-serie text.nombre-y { fill: var(--tinta); }
+
+/* ======================= matriz ======================= */
+.d-matriz .celda { --d-c: var(--principal); transition: --d-c .5s; }
+.d-matriz .celda.tono-secundario { --d-c: var(--secundario); }
+.d-matriz .celda.tono-tinta { --d-c: var(--tinta-2); }
+/* la sombra y la cifra no cambian de color con el foco ni con los verbos: así la cifra se lee siempre (contraste AA
+   verificado hasta la sombra más intensa, el 50 % del tono, en claro y en oscuro) */
+.d-matriz .celda rect.sombra { fill: color-mix(in srgb, var(--d-c) calc(var(--a, 0) * 50%), var(--fondo)) !important; stroke: none !important; rx: 0; }
+.d-matriz .celda rect.borde { fill: none; stroke: var(--fondo); stroke-width: 3; rx: 0; }
+.d-matriz .celda.elegida rect.borde, .d-matriz .celda.es-foco rect.borde, .d-matriz .celda .v-principal.borde { stroke-width: 5; }
+.d-matriz .celda text.valor { font: 500 var(--d-letra, 28px) var(--mono); fill: var(--tinta) !important; transition: opacity .4s; }
+.d-matriz .celda.diagonal text.valor { fill: var(--tinta-2) !important; }
+.d-matriz.sin-cifras .celda text.valor { opacity: 0; }
+.d-matriz .celda[data-interactivo] { cursor: pointer; }
+.d-matriz text.rotulo { font: 400 var(--d-letra, 28px) var(--sans); fill: var(--tinta); }
+.d-matriz.color-grupos text.rotulo.grupo-0 { fill: var(--principal); font-weight: 600; }
+.d-matriz.color-grupos text.rotulo.grupo-1 { fill: var(--secundario); font-weight: 600; }
+.d-matriz text.rotulo.eje-x { fill: var(--principal); font-weight: 600; }
+.d-matriz text.rotulo.eje-y { fill: var(--secundario); font-weight: 600; }
+/* la base (data-base): celdas delgadas sin borde, un solo tono con la opacidad del puntaje estandarizado */
+.d-matriz .base rect { fill: var(--tinta); stroke: none; }
+.d-matriz rect.seleccion { fill: none; stroke: var(--principal); stroke-width: 5; rx: 3; pointer-events: none; }
+
+/* ======================= nube ======================= */
+.d-nube circle.punto { fill: var(--tinta-2); fill-opacity: .55; stroke: none; transition: fill .45s, fill-opacity .45s; }
+.d-nube circle.punto.dentro { fill: var(--principal); fill-opacity: .9; }
+.d-nube circle.punto.afuera { fill-opacity: .33; }
+.d-nube line.recta { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; }
+.d-nube text.valor-r { font: 500 30px var(--mono); fill: var(--tinta); }
+.d-svg tspan.sim { font: italic 400 32px var(--serif); }
+
+/* ======================= serie ======================= */
+.d-serie .trazo-serie { --d-s: var(--principal); }
+.d-serie .trazo-serie.tono-secundario { --d-s: var(--secundario); }
+.d-serie .trazo-serie.tono-tinta { --d-s: var(--tinta); }
+.d-serie .trazo-serie.tono-tenue { --d-s: var(--tinta-2); }
+.d-serie .trazo-serie path.linea { fill: none; stroke: var(--d-s); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.d-serie .trazo-serie.punteada path.linea { stroke-dasharray: 12 10; stroke-linecap: butt; }
+.d-serie .trazo-serie circle.punto { fill: var(--d-s); stroke: var(--fondo); stroke-width: 3; }
+/* sin puntos: solo la línea */
+.d-serie .trazo-serie.sin-puntos circle.punto { display: none; }
+.d-serie .trazo-serie text.nombre-serie { font: 600 28px var(--sans); fill: var(--d-s); }
+
+/* ======================= campo de marcas ======================= */
+.d-campo circle.marca { fill: var(--tinta); stroke: none; transition: fill .45s, fill-opacity .45s; }
+.d-campo.marcas-tenue circle.marca { fill: var(--tinta-2); }
+.d-campo.marcas-linea circle.marca { fill: var(--linea); }
+.d-campo.hay-encendidas circle.marca { fill-opacity: var(--atenuado); }
+.d-campo circle.marca.encendida { fill: var(--principal); fill-opacity: 1; }
+.d-campo circle.marca.contraste { fill: var(--secundario); fill-opacity: 1; }
+.d-campo circle.hueco { fill: none; stroke: var(--tinta-2); stroke-width: 2; stroke-dasharray: 3 4; }
+.d-campo text.rotulo-grupo { font: 600 30px var(--sans); fill: var(--tinta); }
+
+/* ======================= curva de distribución con áreas ======================= */
+/* lo teórico en tinta (o el tono de cada curva), lo simulado y las áreas en el principal; las áreas se mezclan
+   (multiplicar en claro, aclarar en oscuro) para que una zona y la potencia se lean donde se cruzan */
+.d-curva .distribucion, .d-curva .fondo { --d-s: var(--tinta); --d-t: var(--linea); }
+.d-curva .tono-secundario { --d-s: var(--secundario); --d-t: var(--secundario-tinte); }
+.d-curva .tono-principal { --d-s: var(--principal); --d-t: var(--principal-tinte); }
+.d-curva .tono-tenue { --d-s: var(--tinta-2); --d-t: var(--linea); }
+.d-curva .distribucion path.linea { fill: none; stroke: var(--d-s); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.d-curva .fondo path.bajo { fill: var(--d-t); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-curva text.nombre-curva { font: 600 34px var(--sans); fill: var(--d-s); }
+.d-curva tspan.sub { font-size: .78em; baseline-shift: sub; }
+.d-curva .monton rect.muestra { fill: var(--principal); stroke: none; }
+.d-curva path.cola { fill: var(--principal); stroke: none; }
+.d-curva path.zona, .d-curva path.entre { fill: var(--principal-relleno); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-curva path.potencia { fill: var(--secundario-relleno); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-curva line.borde { stroke: var(--principal); stroke-width: 3; }
+.d-curva .marca path.linea-marca { fill: none; stroke: var(--principal); stroke-width: 4; stroke-linecap: round; }
+.d-curva .marca .espejo path.linea-marca { stroke-dasharray: 10 9 !important; stroke-dashoffset: 0 !important; stroke-linecap: butt; }
+.d-curva text.valor-marca { font: 500 28px var(--mono); fill: var(--principal); }
+.d-curva text.cifra { font: 500 30px var(--mono); fill: var(--principal); }
+.d-curva text.cifra.dentro { font-weight: 600; fill: var(--tinta); }
+.d-curva text.critico { font: 500 26px var(--mono); fill: var(--principal); }
+.d-curva text.nombre-eje { font: 600 28px var(--sans); fill: var(--tinta); }
+
+/* ======================= recta de decisión (esquema de la meta, 3 dic 2026) ======================= */
+/* cada zona con su banda y el tono de su nombre; la encendida queda entera y su nombre en negrilla */
+.d-decision .zona { --d-z: var(--linea); --d-zt: var(--tinta-2); }
+.d-decision .zona.tono-principal { --d-z: var(--principal-relleno); --d-zt: var(--principal); }
+.d-decision .zona.tono-secundario { --d-z: var(--secundario-relleno); --d-zt: var(--secundario); }
+.d-decision .zona.tono-fuerte { --d-z: var(--principal); --d-zt: var(--principal); }
+.d-decision rect.banda { fill: var(--d-z); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-decision .zona.tono-fuerte rect.banda { fill-opacity: .55; }
+.d-decision text.nombre-zona { font: 600 28px var(--sans); fill: var(--d-zt); }
+.d-decision .zona.activa text.nombre-zona { font-weight: 700; }
+.d-decision text.subzona { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-decision .zona.activa text.subzona { fill: var(--tinta); }
+.d-decision path.guia { fill: none; stroke: var(--d-zt); stroke-width: 2; }
+.d-decision line.corte { stroke: var(--tinta); stroke-width: 3; }
+.d-decision text.numero.cifra-corte { fill: var(--tinta); }
+.d-decision rect.corte-eje { fill: var(--fondo); stroke: none; }
+.d-decision path.partida { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-decision circle.punto { fill: var(--principal); stroke: var(--fondo); stroke-width: 3; }
+.d-decision text.valor { font: 500 28px var(--mono); fill: var(--principal); }
+.d-decision line.tramo { stroke: var(--principal); stroke-width: 8; stroke-linecap: round; }
+.d-decision line.borde-tramo { stroke: var(--principal); stroke-width: 4; stroke-linecap: round; }
+.d-decision text.nombre-eje { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-decision text.fuente { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-decision tspan.sub { font-size: .78em; baseline-shift: sub; }
+.d-decision text.valor tspan.nom { font: 600 28px var(--sans); }
+/* el punto que se arrastra (data-arrastrar): guiado, es un punto más; libre, lleva un aro (la pista tácita de la perilla) */
+.d-decision .punto.arrastrable circle.aro { fill: none; stroke: var(--principal); stroke-width: 3; opacity: 0; transition: opacity .3s; }
+.d-decision .punto.arrastrable.tono-secundario circle.aro { stroke: var(--secundario); }
+.d-decision .punto.arrastrable.tono-tinta circle.aro { stroke: var(--tinta); }
+.d-decision .punto.arrastrable circle.toque { fill: transparent; stroke: none; pointer-events: none; }
+.d-decision .punto.arrastrable circle.punto { transform-box: fill-box; transform-origin: center; transition: transform .3s; }
+.d-decision .punto.arrastrable.libre { cursor: ew-resize; touch-action: none; outline: none; }
+.d-decision .punto.arrastrable.libre circle.aro { opacity: .55; }
+.d-decision .punto.arrastrable.libre circle.toque { pointer-events: all; }
+.d-decision .punto.arrastrable.libre:focus-visible circle.aro, .d-decision .punto.arrastrable.arrastrando circle.aro { opacity: 1; stroke-width: 4; }
+.d-decision .punto.arrastrable.recien circle.punto { transform: scale(1.35); }
+:is(body.imprimir, body.desplazar) .d-decision .punto.arrastrable circle.aro { opacity: 0; }
+
+/* ======================= marco de hipótesis (esquema de la meta, 3 dic 2026) ======================= */
+/* dos cajas (lado a lado, o una sobre otra con forma=pila); el sello de la decisión va debajo de cada caja */
+figure.d-hip { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-items: stretch; align-content: start; }
+figure.d-hip.forma-pila { grid-template-columns: 1fr; }
+figure.d-hip > figcaption { grid-column: 1 / -1; }
+/* las dos cajas de la misma altura, así los sellos quedan a la par */
+.d-hip .h-col { display: flex; flex-direction: column; min-width: 0; }
+.d-hip .h-col > .h-caja { flex: 1; }
+.d-hip .h-caja { border: 3px solid var(--linea); border-radius: 14px; padding: 18px 26px 22px; background: var(--fondo); transition: border-color .4s; }
+.d-hip .h-caja.es-foco { border-color: var(--principal); }
+.d-hip .h-nombre { font: 600 40px/1.1 var(--serif); color: var(--tinta); margin: 0 0 8px; }
+.d-hip .h-caja.es-foco .h-nombre { color: var(--principal); }
+.d-hip .h-enunciado { font: 400 32px/1.3 var(--sans); color: var(--tinta); margin: 0; }
+.d-hip .h-simbolo { font: 500 30px/1.3 var(--mono); color: var(--tinta-2); margin: 10px 0 0; }
+.d-hip .h-simbolo i { font: italic 400 34px var(--serif); }
+.d-hip .h-sello { font: 600 28px/1.3 var(--sans); color: var(--tinta-2); margin: 12px 0 0 6px; min-height: 1.3em; }
+.d-hip .h-sello.gana { color: var(--principal); }
+.d-hip sub { font-size: .7em; }
+
+/* ======================= grupos: una variable por grupo (6 dic 2026) ======================= */
+/* un color, un significado: el primer grupo en el principal, el segundo en el secundario y los demás en tinta */
+.d-grupos .tono-0 { --d-g: var(--principal); --d-gt: var(--principal-tinte); }
+.d-grupos .tono-1 { --d-g: var(--secundario); --d-gt: var(--secundario-tinte); }
+.d-grupos .tono-2 { --d-g: var(--tinta-2); --d-gt: var(--linea); }
+.d-grupos circle.marca { fill: var(--d-g); stroke: var(--fondo); stroke-width: 1.5; }
+.d-grupos text.nombre-grupo { font: 600 28px var(--sans); fill: var(--d-g); }
+.d-grupos line.linea-media { stroke: var(--d-g); stroke-width: 4; stroke-linecap: round; }
+.d-grupos text.cifra-media { font: 500 26px var(--mono); fill: var(--d-g); }
+.d-grupos line.linea-mediana { stroke: var(--d-g); stroke-width: 4; stroke-dasharray: 8 7; }
+.d-grupos rect.banda-de { fill: var(--d-gt); stroke: none; mix-blend-mode: var(--mezcla); }
+.d-grupos text.rotulo-banda { font: 500 26px var(--sans); fill: var(--d-g); }
+.d-grupos .caja-tukey rect.cuerpo { fill: var(--d-gt); stroke: var(--d-g); stroke-width: 4; }
+.d-grupos .caja-tukey line { stroke: var(--d-g); stroke-width: 4; stroke-linecap: round; }
+.d-grupos .caja-tukey line.mediana-caja { stroke-width: 7; stroke-linecap: butt; }
+/* histograma clásico: barras contiguas (tinte del grupo, borde en su color, separadas por un hilo del fondo) y su curva de densidad */
+.d-grupos rect.barra { fill: var(--d-gt); stroke: var(--d-g); stroke-width: 2; }
+.d-grupos path.densidad { fill: none; stroke: var(--d-g); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.d-grupos path.rombo-media { fill: var(--fondo); stroke: var(--d-g); stroke-width: 4; stroke-linejoin: round; }
+.d-grupos .tramo-diferencia line.cuerpo { stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; }
+.d-grupos .tramo-diferencia line.tic { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-grupos text.posicion { font: 400 26px var(--mono); fill: var(--tinta-2); }
+.d-grupos text.rotulo-datos { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-grupos text.nombre-eje { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-grupos tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-grupos tspan.sub { font-size: .78em; baseline-shift: sub; }
+
+/* ======================= árbol de decisión (esquema de la meta, 6 dic 2026) ======================= */
+/* en tinta y tenue; el camino del caso, en el principal y grueso */
+.d-arbol .nodo rect { fill: var(--fondo); stroke: var(--tinta); stroke-width: 3; transition: stroke .4s, stroke-width .4s; }
+.d-arbol .hoja rect { fill: var(--linea); stroke: var(--tinta-2); stroke-width: 3; transition: stroke .4s, stroke-width .4s, fill .4s; }
+.d-arbol .nodo text { font: 400 26px var(--sans); fill: var(--tinta); }
+.d-arbol .hoja text { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-arbol .nodo.en-camino rect { stroke: var(--principal); stroke-width: 4; }
+.d-arbol .hoja.en-camino rect { stroke: var(--principal); stroke-width: 6; fill: var(--principal-tinte); }
+.d-arbol .en-foco rect { stroke: var(--principal) !important; stroke-width: 6 !important; }
+.d-arbol .rama path { fill: none; stroke-dasharray: 1; stroke-linejoin: round; }
+.d-arbol .rama path.linea { stroke: var(--tinta-2); stroke-width: 3; }
+.d-arbol .rama path.viva { stroke: var(--principal); stroke-width: 6; }
+.d-arbol text.rotulo-rama { font: 400 26px var(--sans); fill: var(--tinta); transition: fill .4s; }
+.d-arbol .rama.en-camino text.rotulo-rama { fill: var(--principal); font-weight: 600; }
+.d-arbol text.raiz-arbol { font: 600 28px var(--sans); fill: var(--tinta-2); }
+.d-arbol text.nota-nodo { font: italic 400 26px var(--sans); fill: var(--tinta-2); text-anchor: middle; }
+.d-arbol tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-arbol tspan.sub { font-size: .78em; baseline-shift: sub; }
+
+/* ---------- lectura (PDF y celular): cada estado en su final, sin transiciones y nada atenuado ---------- */
+:is(body.imprimir, body.desplazar) .d-svg, :is(body.imprimir, body.desplazar) .d-svg * { transition: none !important; }
+:is(body.imprimir, body.desplazar) .d-nube circle.punto.afuera { fill-opacity: .55; }
+:is(body.imprimir, body.desplazar) .d-campo.hay-encendidas circle.marca { fill-opacity: 1; }
+
+/* figure.decision: tono por punto y puntos sin cifra (6 dic, GAP C de la Clase 15) */
+.d-decision g.punto.tono-secundario circle.punto { fill: var(--secundario); }
+.d-decision g.punto.tono-secundario text.valor { fill: var(--secundario); }
+.d-decision g.punto.tono-tinta circle.punto { fill: var(--tinta); }
+.d-decision g.punto.tono-tinta text.valor { fill: var(--tinta); }
