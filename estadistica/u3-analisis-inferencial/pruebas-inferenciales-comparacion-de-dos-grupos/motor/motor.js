@@ -953,8 +953,9 @@ function leerTodo() {
 }
 
 /* ---------- crédito (8 dic): autor, licencia y página del curso en el pie de cada diapositiva, junto al número, y una
-   diapositiva final con la cita. Los datos los escribe clase.py en el <head> (entre <!-- credito --> y <!-- /credito -->);
-   una clase sin publicacion.json no los tiene y queda sin crédito ni cita. La portada no lleva crédito: ya tiene el nombre ---------- */
+   diapositiva final con la cita. Los datos los escribe clase.py en el <head> (entre las marcas «credito» y «/credito»);
+   una clase sin publicacion.json no los tiene y se ve como antes: sin crédito, sin cita y sin pie en el PDF.
+   La portada no lleva crédito: ya tiene el nombre ---------- */
 const metaDe = n => document.querySelector(`meta[name="${n}"]`)?.content || '';
 function datosCredito() {
   const autor = metaDe('author'), curso = metaDe('materiales');
@@ -967,6 +968,7 @@ function datosCredito() {
     taller: metaDe('materiales-tipo') === 'taller' };
 }
 const CREDITO = datosCredito();
+const escapar = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 
 /* la última diapositiva: cómo citar la presentación en APA 7, con su DOI concepto si ya está en Zenodo (si no, con la
    página del curso). El título es el del registro de Zenodo (zenodo_admin.titulo_registro), con mayúscula tras los dos
@@ -975,15 +977,19 @@ function agregarCita() {
   const c = CREDITO;
   if (!c?.titulo) return;
   const t = c.titulo.replace(/: (\p{L})/u, (_, l) => ': ' + l.toUpperCase());
-  const tipo = EN ? (c.taller ? 'Workshop slides' : 'Lecture slides') : (c.taller ? 'Diapositivas de taller' : 'Diapositivas de clase');
+  let tipo = EN ? (c.taller ? 'Workshop slides' : 'Lecture slides') : (c.taller ? 'Diapositivas de taller' : 'Diapositivas de clase');
+  /* en inglés, APA 7: el título original y su traducción entre corchetes (8 dic). document.title ya está traducido (traducirDOM) */
+  const traducido = EN ? document.title.split('·')[0].trim() : '';
+  if (traducido && traducido !== c.titulo) tipo = `${traducido}; ${tipo}`;
   const fuente = c.doi ? `Zenodo. https://doi.org/${c.doi}` : `https://${c.url}`;
+  const todas = EN ? `All the slides of the ${c.taller ? 'workshop' : 'course'}` : `Todas las presentaciones del ${c.taller ? 'taller' : 'curso'}`;
   const s = Object.assign(document.createElement('section'), { className: 'diapositiva arriba cita-final' });
   s.dataset.composicion = 'fija';
   s.innerHTML = `<h2>${EN ? 'How to cite these slides' : 'Cómo citar esta presentación'}</h2>
-    <ul class="referencias"><li>${c.apa} (${c.anio}). <i>${t}</i> [${tipo}]. ${fuente}</li></ul>
+    <ul class="referencias"><li>${escapar(c.apa)} (${escapar(c.anio)}). <i>${escapar(t)}</i> [${escapar(tipo)}]. ${escapar(fuente)}</li></ul>
     <p class="nota">${EN ? 'License CC BY 4.0: you may copy, adapt and share this material, crediting the source.'
       : 'Licencia CC BY 4.0: puedes copiar, adaptar y compartir este material citando la fuente.'}</p>
-    <p class="nota">${EN ? 'All the slides of the course' : 'Todas las presentaciones del curso'}: ${c.url}</p>`;
+    <p class="nota">${todas}: ${escapar(c.url)}</p>`;
   lienzo.append(s);
 }
 
@@ -1009,6 +1015,7 @@ function crearMarco() {
 /* PDF y celular: el marco de la pantalla es uno solo y se oculta, así que cada página lleva su propio pie (antes del 8 dic
    el PDF salía sin pie). Las páginas son las diapositivas sueltas y las copias de cada secuencia (desdoblar) */
 function piesDePagina() {
+  if (!CREDITO) return;   /* sin datos de crédito, el PDF y el celular quedan como antes del 8 dic */
   const paginas = $$(':scope > .diapositiva, :scope > section.secuencia', lienzo);
   paginas.forEach((pg, i) => {
     if (pg.classList.contains('portada')) return;
