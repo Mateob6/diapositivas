@@ -582,7 +582,7 @@ function arrastre(cont) {
     return z;
   }
   function resolver() {
-    const nuevasZ = [...$$('.zona', cont).filter(z => !z.closest('.recta')), ...(cont.dataset.zonas ? buscar(cont, cont.dataset.zonas) : [])];
+    const nuevasZ = [...$$('.zona', cont).filter(z => !z.closest('.recta, .d-decision')), ...(cont.dataset.zonas ? buscar(cont, cont.dataset.zonas) : [])];
     nuevasZ.forEach(zonaDe);
     const halladas = [...new Set([...$$('.ficha', cont), ...(cont.dataset.fichas ? buscar(cont, cont.dataset.fichas) : [])])];
     halladas.forEach(e => {

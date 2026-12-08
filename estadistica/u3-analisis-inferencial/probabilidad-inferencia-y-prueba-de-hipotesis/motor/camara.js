@@ -136,9 +136,21 @@ function camara(svg, base, op = {}) {
   const asp = base.w / base.h, zmax = op.zmax > 1 ? op.zmax : 4;
   const ref = svg.querySelector(':scope > g.m-ref') || M.svg('g', { class: 'm-ref' }, svg);   // el espacio de la cámara, para medir
   /* --u: las unidades de la figura que hay en una milésima del ancho visible (el recuadro y su nota usan calc(N * var(--u))) */
+  /* 3 dic: fuera del escenario, la nota nunca baja de 26 px en el lienzo de 1920 (28 × --u en pantalla): en una figura
+     angosta --u crece. En el escenario no (su caja se anima entre composiciones y la medida no sería la misma al ir y al
+     volver). La medida se toma al poner cada vista y se guarda la última buena. */
+  const enEsc = !!svg.closest('.escenario');
+  let factor = 1;
+  const minimo = () => {
+    if (enEsc) return 1;
+    const o = svg.ownerSVGElement || svg, lz = document.getElementById('lienzo');
+    const w = o.getBoundingClientRect().width, e = lz ? lz.getBoundingClientRect().width / 1920 : 1;
+    if (w > 0 && e > 0) factor = Math.max(1, Math.round(928.6 / (w / e) * 100) / 100);
+    return factor;
+  };
   const poner = v => {
     svg.setAttribute('viewBox', texto(v));
-    svg.style.setProperty('--u', (dec(v.w) / 1000).toFixed(4) + 'px');
+    svg.style.setProperty('--u', (dec(v.w) / 1000 * minimo()).toFixed(4) + 'px');
   };
   const vista = () => { const b = svg.viewBox.baseVal; return caja(b.x, b.y, b.width, b.height); };
   /* la caja de un elemento en las unidades de la cámara (con sus transformaciones), sin depender del tamaño en pantalla */
@@ -370,8 +382,17 @@ M.momentosDe('figure.pantalla', fig => {
   if (!(W > 0 && H > 0)) { W = +imgs[0].getAttribute('width') || imgs[0].naturalWidth; H = +imgs[0].getAttribute('height') || imgs[0].naturalHeight; }
   if (!(W > 0 && H > 0)) { avisar(`${describir(fig)}: falta el tamaño de las capturas (width y height en la primera <img>, o data-tam="ancho alto")`); return null; }
   const esc = enEscenario(fig);
-  const marco = M.svg('svg', { class: 'm-pantalla', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': fig.getAttribute('aria-label') || imgs[0].getAttribute('alt') || '' });
-  const cam = M.svg('svg', { class: 'm-camara', x: 0, y: 0, width: W, height: H, viewBox: `0 0 ${W} ${H}` }, marco);
+  /* 3 dic: data-recorte="x y ancho alto" (en píxeles de la captura): la figura muestra solo ese recorte, con la proporción
+     que tenga; las regiones siguen en píxeles de la captura y la cámara se mueve dentro del recorte */
+  const rc = String(fig.dataset.recorte || '').trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  let B = caja(0, 0, W, H);
+  if (rc.length) {
+    if (rc.length === 4 && rc.every(Number.isFinite) && rc[2] > 0 && rc[3] > 0 && rc[0] >= 0 && rc[1] >= 0 && rc[0] + rc[2] <= W + .5 && rc[1] + rc[3] <= H + .5) B = caja(rc[0], rc[1], rc[2], rc[3]);
+    else avisar(`${describir(fig)}: data-recorte="${fig.dataset.recorte}" debe ser «x y ancho alto» dentro de la captura (${W} × ${H})`);
+  }
+  const vb = `${B.x} ${B.y} ${B.w} ${B.h}`;
+  const marco = M.svg('svg', { class: 'm-pantalla', viewBox: vb, role: 'img', 'aria-label': fig.getAttribute('aria-label') || imgs[0].getAttribute('alt') || '' });
+  const cam = M.svg('svg', { class: 'm-camara', x: B.x, y: B.y, width: B.w, height: B.h, viewBox: vb }, marco);
   const regs = [], cambios = new Map();
   let inicial = -1;
   const capas = imgs.map((img, i) => {
@@ -382,7 +403,7 @@ M.momentosDe('figure.pantalla', fig => {
     return M.svg('image', { class: 'm-captura', href: img.getAttribute('src'), x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none' }, cam);
   });
   if (inicial < 0) inicial = 0;
-  M.svg('rect', { class: 'm-marco', x: 0, y: 0, width: W, height: H }, marco);
+  M.svg('rect', { class: 'm-marco', x: B.x, y: B.y, width: B.w, height: B.h }, marco);
   const regFig = regionesDe(fig);
   const cambiosOrden = [...cambios].sort((a, b) => comparar(a[0], b[0]));
   /* la captura que se ve en el momento k */
@@ -390,7 +411,7 @@ M.momentosDe('figure.pantalla', fig => {
   const region = (nombre, k) => regs[capturaEn(k)][nombre] || regFig[nombre] || (regs.find(r => r[nombre]) || {})[nombre] || null;
   imgs.forEach(img => img.remove());
   fig.append(marco);
-  return armar(fig, () => cam, caja(0, 0, W, H), { region, capas, inicial, cambios, zmax: 4 });
+  return armar(fig, () => cam, B, { region, capas, inicial, cambios, zmax: 4 });
 });
 
 /* ---------- A: cualquier svg con cámara (un svg.diagrama, una figura de la clase) ---------- */

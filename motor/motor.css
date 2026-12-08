@@ -270,9 +270,16 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 .escenario .es-foco:not(svg *) { color: var(--principal); }
 
 /* ---------- marco: pie, contador y barra de progreso ---------- */
-#pie-izq, #pie-der { position: absolute; bottom: 40px; font: 400 22px/1 var(--sans); color: var(--tinta-2); opacity: .75; pointer-events: none; }
-#pie-izq { left: 140px; }
-#pie-der { right: 140px; font-family: var(--mono); }
+/* las mismas clases sirven para el marco de la pantalla (#pie-izq, #pie-der) y para el pie de cada página del PDF y del
+   celular (.pie-pagina). A la derecha, el crédito (8 dic: autor · CC BY 4.0 · página del curso) y el número */
+.pie-izq, .pie-der { position: absolute; bottom: 40px; font: 400 22px/1 var(--sans); color: var(--tinta-2); opacity: .75; pointer-events: none; white-space: nowrap; }
+.pie-izq { left: 140px; }
+.pie-der { right: 140px; display: flex; align-items: baseline; gap: 40px; }
+.pie-num { font-family: var(--mono); }
+.pie-credito[hidden] { display: none; }
+.pie-pagina { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
+.cita-final .referencias { margin-top: 40px; }
+.cita-final .nota { margin-top: 28px; max-width: 1500px; }
 #progreso { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: var(--principal); pointer-events: none; }
 
 /* ---------- celular en vertical (o ?movil): todas las diapositivas, una debajo de otra ---------- */
