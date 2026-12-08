@@ -59,8 +59,11 @@
 #lienzo path.v-dib.punta.v-c-principal { fill: var(--principal); }
 #lienzo path.v-dib.punta.v-c-secundario { fill: var(--secundario); }
 #lienzo path.v-dib.punta.v-c-tenue { fill: var(--tinta-2); }
-#lienzo text.v-txt { fill: var(--tinta); stroke: none; font-family: var(--sans); font-weight: 400; font-style: normal;
-  letter-spacing: 0; text-anchor: middle; dominant-baseline: central; }
+#lienzo text.v-txt { fill: var(--tinta); font-family: var(--sans); font-weight: 400; font-style: normal;
+  letter-spacing: 0; text-anchor: middle; dominant-baseline: central;
+  /* 6 dic (Clase 15, aviso de Gemini): un borde del color del fondo, así una línea de la figura que pasa por detrás
+     (la media de figure.grupos) no cruza las letras del rótulo */
+  stroke: var(--fondo); stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
 #lienzo text.v-txt.v-fuerte { font-weight: 600; }
 #lienzo text.v-txt.inicio { text-anchor: start; }
 #lienzo text.v-txt.fin { text-anchor: end; }

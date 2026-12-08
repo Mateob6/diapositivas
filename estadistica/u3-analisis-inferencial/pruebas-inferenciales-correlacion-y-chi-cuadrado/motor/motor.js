@@ -763,7 +763,7 @@ function paso(el, k) {
 /* ---------- navegación ---------- */
 const estatico = params.has('estatico') || params.has('prueba');
 let cur = 0, step = 0, corriendo = [];
-let pieIzq, pieDer, progreso, titulo;
+let pieIzq, pieDer, pieNum, pieCredito, progreso, titulo;
 M.instantaneo = false;
 
 /* al cambiar de diapositiva se paran temporizadores y animaciones que se repiten solas (detener de objetos y de diapositivas propias) */
@@ -878,8 +878,9 @@ M.estado = () => ({ diapositiva: cur + 1, paso: step, pasos: planes.get(slides[c
 
 function marco(instantaneo = estatico) {
   const total = planes.get(slides[cur]).total;
-  pieDer.textContent = `${cur + 1} / ${slides.length}`;
+  pieNum.textContent = `${cur + 1} / ${slides.length}`;
   pieIzq.textContent = cur === 0 ? M.t('Flechas, espacio o clic para avanzar · F pantalla completa') : titulo;
+  if (pieCredito) pieCredito.hidden = slides[cur].classList.contains('portada');
   gsap.to(progreso, { width: (cur + (total ? step / total : 1)) / slides.length * 1920, duration: estatico ? 0 : .4, ease: 'power2.out' });
   history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1) + (step ? '.' + step : ''));
   /* para lo que sigue a la clase entera (el mapa de la secuencia de camara.js) */
@@ -923,6 +924,7 @@ function modoImprimir() {
   M.instantaneo = true; M.lectura = true;
   leerTodo();
   M.instantaneo = false;
+  piesDePagina();
 }
 
 function modoDesplazar() {
@@ -936,6 +938,7 @@ function modoDesplazar() {
   });
   leerTodo();
   M.instantaneo = false;
+  piesDePagina();
 }
 
 /* lectura: cada diapositiva en su estado final; en una secuencia, la copia j con el escenario en el estado de la j */
@@ -949,11 +952,73 @@ function leerTodo() {
   });
 }
 
+/* ---------- crédito (8 dic): autor, licencia y página del curso en el pie de cada diapositiva, junto al número, y una
+   diapositiva final con la cita. Los datos los escribe clase.py en el <head> (entre <!-- credito --> y <!-- /credito -->);
+   una clase sin publicacion.json no los tiene y queda sin crédito ni cita. La portada no lleva crédito: ya tiene el nombre ---------- */
+const metaDe = n => document.querySelector(`meta[name="${n}"]`)?.content || '';
+function datosCredito() {
+  const autor = metaDe('author'), curso = metaDe('materiales');
+  if (!autor || !curso) return null;
+  const url = `mateob6.github.io${EN ? '' : '/es'}/materials/${curso}`;
+  const lic = document.querySelector('link[rel="license"]') ? 'CC BY 4.0' : '';
+  const [ap, nom] = metaDe('citation_author').split(',').map(x => x.trim());
+  return { url, texto: [autor, lic, url].filter(Boolean).join(' · '), apa: ap && nom ? `${ap}, ${nom[0]}.` : autor,
+    titulo: metaDe('citation_title'), anio: metaDe('citation_publication_date'), doi: metaDe('citation_doi'),
+    taller: metaDe('materiales-tipo') === 'taller' };
+}
+const CREDITO = datosCredito();
+
+/* la última diapositiva: cómo citar la presentación en APA 7, con su DOI concepto si ya está en Zenodo (si no, con la
+   página del curso). El título es el del registro de Zenodo (zenodo_admin.titulo_registro), con mayúscula tras los dos
+   puntos: la misma cita que muestra el perfil (deckCitation en Perfil/src/data/materials.ts) */
+function agregarCita() {
+  const c = CREDITO;
+  if (!c?.titulo) return;
+  const t = c.titulo.replace(/: (\p{L})/u, (_, l) => ': ' + l.toUpperCase());
+  const tipo = EN ? (c.taller ? 'Workshop slides' : 'Lecture slides') : (c.taller ? 'Diapositivas de taller' : 'Diapositivas de clase');
+  const fuente = c.doi ? `Zenodo. https://doi.org/${c.doi}` : `https://${c.url}`;
+  const s = Object.assign(document.createElement('section'), { className: 'diapositiva arriba cita-final' });
+  s.dataset.composicion = 'fija';
+  s.innerHTML = `<h2>${EN ? 'How to cite these slides' : 'Cómo citar esta presentación'}</h2>
+    <ul class="referencias"><li>${c.apa} (${c.anio}). <i>${t}</i> [${tipo}]. ${fuente}</li></ul>
+    <p class="nota">${EN ? 'License CC BY 4.0: you may copy, adapt and share this material, crediting the source.'
+      : 'Licencia CC BY 4.0: puedes copiar, adaptar y compartir este material citando la fuente.'}</p>
+    <p class="nota">${EN ? 'All the slides of the course' : 'Todas las presentaciones del curso'}: ${c.url}</p>`;
+  lienzo.append(s);
+}
+
+/* el pie: a la izquierda el título (en la portada, la ayuda); a la derecha el crédito y el número */
+function piePartes() {
+  const div = (k, txt = '') => Object.assign(document.createElement('div'), { className: k, textContent: txt });
+  const der = div('pie-der'), num = div('pie-num');
+  let cred = null;
+  if (CREDITO) { cred = div('pie-credito', CREDITO.texto); der.append(cred); }
+  der.append(num);
+  return { izq: div('pie-izq'), der, num, cred };
+}
+
 function crearMarco() {
-  const div = id => Object.assign(document.createElement('div'), { id });
-  pieIzq = div('pie-izq'); pieDer = div('pie-der'); progreso = div('progreso');
+  const p = piePartes();
+  pieIzq = p.izq; pieDer = p.der; pieNum = p.num; pieCredito = p.cred;
+  pieIzq.id = 'pie-izq'; pieDer.id = 'pie-der';
+  progreso = Object.assign(document.createElement('div'), { id: 'progreso' });
   lienzo.append(pieIzq, pieDer, progreso);
   titulo = lienzo.dataset.titulo || document.title.split('·')[0].trim();
+}
+
+/* PDF y celular: el marco de la pantalla es uno solo y se oculta, así que cada página lleva su propio pie (antes del 8 dic
+   el PDF salía sin pie). Las páginas son las diapositivas sueltas y las copias de cada secuencia (desdoblar) */
+function piesDePagina() {
+  const paginas = $$(':scope > .diapositiva, :scope > section.secuencia', lienzo);
+  paginas.forEach((pg, i) => {
+    if (pg.classList.contains('portada')) return;
+    const p = piePartes();
+    p.izq.textContent = titulo;
+    p.num.textContent = `${i + 1} / ${paginas.length}`;
+    const pie = Object.assign(document.createElement('div'), { className: 'pie-pagina' });
+    pie.append(p.izq, p.der);
+    pg.append(pie);
+  });
 }
 
 function escuchar() {
@@ -984,6 +1049,7 @@ function escuchar() {
 /* ---------- arranque: cuando las fuentes estén (las medidas dependen de ellas) ---------- */
 function arrancar() {
   traducirDOM();
+  agregarCita();
   numerar();
   if (imprimir || esMovil()) desdoblar();
   preparar();
@@ -1022,7 +1088,7 @@ function firma(S, capa) {
     .map(x => describir(x) + ' ' + uno(x));
 }
 function prueba() {
-  const res = { diapositivas: slides.length, pasos: [], ida: 0, vuelta: 0, fuera: [], palabras: [], errores };
+  const res = { diapositivas: slides.length, pasos: [], ida: 0, vuelta: 0, fuera: [], palabras: [], repetidas: [], errores };
   try {
     /* primero el recorrido, con la clase recién cargada: en cada estado de una secuencia, lo que deja avanzar (ida)
        debe ser lo mismo que reconstruirlo (vuelta). Así se nota también lo que un momento propio no devuelve al reiniciar. */
@@ -1086,6 +1152,19 @@ function prueba() {
          números de las figuras SVG */
       const fuera = [...el.querySelectorAll('svg'), ...el.querySelectorAll(':scope > h2, :scope > .titulos')];
       res.palabras.push(cuenta(el.innerText) - fuera.reduce((n, s) => n + cuenta(s.textContent), 0));
+      /* 3 dic: las cifras repetidas (STYLE.md, «Cantidad de información», regla 6: cada cifra en un solo lugar). El mismo
+         número con decimales o con % escrito dos veces o más en el texto que se ve de la capa, sin el título, las
+         referencias ni las figuras SVG. Es un aviso: un umbral repetido («< 0,05» y «≥ 0,05») también sale. */
+      const veces = new Map();
+      const tapado = n => { for (let q = n.parentElement; q && q !== el.parentElement; q = q.parentElement) { const cs = getComputedStyle(q); if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0' || /opacity\(0\)/.test(cs.filter)) return true; } return false; };
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) {
+        const n = tw.currentNode, q = n.parentElement;
+        if (!q || q.closest('svg, h1, h2, .titulos, .referencias, cite, script, style') || tapado(n)) continue;
+        (n.textContent.match(/[−-]?\d+[,.]\d+(?:[\s\u00a0\u202f]?%)?|\d+[\s\u00a0\u202f]?%/g) || [])
+          .forEach(c => { const k = c.replace(/[\s\u00a0\u202f]/g, '').replace('-', '−'); veces.set(k, (veces.get(k) || 0) + 1); });
+      }
+      res.repetidas.push([...veces].filter(([, n]) => n > 1).map(([c, n]) => `${c} (${n} veces)`));
     });
   } catch (err) { errores.push('prueba: ' + (err && err.stack || err)); }
   res.textos = [...pedidos];

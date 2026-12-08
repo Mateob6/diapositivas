@@ -16,7 +16,9 @@
   "miniatura_en": "estadistica/u3-analisis-inferencial/probabilidad-inferencia-y-prueba-de-hipotesis/miniatura-en.webp",
   "miniatura_en_oscura": "estadistica/u3-analisis-inferencial/probabilidad-inferencia-y-prueba-de-hipotesis/miniatura-en-oscura.webp",
   "pdf_en": "estadistica/u3-analisis-inferencial/probabilidad-inferencia-y-prueba-de-hipotesis/probabilidad-inferencia-y-prueba-de-hipotesis-en.pdf",
-  "actualizada": "2026-12-08"
+  "actualizada": "2026-12-08",
+  "doi": "10.5281/zenodo.24980469",
+  "doi_concepto": "10.5281/zenodo.24980468"
  },
  {
   "curso": "estadistica",
@@ -35,7 +37,7 @@
   "miniatura_en": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-correlacion-y-chi-cuadrado/miniatura-en.webp",
   "miniatura_en_oscura": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-correlacion-y-chi-cuadrado/miniatura-en-oscura.webp",
   "pdf_en": "estadistica/u3-analisis-inferencial/pruebas-inferenciales-correlacion-y-chi-cuadrado/pruebas-inferenciales-correlacion-y-chi-cuadrado-en.pdf",
-  "actualizada": "2026-12-01",
+  "actualizada": "2026-12-08",
   "doi": "10.5281/zenodo.24729541",
   "doi_concepto": "10.5281/zenodo.24729540"
  },
