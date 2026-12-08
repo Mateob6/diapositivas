@@ -163,6 +163,15 @@ hr.regla { border: 0; height: 4px; width: 1010px; background: var(--principal); 
 /* debajo de una fila de cajas, flechas, etapas, anillos o línea de tiempo, el recuadro va centrado (decisión del 22 nov) */
 :where(.bloque.cajas, .bloque.etapas, .bloque.flechas, .bloque.anillos, .bloque.linea-tiempo:not(.vertical)) ~ .recuadro { margin-inline: auto; }
 
+/* ---------- título de sección y pasos (GAP D, 6 dic; nacen en el clase.css de la Clase 14, 1 dic, y los usa también la 15) ---------- */
+/* .titulo-seccion: una diapositiva grande, solo con el título, en el centro óptico, con una raya del principal encima; abre un bloque */
+.diapositiva.titulo-seccion { justify-content: center; }
+.diapositiva.titulo-seccion > h2 { font-size: 104px; line-height: 1.08; letter-spacing: -.015em; max-width: 1500px; margin: 0; }
+.diapositiva.titulo-seccion > h2::before { content: ""; display: block; width: 140px; height: 10px; border-radius: 5px; background: var(--principal); margin-bottom: 48px; }
+/* .paso-titulo con .paso-n: «Paso 1. Hipótesis» en cada recorrido de la meta, con «Paso N.» resaltado */
+.paso-titulo { font: 600 32px/1.2 var(--sans); color: var(--tinta); margin: 0 0 12px; letter-spacing: 0; }
+.paso-n { color: var(--principal); background: var(--principal-tinte); border-radius: 6px; padding: 0 10px; margin-right: 4px; }
+
 /* ---------- cifra grande ---------- */
 .cifra { font: 500 112px/1 var(--mono); letter-spacing: -.03em; }
 .cifra.mediana { font-size: 64px; }
@@ -261,9 +270,16 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 .escenario .es-foco:not(svg *) { color: var(--principal); }
 
 /* ---------- marco: pie, contador y barra de progreso ---------- */
-#pie-izq, #pie-der { position: absolute; bottom: 40px; font: 400 22px/1 var(--sans); color: var(--tinta-2); opacity: .75; pointer-events: none; }
-#pie-izq { left: 140px; }
-#pie-der { right: 140px; font-family: var(--mono); }
+/* las mismas clases sirven para el marco de la pantalla (#pie-izq, #pie-der) y para el pie de cada página del PDF y del
+   celular (.pie-pagina). A la derecha, el crédito (8 dic: autor · CC BY 4.0 · página del curso) y el número */
+.pie-izq, .pie-der { position: absolute; bottom: 40px; font: 400 22px/1 var(--sans); color: var(--tinta-2); opacity: .75; pointer-events: none; white-space: nowrap; }
+.pie-izq { left: 140px; }
+.pie-der { right: 140px; display: flex; align-items: baseline; gap: 40px; }
+.pie-num { font-family: var(--mono); }
+.pie-credito[hidden] { display: none; }
+.pie-pagina { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
+.cita-final .referencias { margin-top: 40px; }
+.cita-final .nota { margin-top: 28px; max-width: 1500px; }
 #progreso { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: var(--principal); pointer-events: none; }
 
 /* ---------- celular en vertical (o ?movil): todas las diapositivas, una debajo de otra ---------- */
