@@ -12,6 +12,20 @@
    {"numero": 1, "slug": "u1-medicion", "es": "El problema de la medición en psicología", "en": "The measurement problem in psychology"},
    {"numero": 2, "slug": "u2-analisis-descriptivo", "es": "El análisis descriptivo de datos", "en": "Descriptive data analysis"},
    {"numero": 3, "slug": "u3-analisis-inferencial", "es": "El análisis inferencial", "en": "Inferential analysis"}
+  ],
+  "herramientas": [
+   {
+    "slug": "interpretar-resultados",
+    "ruta": "estadistica/herramientas/interpretar-resultados",
+    "titulo": "Interpretar resultados de jamovi: correlación, χ² y comparación de dos grupos",
+    "titulo_en": "Interpreting jamovi results: correlation, χ², and two-group comparisons",
+    "resumen": "Pega las tablas de jamovi o escribe sus números y la herramienta explica qué significa cada uno, en los cinco pasos de clase, con la tabla en formato APA: correlación de Pearson o Spearman, chi cuadrado, t de Student, t de Welch y U de Mann-Whitney.",
+    "resumen_en": "Paste jamovi tables or type in their numbers and the tool explains what each one means, following the five steps used in class, with an APA-style table: Pearson or Spearman correlation, chi-square, Student's t, Welch's t, and Mann-Whitney U.",
+    "miniatura": "estadistica/herramientas/interpretar-resultados/miniatura.webp",
+    "miniatura_oscura": "estadistica/herramientas/interpretar-resultados/miniatura-oscura.webp",
+    "actualizada": "2026-12-10",
+    "idiomas": ["es"]
+   }
   ]
  },
  "analisis-integrado": {

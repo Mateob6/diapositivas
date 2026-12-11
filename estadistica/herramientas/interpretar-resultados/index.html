@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="es" data-paleta="naranja crema">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretar resultados de jamovi: correlación, χ² y comparación de dos grupos · Estadística</title>
+<meta name="description" content="Herramienta para interpretar los resultados de jamovi paso a paso, pegando sus tablas o escribiendo los números, con la tabla en formato APA: correlación de Pearson o Spearman, chi cuadrado, t de Student, t de Welch y U de Mann-Whitney.">
+<meta name="author" content="Mateo Belalcazar">
+<link rel="stylesheet" href="../../../motor/fuentes.css">
+<!-- la paleta de las clases (la de Estadística, «naranja crema»), con la elección que el estudiante ya hizo en las clases -->
+<script src="apariencia.js"></script>
+<style>
+/* ---------- tokens: la paleta la ponen apariencia.js y el menú «Apariencia» (los mismos nombres del motor) ---------- */
+:root {
+  --serif: 'Source Serif 4', Georgia, serif; --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --papel: color-mix(in oklab, var(--fondo), white 62%);
+  --radio: 14px;
+}
+:root[data-tema="oscuro"] { --papel: color-mix(in oklab, var(--fondo), white 6%); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+a { color: var(--principal); }
+b, strong { font-weight: 600; }
+:focus-visible { outline: 3px solid var(--principal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- cabecera ---------- */
+.barra-sup { max-width: 1120px; margin: 0 auto; padding: 18px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.migas { font-size: 14px; }
+.migas a { color: var(--tinta-2); text-decoration: none; }
+.migas a:hover { color: var(--principal); }
+.caja-apariencia { position: relative; }
+.boton-apariencia { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1.5px solid var(--linea); border-radius: 999px;
+  background: transparent; color: var(--tinta-2); font: 500 14px/1 var(--sans); cursor: pointer; }
+.boton-apariencia:hover { color: var(--tinta); border-color: var(--tinta-2); }
+.boton-apariencia > .icono-apariencia { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--fondo);
+  box-shadow: 0 0 0 1.5px var(--linea); background: linear-gradient(90deg, var(--principal) 50%, var(--secundario) 50%); }
+.apariencia-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; width: min(380px, 92vw); padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 14px; background: var(--papel); color: var(--tinta); border: 1.5px solid var(--linea);
+  border-radius: 14px; box-shadow: 0 16px 36px color-mix(in srgb, #000 18%, transparent); font: 400 15px/1.3 var(--sans); }
+.apariencia-fila { display: flex; flex-direction: column; gap: 8px; }
+.apariencia-fila:first-child { display: none; } /* la herramienta está solo en español: sin la fila de idioma */
+.apariencia-fila > .rotulo { margin: 0; display: flex; gap: 10px; align-items: baseline; font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.apariencia-fila > .rotulo > .actual { font: 400 14px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.apariencia-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.apariencia-opciones > .sep { width: 6px; }
+.apariencia-muestra { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1.5px solid var(--linea); cursor: pointer; }
+.apariencia-fondo { border-radius: 8px; }
+.apariencia-muestra[aria-pressed="true"] { outline: 2.5px solid var(--tinta); outline-offset: 2px; }
+.apariencia-texto { padding: 6px 14px; border: 1.5px solid var(--linea); border-radius: 999px; background: transparent; color: var(--tinta-2); font: 500 14px/1 var(--sans); cursor: pointer; }
+.apariencia-texto:hover { color: var(--tinta); border-color: var(--tinta-2); }
+.apariencia-propia > summary { cursor: pointer; color: var(--tinta-2); font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.apariencia-propia[open] > summary { margin-bottom: 10px; }
+.apariencia-propia label { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; cursor: pointer; font-size: 14px; }
+.apariencia-propia input[type="color"] { width: 40px; height: 28px; padding: 2px; border: 1.5px solid var(--linea); border-radius: 8px; background: transparent; cursor: pointer; }
+.apariencia-aviso { margin: 6px 0 0; color: var(--principal); font-size: 14px; }
+.apariencia-restablecer { align-self: flex-start; }
+
+.envoltura { max-width: 1120px; margin: 0 auto; padding: 0 24px 64px; }
+.portada { padding: 34px 0 26px; max-width: 760px; }
+.antetitulo { font: 600 12.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--principal); margin: 0 0 10px; }
+.subtitulo { display: block; margin-top: 8px; font-size: .5em; font-weight: 400; line-height: 1.2; color: var(--tinta-2); letter-spacing: 0; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.01em; margin: 0 0 14px; }
+.entrada { font-size: 19px; color: var(--tinta-2); margin: 0 0 8px; }
+.entrada b { color: var(--tinta); }
+.privacidad { font-size: 13.5px; color: var(--tinta-2); margin: 0; }
+
+/* ---------- ¿qué quieres saber? ---------- */
+.elige-titulo { font: 600 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin: 8px 0 12px; }
+.elige { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; }
+.elige button { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; text-align: left; font: inherit; color: inherit;
+  background: var(--papel); border: 1.5px solid var(--linea); border-radius: var(--radio); padding: 16px 18px; cursor: pointer;
+  transition: border-color .2s, background-color .2s, transform .2s; }
+.elige button:hover { border-color: var(--principal-medio); transform: translateY(-1px); }
+.elige button[aria-pressed="true"] { border: 2px solid var(--principal); background: var(--principal-tinte); padding: 15.5px 17.5px; }
+.elige svg { width: 64px; height: 48px; display: block; }
+.elige .pregunta { display: block; font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.25; }
+.elige .pruebas { display: block; font-size: 14px; color: var(--tinta-2); margin-top: 5px; }
+
+/* ---------- cabeza del panel ---------- */
+.panel-cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px;
+  padding-bottom: 16px; border-bottom: 1.5px solid var(--linea); }
+.panel-cabeza h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; }
+.botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.boton { font: 500 14px/1 var(--sans); border-radius: 999px; padding: 10px 16px; cursor: pointer; border: 1.5px solid var(--linea);
+  background: transparent; color: var(--tinta); transition: border-color .2s, background-color .2s; }
+.boton:hover { border-color: var(--tinta-2); }
+.boton.lleno { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
+.boton.lleno:hover { filter: brightness(1.06); }
+
+/* ---------- atajo: pegar tablas de jamovi ---------- */
+.atajo { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; background: var(--papel); border: 1.5px dashed var(--principal-medio);
+  border-radius: var(--radio); padding: 16px 18px; margin-bottom: 26px; }
+.atajo .icono { grid-row: span 3; width: 44px; height: 44px; border-radius: 12px; background: var(--principal-tinte); display: grid; place-items: center; }
+.atajo .icono svg { width: 24px; height: 24px; }
+.atajo .titulo { font-weight: 600; margin: 0; }
+.atajo .ayuda { font-size: 14px; color: var(--tinta-2); margin: 0 0 8px; }
+.atajo textarea { display: block; width: 100%; min-height: 52px; resize: vertical; font: inherit; font-size: 15px; color: var(--tinta);
+  background: var(--fondo); border: 1.5px solid var(--linea); border-radius: 10px; padding: 12px 14px; }
+.atajo textarea:focus { outline: none; border-color: var(--principal); box-shadow: 0 0 0 3px var(--principal-tinte); }
+.leido { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+.leido:empty { display: none; }
+.leido p { margin: 0; font-size: 13.5px; line-height: 1.3; }
+.leido .ok { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--principal-tinte); color: var(--tinta); }
+.leido .ok::before { content: "✓"; color: var(--principal); font-weight: 700; }
+.leido .aviso { flex-basis: 100%; padding: 2px 0 2px 22px; position: relative; color: var(--tinta); }
+.leido .aviso::before { content: "!"; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--principal);
+  color: var(--sobre-principal); font: 700 11px/16px var(--sans); text-align: center; }
+.leido .viejo { opacity: var(--atenuado, .6); }
+.leyenda-tabla { grid-column: 2; font-size: 12.5px; color: var(--tinta-2); margin: 6px 0 0; }
+.muestra-tabla { display: inline-block; width: 22px; height: 12px; border-radius: 3px; background: var(--principal-tinte); border: 1px solid var(--principal-medio); vertical-align: -1px; margin: 0 3px; }
+
+/* ---------- el riel horizontal de los 5 pasos (se queda arriba al desplazarse) ---------- */
+.riel { position: sticky; top: 0; z-index: 20; background: var(--fondo); padding: 14px 0 12px; margin-bottom: 10px; }
+.riel ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.riel-linea { position: absolute; left: 10%; right: 10%; top: 29px; height: 3px; border-radius: 2px; background: var(--linea); }
+.riel-avance { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--principal); transition: width .5s cubic-bezier(.3,.7,.3,1); }
+.riel li { display: flex; justify-content: center; position: relative; }
+.riel button { display: flex; flex-direction: column; align-items: center; gap: 7px; background: none; border: 0; padding: 0 4px; cursor: pointer; color: var(--tinta-2); font: 500 14px/1.2 var(--sans); }
+.riel button:hover { color: var(--tinta); }
+.riel .n, .paso-cabeza .n { flex: none; position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--fondo); border: 2px solid var(--linea); color: var(--tinta-2); font: 600 14px/1 var(--mono);
+  transition: background-color .3s, border-color .3s, color .3s, transform .3s, box-shadow .3s; }
+.riel li[data-listo="si"] .n, .paso[data-listo="si"] .paso-cabeza .n { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
+.riel li[data-listo="si"] .n::after, .paso[data-listo="si"] .paso-cabeza .n::after { content: "✓"; position: absolute; right: -5px; bottom: -4px; width: 15px; height: 15px;
+  border-radius: 50%; background: var(--fondo); color: var(--principal); font: 700 10px/15px var(--sans); text-align: center; }
+.riel li[data-actual="si"] button { color: var(--tinta); font-weight: 600; }
+.riel li[data-actual="si"] .n { transform: scale(1.18); border-color: var(--principal); color: var(--principal); box-shadow: 0 0 0 5px var(--principal-tinte); }
+.riel li[data-actual="si"][data-listo="si"] .n { color: var(--sobre-principal); }
+
+/* ---------- el carrusel: un paso a la vez, que se desliza de lado ---------- */
+.carrusel { overflow: hidden; border-radius: var(--radio); transition: height .4s cubic-bezier(.3,.7,.3,1); }
+.pista { display: flex; align-items: flex-start; transition: transform .55s cubic-bezier(.3,.7,.3,1); }
+.paso { flex: 0 0 100%; min-width: 0; background: var(--papel); border: 1.5px solid var(--linea); border-radius: var(--radio); overflow: hidden; transition: opacity .45s; }
+.paso:not(.activo) { opacity: .3; }
+.paso-cabeza { display: flex; gap: 14px; align-items: center; padding: 20px 26px 16px; border-bottom: 1.5px solid var(--linea); }
+.paso-nombre { margin: 0; font: 600 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.paso-pregunta { margin: 3px 0 0; font-family: var(--serif); font-weight: 600; font-size: 23px; line-height: 1.2; }
+.paso-pregunta:focus { outline: none; }
+
+/* dos columnas: tus resultados | qué significan */
+.columnas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.col-resultados { padding: 18px 24px 24px 26px; }
+.col-significa { padding: 18px 26px 24px 24px; border-left: 1.5px solid var(--linea); background: color-mix(in oklab, var(--papel), var(--fondo) 60%); min-width: 0; }
+.rotulo-zona { margin: 0 0 12px; font: 600 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.col-significa > .rotulo-zona { color: var(--principal); }
+.ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 12px; font-size: 13px; color: var(--tinta-2); }
+.ruta span.paso-menu { font-family: var(--mono); font-size: 12px; color: var(--tinta); background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 2px 7px; }
+.ruta span.flecha { color: var(--tinta-2); }
+.campos { display: grid; gap: 10px 14px; }
+.campos.una { grid-template-columns: 1fr; }
+.campos.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.campos.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.campos + .campos, .grupo-campos + .campos, .bloque + .bloque, .grupo-campos + .bloque, .campos + .extra { margin-top: 14px; }
+.bloque + .bloque { padding-top: 14px; border-top: 1px dashed var(--linea); }
+.grupo-campos { margin-bottom: 14px; }
+.grupo-campos > .rotulo { font-size: 15px; font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+label { display: block; font-size: 13px; color: var(--tinta-2); }
+label .nombre { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.punto-color { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.punto-color.principal { background: var(--principal); }
+.punto-color.secundario { background: var(--secundario); }
+.punto-color.tinta { background: var(--tinta); }
+input[type="text"] { width: 100%; font: inherit; font-size: 16px; color: var(--tinta); background: var(--fondo); border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 10px;
+  transition: border-color .2s, background-color .3s; }
+input[type="text"]:focus { outline: none; border-color: var(--principal); box-shadow: 0 0 0 3px var(--principal-tinte); }
+input.numero { font-family: var(--mono); }
+input.de-tabla { background: var(--principal-tinte); border-color: var(--principal-medio); }
+input.malo { border-style: dashed; border-color: var(--principal); }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--tinta); cursor: pointer; border: 1.5px solid var(--linea);
+  border-radius: 999px; padding: 6px 14px 6px 10px; background: var(--fondo); transition: border-color .2s, background-color .2s; }
+.opciones label:has(input:checked) { border-color: var(--principal); background: var(--principal-tinte); }
+.opciones input { accent-color: var(--principal); width: 16px; height: 16px; margin: 0; }
+details.extra { margin-top: 14px; }
+details.extra > summary { cursor: pointer; font-size: 13.5px; color: var(--tinta-2); }
+details.extra[open] > summary { margin-bottom: 10px; }
+
+/* lo que decide (paso 3, izquierda) */
+.resumen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.resumen li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 12px; border: 1.5px solid var(--linea); border-radius: 10px; background: var(--fondo); }
+.resumen .r-nombre { font-weight: 600; }
+.resumen .r-dato { grid-column: 2; grid-row: 2; font: 13px var(--mono); color: var(--tinta-2); }
+.resumen li:not(:has(.punto-color)) .r-nombre, .resumen li:not(:has(.punto-color)) .r-dato { grid-column: 1 / 3; }
+.resumen .r-veredicto { grid-column: 3; grid-row: 1 / 3; font-size: 14px; display: flex; align-items: center; }
+
+/* la columna de lo que significa */
+.fig { overflow-x: auto; }
+.fig:empty { display: none; }
+.fig + .texto:not(:empty) { margin-top: 12px; }
+.texto p { margin: 0 0 8px; }
+.texto p:last-child { margin-bottom: 0; }
+.texto .espera { color: var(--tinta-2); font-style: italic; }
+.nota { font-size: 14px; color: var(--tinta-2); margin: 8px 0 0; }
+.nota b { color: var(--tinta); }
+.marca { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 700 12px/1 var(--sans); margin-right: 8px; vertical-align: 1px; flex: none; }
+.marca.si { background: var(--tinta); color: var(--fondo); }
+.marca.no { background: transparent; color: var(--tinta); border: 1.5px solid var(--tinta); }
+.aviso-tabla { font-weight: 500; padding-left: 22px; position: relative; }
+.aviso-tabla::before { content: "!"; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--principal); color: var(--sobre-principal); font: 700 11px/16px var(--sans); text-align: center; }
+.prueba-elegida { margin: 14px 0 4px; display: inline-flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--principal); }
+.prueba-elegida small { font: 600 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+
+/* «Saber más», cerrado */
+.saber-mas { border-top: 1.5px solid var(--linea); padding: 0 26px; }
+.saber-mas > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 13px 0; font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.saber-mas > summary::-webkit-details-marker { display: none; }
+.saber-mas > summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--linea); font: 600 14px/1 var(--sans); }
+.saber-mas[open] > summary::before { content: "−"; }
+.saber-mas > summary:hover { color: var(--tinta); }
+.mas-cuerpo { padding: 0 0 18px 30px; max-width: 760px; font-size: 15px; color: var(--tinta-2); }
+.mas-cuerpo p { margin: 0 0 8px; }
+
+/* anterior · paso n de 5 · siguiente */
+.navegacion { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.navegacion .contador { font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); text-align: center; }
+.navegacion .boton[disabled] { opacity: .35; cursor: default; }
+.pie-panel { margin-top: 18px; }
+
+/* en el reporte, lo que se copia es lo ancho */
+.paso[data-n="5"] .columnas { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+/* glosario */
+.termino { display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 1.3px solid var(--tinta-2);
+  background: transparent; color: var(--tinta-2); font: 600 11px/1 var(--sans); cursor: pointer; vertical-align: 1px; }
+.termino:hover, .termino[aria-expanded="true"] { border-color: var(--principal); color: var(--principal); }
+.definicion { position: absolute; z-index: 30; max-width: 320px; padding: 11px 14px; border-radius: 10px; background: var(--tinta); color: var(--fondo);
+  font-size: 14px; line-height: 1.45; box-shadow: 0 10px 26px color-mix(in srgb, #000 22%, transparent); }
+
+/* ---------- las figuras (SVG): el mismo dibujo de las clases ---------- */
+svg text { font-family: var(--sans); fill: var(--tinta); }
+svg .mono { font-family: var(--mono); }
+svg .suave { fill: var(--tinta-2); }
+.recta-svg, .fuerza-svg, .medias-svg, .barras-svg, .arbol-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.recta-svg { max-width: 700px; min-width: 500px; }
+.recta-svg .eje { stroke: var(--tinta-2); stroke-width: 3; stroke-linecap: round; }
+.recta-svg .zona1 { fill: var(--principal-tinte); }
+.recta-svg .corte { stroke: var(--tinta); stroke-width: 2.5; }
+.recta-svg .partida { stroke: var(--tinta-2); stroke-width: 2; fill: none; }
+.recta-svg .marca-eje { stroke: var(--tinta-2); stroke-width: 1.5; }
+.recta-svg .z-nombre { font-size: 16.5px; transition: opacity .3s; }
+.recta-svg text.mono { font-size: 13.5px; }
+.recta-svg .z-sub { font-size: 15px; fill: var(--tinta-2); transition: opacity .3s; }
+.recta-svg .apagada { opacity: var(--atenuado, .6); }
+.recta-svg .viva { font-weight: 600; }
+.recta-svg .viva.z-sub { fill: var(--tinta); }
+.recta-svg .punto { transition: transform .45s cubic-bezier(.3,.7,.3,1); }
+.recta-svg .punto text { font: 600 16px var(--sans); }
+.c-principal { fill: var(--principal); }
+.c-secundario { fill: var(--secundario); }
+.c-tinta { fill: var(--tinta); }
+.t-principal { fill: var(--principal) !important; }
+.t-secundario { fill: var(--secundario) !important; }
+.leyenda-recta { display: none; }
+.leyenda-recta span { transition: opacity .3s; }
+.leyenda-recta .apagada { opacity: var(--atenuado, .6); }
+.leyenda-recta .viva { font-weight: 600; color: var(--tinta); }
+.recta-titulo { font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); margin: 22px 0 4px; }
+.fig > .recta-titulo:first-child { margin-top: 2px; }
+
+.arbol-svg { min-width: 420px; max-width: 560px; }
+.arbol-svg .nodo rect { fill: var(--papel); stroke: var(--linea); stroke-width: 2; transition: stroke .3s, fill .3s; }
+.arbol-svg .nodo text { font-size: 15px; }
+.arbol-svg .nota-nodo { font-size: 13.5px; fill: var(--tinta-2); transition: fill .3s; }
+.arbol-svg .rama path { fill: none; stroke: var(--linea); stroke-width: 2.5; transition: stroke .3s, stroke-width .3s; }
+.arbol-svg .rama text { font-size: 13.5px; fill: var(--tinta-2); transition: fill .3s; }
+.arbol-svg .hoja rect { fill: var(--fondo); stroke: var(--linea); stroke-width: 2; transition: stroke .3s, fill .3s; }
+.arbol-svg .hoja text { font-size: 15.5px; font-weight: 600; }
+.arbol-svg .en-camino rect { stroke: var(--principal); }
+.arbol-svg .rama.en-camino path { stroke: var(--principal); stroke-width: 4; }
+.arbol-svg .rama.en-camino text { fill: var(--tinta); font-weight: 600; }
+.arbol-svg .nota-nodo.en-camino { fill: var(--principal); font-weight: 600; }
+.arbol-svg .actual rect { stroke: var(--principal); stroke-dasharray: 6 5; }
+.arbol-svg .hoja.elegida rect { fill: var(--principal); stroke: var(--principal); }
+.arbol-svg .hoja.elegida text { fill: var(--sobre-principal); }
+.arbol-svg.decidido .nodo:not(.en-camino), .arbol-svg.decidido .rama:not(.en-camino), .arbol-svg.decidido .hoja:not(.elegida) { opacity: var(--atenuado, .6); }
+.arbol-svg .nodo, .arbol-svg .rama, .arbol-svg .hoja { transition: opacity .3s; }
+
+.fuerza-svg, .medias-svg, .barras-svg { max-width: 700px; min-width: 500px; margin-top: 6px; }
+.fuerza-svg .eje { stroke: var(--tinta-2); stroke-width: 3; stroke-linecap: round; }
+.fuerza-svg .zona-activa { stroke: var(--principal); stroke-width: 14; stroke-linecap: butt; transition: all .4s; }
+.fuerza-svg text.mono, .fuerza-svg text.suave { font-size: 13.5px; }
+.fuerza-svg .z-nombre { font-size: 13px; fill: var(--tinta-2); transition: opacity .3s; }
+.fuerza-svg .z-nombre.viva { font-weight: 600; fill: var(--tinta); font-size: 14.5px; }
+.fuerza-svg .punto { transition: transform .45s cubic-bezier(.3,.7,.3,1); }
+.fuerza-svg .punto text { font: 600 16.5px var(--sans); }
+.medias-svg .banda1 { fill: var(--principal-tinte); stroke: var(--principal-medio); }
+.medias-svg .banda2 { fill: var(--secundario-tinte); stroke: var(--secundario-medio); }
+.medias-svg .eje { stroke: var(--linea); stroke-width: 1.5; }
+.medias-svg .tick { font: 13.5px var(--mono); fill: var(--tinta-2); }
+.medias-svg text.suave { font-size: 13.5px; }
+.medias-svg .rotulo-grupo { font-size: 16px; font-weight: 600; }
+.medias-svg .valor { font: 600 15px var(--mono); }
+.medias-svg .diferencia { stroke: var(--tinta); stroke-width: 1.5; fill: none; }
+.barras-svg .rotulo-col { font-size: 15px; }
+.barras-svg .pct { font: 600 14px var(--mono); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; margin-top: 4px; }
+.leyenda span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+/* marco de H0 y H1 (sin tachar: decisión del docente, 3 dic) */
+.marco { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.marco .caja { border: 2px solid var(--linea); border-radius: 12px; padding: 12px 14px; background: var(--papel); transition: opacity .35s, border-color .35s, background-color .35s; }
+.marco .nombre { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 21px; font-weight: 600; }
+.marco .enunciado { margin: 0; font-size: 16px; }
+.marco .simbolo { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--tinta-2); }
+.marco .estado { margin: 8px 0 0; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); min-height: 12px; }
+.marco.d-rechaza .h0, .marco.d-mantiene .h1 { opacity: var(--atenuado, .6); }
+.marco.d-rechaza .h1 { border-color: var(--principal); background: var(--principal-tinte); }
+.marco.d-rechaza .h1 .estado { color: var(--principal); }
+.marco.d-mantiene .h0 { border-color: var(--tinta); }
+.marco.d-mantiene .h0 .estado { color: var(--tinta); }
+
+/* reporte */
+.ficha { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 14px; }
+.ficha .rotulo-linea { margin: 0; font-size: 13.5px; color: var(--tinta-2); }
+.linea-reporte { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.linea-reporte code { font-family: var(--serif); font-size: 18px; background: var(--fondo); border: 1.5px solid var(--linea); border-radius: 9px; padding: 7px 12px; color: var(--tinta); }
+.copiar { font: 500 13px/1 var(--sans); border: 1.5px solid var(--linea); background: transparent; color: var(--tinta-2); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.copiar:hover { color: var(--principal); border-color: var(--principal); }
+.cotejo-titulo { font-family: var(--serif); font-weight: 600; font-size: 18px; margin: 6px 0 8px; }
+.cotejo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cotejo label { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; color: var(--tinta); cursor: pointer; padding: 8px 12px; border-radius: 10px;
+  background: var(--fondo); border: 1.5px solid var(--linea); transition: border-color .2s, background-color .2s; }
+.cotejo input { accent-color: var(--principal); width: 17px; height: 17px; margin: 2px 0 0; flex: none; }
+.cotejo label:has(input:checked) { border-color: var(--principal-medio); background: var(--principal-tinte); }
+.cotejo label:has(input:checked) span { text-decoration: line-through; text-decoration-color: var(--principal-medio); }
+.apa { margin-top: 18px; }
+.rotulo-apa { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; }
+.apa .hoja { background: #fff; color: #000; border: 1px solid var(--linea); border-radius: 8px; padding: 16px 20px; overflow-x: auto; box-shadow: 0 2px 0 var(--linea); }
+.apa .hoja p { margin: 0; }
+.botones-apa { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.botones-apa .nota { margin: 0; }
+
+footer { margin-top: 48px; padding-top: 18px; border-top: 1.5px solid var(--linea); font-size: 13px; color: var(--tinta-2); }
+footer a { color: var(--tinta-2); }
+
+@media (max-width: 860px) {
+  .elige { grid-template-columns: 1fr; }
+  .columnas, .paso[data-n="5"] .columnas { grid-template-columns: 1fr; }
+  .col-significa { border-left: 0; border-top: 1.5px solid var(--linea); }
+  .riel button { font-size: 12.5px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .barra-sup, .envoltura { padding-left: 16px; padding-right: 16px; }
+  .riel .nom { display: none; }
+  .paso-cabeza, .col-resultados, .col-significa { padding-left: 16px; padding-right: 16px; }
+  .saber-mas { padding: 0 16px; }
+  .mas-cuerpo { padding-left: 0; }
+  .campos.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .marco { grid-template-columns: 1fr; }
+  .atajo { grid-template-columns: 1fr; }
+  .atajo .icono { display: none; }
+  .leido, .leyenda-tabla { grid-column: 1; }
+  .navegacion .boton { padding: 9px 12px; font-size: 13px; }
+  .navegacion .contador { font-size: 10.5px; }
+  .recta-svg, .fuerza-svg { min-width: 0; }
+  .recta-svg { margin-top: 26px; }
+  .recta-svg .z-nombre, .recta-svg .z-sub, .fuerza-svg .z-nombre { display: none; }
+  .recta-svg text.mono { font-size: 25px; }
+  .fuerza-svg text.mono, .fuerza-svg text.suave { font-size: 20px; }
+  .medias-svg, .barras-svg { min-width: 440px; }
+  .recta-svg .punto text, .fuerza-svg .punto text { font-size: 29px; }
+  .leyenda-recta { display: flex; flex-direction: column; gap: 2px; margin: -6px 0 6px; font-size: 13.5px; color: var(--tinta-2); }
+  .leyenda-recta .z1::before { content: ""; display: inline-block; width: 18px; height: 9px; border-radius: 2px; background: var(--principal-tinte); margin-right: 7px; }
+  .leyenda-recta .z2::before { content: ""; display: inline-block; width: 18px; height: 3px; background: var(--tinta-2); margin-right: 7px; vertical-align: 3px; }
+  .arbol-svg { min-width: 460px; }
+}
+</style>
+</head>
+<body>
+<div class="barra-sup">
+  <nav class="migas"><a href="https://mateob6.github.io/es/materials/estadistica">← Estadística · Materiales</a></nav>
+  <div class="caja-apariencia" data-apariencia></div>
+</div>
+
+<main class="envoltura">
+<header class="portada">
+  <p class="antetitulo">Estadística · Herramienta</p>
+  <h1>Interpretar resultados de jamovi<span class="subtitulo">correlación, χ² y comparación de dos grupos</span></h1>
+  <p class="entrada">Pega las tablas de jamovi o escribe sus números, y verás <b>qué significa cada uno</b> en los cinco pasos de clase.</p>
+  <p class="privacidad">Todo se calcula en tu navegador. No se guarda ni se envía nada.</p>
+</header>
+
+<p class="elige-titulo">¿Qué quieres saber?</p>
+<div class="elige" role="group" aria-label="¿Qué quieres saber?">
+  <button type="button" data-panel="correlacion" aria-pressed="false">
+    <svg viewBox="0 0 64 48" aria-hidden="true"><line x1="6" y1="42" x2="58" y2="8" stroke="var(--tinta-2)" stroke-width="2"/>
+      <g class="c-principal"><circle cx="9" cy="38" r="3.2"/><circle cx="16" cy="40" r="3.2"/><circle cx="20" cy="30" r="3.2"/><circle cx="28" cy="31" r="3.2"/><circle cx="33" cy="22" r="3.2"/><circle cx="40" cy="25" r="3.2"/><circle cx="46" cy="14" r="3.2"/><circle cx="54" cy="12" r="3.2"/></g></svg>
+    <span><span class="pregunta">¿Dos variables cuantitativas se relacionan?</span><span class="pruebas">Correlación de Pearson o de Spearman</span></span>
+  </button>
+  <button type="button" data-panel="chi" aria-pressed="false">
+    <svg viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="var(--tinta-2)" stroke-width="1.5"><rect x="4" y="4" width="56" height="40" rx="3"/><line x1="4" y1="24" x2="60" y2="24"/><line x1="22.7" y1="4" x2="22.7" y2="44"/><line x1="41.3" y1="4" x2="41.3" y2="44"/></g>
+      <rect class="c-principal" x="7" y="7" width="12.7" height="14" rx="2"/><rect class="c-secundario" x="25.7" y="27" width="12.7" height="14" rx="2"/><rect class="c-principal" x="44.3" y="7" width="12.7" height="14" rx="2" opacity=".45"/></svg>
+    <span><span class="pregunta">¿Dos variables cualitativas están asociadas?</span><span class="pruebas">Chi cuadrado (χ²)</span></span>
+  </button>
+  <button type="button" data-panel="grupos" aria-pressed="false">
+    <svg viewBox="0 0 64 48" aria-hidden="true"><line x1="4" y1="44" x2="60" y2="44" stroke="var(--tinta-2)" stroke-width="1.5"/>
+      <g class="c-principal"><circle cx="12" cy="30" r="3.2"/><circle cx="20" cy="34" r="3.2"/><circle cx="15" cy="24" r="3.2"/><circle cx="23" cy="27" r="3.2"/></g>
+      <g class="c-secundario"><circle cx="41" cy="18" r="3.2"/><circle cx="49" cy="13" r="3.2"/><circle cx="44" cy="9" r="3.2"/><circle cx="53" cy="20" r="3.2"/></g>
+      <line x1="9" y1="29" x2="26" y2="29" stroke="var(--principal)" stroke-width="2.5"/><line x1="38" y1="15" x2="56" y2="15" stroke="var(--secundario)" stroke-width="2.5"/></svg>
+    <span><span class="pregunta">¿Dos grupos difieren en una variable?</span><span class="pruebas"><i>t</i> de Student, <i>t</i> de Welch o <i>U</i> de Mann-Whitney</span></span>
+  </button>
+</div>
+
+
+<!-- ========================= CORRELACIÓN ========================= -->
+<section class="panel" id="correlacion" hidden>
+  <div class="panel-cabeza">
+    <div><p class="antetitulo">Correlación</p><h2>¿Dos variables cuantitativas se relacionan?</h2></div>
+    <div class="botones"><button type="button" class="boton lleno" data-ejemplo="correlacion">Ver con el ejemplo de clase</button><button type="button" class="boton" data-limpiar="correlacion">Borrar</button></div>
+  </div>
+  <div class="atajo">
+    <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--principal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
+    <p class="titulo">Atajo: pega tus tablas de jamovi</p>
+    <p class="ayuda">En jamovi, haz clic derecho sobre una tabla (o sobre todo el análisis) y elige Copiar. Sirven las Descriptivas con Shapiro-Wilk de las dos variables y la matriz de correlación.</p>
+    <textarea data-pegar rows="2" placeholder="Haz clic aquí y pega (⌘V o Ctrl+V). O escribe los valores en cada paso." aria-label="Pega aquí una tabla de jamovi"></textarea>
+    <div class="leido" data-leido aria-live="polite"></div>
+    <p class="leyenda-tabla">Lo que llega de jamovi queda marcado así <span class="muestra-tabla"></span>, y lo puedes cambiar.</p>
+  </div>
+  <nav class="riel" aria-label="Los cinco pasos"><div class="riel-linea"><span class="riel-avance"></span></div><ol><li data-n="1"><button type="button" data-ir="1" aria-label="Paso 1: Hipótesis"><span class="n">1</span><span class="nom">Hipótesis</span></button></li><li data-n="2"><button type="button" data-ir="2" aria-label="Paso 2: Supuestos"><span class="n">2</span><span class="nom">Supuestos</span></button></li><li data-n="3"><button type="button" data-ir="3" aria-label="Paso 3: Elección"><span class="n">3</span><span class="nom">Elección</span></button></li><li data-n="4"><button type="button" data-ir="4" aria-label="Paso 4: Decisión"><span class="n">4</span><span class="nom">Decisión</span></button></li><li data-n="5"><button type="button" data-ir="5" aria-label="Paso 5: Reporte"><span class="n">5</span><span class="nom">Reporte</span></button></li></ol></nav>
+  <div class="carrusel"><div class="pista">
+      <article class="paso" id="correlacion-paso1" data-n="1" aria-roledescription="paso" aria-label="Paso 1 de 5: Hipótesis">
+        <header class="paso-cabeza"><span class="n">1</span><div><p class="paso-nombre">Paso 1 · Hipótesis</p><h3 class="paso-pregunta">¿Qué se pone a prueba?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus variables (opcional)</p><div class="campos una"><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span>Variable X</span></span><input type="text" data-c="x" placeholder="horas de entrenamiento" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span>Variable Y</span></span><input type="text" data-c="y" placeholder="autoconfianza" autocomplete="off"></label></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="c-hip"></div><div class="texto" data-salida="c-hip"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="c-hip" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="correlacion-paso2" data-n="2" aria-roledescription="paso" aria-label="Paso 2 de 5: Supuestos">
+        <header class="paso-cabeza"><span class="n">2</span><div><p class="paso-nombre">Paso 2 · Supuestos</p><h3 class="paso-pregunta">¿Los datos cumplen lo que pide la prueba?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus resultados de jamovi</p><div class="grupo-campos"><p class="rotulo">¿Alguna de las dos variables es ordinal?</p><div class="opciones"><label><input type="radio" name="c-ordinal" value="no" checked> No</label><label><input type="radio" name="c-ordinal" value="si"> Sí</label></div></div><div class="bloque" data-c-bloque="normalidad"><p class="ruta"><span class="paso-menu">Exploración</span><span class="flecha">›</span><span class="paso-menu">Descriptivas</span><span class="flecha">›</span><span class="paso-menu">Shapiro-Wilk</span></p><div class="campos dos"><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-c-rotulo="wx">W de X</span><button type="button" class="termino" data-def="w" aria-label="¿Qué es W?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="wx" inputmode="decimal" placeholder="0.964" autocomplete="off"></label><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-c-rotulo="px">p de X</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="px" inputmode="decimal" placeholder="< .001" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-c-rotulo="wy">W de Y</span><button type="button" class="termino" data-def="w" aria-label="¿Qué es W?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="wy" inputmode="decimal" placeholder="0.990" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-c-rotulo="py">p de Y</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="py" inputmode="decimal" placeholder="0.229" autocomplete="off"></label></div></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="c-sup"></div><div class="texto" data-salida="c-sup"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="c-sup" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="correlacion-paso3" data-n="3" aria-roledescription="paso" aria-label="Paso 3 de 5: Elección">
+        <header class="paso-cabeza"><span class="n">3</span><div><p class="paso-nombre">Paso 3 · Elección</p><h3 class="paso-pregunta">¿Qué prueba corresponde?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Lo que decide</p><div class="texto" data-salida="c-res"></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="c-ele"></div><div class="texto" data-salida="c-ele"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="c-ele" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="correlacion-paso4" data-n="4" aria-roledescription="paso" aria-label="Paso 4 de 5: Decisión">
+        <header class="paso-cabeza"><span class="n">4</span><div><p class="paso-nombre">Paso 4 · Decisión</p><h3 class="paso-pregunta">¿El resultado es significativo?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus resultados de jamovi</p><p class="ruta"><span class="paso-menu">Regresión</span><span class="flecha">›</span><span class="paso-menu">Matriz de correlación</span></p><div class="campos tres"><label><span class="nombre"><span data-c-rotulo="coef">Coeficiente</span><button type="button" class="termino" data-def="r" aria-label="¿Qué es el coeficiente de correlación?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="r" inputmode="decimal" placeholder="0.485" autocomplete="off"></label><label><span class="nombre"><span>gl</span><button type="button" class="termino" data-def="gl" aria-label="¿Qué es gl?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="gl" inputmode="decimal" placeholder="178" autocomplete="off"></label><label><span class="nombre"><span>valor p</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-c="p" inputmode="decimal" placeholder="< .001" autocomplete="off"></label></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="c-dec"></div><div class="texto" data-salida="c-dec"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="c-dec" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="correlacion-paso5" data-n="5" aria-roledescription="paso" aria-label="Paso 5 de 5: Reporte">
+        <header class="paso-cabeza"><span class="n">5</span><div><p class="paso-nombre">Paso 5 · Reporte</p><h3 class="paso-pregunta">¿Cómo se escribe?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Para copiar</p><div class="texto" data-salida="c-rep"></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Tu párrafo</p><div class="texto" data-salida="c-par"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="c-rep" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+  </div></div>
+  <div class="navegacion">
+    <button type="button" class="boton" data-anterior>← Anterior</button>
+    <span class="contador" aria-live="polite"></span>
+    <button type="button" class="boton" data-siguiente>Siguiente →</button>
+  </div>
+  
+</section>
+<!-- ========================= CHI CUADRADO ========================= -->
+<section class="panel" id="chi" hidden>
+  <div class="panel-cabeza">
+    <div><p class="antetitulo">Chi cuadrado</p><h2>¿Dos variables cualitativas están asociadas?</h2></div>
+    <div class="botones"><button type="button" class="boton lleno" data-ejemplo="chi">Ver con el ejemplo de clase</button><button type="button" class="boton" data-limpiar="chi">Borrar</button></div>
+  </div>
+  <div class="atajo">
+    <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--principal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
+    <p class="titulo">Atajo: pega tus tablas de jamovi</p>
+    <p class="ayuda">En jamovi, haz clic derecho sobre una tabla (o sobre todo el análisis) y elige Copiar. Sirven la tabla de contingencia (con las frecuencias esperadas y los porcentajes por columna) y la de pruebas de χ².</p>
+    <textarea data-pegar rows="2" placeholder="Haz clic aquí y pega (⌘V o Ctrl+V). O escribe los valores en cada paso." aria-label="Pega aquí una tabla de jamovi"></textarea>
+    <div class="leido" data-leido aria-live="polite"></div>
+    <p class="leyenda-tabla">Lo que llega de jamovi queda marcado así <span class="muestra-tabla"></span>, y lo puedes cambiar.</p>
+  </div>
+  <nav class="riel" aria-label="Los cinco pasos"><div class="riel-linea"><span class="riel-avance"></span></div><ol><li data-n="1"><button type="button" data-ir="1" aria-label="Paso 1: Hipótesis"><span class="n">1</span><span class="nom">Hipótesis</span></button></li><li data-n="2"><button type="button" data-ir="2" aria-label="Paso 2: Supuestos"><span class="n">2</span><span class="nom">Supuestos</span></button></li><li data-n="3"><button type="button" data-ir="3" aria-label="Paso 3: Elección"><span class="n">3</span><span class="nom">Elección</span></button></li><li data-n="4"><button type="button" data-ir="4" aria-label="Paso 4: Decisión"><span class="n">4</span><span class="nom">Decisión</span></button></li><li data-n="5"><button type="button" data-ir="5" aria-label="Paso 5: Reporte"><span class="n">5</span><span class="nom">Reporte</span></button></li></ol></nav>
+  <div class="carrusel"><div class="pista">
+      <article class="paso" id="chi-paso1" data-n="1" aria-roledescription="paso" aria-label="Paso 1 de 5: Hipótesis">
+        <header class="paso-cabeza"><span class="n">1</span><div><p class="paso-nombre">Paso 1 · Hipótesis</p><h3 class="paso-pregunta">¿Qué se pone a prueba?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus variables (opcional)</p><div class="campos una"><label><span class="nombre"><span>Variable en filas</span></span><input type="text" data-q="a" placeholder="ser titular" autocomplete="off"></label><label><span class="nombre"><span>Variable en columnas</span></span><input type="text" data-q="b" placeholder="nivel competitivo" autocomplete="off"></label></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="q-hip"></div><div class="texto" data-salida="q-hip"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="q-hip" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="chi-paso2" data-n="2" aria-roledescription="paso" aria-label="Paso 2 de 5: Supuestos">
+        <header class="paso-cabeza"><span class="n">2</span><div><p class="paso-nombre">Paso 2 · Supuestos</p><h3 class="paso-pregunta">¿Los datos cumplen lo que pide la prueba?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus resultados de jamovi</p><p class="ruta"><span class="paso-menu">Recuento</span><span class="flecha">›</span><span class="paso-menu">Tablas de contingencia</span><span class="flecha">›</span><span class="paso-menu">Celdas: Esperados</span></p><div class="grupo-campos"><p class="rotulo">¿Alguna frecuencia esperada es menor que 5? <button type="button" class="termino" data-def="esperadas" aria-label="¿Qué es una frecuencia esperada?" aria-expanded="false">?</button></p><div class="opciones"><label><input type="radio" name="q-esperadas" value="no" checked> No, todas son 5 o más</label><label><input type="radio" name="q-esperadas" value="si"> Sí, alguna</label></div></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="q-sup"></div><div class="texto" data-salida="q-sup"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="q-sup" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="chi-paso3" data-n="3" aria-roledescription="paso" aria-label="Paso 3 de 5: Elección">
+        <header class="paso-cabeza"><span class="n">3</span><div><p class="paso-nombre">Paso 3 · Elección</p><h3 class="paso-pregunta">¿Qué prueba corresponde?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Lo que decide</p><div class="texto" data-salida="q-res"></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="q-ele"></div><div class="texto" data-salida="q-ele"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="q-ele" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="chi-paso4" data-n="4" aria-roledescription="paso" aria-label="Paso 4 de 5: Decisión">
+        <header class="paso-cabeza"><span class="n">4</span><div><p class="paso-nombre">Paso 4 · Decisión</p><h3 class="paso-pregunta">¿El resultado es significativo?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus resultados de jamovi</p><p class="ruta"><span class="paso-menu">Pruebas de χ²</span></p><div class="campos dos"><label><span class="nombre"><span>χ²</span><button type="button" class="termino" data-def="chi" aria-label="¿Qué es χ²?" aria-expanded="false">?</button></span><input type="text" class="numero" data-q="chi" inputmode="decimal" placeholder="19.36" autocomplete="off"></label><label><span class="nombre"><span>gl</span><button type="button" class="termino" data-def="gl" aria-label="¿Qué es gl?" aria-expanded="false">?</button></span><input type="text" class="numero" data-q="gl" inputmode="decimal" placeholder="2" autocomplete="off"></label><label><span class="nombre"><span>valor p</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-q="p" inputmode="decimal" placeholder="< .001" autocomplete="off"></label><label><span class="nombre"><span>N (total)</span></span><input type="text" class="numero" data-q="n" inputmode="decimal" placeholder="180" autocomplete="off"></label></div><details class="extra"><summary>Revisar los gl con la tabla</summary><div class="campos dos"><label><span class="nombre"><span>Filas de la tabla</span></span><input type="text" class="numero" data-q="filas" inputmode="decimal" placeholder="2" autocomplete="off"></label><label><span class="nombre"><span>Columnas de la tabla</span></span><input type="text" class="numero" data-q="columnas" inputmode="decimal" placeholder="3" autocomplete="off"></label></div></details></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="q-dec"></div><div class="texto" data-salida="q-dec"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="q-dec" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="chi-paso5" data-n="5" aria-roledescription="paso" aria-label="Paso 5 de 5: Reporte">
+        <header class="paso-cabeza"><span class="n">5</span><div><p class="paso-nombre">Paso 5 · Reporte</p><h3 class="paso-pregunta">¿Cómo se escribe?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Para copiar</p><div class="texto" data-salida="q-rep"></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Tu párrafo</p><div class="texto" data-salida="q-par"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="q-rep" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+  </div></div>
+  <div class="navegacion">
+    <button type="button" class="boton" data-anterior>← Anterior</button>
+    <span class="contador" aria-live="polite"></span>
+    <button type="button" class="boton" data-siguiente>Siguiente →</button>
+  </div>
+  
+</section>
+<!-- ========================= COMPARACIÓN DE DOS GRUPOS ========================= -->
+<section class="panel" id="grupos" hidden>
+  <div class="panel-cabeza">
+    <div><p class="antetitulo">Comparación de dos grupos</p><h2>¿Dos grupos difieren en una variable?</h2></div>
+    <div class="botones"><button type="button" class="boton lleno" data-ejemplo="grupos">Ver con el ejemplo de clase</button><button type="button" class="boton" data-limpiar="grupos">Borrar</button></div>
+  </div>
+  <div class="atajo">
+    <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--principal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
+    <p class="titulo">Atajo: pega tus tablas de jamovi</p>
+    <p class="ayuda">En jamovi, haz clic derecho sobre una tabla (o sobre todo el análisis) y elige Copiar. Sirven las Descriptivas con Shapiro-Wilk separadas por grupo y, de la prueba t, la tabla de la prueba, la de Levene y las descriptivas de grupo.</p>
+    <textarea data-pegar rows="2" placeholder="Haz clic aquí y pega (⌘V o Ctrl+V). O escribe los valores en cada paso." aria-label="Pega aquí una tabla de jamovi"></textarea>
+    <div class="leido" data-leido aria-live="polite"></div>
+    <p class="leyenda-tabla">Lo que llega de jamovi queda marcado así <span class="muestra-tabla"></span>, y lo puedes cambiar.</p>
+  </div>
+  <nav class="riel" aria-label="Los cinco pasos"><div class="riel-linea"><span class="riel-avance"></span></div><ol><li data-n="1"><button type="button" data-ir="1" aria-label="Paso 1: Hipótesis"><span class="n">1</span><span class="nom">Hipótesis</span></button></li><li data-n="2"><button type="button" data-ir="2" aria-label="Paso 2: Supuestos"><span class="n">2</span><span class="nom">Supuestos</span></button></li><li data-n="3"><button type="button" data-ir="3" aria-label="Paso 3: Elección"><span class="n">3</span><span class="nom">Elección</span></button></li><li data-n="4"><button type="button" data-ir="4" aria-label="Paso 4: Decisión"><span class="n">4</span><span class="nom">Decisión</span></button></li><li data-n="5"><button type="button" data-ir="5" aria-label="Paso 5: Reporte"><span class="n">5</span><span class="nom">Reporte</span></button></li></ol></nav>
+  <div class="carrusel"><div class="pista">
+      <article class="paso" id="grupos-paso1" data-n="1" aria-roledescription="paso" aria-label="Paso 1 de 5: Hipótesis">
+        <header class="paso-cabeza"><span class="n">1</span><div><p class="paso-nombre">Paso 1 · Hipótesis</p><h3 class="paso-pregunta">¿Qué se pone a prueba?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus variables (opcional)</p><div class="campos una"><label><span class="nombre"><span>Variable que se analiza</span></span><input type="text" data-g="var" placeholder="rendimiento académico" autocomplete="off"></label><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span>Grupo 1 (el primero en jamovi)</span></span><input type="text" data-g="g1" placeholder="Control" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span>Grupo 2</span></span><input type="text" data-g="g2" placeholder="Experimental" autocomplete="off"></label></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="g-hip"></div><div class="texto" data-salida="g-hip"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="g-hip" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="grupos-paso2" data-n="2" aria-roledescription="paso" aria-label="Paso 2 de 5: Supuestos">
+        <header class="paso-cabeza"><span class="n">2</span><div><p class="paso-nombre">Paso 2 · Supuestos</p><h3 class="paso-pregunta">¿Los datos cumplen lo que pide la prueba?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus resultados de jamovi</p><div class="grupo-campos"><p class="rotulo">¿La variable que se analiza es ordinal?</p><div class="opciones"><label><input type="radio" name="g-ordinal" value="no" checked> No</label><label><input type="radio" name="g-ordinal" value="si"> Sí</label></div></div><div class="bloque" data-g-bloque="normalidad"><p class="ruta"><span class="paso-menu">Descriptivas</span><span class="flecha">›</span><span class="paso-menu">Separa por: grupo</span><span class="flecha">›</span><span class="paso-menu">Shapiro-Wilk</span></p><div class="campos dos"><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-g-rotulo="w1">W del grupo 1</span><button type="button" class="termino" data-def="w" aria-label="¿Qué es W?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="w1" inputmode="decimal" placeholder="0.983" autocomplete="off"></label><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-g-rotulo="p1">p del grupo 1</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="sp1" inputmode="decimal" placeholder="0.908" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-g-rotulo="w2">W del grupo 2</span><button type="button" class="termino" data-def="w" aria-label="¿Qué es W?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="w2" inputmode="decimal" placeholder="0.975" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-g-rotulo="p2">p del grupo 2</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="sp2" inputmode="decimal" placeholder="0.685" autocomplete="off"></label></div></div><div class="bloque" data-g-bloque="levene"><p class="ruta"><span class="paso-menu">Pruebas t</span><span class="flecha">›</span><span class="paso-menu">Prueba de homogeneidad</span></p><div class="campos dos"><label><span class="nombre"><span class="punto-color tinta" aria-hidden="true"></span><span>F de Levene</span><button type="button" class="termino" data-def="f" aria-label="¿Qué es F de Levene?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="f" inputmode="decimal" placeholder="0.018" autocomplete="off"></label><label><span class="nombre"><span class="punto-color tinta" aria-hidden="true"></span><span>p de Levene</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="fp" inputmode="decimal" placeholder="0.895" autocomplete="off"></label><label><span class="nombre"><span>gl1</span></span><input type="text" class="numero" data-g="fgl1" inputmode="decimal" placeholder="1" autocomplete="off"></label><label><span class="nombre"><span>gl2</span></span><input type="text" class="numero" data-g="fgl2" inputmode="decimal" placeholder="58" autocomplete="off"></label></div></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="g-sup"></div><div class="texto" data-salida="g-sup"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="g-sup" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="grupos-paso3" data-n="3" aria-roledescription="paso" aria-label="Paso 3 de 5: Elección">
+        <header class="paso-cabeza"><span class="n">3</span><div><p class="paso-nombre">Paso 3 · Elección</p><h3 class="paso-pregunta">¿Qué prueba corresponde?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Lo que decide</p><div class="texto" data-salida="g-res"></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="g-ele"></div><div class="texto" data-salida="g-ele"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="g-ele" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="grupos-paso4" data-n="4" aria-roledescription="paso" aria-label="Paso 4 de 5: Decisión">
+        <header class="paso-cabeza"><span class="n">4</span><div><p class="paso-nombre">Paso 4 · Decisión</p><h3 class="paso-pregunta">¿El resultado es significativo?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Tus resultados de jamovi</p><p class="ruta"><span class="paso-menu">Pruebas t</span><span class="flecha">›</span><span class="paso-menu">Muestras independientes</span><span class="flecha">›</span><span class="paso-menu">Descriptivas</span></p><div class="campos dos" data-g-bloque="medias"><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-g-rotulo="m1">Media del grupo 1</span></span><input type="text" class="numero" data-g="m1" inputmode="decimal" placeholder="67.09" autocomplete="off"></label><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-g-rotulo="de1">DE del grupo 1</span><button type="button" class="termino" data-def="de" aria-label="¿Qué es la DE?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="de1" inputmode="decimal" placeholder="6.99" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-g-rotulo="m2">Media del grupo 2</span></span><input type="text" class="numero" data-g="m2" inputmode="decimal" placeholder="73.49" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-g-rotulo="de2">DE del grupo 2</span><button type="button" class="termino" data-def="de" aria-label="¿Qué es la DE?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="de2" inputmode="decimal" placeholder="7.20" autocomplete="off"></label></div><div class="campos dos" data-g-bloque="medianas" hidden><label><span class="nombre"><span class="punto-color principal" aria-hidden="true"></span><span data-g-rotulo="mdn1">Mediana del grupo 1</span><button type="button" class="termino" data-def="mdn" aria-label="¿Qué es la mediana?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="mdn1" inputmode="decimal" placeholder="10.30" autocomplete="off"></label><label><span class="nombre"><span class="punto-color secundario" aria-hidden="true"></span><span data-g-rotulo="mdn2">Mediana del grupo 2</span><button type="button" class="termino" data-def="mdn" aria-label="¿Qué es la mediana?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="mdn2" inputmode="decimal" placeholder="17.15" autocomplete="off"></label></div><div class="campos tres"><label><span class="nombre"><span data-g-rotulo="est">Estadístico t</span><button type="button" class="termino" data-def="t" aria-label="¿Qué es el estadístico?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="est" inputmode="decimal" placeholder="-3.50" autocomplete="off"></label><label data-g-bloque="gl"><span class="nombre"><span>gl</span><button type="button" class="termino" data-def="gl" aria-label="¿Qué es gl?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="gl" inputmode="decimal" placeholder="58" autocomplete="off"></label><label><span class="nombre"><span>valor p</span><button type="button" class="termino" data-def="p" aria-label="¿Qué es el valor p?" aria-expanded="false">?</button></span><input type="text" class="numero" data-g="p" inputmode="decimal" placeholder="< .001" autocomplete="off"></label></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Qué significa</p><div class="fig" data-fig="g-dec"></div><div class="texto" data-salida="g-dec"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="g-dec" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+      <article class="paso" id="grupos-paso5" data-n="5" aria-roledescription="paso" aria-label="Paso 5 de 5: Reporte">
+        <header class="paso-cabeza"><span class="n">5</span><div><p class="paso-nombre">Paso 5 · Reporte</p><h3 class="paso-pregunta">¿Cómo se escribe?</h3></div></header>
+        <div class="columnas">
+          <div class="col-resultados"><p class="rotulo-zona">Para copiar</p><div class="texto" data-salida="g-rep"></div></div>
+          <div class="col-significa" aria-live="polite"><p class="rotulo-zona">Tu párrafo</p><div class="texto" data-salida="g-par"></div></div>
+        </div>
+        <details class="saber-mas" data-mas="g-rep" hidden><summary>Saber más</summary><div class="mas-cuerpo"></div></details>
+      </article>
+  </div></div>
+  <div class="navegacion">
+    <button type="button" class="boton" data-anterior>← Anterior</button>
+    <span class="contador" aria-live="polite"></span>
+    <button type="button" class="boton" data-siguiente>Siguiente →</button>
+  </div>
+  <p class="nota pie-panel">Esta herramienta compara dos grupos. Con tres grupos o más se usan otras pruebas, como ANOVA o Kruskal-Wallis, que no están aquí.</p>
+</section>
+
+
+<footer>
+  Herramienta del curso Estadística · Mateo Belalcazar · <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> · <a href="https://mateob6.github.io/es/materials/estadistica">mateob6.github.io/es/materials/estadistica</a>
+</footer>
+</main>
+<div class="definicion" role="tooltip" id="definicion" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- números: se aceptan como los da jamovi (0.035, .035, < .001, 0,035, −3.50) ---------- */
+  function leer(s) {
+    if (s == null) return null;
+    let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
+    if (t === '') return null;
+    let menor = false;
+    if (/^[<＜]/.test(t)) { menor = true; t = t.slice(1); }
+    if (/^,|^\./.test(t)) t = '0' + t;
+    if (/^-[,.]/.test(t)) t = '-0' + t.slice(1);
+    t = t.replace(',', '.');
+    if (!/^-?\d+(\.\d+)?$/.test(t)) return { error: true };
+    return { v: Number(t), menor, d: (t.split('.')[1] || '').length };
+  }
+  const coma = (x) => String(x).replace('.', ',').replace('-', '−');
+  // redondeo a mitad hacia arriba, sin el error de coma flotante (0,485 → 0,49, como en jamovi)
+  const redondear = (v, d) => { const a = Math.abs(v); if (a < 1e-9) return 0; return (v < 0 ? -1 : 1) * Number(Math.round(Number(a + 'e' + d)) + 'e-' + d); };
+  const dec = (v, d) => coma(redondear(v, d).toFixed(d));
+  const gl = (v) => Number.isInteger(v) ? String(v) : dec(v, 1);
+  const est2 = (v) => dec(v, 2);
+  // un estadístico con 2 decimales, o con 1 si jamovi solo dio 1 (por ejemplo χ² = 19.4): no se inventan decimales
+  // medias, DE y medianas con los decimales que dio jamovi, hasta 2 (67.1 queda 67,1)
+  const decD = (o) => dec(o.v, Math.min(o.d, 2));
+  const est2o = (o, abs) => dec(abs ? Math.abs(o.v) : o.v, o.d === 1 ? 1 : 2);
+  function pTexto(p) { // «p < 0,001» o «p = 0,035»
+    if (p.menor || p.v < 0.001) return 'p < 0,001';
+    return 'p = ' + dec(p.v, 3);
+  }
+  const pSolo = (p) => pTexto(p).replace('p ', '');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function enPalabras(p) { // cuántas muestras de cada 100 o de cada 1.000
+    if (p.menor || p.v < 0.001) return 'menos de 1 de cada 1.000 muestras';
+    if (p.v < 0.01) { const n = Math.max(1, Math.round(p.v * 1000)); return `unas ${n} de cada 1.000 muestras`; }
+    const n = Math.max(1, Math.round(p.v * 100));
+    return n === 1 ? 'más o menos 1 de cada 100 muestras' : `unas ${n} de cada 100 muestras`;
+  }
+
+
+  /* ======================= tablas pegadas de jamovi =======================
+     jamovi copia cada tabla como HTML (con filas, columnas y celdas combinadas) y como texto (una celda por línea).
+     Los rótulos son los de jamovi en español y en inglés, y de varias versiones («valor p», «p-valor», «p-value»). */
+  const EXTRA = { grupos: {}, correlacion: {}, chi: {} }; // lo que se leyó de las tablas y no cabe en los campos
+  const N = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[’`´]/g, "'").replace(/[   ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const limpiarCelda = (s) => String(s || '').replace(/[   ]/g, ' ').replace(/[−–]/g, '-')
+    .replace(/[ᴬ-ᶿ]+/g, '')      // letras de las notas al pie (ᵃ, ᵇ, ᶜ)
+    .replace(/\s*[*†‡]+\s*$/, '')           // asteriscos de significación
+    .replace(/\s+/g, ' ').trim();
+  const esRaya = (s) => /^[—–-]$/.test(s);
+  function numCelda(s) {
+    const t = limpiarCelda(s);
+    if (!t || esRaya(t)) return null;
+    const r = leer(t);
+    return r && !r.error ? r : null;
+  }
+  const RX = {
+    student: /^(t de student|student's t)$/, welch: /^(t de welch|welch's t)$/, mw: /^(u de mann-whitney|mann-whitney u)$/,
+    estad: /^(estadistico|statistic)$/, gl: /^(gl|df)$/, p: /^(p|valor p|p-valor|p-value)$/, valor: /^(valor|value)$/,
+    sw: /^(w de shapiro-wilk|shapiro-wilk w)$/, swp: /^((valor p|p-valor|p) de shapiro-wilk|shapiro-wilk p)$/,
+    media: /^(media|mean)$/, mediana: /^(mediana|median)$/, n: /^n$/,
+    de: /^(de|dt|sd|desviacion tipica|desviacion estandar|desv\. estandar|desv\. tipica|standard deviation|std\. deviation)$/,
+    pearson: /^(r de pearson|pearson's r)$/, spearman: /^(rho de spearman|spearman's rho)$/,
+    chi: /^(χ²|χ2|x²|chi²|chi-squared)$/,
+    observado: /^(observado|observed|recuento|count)$/, esperado: /^(esperado|expected)$/,
+    pcol: /^(% de (la )?columna|% within column)$/, total: /^total$/,
+  };
+  const NOMBRE_T = { student: 't de Student', welch: 't de Welch', mw: 'U de Mann-Whitney' };
+  const PANEL_NOMBRE = { grupos: 'comparación de dos grupos', correlacion: 'correlación', chi: 'chi cuadrado' };
+  const indice = (arr, rx) => arr.findIndex((x) => rx.test(N(x)));
+  const numsDesde = (fila, i) => fila.map((v, c) => ({ v, c })).filter((o) => o.c > i && numCelda(o.v));
+
+  /* --- de una tabla HTML a una rejilla de textos, con las celdas combinadas repetidas --- */
+  function textoCelda(td) {
+    const c = td.cloneNode(true);
+    c.querySelectorAll('[style*="hidden"]').forEach((e) => e.replaceWith(' ')); // el cero invisible con que jamovi alinea «< .001»
+    return limpiarCelda(c.textContent);
+  }
+  function aRejilla(table) {
+    const trs = [...table.rows], ocup = [];
+    trs.forEach((tr, r) => {
+      ocup[r] = ocup[r] || [];
+      let c = 0;
+      for (const td of tr.cells) {
+        while (ocup[r][c] !== undefined) c++;
+        const t = textoCelda(td);
+        const rs = Math.max(1, parseInt(td.getAttribute('rowspan'), 10) || 1);
+        const cs = Math.max(1, parseInt(td.getAttribute('colspan'), 10) || 1);
+        for (let i = 0; i < rs; i++) {
+          ocup[r + i] = ocup[r + i] || [];
+          for (let j = 0; j < cs; j++) ocup[r + i][c + j] = j === 0 ? t : '';
+        }
+        c += cs;
+      }
+    });
+    return trs.map((tr, r) => {
+      const celdas = Array.from(ocup[r] || [], (x) => x ?? '');
+      const llenas = celdas.filter((x) => x !== '');
+      const nota = llenas.length === 1 && /^(nota|note)\b/i.test(llenas[0]);
+      const enThead = tr.parentElement && tr.parentElement.tagName === 'THEAD';
+      const todasTh = tr.cells.length > 0 && [...tr.cells].every((td) => td.tagName === 'TH');
+      return { celdas, nota, cabecera: !nota && (enThead || (todasTh && !celdas.some((x) => numCelda(x)))) };
+    });
+  }
+  function estructura(rejilla) {
+    const cab = rejilla.filter((f) => f.cabecera);
+    let titulo = '';
+    if (cab.length && cab[0].celdas.filter((x) => x).length === 1) titulo = cab[0].celdas.find((x) => x);
+    const columnas = cab.length > 1 || (cab.length === 1 && !titulo) ? cab[cab.length - 1].celdas : [];
+    const superior = cab.length > 2 ? cab[cab.length - 2].celdas : [];
+    const cuerpo = [];
+    rejilla.filter((f) => !f.cabecera && !f.nota && f.celdas.some((x) => x !== '')).forEach((f, i) => {
+      const celdas = f.celdas.slice();
+      // si la primera celda quedó vacía (la combinación se perdió, por ejemplo al pasar por Word), repite la de arriba
+      if (i > 0 && celdas[0] === '' && cuerpo[i - 1][0] && !numCelda(cuerpo[i - 1][0]) && celdas.some((x) => numCelda(x))) celdas[0] = cuerpo[i - 1][0];
+      cuerpo.push(celdas);
+    });
+    return { titulo, nt: N(titulo), columnas, nc: columnas.map(N), superior, cuerpo };
+  }
+
+  /* --- cada tipo de tabla --- */
+  function leerT(e) {
+    const esT = (x) => RX.student.test(N(x)) || RX.welch.test(N(x)) || RX.mw.test(N(x));
+    const filas = e.cuerpo.filter((f) => f.some(esT));
+    if (!filas.length) return null;
+    const ce = indice(e.columnas, RX.estad), cg = indice(e.columnas, RX.gl), cp = e.columnas.findIndex((x) => N(x) === 'p');
+    const li0 = filas[0].findIndex(esT);
+    const variable = li0 > 0 ? filas[0][0] : '';
+    const res = { variable, pruebas: {}, otras: false };
+    for (const f of filas) {
+      const li = f.findIndex(esT);
+      if (variable && li > 0 && f[0] !== variable) { res.otras = true; continue; }
+      const k = RX.student.test(N(f[li])) ? 'student' : RX.welch.test(N(f[li])) ? 'welch' : 'mw';
+      let est, gl = '', p;
+      if (ce > li && cp > li) { est = f[ce]; gl = cg > li ? f[cg] : ''; p = f[cp]; }
+      else { const ns = numsDesde(f, li); est = ns[0]?.v; if (k === 'mw') p = ns[1]?.v; else { gl = ns[1]?.v; p = ns[2]?.v; } }
+      if (numCelda(est) && numCelda(p)) res.pruebas[k] = { est, gl: numCelda(gl) ? gl : '', p };
+    }
+    return Object.keys(res.pruebas).length ? res : null;
+  }
+  function leerDescGrupo(e) {
+    if (!/descriptivas de grupo|group descriptives/.test(e.nt)) return null;
+    const cn = indice(e.columnas, RX.n), cm = indice(e.columnas, RX.media), cmd = indice(e.columnas, RX.mediana), cd = indice(e.columnas, RX.de);
+    const usadas = [cn, cm, cmd, cd].filter((x) => x >= 0);
+    if (!usadas.length) return null;
+    const lim = Math.min(...usadas);
+    const grupos = []; let variable = '', otras = false;
+    for (const f of e.cuerpo) {
+      const textos = f.slice(0, lim).filter((x) => x && !numCelda(x));
+      if (!textos.length) continue;
+      const v = textos.length > 1 ? textos[0] : '';
+      if (!variable) variable = v; else if (v && v !== variable) { otras = true; continue; }
+      grupos.push({ nombre: textos[textos.length - 1], n: cn >= 0 ? f[cn] : '', media: cm >= 0 ? f[cm] : '', mediana: cmd >= 0 ? f[cmd] : '', de: cd >= 0 ? f[cd] : '' });
+    }
+    return grupos.length ? { variable, grupos, otras } : null;
+  }
+  function leerLevene(e) {
+    if (!/levene/.test(e.nt)) return null;
+    const f = e.cuerpo.find((r) => numsDesde(r, -1).length >= 4);
+    if (!f) return null;
+    const ns = numsDesde(f, -1);
+    return { variable: f[0] && !numCelda(f[0]) ? f[0] : '', f: ns[0].v, gl1: ns[1].v, gl2: ns[2].v, p: ns[3].v, otras: e.cuerpo.filter((r) => numsDesde(r, -1).length >= 4).length > 1 };
+  }
+  function leerCorrelacion(e) {
+    const esCoef = (x) => RX.pearson.test(N(x)) || RX.spearman.test(N(x));
+    if (!e.cuerpo.some((f) => f.some(esCoef))) return null;
+    const pares = [];
+    e.cuerpo.forEach((f, i) => {
+      const li = f.findIndex(esCoef);
+      if (li < 0) return;
+      const tipo = RX.pearson.test(N(f[li])) ? 'pearson' : 'spearman';
+      const y = li > 0 ? f[0] : '';
+      f.forEach((x, c) => {
+        if (c <= li || !numCelda(x)) return;
+        const par = { tipo, x: e.columnas[c] || '', y, r: x, gl: '', p: '' };
+        for (let j = i + 1; j < e.cuerpo.length && j <= i + 8; j++) {
+          const g = e.cuerpo[j];
+          if (esCoef(g[li]) || (li > 0 && g[0] !== y)) break;
+          if (RX.gl.test(N(g[li])) && !par.gl && numCelda(g[c])) par.gl = g[c];
+          else if (RX.p.test(N(g[li])) && !par.p && numCelda(g[c])) par.p = g[c];
+        }
+        pares.push(par);
+      });
+    });
+    return pares.length ? pares : null;
+  }
+  function leerChi(e) {
+    const f = e.cuerpo.find((r) => r.some((x) => RX.chi.test(N(x))));
+    if (!f) return null;
+    const li = f.findIndex((x) => RX.chi.test(N(x)));
+    const cv = indice(e.columnas, RX.valor), cg = indice(e.columnas, RX.gl), cp = e.columnas.findIndex((x) => N(x) === 'p');
+    let chi, gl = '', p;
+    if (cv > li && cp > li) { chi = f[cv]; gl = cg > li ? f[cg] : ''; p = f[cp]; }
+    else { const ns = numsDesde(f, li); chi = ns[0]?.v; gl = ns[1]?.v; p = ns[2]?.v; }
+    const fn = e.cuerpo.find((r) => r.some((x) => RX.n.test(N(x))));
+    const n = fn ? (numsDesde(fn, fn.findIndex((x) => RX.n.test(N(x))))[0] || {}).v : '';
+    return numCelda(chi) && numCelda(p) ? { chi, gl: numCelda(gl) ? gl : '', p, n: n || '' } : null;
+  }
+  function leerContingencia(e) {
+    if (!/tablas de contingencia|contingency tables/.test(e.nt)) return null;
+    const pos = e.cuerpo.map((f) => f.findIndex((x) => numCelda(x))).filter((x) => x >= 0);
+    if (!pos.length) return null;
+    const primera = Math.min(...pos);
+    const cTotal = e.nc.findIndex((x, c) => c >= primera && RX.total.test(x));
+    const cats = [];
+    for (let c = primera; c < e.columnas.length; c++) if (c !== cTotal && e.columnas[c]) cats.push(c);
+    const hayRotulo = primera >= 2; // columna «Observado / Esperado / % de columna»
+    const res = { filaVar: e.columnas[0] || '', colVar: e.superior.find((x) => x) || '', columnas: cats.map((c) => e.columnas[c]), filas: [], esperadas: [], obs: {}, pcol: {} };
+    for (const f of e.cuerpo) {
+      const fila = f[0];
+      if (!fila || RX.total.test(N(fila))) continue;
+      if (!res.filas.includes(fila)) res.filas.push(fila);
+      const tipo = hayRotulo ? N(f[primera - 1]) : 'observado';
+      if (RX.esperado.test(tipo)) cats.forEach((c) => { const v = numCelda(f[c]); if (v) res.esperadas.push(v.v); });
+      else if (RX.pcol.test(tipo)) res.pcol[fila] = cats.map((c) => (f[c] || '').replace('%', '').trim());
+      else if (RX.observado.test(tipo) || !tipo) res.obs[fila] = cats.map((c) => f[c] || '');
+    }
+    return res.filas.length && cats.length ? res : null;
+  }
+  const STATS = ['sw', 'swp', 'media', 'mediana', 'de', 'n'];
+  const statDe = (x) => STATS.find((k) => RX[k].test(N(x)));
+  function leerDescriptivas(e) {
+    const ent = new Map();
+    const poner = (variable, grupo, k, v) => {
+      const key = variable + '|' + grupo;
+      if (!ent.has(key)) ent.set(key, { variable, grupo });
+      ent.get(key)[k] = v;
+    };
+    let formaA = false; // los estadísticos en filas (lo de siempre en jamovi)
+    for (const f of e.cuerpo) {
+      const li = f.findIndex((x) => statDe(x));
+      if (li < 0 || li > 1) continue;
+      formaA = true;
+      const k = statDe(f[li]);
+      const primNum = f.findIndex((x, c) => c > li && numCelda(x));
+      const grupo = f.slice(li + 1, primNum < 0 ? f.length : primNum).filter((x) => x && !numCelda(x)).join(' ');
+      f.forEach((x, c) => { if (c > li && numCelda(x)) poner(e.columnas[c] || `Variable ${c}`, grupo, k, x); });
+    }
+    if (!formaA) { // las variables en filas y los estadísticos en columnas
+      const cols = e.nc.map((x, c) => ({ k: statDe(x), c })).filter((o) => o.k);
+      if (!cols.length) return null;
+      const lim = Math.min(...cols.map((o) => o.c));
+      for (const f of e.cuerpo) {
+        const textos = f.slice(0, lim).filter((x) => x && !numCelda(x));
+        if (!textos.length) continue;
+        cols.forEach(({ k, c }) => { if (numCelda(f[c])) poner(textos[0], textos.slice(1).join(' '), k, f[c]); });
+      }
+    }
+    const lista = [...ent.values()];
+    return lista.length ? lista : null;
+  }
+
+  /* --- poner en los campos lo leído --- */
+  function poner(panel, key, val, soloSiVacio) {
+    const i = document.querySelector(`#${panel} [data-${atributo[panel]}="${key}"]`);
+    if (!i || val == null || val === '') return;
+    if (soloSiVacio && i.value.trim() && !i.classList.contains('de-tabla')) return;
+    i.value = val;
+    i.classList.add('de-tabla');
+  }
+  const radio = (panel, nombre, valor) => { const r = document.querySelector(`#${panel} input[name="${nombre}"][value="${valor}"]`); if (r) r.checked = true; };
+  const lista = (xs) => xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1];
+
+  function reconocer(e, actual) {
+    const t = leerT(e);
+    if (t) return [{ panel: 'grupos', desc: `la prueba t (${lista(Object.keys(t.pruebas).map((k) => NOMBRE_T[k]))})${t.variable ? ' de ' + t.variable : ''}`,
+      aviso: t.otras ? `La tabla trae varias variables y tomé ${t.variable}. Para otra, pega una tabla con solo esa variable.` : '',
+      aplicar: () => { EXTRA.grupos.t = t.pruebas; EXTRA.grupos.tAplicada = null; poner('grupos', 'var', t.variable, true); } }];
+    const gd = leerDescGrupo(e);
+    if (gd) {
+      if (gd.grupos.length > 2) return [{ panel: 'grupos', aviso: `La variable tiene ${gd.grupos.length} grupos (${lista(gd.grupos.map((g) => g.nombre))}). Esta herramienta compara dos grupos.` }];
+      return [{ panel: 'grupos', desc: `las descriptivas de grupo${gd.variable ? ' de ' + gd.variable : ''}`,
+        aviso: gd.otras ? `La tabla trae varias variables y tomé ${gd.variable}.` : '',
+        aplicar: () => {
+          poner('grupos', 'var', gd.variable, true);
+          gd.grupos.forEach((g, i) => {
+            const n = i + 1;
+            poner('grupos', 'g' + n, g.nombre, true);
+            poner('grupos', 'm' + n, g.media); poner('grupos', 'de' + n, g.de); poner('grupos', 'mdn' + n, g.mediana);
+          });
+          EXTRA.grupos.n = gd.grupos.map((g) => g.n);
+        } }];
+    }
+    const lv = leerLevene(e);
+    if (lv) return [{ panel: 'grupos', desc: 'la prueba de Levene', aviso: lv.otras ? `La tabla trae varias variables y tomé ${lv.variable}.` : '',
+      aplicar: () => { poner('grupos', 'f', lv.f); poner('grupos', 'fgl1', lv.gl1); poner('grupos', 'fgl2', lv.gl2); poner('grupos', 'fp', lv.p); } }];
+    if (/(prueba de normalidad|normality test) \(shapiro-wilk\)/.test(e.nt))
+      return [{ panel: 'grupos', aviso: 'Esa tabla de Shapiro-Wilk es la de la prueba t, para toda la variable. En clase la normalidad se revisa en cada grupo: Exploración → Descriptivas → Separa por: el grupo → Shapiro-Wilk. Pega esa tabla.' }];
+    const co = leerCorrelacion(e);
+    if (co) {
+      const { x, y } = co[0];
+      const delPar = co.filter((q) => q.x === x && q.y === y);
+      const corr = {};
+      delPar.forEach((q) => { corr[q.tipo] = { r: q.r, gl: q.gl, p: q.p }; });
+      const varios = new Set(co.map((q) => q.x + '|' + q.y)).size > 1;
+      return [{ panel: 'correlacion', desc: `la matriz de correlación (${lista(Object.keys(corr).map((k) => k === 'pearson' ? 'r de Pearson' : 'rho de Spearman'))}${x && y ? ' entre ' + x + ' y ' + y : ''})`,
+        aviso: varios ? `La matriz trae más de dos variables y tomé ${x} y ${y}. Para otro par, pega una matriz con solo esas dos.` : '',
+        aplicar: () => { EXTRA.correlacion.corr = corr; EXTRA.correlacion.aplicada = null; poner('correlacion', 'x', x, true); poner('correlacion', 'y', y, true); } }];
+    }
+    const ch = leerChi(e);
+    if (ch) return [{ panel: 'chi', desc: 'la prueba de χ²',
+      aplicar: () => { poner('chi', 'chi', ch.chi); poner('chi', 'gl', ch.gl); poner('chi', 'p', ch.p); poner('chi', 'n', ch.n); } }];
+    const ct = leerContingencia(e);
+    if (ct) {
+      const sinEsperadas = !ct.esperadas.length;
+      return [{ panel: 'chi', desc: `la tabla de contingencia (${ct.filas.length} filas y ${ct.columnas.length} columnas)`,
+        aviso: sinEsperadas ? 'La tabla no trae las frecuencias esperadas. En jamovi, en Celdas, marca «Esperados» y vuelve a pegarla, o responde a mano la pregunta del paso 2.' : '',
+        aplicar: () => {
+          poner('chi', 'a', ct.filaVar, true); poner('chi', 'b', ct.colVar, true);
+          poner('chi', 'filas', String(ct.filas.length)); poner('chi', 'columnas', String(ct.columnas.length));
+          if (!sinEsperadas) radio('chi', 'q-esperadas', ct.esperadas.some((v) => v < 5) ? 'si' : 'no');
+          EXTRA.chi.cont = ct;
+        } }];
+    }
+    const de = leerDescriptivas(e);
+    if (de) {
+      const conNorm = de.filter((x) => x.sw || x.swp);
+      const conGrupo = de.some((x) => x.grupo);
+      if (conGrupo) {
+        const v = (conNorm[0] || de[0]).variable;
+        const gs = de.filter((x) => x.variable === v && x.grupo);
+        if (gs.length > 2) return [{ panel: 'grupos', aviso: `${v} tiene ${gs.length} grupos (${lista(gs.map((g) => g.grupo))}). Esta herramienta compara dos grupos.` }];
+        return [{ panel: 'grupos', desc: `las descriptivas de ${v} por grupo${conNorm.length ? ', con Shapiro-Wilk' : ''}`,
+          aviso: (!conNorm.length ? 'La tabla no trae Shapiro-Wilk. En Descriptivas, marca Shapiro-Wilk y vuelve a pegarla. ' : '') + (new Set(de.map((x) => x.variable)).size > 1 ? `Tomé ${v}.` : ''),
+          aplicar: () => {
+            poner('grupos', 'var', v, true);
+            gs.forEach((g, i) => {
+              const n = i + 1;
+              poner('grupos', 'g' + n, g.grupo, true);
+              poner('grupos', 'w' + n, g.sw); poner('grupos', 'sp' + n, g.swp);
+              poner('grupos', 'm' + n, g.media, true); poner('grupos', 'de' + n, g.de, true); poner('grupos', 'mdn' + n, g.mediana, true);
+            });
+            if (gs.every((g) => g.n)) EXTRA.grupos.n = gs.map((g) => g.n);
+          } }];
+      }
+      if (actual === 'grupos') return [{ panel: 'grupos', aviso: 'Esta tabla no está separada por grupo. En jamovi, en Descriptivas, pon la variable de grupo en «Separa por» y vuelve a pegarla.' }];
+      if (!conNorm.length) return [{ panel: 'correlacion', aviso: 'La tabla no trae Shapiro-Wilk. En Descriptivas, marca Shapiro-Wilk y vuelve a pegarla.' }];
+      const [vx, vy] = conNorm;
+      return [{ panel: 'correlacion', desc: `la normalidad de ${lista(conNorm.slice(0, 2).map((x) => x.variable))}`,
+        aviso: conNorm.length > 2 ? `La tabla trae ${conNorm.length} variables y tomé ${vx.variable} y ${vy.variable}.` : (!vy ? 'Para la correlación hace falta la normalidad de las dos variables.' : ''),
+        aplicar: () => {
+          poner('correlacion', 'x', vx.variable, true); poner('correlacion', 'wx', vx.sw); poner('correlacion', 'px', vx.swp);
+          if (vy) { poner('correlacion', 'y', vy.variable, true); poner('correlacion', 'wy', vy.sw); poner('correlacion', 'py', vy.swp); }
+        } }];
+    }
+    return [];
+  }
+
+  /* --- respaldo: lo pegado llegó solo como texto (una celda por línea, como lo copia jamovi) --- */
+  function fichas(texto) {
+    const crudo = texto.split(/\r?\n|\t/).map(limpiarCelda).filter(Boolean), t = [];
+    for (let i = 0; i < crudo.length; i++) {
+      let s = crudo[i];
+      if (/^[<>]$/.test(s) && i + 1 < crudo.length) {
+        let sig = crudo[++i];
+        if (sig === '0' && i + 1 < crudo.length && /^\.\d/.test(crudo[i + 1])) sig = crudo[++i];
+        s = s + ' ' + sig;
+      } else if (s === '0' && i + 1 < crudo.length && /^\.\d/.test(crudo[i + 1])) s = crudo[++i];
+      if (/^[*†‡]+$/.test(s)) continue;
+      t.push(s);
+    }
+    return t;
+  }
+  function reconocerTexto(texto, actual) {
+    const t = fichas(texto), nt = t.map(N);
+    const siguientes = (i, n) => { // hasta n números después de i, saltando rayas, hasta el próximo texto
+      const r = [];
+      for (let j = i + 1; j < t.length && r.length < n; j++) {
+        if (numCelda(t[j])) r.push(t[j]);
+        else if (esRaya(t[j])) continue;
+        else break;
+      }
+      return r;
+    };
+    const pr = {};
+    nt.forEach((x, i) => {
+      const k = RX.student.test(x) ? 'student' : RX.welch.test(x) ? 'welch' : RX.mw.test(x) ? 'mw' : null;
+      if (!k || pr[k]) return;
+      const ns = siguientes(i, k === 'mw' ? 2 : 3);
+      if (k === 'mw' && ns.length >= 2) pr[k] = { est: ns[0], gl: '', p: ns[1] };
+      else if (ns.length >= 3) pr[k] = { est: ns[0], gl: ns[1], p: ns[2] };
+    });
+    if (Object.keys(pr).length) return [{ panel: 'grupos', desc: `la prueba t (${lista(Object.keys(pr).map((k) => NOMBRE_T[k]))})`, aplicar: () => { EXTRA.grupos.t = pr; EXTRA.grupos.tAplicada = null; } }];
+    if (nt.some((x) => /levene/.test(x))) {
+      for (let i = 0; i + 3 < t.length; i++) if ([0, 1, 2, 3].every((d) => numCelda(t[i + d]))) {
+        return [{ panel: 'grupos', desc: 'la prueba de Levene', aplicar: () => { poner('grupos', 'f', t[i]); poner('grupos', 'fgl1', t[i + 1]); poner('grupos', 'fgl2', t[i + 2]); poner('grupos', 'fp', t[i + 3]); } }];
+      }
+    }
+    const ic = nt.findIndex((x) => RX.chi.test(x));
+    if (ic >= 0) {
+      const ns = siguientes(ic, 3), iN = nt.findIndex((x, j) => j > ic && x === 'n'), n = iN >= 0 ? siguientes(iN, 1)[0] : '';
+      if (ns.length >= 3) return [{ panel: 'chi', desc: 'la prueba de χ²', aplicar: () => { poner('chi', 'chi', ns[0]); poner('chi', 'gl', ns[1]); poner('chi', 'p', ns[2]); poner('chi', 'n', n); } }];
+    }
+    const corr = {};
+    nt.forEach((x, i) => {
+      const tipo = RX.pearson.test(x) ? 'pearson' : RX.spearman.test(x) ? 'spearman' : null;
+      if (!tipo || corr[tipo]) return;
+      let j = i + 1;
+      while (j < t.length && esRaya(t[j])) j++;
+      if (!numCelda(t[j])) return;
+      const q = { r: t[j], gl: '', p: '' };
+      for (let k = j + 1; k < t.length && k < j + 10; k++) {
+        if (RX.pearson.test(nt[k]) || RX.spearman.test(nt[k])) break;
+        if (RX.gl.test(nt[k]) && !q.gl) q.gl = siguientes(k, 1)[0] || '';
+        else if (RX.p.test(nt[k]) && !q.p) q.p = siguientes(k, 1)[0] || '';
+      }
+      corr[tipo] = q;
+    });
+    if (Object.keys(corr).length) return [{ panel: 'correlacion', desc: 'la matriz de correlación', aplicar: () => { EXTRA.correlacion.corr = corr; EXTRA.correlacion.aplicada = null; } }];
+    const iw = nt.findIndex((x) => RX.sw.test(x)), ip = nt.findIndex((x) => RX.swp.test(x));
+    if (iw >= 0 || ip >= 0) {
+      const pares = (i) => { // [{grupo, v}] después de un rótulo
+        const r = []; let g = '';
+        for (let j = i + 1; j < t.length; j++) {
+          if (numCelda(t[j])) { r.push({ grupo: g, v: t[j] }); g = ''; }
+          else if (statDe(t[j]) || g) break;
+          else g = t[j];
+        }
+        return r;
+      };
+      const w = iw >= 0 ? pares(iw) : [], p = ip >= 0 ? pares(ip) : [];
+      const conGrupo = [...w, ...p].some((x) => x.grupo);
+      if (conGrupo || actual === 'grupos') return [{ panel: 'grupos', desc: 'Shapiro-Wilk por grupo', aplicar: () => {
+        [0, 1].forEach((i) => { if (w[i]) { poner('grupos', 'w' + (i + 1), w[i].v); poner('grupos', 'g' + (i + 1), w[i].grupo, true); } if (p[i]) poner('grupos', 'sp' + (i + 1), p[i].v); });
+      } }];
+      return [{ panel: 'correlacion', desc: 'Shapiro-Wilk de las dos variables', aplicar: () => {
+        if (w[0]) poner('correlacion', 'wx', w[0].v); if (p[0]) poner('correlacion', 'px', p[0].v);
+        if (w[1]) poner('correlacion', 'wy', w[1].v); if (p[1]) poner('correlacion', 'py', p[1].v);
+      } }];
+    }
+    return [];
+  }
+
+  function procesarPegado(actual, html, texto) {
+    let res = [];
+    if (html && /<table/i.test(html)) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      [...doc.querySelectorAll('table')].filter((t) => !t.querySelector('table')).forEach((t) => {
+        const e = estructura(aRejilla(t));
+        const r = reconocer(e, actual);
+        res.push(...(r.length ? r : [{ panel: actual, aviso: `No reconocí la tabla${e.titulo ? ' «' + e.titulo + '»' : ''}. Escribe esos valores a mano.` }]));
+      });
+    } else if (texto && texto.trim()) {
+      res = reconocerTexto(texto, actual);
+      if (!res.length) res = [{ panel: actual, aviso: 'No reconocí una tabla de jamovi en lo que pegaste. En jamovi, haz clic derecho sobre la tabla y elige Copiar.' }];
+    }
+    if (!res.length) return;
+    const destinos = [...new Set(res.filter((r) => r.aplicar).map((r) => r.panel))];
+    const destino = destinos.length === 1 ? destinos[0] : actual;
+    const lineas = [];
+    if (destino !== actual) lineas.push(`<p class="ok">Esa tabla es de ${PANEL_NOMBRE[destino]}, así que te traje aquí.</p>`);
+    res.forEach((r) => {
+      if (r.aplicar && r.panel === destino) { r.aplicar(); lineas.push(`<p class="ok">Leí ${esc(r.desc)}.</p>`); }
+      else if (r.aplicar) lineas.push(`<p class="aviso">La tabla de ${esc(r.desc)} es de ${PANEL_NOMBRE[r.panel]}. Pégala allá.</p>`);
+      if (r.aviso) lineas.push(`<p class="aviso">${esc(r.aviso)}</p>`);
+    });
+    if (destino !== actual) mostrar(destino);
+    const zona = document.querySelector(`#${destino} [data-leido]`);
+    zona.innerHTML = lineas.join('') + zona.innerHTML.split('<p').slice(1, 7).map((x) => '<p' + x).join('').replace(/class="(ok|aviso)"/g, 'class="$1 viejo"');
+    calcular[destino]();
+  }
+
+  /* --- tabla en formato APA (para copiar al Word) --- */
+  const APA = {};
+  let apas = 0;
+  function tablaAPA({ titulo, cab, filas, nota }) {
+    const borde = 'border-top:1px solid #000;border-bottom:1px solid #000;';
+    const celda = (h, i, esCab, ultima) => `<${esCab ? 'th' : 'td'} style="${esCab ? borde : ''}${ultima ? 'border-bottom:1px solid #000;' : ''}padding:2pt ${i === cab.length - 1 ? '0' : '10pt'} 2pt ${i === 0 ? '0' : '10pt'};text-align:${i === 0 ? 'left' : 'center'};font-weight:normal;vertical-align:top">${h}</${esCab ? 'th' : 'td'}>`;
+    const html = `<div style="font-family:'Times New Roman',Times,serif;font-size:12pt;color:#000">`
+      + `<p style="margin:0 0 0;line-height:2;font-weight:bold">Tabla 1</p>`
+      + `<p style="margin:0;line-height:2;font-style:italic">${titulo}</p>`
+      + `<table style="border-collapse:collapse;margin:2pt 0 4pt;font-family:'Times New Roman',Times,serif;font-size:12pt;color:#000"><thead><tr>${cab.map((h, i) => celda(h, i, true, false)).join('')}</tr></thead><tbody>`
+      + filas.map((f, r) => `<tr>${f.map((h, i) => celda(h, i, false, r === filas.length - 1)).join('')}</tr>`).join('')
+      + `</tbody></table>`
+      + (nota ? `<p style="margin:0;line-height:2"><i>Nota.</i> ${nota}</p>` : '') + `</div>`;
+    const sinEtiquetas = (h) => h.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const plano = ['Tabla 1', sinEtiquetas(titulo), cab.map(sinEtiquetas).join('\t'), ...filas.map((f) => f.map(sinEtiquetas).join('\t')), nota ? 'Nota. ' + sinEtiquetas(nota) : ''].filter(Boolean).join('\n');
+    const id = 'apa' + (++apas);
+    APA[id] = { html, plano };
+    return `<div class="apa"><p class="rotulo-apa">La tabla en formato APA:</p><div class="hoja">${html}</div>
+      <div class="botones-apa"><button type="button" class="copiar" data-apa="${id}">Copiar tabla para Word</button><span class="nota">Cambia el número de la tabla según el orden de tu documento.</span></div></div>`;
+  }
+  async function copiarAPA(id, boton) {
+    const { html, plano } = APA[id];
+    let ok = false;
+    try {
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plano], { type: 'text/plain' }) })]);
+        ok = true;
+      }
+    } catch (err) { ok = false; }
+    if (!ok) { // respaldo: copiar la tabla seleccionándola
+      const div = document.createElement('div');
+      div.innerHTML = html; div.style.position = 'fixed'; div.style.left = '-9999px';
+      document.body.appendChild(div);
+      const rango = document.createRange(); rango.selectNodeContents(div);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rango);
+      try { document.execCommand('copy'); } catch (err) { /* nada */ }
+      sel.removeAllRanges(); div.remove();
+    }
+    boton.textContent = 'Copiada'; setTimeout(() => { boton.textContent = 'Copiar tabla para Word'; }, 1400);
+  }
+  const pCelda = (p) => pSolo(p).replace('= ', '').replace('<', '&lt;');
+  const it = (s) => `<i>${s}</i>`;
+
+
+
+  /* ======================= la página ======================= */
+  const NS = 'http://www.w3.org/2000/svg';
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const valido = (r) => r && !r.error;
+  const esSig = (p) => p.menor || p.v < 0.05;
+  const salida = (id, html) => { document.querySelector(`[data-salida="${id}"]`).innerHTML = html; };
+  const fig = (id) => document.querySelector(`[data-fig="${id}"]`);
+  const espera = (t) => `<p class="espera">${t}</p>`;
+  const marca = (ok) => `<span class="marca ${ok ? 'si' : 'no'}" aria-hidden="true">${ok ? '✓' : '✗'}</span>`;
+  const corto = (s, n = 16) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+  const H0 = 'H<sub>0</sub>', H1 = 'H<sub>1</sub>';
+  let copias = 0;
+  function lineaCopiable(texto) {
+    const id = 'linea' + (++copias);
+    return `<div class="linea-reporte"><code id="${id}">${esc(texto)}</code><button type="button" class="copiar" data-copiar="${id}">Copiar</button></div>`;
+  }
+  function malos(panel) { // lo que no es un número queda con borde punteado
+    panel.querySelectorAll('input.numero').forEach((i) => { const r = leer(i.value); i.classList.toggle('malo', !!(r && r.error)); i.title = r && r.error ? 'Esto no es un número' : ''; });
+  }
+  const rotulo = (panel, k, t) => { const e = document.querySelector(`#${panel} [data-${atributo[panel]}-rotulo="${k}"]`); if (e) e.textContent = t; };
+
+  /* ---------- glosario: una frase con la redacción de las clases ---------- */
+  const DEF = {
+    h0: 'H₀, la hipótesis nula: en la población no hay relación o no hay diferencia. Se supone cierta al inicio.',
+    h1: 'H₁, la hipótesis alternativa: en la población sí hay relación o diferencia. Es lo que se espera respaldar con los datos.',
+    p: 'El valor p es la probabilidad de un resultado igual o más extremo que el observado si H₀ fuera cierta. Si p < 0,05, se rechaza H₀.',
+    gl: 'Los grados de libertad dependen del número de personas y de la prueba. jamovi los calcula y van entre paréntesis en el reporte.',
+    w: 'W es el estadístico de Shapiro-Wilk, que pone a prueba la H₀ «la variable es normal». No se interpreta solo: decide su valor p.',
+    f: 'F es el estadístico de Levene, que pone a prueba la H₀ «las varianzas son iguales». No se interpreta solo: decide su valor p.',
+    t: 't compara dos medias: qué tan lejos están, en relación con su variabilidad. U, el de Mann-Whitney, compara las posiciones de los dos grupos.',
+    chi: 'χ² compara la tabla observada con la que habría si no hubiera asociación. Mientras más se alejan, más crece χ² y más se achica p.',
+    r: 'El coeficiente de correlación va de −1 a 1. El signo indica la dirección y el número, la fuerza. ρ (rho) es el de Spearman.',
+    de: 'La desviación estándar (DE) dice qué tan dispersos están los datos alrededor de la media.',
+    mdn: 'La mediana (Mdn) es el valor del medio cuando se ordenan los datos de menor a mayor.',
+    esperadas: 'Las frecuencias esperadas son las que habría en cada celda si las variables no tuvieran relación. Ninguna debe ser menor que 5.',
+  };
+  const termino = (k, n) => `<button type="button" class="termino" data-def="${k}" aria-label="¿Qué es ${n}?" aria-expanded="false">?</button>`;
+  const pop = document.getElementById('definicion');
+  let popDe = null;
+  function cerrarDef() { pop.hidden = true; if (popDe) popDe.setAttribute('aria-expanded', 'false'); popDe = null; }
+  function abrirDef(b) {
+    cerrarDef();
+    pop.textContent = DEF[b.dataset.def] || '';
+    pop.hidden = false;
+    const r = b.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+    pop.style.maxWidth = w + 'px';
+    pop.style.left = Math.max(scrollX + 12, Math.min(r.left + scrollX - 14, scrollX + innerWidth - w - 12)) + 'px';
+    pop.style.top = (r.bottom + scrollY + 8) + 'px';
+    b.setAttribute('aria-expanded', 'true');
+    popDe = b;
+  }
+
+  /* ---------- marco de H0 y H1 (figure.hipotesis de las clases; sin tachar) ---------- */
+  function marco(id, d) {
+    const c = fig(id);
+    if (!c.firstElementChild) {
+      const caja = (cl, nombre, k) => `<div class="caja ${cl}"><p class="nombre"><span>${nombre}</span>${termino(k, nombre.replace(/<[^>]+>/g, ''))}</p><p class="enunciado"></p><p class="simbolo"></p><p class="estado"></p></div>`;
+      c.innerHTML = `<div class="marco">${caja('h0', H0, 'h0')}${caja('h1', H1, 'h1')}</div>`;
+    }
+    const m = c.firstElementChild;
+    m.className = 'marco' + (d.decision ? ' d-' + d.decision : '');
+    const [c0, c1] = m.children;
+    c0.querySelector('.enunciado').innerHTML = d.h0; c1.querySelector('.enunciado').innerHTML = d.h1;
+    [[c0, d.s0], [c1, d.s1]].forEach(([k, s]) => { const e = k.querySelector('.simbolo'); e.innerHTML = s || ''; e.hidden = !s; });
+    c0.querySelector('.estado').textContent = d.decision === 'rechaza' ? 'se rechaza' : d.decision === 'mantiene' ? 'no se rechaza' : '';
+    c1.querySelector('.estado').textContent = d.decision === 'rechaza' ? 'los datos la respaldan' : d.decision === 'mantiene' ? 'sin evidencia suficiente' : '';
+  }
+
+  /* ---------- recta de decisión (figure.decision): tramo partido «0,10 0,5», corte en 0,05 ---------- */
+  const RW = 640, RX0 = 26, RX1 = 614, RY = 54;
+  const rx = (v) => { const m = (RX0 + RX1) / 2; v = Math.max(0, Math.min(1, v)); return v <= 0.10 ? RX0 + v / 0.10 * (m - RX0) : m + (v - 0.10) / 0.90 * (RX1 - m); };
+  function rectaBase(rol) {
+    const xc = rx(0.05), m = rx(0.10), z1 = (RX0 + xc) / 2, z2 = (xc + RX1) / 2;
+    const sub = rol === 'supuesto' ? ['no se cumple', 'se cumple'] : ['es significativo', 'no es significativo'];
+    const tic = (x, t) => `<line class="marca-eje" x1="${x}" y1="${RY - 6}" x2="${x}" y2="${RY + 6}"/><text class="mono suave" x="${x}" y="${RY + 30}" font-size="12" text-anchor="middle">${t}</text>`;
+    const h0 = 'H₀';
+    return `<svg class="recta-svg" viewBox="0 0 ${RW} 140" role="img">
+      <rect class="zona1" x="${RX0}" y="${RY - 9}" width="${xc - RX0}" height="18" rx="3"/>
+      <line class="eje" x1="${RX0}" y1="${RY}" x2="${RX1}" y2="${RY}"/>
+      ${tic(RX0, '0')}${tic(m, '0,10')}${tic(rx(0.5), '0,50')}${tic(RX1, '1')}
+      <path class="partida" d="M${m + 9} ${RY + 7} l5 -14 M${m + 15} ${RY + 7} l5 -14"/>
+      <line class="corte" x1="${xc}" y1="${RY - 18}" x2="${xc}" y2="${RY + 15}"/>
+      <text class="mono" x="${xc}" y="${RY + 30}" font-size="12.5" font-weight="600" text-anchor="middle">0,05</text>
+      <text class="z-nombre z1" x="${z1}" y="${RY + 58}" text-anchor="middle">se rechaza ${h0}</text>
+      <text class="z-sub z1" x="${z1}" y="${RY + 77}" text-anchor="middle">${sub[0]}</text>
+      <text class="z-nombre z2" x="${z2}" y="${RY + 58}" text-anchor="middle">no se rechaza ${h0}</text>
+      <text class="z-sub z2" x="${z2}" y="${RY + 77}" text-anchor="middle">${sub[1]}</text>
+      <g class="puntos"></g></svg>`;
+  }
+  // puntos: [{ p, color: principal|secundario|tinta, rotulo }]. El punto viaja por la recta (TRANSFORMAR)
+  function rectaEn(c, rol, puntos) {
+    if (c.dataset.rol !== rol) {
+      const sb = sub(rol);
+      c.innerHTML = rectaBase(rol) + `<p class="leyenda-recta"><span class="z1">se rechaza H₀ · ${sb[0]}</span><span class="z2">no se rechaza H₀ · ${sb[1]}</span></p>`;
+      c.dataset.rol = rol;
+    }
+    const svg = c.firstElementChild, g = svg.querySelector('.puntos');
+    const zona1 = puntos.map((o) => esSig(o.p)), hay = puntos.length > 0;
+    [['z1', zona1.some(Boolean)], ['z2', zona1.some((x) => !x)]].forEach(([z, viva]) => c.querySelectorAll('.' + z).forEach((e) => {
+      e.classList.toggle('viva', hay && viva); e.classList.toggle('apagada', hay && !viva);
+    }));
+    while (g.children.length > puntos.length) g.lastElementChild.remove();
+    const xs = [];
+    puntos.forEach((o, i) => {
+      let e = g.children[i];
+      if (!e) {
+        e = document.createElementNS(NS, 'g');
+        e.setAttribute('class', 'punto');
+        e.innerHTML = `<circle cx="0" cy="${RY}" r="9" stroke="var(--fondo)" stroke-width="3"/><text x="0" y="${RY - 18}" text-anchor="middle"></text>`;
+        e.style.transform = `translateX(${RX0}px)`;
+        g.appendChild(e);
+        e.getBoundingClientRect();
+      }
+      const x = rx(o.p.menor || o.p.v < 0.001 ? 0.0008 : o.p.v);
+      xs.push(x);
+      e.style.transform = `translateX(${x}px)`;
+      e.querySelector('circle').setAttribute('class', 'c-' + o.color);
+      const t = e.querySelector('text');
+      t.textContent = o.rotulo;
+      t.setAttribute('class', 't-' + o.color);
+      t.setAttribute('text-anchor', x < 90 ? 'start' : x > RW - 90 ? 'end' : 'middle');
+      t.setAttribute('x', x < 90 ? -10 : x > RW - 90 ? 10 : 0);
+      t.setAttribute('y', i > 0 && Math.abs(x - xs[i - 1]) < (estrecho() ? 190 : 120) ? RY - (estrecho() ? 48 : 38) : RY - 18);
+    });
+    svg.setAttribute('aria-label', puntos.length ? puntos.map((o) => `${o.rotulo}: ${esSig(o.p) ? sub(rol)[0] : sub(rol)[1]}`).join('; ') : 'Recta de decisión, sin datos todavía');
+  }
+  const estrecho = () => !!(window.matchMedia && matchMedia('(max-width: 560px)').matches);
+  const sub = (rol) => rol === 'supuesto' ? ['no se cumple', 'se cumple'] : ['es significativo', 'no es significativo'];
+
+  /* ---------- árbol de elección (figure.arbol de la Clase 15, con sus textos), en vertical para la columna derecha ---------- */
+  const ARBOLES = {
+    grupos: { caja: '0 0 540 400', w: 210, h: 58,
+      nodos: { cuanti: { x: 6, y: 8, l: ['¿La variable dependiente', 'es cuantitativa?'], nota: { x: 232, y: 30, l: ['Si es ordinal:', '<tspan font-style="italic">U</tspan> de Mann-Whitney'] } },
+               normal: { x: 6, y: 128, l: ['¿Hay normalidad', 'en los dos grupos?'] },
+               homog: { x: 6, y: 248, l: ['¿Hay homogeneidad', 'de varianzas?'] } },
+      hojas: { mw: { x: 330, y: 137, t: '<tspan font-style="italic">U</tspan> de Mann-Whitney', w: 200 },
+               welch: { x: 330, y: 257, t: '<tspan font-style="italic">t</tspan> de Welch', w: 200 },
+               student: { x: 16, y: 352, t: '<tspan font-style="italic">t</tspan> de Student', w: 190 } },
+      ramas: [['cuanti', 'normal', 'Sí'], ['normal', 'homog', 'Sí (p > 0,05)'], ['normal', 'mw', 'No (p < 0,05)'], ['homog', 'student', 'Sí (p > 0,05)'], ['homog', 'welch', 'No (p < 0,05)']] },
+    correlacion: { caja: '0 0 540 284', w: 210, h: 58,
+      nodos: { cuanti: { x: 6, y: 8, l: ['¿Las dos variables', 'son cuantitativas?'], nota: { x: 232, y: 30, l: ['Si alguna es ordinal:', '<tspan font-style="italic">ρ</tspan> de Spearman'] } },
+               normal: { x: 6, y: 128, l: ['¿Hay normalidad', 'en las dos variables?'] } },
+      hojas: { spearman: { x: 330, y: 137, t: '<tspan font-style="italic">ρ</tspan> de Spearman', w: 200 },
+               pearson: { x: 16, y: 236, t: '<tspan font-style="italic">r</tspan> de Pearson', w: 190 } },
+      ramas: [['cuanti', 'normal', 'Sí'], ['normal', 'pearson', 'Sí (p > 0,05)'], ['normal', 'spearman', 'No (p < 0,05)']] },
+    chi: { caja: '0 0 540 78', w: 210, h: 58,
+      nodos: { cuali: { x: 6, y: 8, l: ['¿Las dos variables', 'son cualitativas?'] } },
+      hojas: { chi: { x: 330, y: 17, t: 'χ² de independencia', w: 200 } },
+      ramas: [['cuali', 'chi', 'Sí']] },
+  };
+  function arbolBase(tipo) {
+    const A = ARBOLES[tipo], H = 40;
+    const caja = (id) => { const n = A.nodos[id]; if (n) return { x: n.x, y: n.y, w: A.w, h: A.h }; const f = A.hojas[id]; return { x: f.x, y: f.y, w: f.w || A.w, h: H }; };
+    const conP = (t) => t.replace(/p ([<>])/, (m, s) => `<tspan font-style="italic">p</tspan> ${s === '<' ? '&lt;' : '&gt;'}`);
+    let s = `<svg class="arbol-svg" viewBox="${A.caja}" role="img">`;
+    A.ramas.forEach(([de, a, t]) => {
+      const o = caja(de), d = caja(a);
+      if (d.y > o.y + o.h) { // hacia abajo: del centro de abajo al centro de arriba
+        const x = o.x + o.w / 2, y1 = o.y + o.h, y2 = d.y;
+        s += `<g class="rama" data-rama="${de}>${a}"><path d="M${x} ${y1} V${y2}"/><text x="${x + 10}" y="${(y1 + y2) / 2 + 5}">${conP(t)}</text></g>`;
+      } else { // hacia la derecha: del centro del lado derecho al centro del izquierdo
+        const y = o.y + o.h / 2, x1 = o.x + o.w, x2 = d.x;
+        s += `<g class="rama" data-rama="${de}>${a}"><path d="M${x1} ${y} H${x2}"/><text x="${(x1 + x2) / 2}" y="${y - 9}" text-anchor="middle">${conP(t)}</text></g>`;
+      }
+    });
+    Object.entries(A.nodos).forEach(([id, n]) => {
+      const y0 = n.y + A.h / 2 - (n.l.length - 1) * 9;
+      s += `<g class="nodo" data-nodo="${id}"><rect x="${n.x}" y="${n.y}" width="${A.w}" height="${A.h}" rx="10"/>${n.l.map((l, i) => `<text x="${n.x + A.w / 2}" y="${y0 + i * 18 + 5}" text-anchor="middle">${l}</text>`).join('')}</g>`;
+      if (n.nota) s += n.nota.l.map((l, i) => `<text class="nota-nodo" data-nota-t="${id}" x="${n.nota.x}" y="${n.nota.y + i * 17}">${l}</text>`).join('');
+    });
+    Object.entries(A.hojas).forEach(([id, f]) => {
+      const w = f.w || A.w;
+      s += `<g class="hoja" data-hoja="${id}"><rect x="${f.x}" y="${f.y}" width="${w}" height="${H}" rx="20"/><text x="${f.x + w / 2}" y="${f.y + H / 2 + 5}" text-anchor="middle">${f.t}</text></g>`;
+    });
+    return s + '</svg>';
+  }
+  // e: { nodos: [...], ramas: ['a>b', ...], hoja, actual, nota }
+  function arbolEn(c, tipo, e) {
+    if (c.dataset.arbol !== tipo) { c.innerHTML = arbolBase(tipo); c.dataset.arbol = tipo; }
+    const svg = c.firstElementChild;
+    svg.querySelectorAll('[data-nodo]').forEach((n) => { n.classList.toggle('en-camino', (e.nodos || []).includes(n.dataset.nodo)); n.classList.toggle('actual', e.actual === n.dataset.nodo); });
+    svg.querySelectorAll('[data-rama]').forEach((r) => r.classList.toggle('en-camino', (e.ramas || []).includes(r.dataset.rama)));
+    svg.querySelectorAll('[data-hoja]').forEach((h) => h.classList.toggle('elegida', e.hoja === h.dataset.hoja));
+    svg.querySelectorAll('[data-nota-t]').forEach((t) => t.classList.toggle('en-camino', !!e.nota));
+    svg.classList.toggle('decidido', !!e.hoja);
+    svg.setAttribute('aria-label', e.hoja ? 'Árbol de elección: la prueba que corresponde está marcada' : 'Árbol de elección: falta un dato para llegar a la prueba');
+  }
+
+  /* ---------- recta de la fuerza de r, de −1 a 1 (tabla de la Clase 14) ---------- */
+  const FW = 640, FX0 = 30, FX1 = 610, FY = 62;
+  const fx = (v) => FX0 + (Math.max(-1, Math.min(1, v)) + 1) / 2 * (FX1 - FX0);
+  const ZF = [[-1, -0.5, 'fuerte'], [-0.5, -0.3, 'moderada'], [-0.3, -0.1, 'débil'], [-0.1, 0.1, 'nula'], [0.1, 0.3, 'débil'], [0.3, 0.5, 'moderada'], [0.5, 1, 'fuerte']];
+  function fuerzaEn(c, r, letra) {
+    if (!c.querySelector('.fuerza-svg')) {
+      const tic = (v, t) => `<line x1="${fx(v)}" y1="${FY - 7}" x2="${fx(v)}" y2="${FY + 7}" stroke="var(--tinta-2)" stroke-width="1.5"/>${t ? `<text class="mono suave" x="${fx(v)}" y="${FY + 26}" font-size="12" text-anchor="middle">${t}</text>` : ''}`;
+      c.insertAdjacentHTML('beforeend', `<p class="recta-titulo">Dirección y fuerza</p><svg class="fuerza-svg" viewBox="0 0 ${FW} 118" role="img">
+        <text class="suave" x="${FX0}" y="16" font-size="12.5">← negativa</text><text class="suave" x="${FX1}" y="16" font-size="12.5" text-anchor="end">positiva →</text>
+        <line class="eje" x1="${FX0}" y1="${FY}" x2="${FX1}" y2="${FY}"/><line class="zona-activa" x1="${fx(0.3)}" y1="${FY}" x2="${fx(0.5)}" y2="${FY}" opacity="0"/>
+        ${[[-1, '−1'], [-0.5, '−0,5'], [-0.3, '−0,3'], [-0.1, ''], [0, '0'], [0.1, ''], [0.3, '0,3'], [0.5, '0,5'], [1, '1']].map(([v, t]) => tic(v, t)).join('')}
+        ${ZF.map(([a, b, n], i) => `<text class="z-nombre" data-z="${i}" x="${(fx(a) + fx(b)) / 2}" y="${FY + 48}" text-anchor="middle">${n}</text>`).join('')}
+        <g class="punto" style="transform:translateX(${fx(0)}px)"><circle cx="0" cy="${FY}" r="9" class="c-principal" stroke="var(--fondo)" stroke-width="3"/><text class="t-principal" x="0" y="${FY - 18}" text-anchor="middle"></text></g></svg>`);
+    }
+    const svg = c.querySelector('.fuerza-svg'), a = Math.abs(redondear(r.v, 2));
+    const i = ZF.findIndex(([lo, hi]) => (r.v >= 0 ? (a >= Math.max(lo, 0) && (a < hi || hi === 1)) : (-a <= Math.min(hi, 0) && (-a > lo || lo === -1))) && (a < 0.10 ? lo === -0.1 : true));
+    const k = a < 0.10 ? 3 : i;
+    const [lo, hi] = ZF[k];
+    const act = svg.querySelector('.zona-activa');
+    act.setAttribute('x1', fx(lo)); act.setAttribute('x2', fx(hi)); act.setAttribute('opacity', '1');
+    svg.querySelectorAll('.z-nombre').forEach((t) => { t.classList.toggle('viva', +t.dataset.z === k); t.textContent = +t.dataset.z === k && k === 3 ? 'prácticamente nula' : ZF[+t.dataset.z][2]; });
+    const p = svg.querySelector('.punto'), x = fx(r.v);
+    p.style.transform = `translateX(${x}px)`;
+    const t = p.querySelector('text');
+    t.textContent = `${letra} = ${est2o(r)}`;
+    t.setAttribute('text-anchor', x < 80 ? 'start' : x > FW - 80 ? 'end' : 'middle');
+    t.setAttribute('x', x < 80 ? -10 : x > FW - 80 ? 10 : 0);
+    svg.setAttribute('aria-label', `${letra} = ${est2o(r)}: relación ${ZF[k][2] === 'nula' ? 'prácticamente nula' : ZF[k][2]}`);
+  }
+
+  /* ---------- las dos medias (o medianas), con su banda de ±1 DE: grupo 1 en el principal, grupo 2 en el secundario ---------- */
+  function mediasSVG(gs, mw) {
+    const vals = gs.flatMap((g) => [g.m - (g.de || 0), g.m + (g.de || 0)]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+    const paso = (() => { const cr = (hi - lo) / 5, e = Math.pow(10, Math.floor(Math.log10(cr))), f = cr / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; })();
+    const X0 = 150, X1 = 610, x = (v) => X0 + (v - lo) / (hi - lo) * (X1 - X0);
+    const ys = [44, 104];
+    let s = `<svg class="medias-svg" viewBox="0 0 640 212" role="img" aria-label="${gs.map((g) => `${g.nombre}: ${mw ? 'mediana' : 'media'} ${g.txt}`).join('; ')}">`;
+    for (let v = Math.ceil(lo / paso) * paso; v <= hi + 1e-9; v += paso) {
+      s += `<line class="eje" x1="${x(v)}" y1="18" x2="${x(v)}" y2="168"/><text class="tick" x="${x(v)}" y="186" text-anchor="middle">${coma(+v.toFixed(6))}</text>`;
+    }
+    gs.forEach((g, i) => {
+      const y = ys[i], col = i === 0 ? 'principal' : 'secundario';
+      s += `<text class="rotulo-grupo" x="0" y="${y + 5}">${esc(corto(cap(g.nombre), 17))}</text>`;
+      if (g.de) s += `<rect class="banda${i + 1}" x="${x(g.m - g.de)}" y="${y - 10}" width="${x(g.m + g.de) - x(g.m - g.de)}" height="20" rx="4"/>`;
+      s += `<circle cx="${x(g.m)}" cy="${y}" r="9" class="c-${col}" stroke="var(--fondo)" stroke-width="3"/>`;
+      s += `<text class="valor t-${col}" x="${x(g.m)}" y="${y - 17}" text-anchor="middle">${mw ? 'Mdn' : 'M'} = ${g.txt}</text>`;
+    });
+    if (gs.length === 2) {
+      const [a, b] = gs, xa = x(a.m), xb = x(b.m), yb = 134;
+      s += `<path class="diferencia" d="M${xa} ${ys[0] + 12} V${yb} M${xb} ${ys[1] + 12} V${yb} M${xa} ${yb} H${xb}" stroke-dasharray="3 3"/>`;
+      s += `<text class="valor" x="${(xa + xb) / 2}" y="${yb + 22}" text-anchor="middle" style="paint-order:stroke;stroke:var(--fondo);stroke-width:5px">diferencia: ${coma(+Math.abs(a.m - b.m).toFixed(2))}</text>`;
+    }
+    s += `<text class="suave" x="${X1}" y="208" font-size="12" text-anchor="end">${mw ? 'mediana de cada grupo' : 'media ± 1 DE'}</text>`;
+    return s + '</svg>';
+  }
+
+  /* ---------- barras al 100 % por columna (como la D21 de la Clase 14) ---------- */
+  function barrasHTML(ct) {
+    const filas = ct.filas.filter((f) => ct.obs[f]);
+    if (!filas.length || !ct.columnas.length) return '';
+    const n = filas.map((f) => ct.obs[f].map((v) => (numCelda(v) || { v: 0 }).v));
+    const tot = ct.columnas.map((_, j) => n.reduce((s, fila) => s + (fila[j] || 0), 0));
+    const pct = filas.map((f, i) => ct.columnas.map((_, j) => { const p = ct.pcol[f] ? numCelda(ct.pcol[f][j]) : null; return p ? p.v : (tot[j] ? n[i][j] / tot[j] * 100 : 0); }));
+    const color = (i) => i === 0 ? 'var(--principal)' : i === 1 ? 'var(--secundario)' : `color-mix(in oklab, var(--tinta-2) ${Math.max(25, 75 - i * 15)}%, var(--fondo))`;
+    const X0 = 150, X1 = 610, alto = ct.columnas.length * 40 + 10;
+    let s = `<svg class="barras-svg" viewBox="0 0 640 ${alto}" role="img" aria-label="Porcentajes por columna">`;
+    ct.columnas.forEach((col, j) => {
+      const y = 10 + j * 40; let xa = X0;
+      s += `<text class="rotulo-col" x="0" y="${y + 17}">${esc(corto(col, 18))}</text>`;
+      filas.forEach((f, i) => {
+        const w = (X1 - X0) * pct[i][j] / 100;
+        s += `<rect x="${xa}" y="${y}" width="${Math.max(0, w)}" height="24" fill="${color(i)}"/>`;
+        if (w > 40) s += `<text class="pct" x="${xa + w / 2}" y="${y + 16.5}" text-anchor="middle" style="fill:var(--fondo)">${dec(pct[i][j], 0)} %</text>`;
+        xa += w;
+      });
+    });
+    s += '</svg>';
+    const ley = filas.map((f, i) => `<span style="--c:${color(i)}">${esc(f)}</span>`).join('');
+    return `<p class="recta-titulo">Cómo es la relación: porcentajes por columna</p>${s}<div class="leyenda">${ley}</div>`;
+  }
+
+  /* ---------- «Saber más»: lo secundario de cada paso, cerrado ---------- */
+  function mas(id, html) {
+    const d = document.querySelector(`[data-mas="${id}"]`);
+    if (!d) return;
+    d.querySelector('.mas-cuerpo').innerHTML = html || '';
+    d.hidden = !html;
+  }
+
+  /* ---------- el carrusel: un paso a la vez, con el riel horizontal arriba ---------- */
+  const PASO = { correlacion: 1, chi: 1, grupos: 1 };
+  const LISTOS = { correlacion: [], chi: [], grupos: [] };
+  const NOMBRES = ['Hipótesis', 'Supuestos', 'Elección', 'Decisión', 'Reporte'];
+  const quieto = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ajustarAlto(panel) {
+    const raiz = document.getElementById(panel), act = raiz.querySelector(`.paso[data-n="${PASO[panel]}"]`);
+    if (act) raiz.querySelector('.carrusel').style.height = act.offsetHeight + 'px';
+  }
+  function pintarRiel(panel) {
+    const raiz = document.getElementById(panel), n = PASO[panel], listos = LISTOS[panel];
+    raiz.querySelectorAll('.riel li').forEach((li) => {
+      const k = +li.dataset.n;
+      li.dataset.listo = listos[k - 1] ? 'si' : 'no';
+      li.dataset.actual = k === n ? 'si' : 'no';
+      li.querySelector('button').setAttribute('aria-current', k === n ? 'step' : 'false');
+    });
+    raiz.querySelectorAll('.paso').forEach((a) => { a.dataset.listo = listos[+a.dataset.n - 1] ? 'si' : 'no'; });
+    raiz.querySelector('.riel-avance').style.width = ((n - 1) / 4 * 100) + '%';
+    const ant = raiz.querySelector('[data-anterior]'), sig = raiz.querySelector('[data-siguiente]');
+    ant.disabled = n === 1;
+    sig.disabled = n === 5;
+    sig.textContent = n < 5 ? `Siguiente: ${NOMBRES[n]} →` : 'Último paso';
+    sig.classList.toggle('lleno', n < 5 && !!listos[n - 1]); // el paso está completo: invita a seguir
+    raiz.querySelector('.contador').textContent = `Paso ${n} de 5 · ${NOMBRES[n - 1]}`;
+  }
+  function irA(panel, n, foco) {
+    n = Math.max(1, Math.min(5, n));
+    PASO[panel] = n;
+    const raiz = document.getElementById(panel);
+    const pista = raiz.querySelector('.pista');
+    if (quieto()) pista.style.transition = 'none';
+    pista.style.transform = `translateX(${-(n - 1) * 100}%)`;
+    raiz.querySelectorAll('.paso').forEach((a) => { const act = +a.dataset.n === n; a.classList.toggle('activo', act); a.inert = !act; a.setAttribute('aria-hidden', String(!act)); });
+    pintarRiel(panel);
+    ajustarAlto(panel);
+    if (history.replaceState) history.replaceState(null, '', `#${panel}-p${n}`);
+    if (foco) {
+      const h = raiz.querySelector(`.paso[data-n="${n}"] .paso-pregunta`);
+      h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+      const r = raiz.querySelector('.riel'); if (r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  function estadoPasos(panel, listos) { LISTOS[panel] = listos; pintarRiel(panel); requestAnimationFrame(() => ajustarAlto(panel)); }
+
+  /* ---------- reporte: lo que se copia y «Mi párrafo dice…» ---------- */
+  const COTEJO = { correlacion: new Set(), chi: new Set(), grupos: new Set() };
+  const ficha = (partes) => `<div class="ficha">${partes.map(([r, l]) => `<p class="rotulo-linea">${r}</p>${lineaCopiable(l)}`).join('')}</div>`;
+  const cotejo = (panel, items) => `<ul class="cotejo">${items.map((t) =>
+    `<li><label><input type="checkbox" data-cotejo="${panel}" value="${esc(t)}"${COTEJO[panel].has(t) ? ' checked' : ''}><span>${t}</span></label></li>`).join('')}</ul>`;
+  const pRel = (p) => pTexto(p).replace('p ', '').replace('<', '&lt;');
+  const resumen = (filas) => `<ul class="resumen">${filas.map(([color, nombre, dato, ok, que]) =>
+    `<li>${color ? `<span class="punto-color ${color}" aria-hidden="true"></span>` : ''}<span class="r-nombre">${nombre}</span><span class="r-dato">${dato}</span><span class="r-veredicto">${marca(ok)}${que}</span></li>`).join('')}</ul>`;
+  const sinReporte = espera('Cuando completes el paso 4, aquí aparecen las líneas para copiar y la tabla APA.');
+
+  /* ======================= CORRELACIÓN ======================= */
+  const C = document.getElementById('correlacion');
+  const cv = (k) => C.querySelector(`[data-c="${k}"]`).value;
+  function correlacion() {
+    malos(C);
+    const X = cv('x').trim() || 'X', Y = cv('y').trim() || 'Y', nombres = !!(cv('x').trim() && cv('y').trim());
+    rotulo('correlacion', 'wx', `W de ${corto(X)}`); rotulo('correlacion', 'px', `p de ${corto(X)}`);
+    rotulo('correlacion', 'wy', `W de ${corto(Y)}`); rotulo('correlacion', 'py', `p de ${corto(Y)}`);
+
+    // 2. supuestos
+    const ordinal = C.querySelector('input[name="c-ordinal"]:checked').value === 'si';
+    C.querySelector('[data-c-bloque="normalidad"]').hidden = ordinal;
+    const pX = leer(cv('px')), pY = leer(cv('py')), wX = leer(cv('wx')), wY = leer(cv('wy'));
+    const normalX = valido(pX) ? !esSig(pX) : null, normalY = valido(pY) ? !esSig(pY) : null;
+    const cSup = fig('c-sup');
+    if (ordinal) { cSup.innerHTML = ''; delete cSup.dataset.rol; salida('c-sup', `<p>${marca(true)}Con una variable ordinal no se revisa la normalidad: se va directo a <b>Spearman</b>.</p>`); mas('c-sup', ''); }
+    else {
+      const pts = [];
+      if (valido(pX)) pts.push({ p: pX, color: 'principal', rotulo: corto(X, 14) });
+      if (valido(pY)) pts.push({ p: pY, color: 'secundario', rotulo: corto(Y, 14) });
+      rectaEn(cSup, 'supuesto', pts);
+      const ln = (nom, p, ok) => valido(p) ? `<p>${marca(ok)}<b>${esc(cap(nom))}</b> ${ok ? 'es <b>normal</b>' : '<b>no es normal</b>'}.</p>` : '';
+      const t = ln(X, pX, normalX) + ln(Y, pY, normalY);
+      salida('c-sup', t || espera('Escribe el p de Shapiro-Wilk de cada variable, o pega las Descriptivas.'));
+      mas('c-sup', '<p>Shapiro-Wilk pone a prueba su propia H₀, «la variable es normal». Se cumple si p > 0,05. El W no se interpreta solo: lo que decide es su valor p.</p>'
+        + (valido(wX) || valido(wY) ? `<p>${[[X, wX, pX], [Y, wY, pY]].filter(([, w, p]) => valido(p)).map(([n, w, p]) => `${esc(cap(n))}${valido(w) ? `, W = ${dec(w.v, 3)}` : ''}, ${esc(pTexto(p))}`).join('. ')}.</p>` : ''));
+    }
+
+    // 3. elección
+    let prueba = null, est = { nodos: ['cuanti'], ramas: ['cuanti>normal'], actual: 'normal' };
+    if (ordinal) { prueba = 'spearman'; est = { nodos: ['cuanti'], nota: true, hoja: 'spearman' }; }
+    else if (normalX === null || normalY === null) est = { nodos: ['cuanti'], ramas: ['cuanti>normal'], actual: 'normal' };
+    else if (normalX && normalY) { prueba = 'pearson'; est = { nodos: ['cuanti', 'normal'], ramas: ['cuanti>normal', 'normal>pearson'], hoja: 'pearson' }; }
+    else { prueba = 'spearman'; est = { nodos: ['cuanti', 'normal'], ramas: ['cuanti>normal', 'normal>spearman'], hoja: 'spearman' }; }
+    arbolEn(fig('c-ele'), 'correlacion', est);
+    salida('c-res', ordinal ? resumen([[null, 'Variables', 'una es ordinal', true, 'Spearman']])
+      : (valido(pX) || valido(pY)) ? resumen([valido(pX) && ['principal', esc(cap(corto(X, 18))), esc(pTexto(pX)), normalX, normalX ? 'normal' : 'no normal'], valido(pY) && ['secundario', esc(cap(corto(Y, 18))), esc(pTexto(pY)), normalY, normalY ? 'normal' : 'no normal']].filter(Boolean))
+      : espera('Completa el paso 2.'));
+    const nomPrueba = prueba === 'pearson' ? '<i>r</i> de Pearson' : '<i>ρ</i> de Spearman';
+    salida('c-ele', prueba ? `<p class="prueba-elegida"><small>Se usa</small>${nomPrueba}</p><p>${prueba === 'pearson' ? 'Las dos variables son cuantitativas y normales.' : ordinal ? 'Una de las variables es ordinal.' : 'Al menos una de las variables no es normal.'}</p>`
+      : espera('Falta el p de Shapiro-Wilk de las dos variables para llegar a la prueba.'));
+    mas('c-ele', prueba ? '<p>Pearson mide la relación lineal entre dos variables normales. Spearman trabaja con los rangos (las posiciones), así que sirve para variables ordinales o sin normalidad.</p>' : '');
+    rotulo('correlacion', 'coef', prueba === 'pearson' ? 'r de Pearson' : prueba === 'spearman' ? 'ρ de Spearman' : 'Coeficiente (r o ρ)');
+
+    // lo leído de una matriz pegada: el coeficiente de la prueba que corresponde
+    let avisoCorr = '';
+    const exc = EXTRA.correlacion;
+    if (exc.corr) {
+      const tipos = Object.keys(exc.corr), usar = prueba || (tipos.length === 1 ? tipos[0] : null);
+      if (usar && exc.corr[usar] && exc.aplicada !== usar) { const k = exc.corr[usar]; poner('correlacion', 'r', k.r); poner('correlacion', 'gl', k.gl); poner('correlacion', 'p', k.p); exc.aplicada = usar; }
+      else if (prueba && !exc.corr[prueba]) avisoCorr = `La matriz que pegaste no trae ${prueba === 'pearson' ? 'la r de Pearson' : 'la rho de Spearman'}. En jamovi, márcala en Regresión → Matriz de correlación y vuelve a pegar la tabla.`;
+    }
+
+    // 4. decisión
+    const r = leer(cv('r')), g = leer(cv('gl')), p = leer(cv('p'));
+    const letra = (prueba || exc.aplicada) === 'spearman' ? 'ρ' : 'r';
+    const cDec = fig('c-dec');
+    let d = '', rep = '', par = '', listo4 = false, decision = null;
+    if (!valido(r) || !valido(p) || Math.abs(r.v) > 1) {
+      cDec.innerHTML = ''; mas('c-dec', ''); mas('c-rep', '');
+      d = valido(r) && Math.abs(r.v) > 1 ? '<p>Un coeficiente de correlación va de −1 a 1. Revisa el número.</p>'
+        : espera(exc.corr && !exc.aplicada ? 'Ya leí la matriz de correlación. Cuando completes los supuestos, tomo el coeficiente que corresponde.' : 'Escribe el coeficiente y su valor p, o pega la matriz de correlación.');
+    } else {
+      listo4 = true;
+      const sig = esSig(p);
+      decision = sig ? 'rechaza' : 'mantiene';
+      if (!cDec.querySelector('[data-r="prueba"]')) cDec.innerHTML = '<div data-r="prueba"></div><div data-r="fuerza"></div>';
+      rectaEn(cDec.querySelector('[data-r="prueba"]'), 'prueba', [{ p, color: 'principal', rotulo: pTexto(p) }]);
+      fuerzaEn(cDec.querySelector('[data-r="fuerza"]'), r, letra);
+      const a = redondear(Math.abs(r.v), 2);
+      const fuerza = a < 0.10 ? 'prácticamente nula' : a < 0.30 ? 'débil' : a < 0.50 ? 'moderada' : 'fuerte';
+      const dir = a < 0.10 ? null : r.v > 0 ? 'positiva' : 'negativa';
+      d += `<p>${sig ? 'La relación es <b>estadísticamente significativa</b>' : '<b>No hay evidencia suficiente</b> de relación'} (${esc(pTexto(p))}).</p>`;
+      d += `<p>${dir ? `Es <b>${dir}</b> y <b>${fuerza}</b>: a más ${esc(X)}, ${dir === 'positiva' ? 'más' : 'menos'} ${esc(Y)}.` : 'Es <b>prácticamente nula</b>: los puntos no siguen un patrón.'}</p>`;
+      mas('c-dec', `<p>Si en la población no hubiera relación, un ${letra} así o más extremo saldría en ${enPalabras(p)}. Por eso ${sig ? 'se rechaza' : 'no se rechaza'} H₀.</p>`
+        + `<p>El signo de ${letra} indica la dirección y su valor sin el signo, la fuerza: menos de 0,10 es prácticamente nula, de 0,10 a 0,29 débil, de 0,30 a 0,49 moderada y desde 0,50 fuerte.</p>`
+        + (valido(g) ? `<p>gl = ${gl(g.v)}: el número de personas menos 2 (${gl(g.v + 2)} personas).</p>` : '')
+        + '<p>Que dos variables se relacionen no significa que una cause la otra.</p>');
+
+      const linea = `${letra}${valido(g) ? '(' + gl(g.v) + ')' : ''} = ${est2o(r)}, ${pTexto(p)}`;
+      rep = ficha([['La línea estadística', linea]]) + (!valido(g) ? '<p class="nota">Agrega los gl para completarla.</p>' : '');
+      rep += tablaAPA({
+        titulo: nombres ? `Correlación entre ${esc(X)} y ${esc(Y)}` : 'Correlación entre las dos variables',
+        cab: ['Variables', it(letra), it('gl'), it('p')],
+        filas: [[nombres ? `${esc(cap(X))} y ${esc(Y)}` : 'X y Y', est2o(r), valido(g) ? gl(g.v) : '', pCelda(p)]],
+        nota: `${it(letra)} = coeficiente de correlación de ${letra === 'ρ' ? 'Spearman' : 'Pearson'}; ${it('gl')} = grados de libertad.`,
+      });
+      par = cotejo('correlacion', [
+        ...(prueba ? [`qué pasó con la normalidad y por eso se usó ${prueba === 'pearson' ? 'Pearson' : 'Spearman'}`] : []),
+        `que la correlación es ${dir ? dir + ', ' : ''}${fuerza} y ${sig ? 'estadísticamente significativa' : 'no significativa'}, con la línea estadística`,
+        'qué significa para tu pregunta, sin hablar de causas']);
+      mas('c-rep', '<p>En clase, el párrafo empieza por la normalidad. En un artículo, los supuestos van en el método, en el plan de análisis.</p>');
+    }
+    if (avisoCorr) d = `<p class="aviso-tabla">${esc(avisoCorr)}</p>` + d;
+    salida('c-dec', d);
+    salida('c-rep', rep || sinReporte);
+    salida('c-par', par || espera('Aquí aparece lo que debe decir tu párrafo.'));
+
+    // 1. hipótesis (al final, porque el marco muestra la decisión del paso 4)
+    marco('c-hip', { h0: `<b>No hay relación</b> entre ${esc(X)} y ${esc(Y)}.`, s0: '<i>r</i> = 0', h1: '<b>Sí hay relación.</b>', s1: '<i>r</i> ≠ 0', decision });
+    salida('c-hip', decision ? `<p>${decision === 'rechaza' ? 'Los datos respaldan H₁.' : 'Se mantiene H₀: no hay evidencia suficiente para dejarla.'}</p>` : '<p class="nota">Las hipótesis hablan de la población. El paso 4 dice cuál respaldan los datos.</p>');
+    mas('c-hip', '<p>Si tu hipótesis dice la dirección («a más horas, más autoconfianza»), en jamovi marca «Correlación positiva» o «Correlacionado negativamente» en lugar de «Correlacionada».</p>');
+    estadoPasos('correlacion', [nombres || listo4, ordinal || (normalX !== null && normalY !== null), !!prueba, listo4, listo4]);
+  }
+
+  /* ======================= CHI CUADRADO ======================= */
+  const Q = document.getElementById('chi');
+  const qv = (k) => Q.querySelector(`[data-q="${k}"]`).value;
+  function chi() {
+    malos(Q);
+    const A = qv('a').trim() || 'la variable de las filas', B = qv('b').trim() || 'la variable de las columnas';
+    const nombres = !!(qv('a').trim() && qv('b').trim());
+    const pocas = Q.querySelector('input[name="q-esperadas"]:checked').value === 'si';
+    fig('q-sup').innerHTML = '';
+    salida('q-sup', pocas ? `<p>${marca(false)}<b>No se cumple el supuesto</b>: alguna frecuencia esperada es menor que 5. Hay que decirlo al reportar.</p>`
+      : `<p>${marca(true)}<b>Se cumple el supuesto</b>: ninguna frecuencia esperada es menor que 5.</p>`);
+    mas('q-sup', '<p>Las frecuencias esperadas son las que habría en cada celda si las variables no tuvieran relación. Si alguna es menor que 5, el resultado se toma con cautela.</p>');
+    arbolEn(fig('q-ele'), 'chi', { nodos: ['cuali'], ramas: ['cuali>chi'], hoja: 'chi' });
+    salida('q-res', resumen([[null, 'Las dos variables', 'cualitativas', true, 'frecuencias'], [null, 'Esperadas', pocas ? 'alguna < 5' : 'todas ≥ 5', !pocas, pocas ? 'con cautela' : 'se cumple']]));
+    salida('q-ele', '<p class="prueba-elegida"><small>Se usa</small>χ² de independencia</p><p>Las dos variables son cualitativas y se trabaja con frecuencias.</p>');
+    mas('q-ele', '');
+
+    const x = leer(qv('chi')), g = leer(qv('gl')), p = leer(qv('p')), n = leer(qv('n')), f = leer(qv('filas')), c = leer(qv('columnas'));
+    const cDec = fig('q-dec'), ct = EXTRA.chi.cont;
+    let d = '', rep = '', par = '', listo4 = false, decision = null;
+    if (!valido(x) || !valido(p)) { cDec.innerHTML = ''; mas('q-dec', ''); mas('q-rep', ''); d = espera('Escribe el χ² y su valor p, o pega la tabla de pruebas de χ².'); }
+    else {
+      listo4 = true;
+      const sig = esSig(p);
+      decision = sig ? 'rechaza' : 'mantiene';
+      if (!cDec.querySelector('[data-r="prueba"]')) cDec.innerHTML = '<div data-r="prueba"></div><div data-r="barras"></div>';
+      rectaEn(cDec.querySelector('[data-r="prueba"]'), 'prueba', [{ p, color: 'principal', rotulo: pTexto(p) }]);
+      cDec.querySelector('[data-r="barras"]').innerHTML = ct && sig ? barrasHTML(ct) : '';
+      d += `<p>${sig ? 'La relación es <b>estadísticamente significativa</b>' : '<b>No hay evidencia suficiente</b> de relación'} (${esc(pTexto(p))}).</p>`;
+      if (sig) d += ct ? '<p>Cómo es la relación se ve en las barras: <b>compara los porcentajes</b> de cada columna.</p>' : '<p>Cómo es la relación se ve en los <b>porcentajes por columna</b> de la tabla de contingencia.</p>';
+      let glTxt = '';
+      if (valido(f) && valido(c) && f.v >= 2 && c.v >= 2) {
+        const esperado = (f.v - 1) * (c.v - 1);
+        glTxt = `<p>gl = (filas − 1) × (columnas − 1) = (${f.v} − 1) × (${c.v} − 1) = ${esperado}.${valido(g) && g.v !== esperado ? ' <b>No coincide con el gl que escribiste: revisa la tabla.</b>' : ''}</p>`;
+        if (valido(g) && g.v !== esperado) d += `<p class="aviso-tabla">Los gl no coinciden con el tamaño de la tabla: (${f.v} − 1) × (${c.v} − 1) = ${esperado}.</p>`;
+      }
+      mas('q-dec', `<p>Si las variables fueran independientes, una tabla tan alejada de lo esperado saldría en ${enPalabras(p)}. Por eso ${sig ? 'se rechaza' : 'no se rechaza'} H₀.</p>`
+        + `<p>χ² = ${est2o(x)} mide qué tan lejos está lo observado de lo esperado. No se interpreta solo: sirve para calcular p.</p>` + glTxt
+        + (sig && !ct ? '<p>Si pegas la tabla de contingencia (con «% de columna»), aquí aparecen los porcentajes en barras.</p>' : ''));
+      const linea = `χ²(${valido(g) ? gl(g.v) : 'gl'}${valido(n) ? ', N = ' + gl(n.v) : ''}) = ${est2o(x)}, ${pTexto(p)}`;
+      rep = ficha([['La línea estadística', linea]]) + (!valido(g) || !valido(n) ? '<p class="nota">Agrega los gl y el N para completarla.</p>' : '');
+      const notaChi = `${it('χ')}²(${valido(g) ? gl(g.v) : 'gl'}${valido(n) ? ', ' + it('N') + ' = ' + gl(n.v) : ''}) = ${est2o(x)}, ${it('p')} ${pRel(p)}.`;
+      if (ct && Object.keys(ct.obs).length) {
+        const conPct = Object.keys(ct.pcol).length > 0;
+        rep += tablaAPA({
+          titulo: `${esc(cap(qv('a').trim() || ct.filaVar || 'variable de las filas'))} según ${esc(qv('b').trim() || ct.colVar || 'la variable de las columnas')}`,
+          cab: [esc(cap(ct.filaVar || '')), ...ct.columnas.map(esc)],
+          filas: ct.filas.filter((fi) => ct.obs[fi]).map((fi) => [esc(fi), ...ct.columnas.map((_, j) => {
+            const o = ct.obs[fi][j] || '', pc = ct.pcol[fi] ? numCelda(ct.pcol[fi][j]) : null;
+            return esc(o) + (pc ? ` (${dec(pc.v, 1)} %)` : '');
+          })]),
+          nota: `${conPct ? 'Frecuencias y, entre paréntesis, porcentajes por columna. ' : 'Frecuencias. '}${notaChi}`,
+        });
+      } else {
+        rep += tablaAPA({
+          titulo: `Prueba de chi cuadrado entre ${esc(A)} y ${esc(B)}`,
+          cab: [`${it('χ')}²`, it('gl'), it('N'), it('p')],
+          filas: [[est2o(x), valido(g) ? gl(g.v) : '', valido(n) ? gl(n.v) : '', pCelda(p)]],
+          nota: `${it('gl')} = grados de libertad; ${it('N')} = total de personas.`,
+        });
+      }
+      par = cotejo('chi', [
+        `si hay o no una relación estadísticamente significativa entre ${esc(A)} y ${esc(B)}, con la línea estadística`,
+        ...(sig ? ['cómo es la relación, con los porcentajes que más se diferencian'] : []),
+        ...(pocas ? ['que alguna frecuencia esperada fue menor que 5'] : []),
+        'qué significa para tu pregunta']);
+      mas('q-rep', '');
+    }
+    salida('q-dec', d);
+    salida('q-rep', rep || sinReporte);
+    salida('q-par', par || espera('Aquí aparece lo que debe decir tu párrafo.'));
+    marco('q-hip', { h0: `${esc(cap(A))} y ${esc(B)} son <b>independientes</b>.`, h1: 'Son <b>dependientes</b>: sí hay relación.', decision });
+    salida('q-hip', decision ? `<p>${decision === 'rechaza' ? 'Los datos respaldan H₁.' : 'Se mantiene H₀: no hay evidencia suficiente para dejarla.'}</p>` : '<p class="nota">Las hipótesis hablan de la población. El paso 4 dice cuál respaldan los datos.</p>');
+    mas('q-hip', '<p>El chi cuadrado no lleva hipótesis con dirección. Cómo es la relación se ve en los porcentajes.</p>');
+    estadoPasos('chi', [nombres || listo4, true, true, listo4, listo4]);
+  }
+
+  /* ======================= DOS GRUPOS ======================= */
+  const G = document.getElementById('grupos');
+  const gv = (k) => G.querySelector(`[data-g="${k}"]`).value;
+  function grupos() {
+    malos(G);
+    const V = gv('var').trim() || 'la variable', g1 = gv('g1').trim() || 'el grupo 1', g2 = gv('g2').trim() || 'el grupo 2';
+    const n1 = gv('g1').trim() || 'grupo 1', n2 = gv('g2').trim() || 'grupo 2';
+    const nombres = !!(gv('var').trim() && gv('g1').trim() && gv('g2').trim());
+    const ordinal = G.querySelector('input[name="g-ordinal"]:checked').value === 'si';
+    Object.entries({ w1: `W de ${corto(n1)}`, p1: `p de ${corto(n1)}`, w2: `W de ${corto(n2)}`, p2: `p de ${corto(n2)}`, m1: `Media de ${corto(n1)}`, de1: `DE de ${corto(n1)}`,
+      m2: `Media de ${corto(n2)}`, de2: `DE de ${corto(n2)}`, mdn1: `Mediana de ${corto(n1)}`, mdn2: `Mediana de ${corto(n2)}` }).forEach(([k, t]) => rotulo('grupos', k, t));
+
+    // 2. supuestos
+    const sp1 = leer(gv('sp1')), sp2 = leer(gv('sp2')), w1 = leer(gv('w1')), w2 = leer(gv('w2'));
+    const F = leer(gv('f')), Fg1 = leer(gv('fgl1')), Fg2 = leer(gv('fgl2')), Fp = leer(gv('fp'));
+    const norm1 = valido(sp1) ? !esSig(sp1) : null, norm2 = valido(sp2) ? !esSig(sp2) : null;
+    const sinNormal = norm1 === false || norm2 === false;
+    const varIg = valido(Fp) ? !esSig(Fp) : null;
+    G.querySelector('[data-g-bloque="normalidad"]').hidden = ordinal;
+    G.querySelector('[data-g-bloque="levene"]').hidden = ordinal || sinNormal;
+    const cSup = fig('g-sup');
+    if (ordinal) { cSup.innerHTML = ''; salida('g-sup', `<p>${marca(true)}Con una variable ordinal no se revisan la normalidad ni las varianzas: se va directo a la <b><i>U</i> de Mann-Whitney</b>.</p>`); mas('g-sup', ''); }
+    else {
+      if (!cSup.querySelector('[data-r="sw"]')) cSup.innerHTML = '<p class="recta-titulo">Normalidad · Shapiro-Wilk</p><div data-r="sw"></div><p class="recta-titulo" data-rt="lev">Varianzas · Levene</p><div data-r="lev"></div>';
+      const pts = [];
+      if (valido(sp1)) pts.push({ p: sp1, color: 'principal', rotulo: corto(n1, 14) });
+      if (valido(sp2)) pts.push({ p: sp2, color: 'secundario', rotulo: corto(n2, 14) });
+      rectaEn(cSup.querySelector('[data-r="sw"]'), 'supuesto', pts);
+      const verLev = !sinNormal && valido(Fp);
+      cSup.querySelector('[data-rt="lev"]').hidden = !verLev;
+      cSup.querySelector('[data-r="lev"]').hidden = !verLev;
+      if (verLev) rectaEn(cSup.querySelector('[data-r="lev"]'), 'supuesto', [{ p: Fp, color: 'tinta', rotulo: 'Levene' }]);
+      const ln = (nom, p, ok) => valido(p) ? `<p>${marca(ok)}<b>${esc(cap(nom))}</b>: ${ok ? '<b>normal</b>' : '<b>no es normal</b>'}.</p>` : '';
+      let t = ln(n1, sp1, norm1) + ln(n2, sp2, norm2);
+      if (sinNormal) t += '<p>Sin normalidad no hace falta revisar las varianzas.</p>';
+      else if (verLev) t += `<p>${marca(varIg)}<b>Varianzas</b>: ${varIg ? '<b>iguales</b>' : '<b>no son iguales</b>'}.</p>`;
+      salida('g-sup', t || espera('Escribe el p de Shapiro-Wilk de cada grupo y, si los dos son normales, el de Levene. O pega las tablas.'));
+      const det = [[n1, w1, sp1], [n2, w2, sp2]].filter(([, , p]) => valido(p)).map(([nn, w, p]) => `${esc(cap(nn))}${valido(w) ? `, W = ${dec(w.v, 3)}` : ''}, ${esc(pTexto(p))}`);
+      if (verLev) det.push(`Levene${valido(F) ? `, F${valido(Fg1) && valido(Fg2) ? `(${gl(Fg1.v)}, ${gl(Fg2.v)})` : ''} = ${est2o(F)}` : ''}, ${esc(pTexto(Fp))}`);
+      mas('g-sup', '<p>Shapiro-Wilk pone a prueba la H₀ «la variable es normal» en cada grupo, y Levene, «las varianzas son iguales». Se cumplen si p > 0,05. W y F no se interpretan solos: decide su valor p.</p>'
+        + (det.length ? `<p>${det.join('. ')}.</p>` : ''));
+    }
+
+    // 3. elección (el árbol)
+    let prueba = null, est = { nodos: ['cuanti'], ramas: ['cuanti>normal'], actual: 'normal' };
+    if (ordinal) { prueba = 'mw'; est = { nodos: ['cuanti'], nota: true, hoja: 'mw' }; }
+    else if (norm1 === null || norm2 === null) est = { nodos: ['cuanti'], ramas: ['cuanti>normal'], actual: 'normal' };
+    else if (sinNormal) { prueba = 'mw'; est = { nodos: ['cuanti', 'normal'], ramas: ['cuanti>normal', 'normal>mw'], hoja: 'mw' }; }
+    else if (varIg === null) est = { nodos: ['cuanti', 'normal'], ramas: ['cuanti>normal', 'normal>homog'], actual: 'homog' };
+    else if (varIg) { prueba = 'student'; est = { nodos: ['cuanti', 'normal', 'homog'], ramas: ['cuanti>normal', 'normal>homog', 'homog>student'], hoja: 'student' }; }
+    else { prueba = 'welch'; est = { nodos: ['cuanti', 'normal', 'homog'], ramas: ['cuanti>normal', 'normal>homog', 'homog>welch'], hoja: 'welch' }; }
+    arbolEn(fig('g-ele'), 'grupos', est);
+    const filasRes = [];
+    if (ordinal) filasRes.push([null, 'Variable', 'ordinal', true, 'Mann-Whitney']);
+    else {
+      if (valido(sp1)) filasRes.push(['principal', esc(cap(corto(n1, 18))), esc(pTexto(sp1)), norm1, norm1 ? 'normal' : 'no normal']);
+      if (valido(sp2)) filasRes.push(['secundario', esc(cap(corto(n2, 18))), esc(pTexto(sp2)), norm2, norm2 ? 'normal' : 'no normal']);
+      if (!sinNormal && valido(Fp)) filasRes.push(['tinta', 'Varianzas', esc(pTexto(Fp)), varIg, varIg ? 'iguales' : 'distintas']);
+    }
+    salida('g-res', filasRes.length ? resumen(filasRes) : espera('Completa el paso 2.'));
+    const nombrePrueba = { student: 't de Student', welch: 't de Welch', mw: 'U de Mann-Whitney' };
+    const nomHTML = { student: '<i>t</i> de Student', welch: '<i>t</i> de Welch', mw: '<i>U</i> de Mann-Whitney' };
+    const porque = { student: 'Normal en los dos grupos y con varianzas iguales.', welch: 'Normal en los dos grupos, pero con varianzas distintas.',
+      mw: ordinal ? 'La variable es ordinal.' : 'Sin normalidad en al menos un grupo.' };
+    salida('g-ele', prueba ? `<p class="prueba-elegida"><small>Se usa</small>${nomHTML[prueba]}</p><p>${porque[prueba]}</p>`
+      : espera(est.actual === 'homog' ? 'Falta el p de Levene para saber si las varianzas son iguales.' : 'Falta el p de Shapiro-Wilk de los dos grupos para seguir el árbol.'));
+    mas('g-ele', prueba === 'welch' ? '<p>Welch compara las medias igual que Student, pero sin suponer varianzas iguales. Por eso sus gl pueden tener decimales. Algunos autores recomiendan usarla siempre.</p>'
+      : prueba === 'mw' ? '<p>Mann-Whitney ordena todos los datos de menor a mayor y compara las posiciones de los dos grupos. Por eso se reportan las medianas.</p>'
+      : prueba === 'student' ? '<p>La t de Student compara las medias de una variable cuantitativa entre dos grupos independientes, con normalidad en cada grupo y varianzas iguales.</p>' : '');
+
+    // campos del paso 4 según la prueba
+    const mw = prueba === 'mw';
+    G.querySelector('[data-g-bloque="medias"]').hidden = mw;
+    G.querySelector('[data-g-bloque="medianas"]').hidden = !mw;
+    G.querySelector('[data-g-bloque="gl"]').hidden = mw;
+    rotulo('grupos', 'est', mw ? 'Estadístico U' : 'Estadístico t');
+
+    // lo leído de una tabla de la prueba t pegada: la fila de la prueba que corresponde
+    let avisoT = '';
+    const ext = EXTRA.grupos;
+    if (ext.t) {
+      const tipos = Object.keys(ext.t), usar = prueba || (tipos.length === 1 ? tipos[0] : null);
+      if (usar && ext.t[usar] && ext.tAplicada !== usar) { const k = ext.t[usar]; poner('grupos', 'est', k.est); poner('grupos', 'gl', k.gl); poner('grupos', 'p', k.p); ext.tAplicada = usar; }
+      else if (prueba && !ext.t[prueba]) avisoT = `La tabla que pegaste no trae la ${nombrePrueba[prueba]}. En jamovi, márcala en Pruebas t → Muestras independientes y vuelve a pegar la tabla.`;
+    }
+
+    // 4. decisión
+    const e = leer(gv('est')), g = leer(gv('gl')), p = leer(gv('p'));
+    const m1 = leer(gv('m1')), m2 = leer(gv('m2')), de1 = leer(gv('de1')), de2 = leer(gv('de2')), md1 = leer(gv('mdn1')), md2 = leer(gv('mdn2'));
+    const cDec = fig('g-dec');
+    let d = '', rep = '', par = '', listo4 = false, decision = null;
+    if (!prueba || !valido(e) || !valido(p)) {
+      cDec.innerHTML = ''; mas('g-dec', ''); mas('g-rep', '');
+      d = !prueba ? espera(ext.t ? 'Ya leí la tabla de la prueba t. Cuando completes los supuestos, tomo la fila de la prueba que corresponde.' : 'Primero completa los supuestos para saber qué prueba usar.')
+        : espera(`Escribe el estadístico ${mw ? 'U' : 't'} y su valor p, o pega la tabla de la prueba.`);
+    } else {
+      listo4 = true;
+      const sig = esSig(p);
+      decision = sig ? 'rechaza' : 'mantiene';
+      if (!cDec.querySelector('[data-r="prueba"]')) cDec.innerHTML = '<div data-r="prueba"></div><div data-r="medias"></div>';
+      rectaEn(cDec.querySelector('[data-r="prueba"]'), 'prueba', [{ p, color: 'principal', rotulo: pTexto(p) }]);
+      const a = mw ? md1 : m1, b = mw ? md2 : m2, que = mw ? 'mediana' : 'media';
+      const cM = cDec.querySelector('[data-r="medias"]');
+      cM.innerHTML = valido(a) && valido(b) ? mediasSVG([{ nombre: n1, m: a.v, de: !mw && valido(de1) ? de1.v : 0, txt: decD(a) }, { nombre: n2, m: b.v, de: !mw && valido(de2) ? de2.v : 0, txt: decD(b) }], mw) : '';
+      d += `<p>${sig ? 'La diferencia es <b>estadísticamente significativa</b>' : '<b>No hay evidencia suficiente</b> de diferencia'} (${esc(pTexto(p))}).</p>`;
+      if (valido(a) && valido(b) && a.v !== b.v) {
+        const [gm, vm, gn, vn] = a.v > b.v ? [g1, a, g2, b] : [g2, b, g1, a];
+        d += `<p><b>${esc(cap(gm))}</b> tiene la ${que} más alta: ${decD(vm)} frente a ${decD(vn)}.</p>`;
+      } else if (!(valido(a) && valido(b))) d += espera(`Escribe la ${que} de cada grupo para ver cuál tiene más.`);
+      mas('g-dec', `<p>Si en la población no hubiera diferencia, una así o mayor saldría en ${enPalabras(p)}. Por eso ${sig ? 'se rechaza' : 'no se rechaza'} H₀.${sig ? '' : ` La diferencia que se ve en las ${que}s puede deberse al azar.`}</p>`
+        + (mw ? `<p>U = ${coma(Number.isInteger(e.v) ? e.v : e.v.toFixed(1))} cuenta en cuántos pares un grupo supera al otro. No se interpreta solo: sirve para calcular p.</p>`
+          : `<p>t = ${est2o(e)} mide qué tan lejos están las medias. No se interpreta solo: sirve para calcular p. Su signo solo dice qué grupo quedó primero en jamovi.</p>`)
+        + (!mw && valido(g) ? `<p>${prueba === 'student' ? `gl = ${gl(g.v)}: el número de personas menos 2 (${gl(g.v + 2)} personas).` : `gl = ${gl(g.v)}: en Welch se ajustan y pueden tener decimales.`}</p>` : '')
+        + '<p>Si los grupos se asignaron al azar, la diferencia puede atribuirse a lo que los distingue, por ejemplo un tratamiento. Si no, como entre hombres y mujeres o entre titulares y suplentes, se escribe que los grupos difieren.</p>');
+
+      // 5. reporte
+      const desc = (nom, mm, dd) => mw ? (valido(mm) ? `${nom} (Mdn = ${decD(mm)})` : null) : (valido(mm) && valido(dd) ? `${nom} (M = ${decD(mm)}, DE = ${decD(dd)})` : null);
+      const d1 = desc(n1, mw ? md1 : m1, de1), d2 = desc(n2, mw ? md2 : m2, de2);
+      const linea = mw ? `U = ${coma(Number.isInteger(e.v) ? e.v : e.v.toFixed(1))}, ${pTexto(p)}` : `t${valido(g) ? '(' + gl(g.v) + ')' : ''} = ${est2o(e, true)}, ${pTexto(p)}`;
+      const partes = [['La línea estadística', linea]];
+      if (d1 && d2) partes.push([`Las ${que}s`, d1 + ' y ' + d2]);
+      if (!ordinal && valido(sp1) && valido(sp2)) partes.push(['La normalidad', `Shapiro-Wilk; ${n1}${valido(w1) ? ', W = ' + dec(w1.v, 3) : ''}, ${pTexto(sp1)}; ${n2}${valido(w2) ? ', W = ' + dec(w2.v, 3) : ''}, ${pTexto(sp2)}`]);
+      if (!ordinal && !sinNormal && valido(Fp)) partes.push(['Las varianzas', `Levene, F${valido(Fg1) && valido(Fg2) ? `(${gl(Fg1.v)}, ${gl(Fg2.v)})` : ''}${valido(F) ? ' = ' + est2o(F) : ''}, ${pTexto(Fp)}`]);
+      rep = ficha(partes) + (!mw && !valido(g) ? '<p class="nota">Agrega los gl para completar la línea.</p>' : '');
+      const nn = EXTRA.grupos.n || [], conN = nn.length === 2 && nn.every((k) => numCelda(k));
+      if (mw ? (valido(md1) && valido(md2)) : (valido(m1) && valido(m2) && valido(de1) && valido(de2))) {
+        const fila = (nom, mm, dd, k) => [esc(cap(nom)), ...(conN ? [gl(numCelda(k).v)] : []), decD(mm), ...(mw ? [] : [decD(dd)])];
+        const lineaN = mw ? `Prueba ${it('U')} de Mann-Whitney, ${it('U')} = ${coma(Number.isInteger(e.v) ? e.v : e.v.toFixed(1))}, ${it('p')} ${pRel(p)}.`
+          : `Prueba ${it('t')} de ${prueba === 'welch' ? 'Welch' : 'Student'}, ${it('t')}${valido(g) ? '(' + gl(g.v) + ')' : ''} = ${est2o(e, true)}, ${it('p')} ${pRel(p)}.`;
+        rep += tablaAPA({
+          titulo: gv('var').trim() ? `${esc(cap(gv('var').trim()))} en ${esc(g1)} y ${esc(g2)}` : `Comparación de ${esc(g1)} y ${esc(g2)}`,
+          cab: ['Grupo', ...(conN ? [it('n')] : []), it(mw ? 'Mdn' : 'M'), ...(mw ? [] : [it('DE')])],
+          filas: [fila(n1, mw ? md1 : m1, de1, nn[0]), fila(n2, mw ? md2 : m2, de2, nn[1])],
+          nota: `${conN ? it('n') + ' = número de personas; ' : ''}${mw ? it('Mdn') + ' = mediana.' : it('M') + ' = media; ' + it('DE') + ' = desviación estándar.'} ${lineaN}`,
+        });
+      }
+      par = cotejo('grupos', [
+        ...(partes.length > 2 ? ['qué supuestos se revisaron, con su prueba, su estadístico y su p'] : []),
+        `que se usó la ${nombrePrueba[prueba]}`,
+        `qué grupo tiene más, con ${mw ? 'la mediana' : 'la media y la desviación estándar'} de cada uno`,
+        'la línea estadística',
+        'qué significa el resultado para tu pregunta']);
+      mas('g-rep', `${mw ? '' : '<p>En el reporte, t va sin el signo: qué grupo tiene más ya lo dicen las medias.</p>'}<p>En clase, el párrafo empieza por los supuestos. En un artículo, los supuestos van en el método, en el plan de análisis.</p>`);
+    }
+    if (avisoT) d = `<p class="aviso-tabla">${esc(avisoT)}</p>` + d;
+    salida('g-dec', d);
+    salida('g-rep', rep || sinReporte);
+    salida('g-par', par || espera('Aquí aparece lo que debe decir tu párrafo.'));
+
+    // 1. hipótesis: el marco, con la decisión del paso 4
+    marco('g-hip', mw
+      ? { h0: `${esc(cap(V))} se <b>distribuye igual</b> en ${esc(g1)} y ${esc(g2)}.`, h1: 'Un grupo tiende a tener <b>valores más altos</b>.', decision }
+      : { h0: `La media de ${esc(V)} es <b>igual</b> en los dos grupos.`, s0: 'μ<sub>1</sub> = μ<sub>2</sub>', h1: 'La media es <b>distinta</b> en los dos grupos.', s1: 'μ<sub>1</sub> ≠ μ<sub>2</sub>', decision });
+    salida('g-hip', decision ? `<p>${decision === 'rechaza' ? 'Los datos respaldan H₁.' : 'Se mantiene H₀: no hay evidencia suficiente para dejarla.'}</p>` : '<p class="nota">Las hipótesis hablan de la población. El paso 4 dice cuál respaldan los datos.</p>');
+    mas('g-hip', mw ? '' : '<p>Si tu hipótesis dice qué grupo tiene más, H₁ lleva > o <, y en jamovi se marca «Grupo 1 > Grupo 2» o «Grupo 1 < Grupo 2». El grupo 1 es el primero en la tabla de descriptivas.</p>');
+    estadoPasos('grupos', [nombres || listo4, ordinal || (norm1 !== null && norm2 !== null && (sinNormal || varIg !== null)), !!prueba, listo4, listo4]);
+  }
+
+  /* ======================= ejemplos de clase ======================= */
+  const EJEMPLOS = {
+    correlacion: { radio: { 'c-ordinal': 'no' }, c: { x: 'horas de entrenamiento', y: 'autoconfianza', wx: '0.964', px: '< .001', wy: '0.990', py: '0.229', r: '0.485', gl: '178', p: '< .001' } },
+    chi: { radio: { 'q-esperadas': 'no' }, q: { a: 'ser titular', b: 'nivel competitivo', chi: '19.36', gl: '2', p: '< .001', n: '180', filas: '2', columnas: '3' } },
+    grupos: { radio: { 'g-ordinal': 'no' }, g: { var: 'rendimiento académico', g1: 'Control', g2: 'Experimental', w1: '0.983', sp1: '0.908', w2: '0.975', sp2: '0.685', f: '0.018', fgl1: '1', fgl2: '58', fp: '0.895', m1: '67.09', de1: '6.99', m2: '73.49', de2: '7.20', est: '-3.50', gl: '58', p: '< .001' } },
+  };
+  const calcular = { correlacion, chi, grupos };
+  const atributo = { correlacion: 'c', chi: 'q', grupos: 'g' };
+  const EXTRA_EJEMPLO = {
+    grupos: { n: ['30', '30'] },
+    correlacion: {},
+    chi: { cont: { filaVar: 'Titular', colVar: 'nivel competitivo', columnas: ['Recreativo', 'Departamental', 'Nacional'], filas: ['Titular', 'No titular'],
+      obs: { Titular: ['18', '35', '32'], 'No titular': ['36', '49', '10'] }, pcol: { Titular: ['33.3', '41.7', '76.2'], 'No titular': ['66.7', '58.3', '23.8'] }, esperadas: [] } },
+  };
+  function llenar(panel, ej) {
+    const raiz = document.getElementById(panel), at = atributo[panel];
+    EXTRA[panel] = ej ? JSON.parse(JSON.stringify(EXTRA_EJEMPLO[panel])) : {};
+    COTEJO[panel].clear();
+    raiz.querySelectorAll('.de-tabla').forEach((i) => i.classList.remove('de-tabla'));
+    raiz.querySelector('[data-leido]').innerHTML = '';
+    raiz.querySelectorAll(`[data-${at}]`).forEach((i) => { i.value = ej ? (ej[at][i.dataset[at]] ?? '') : ''; });
+    Object.entries((ej || EJEMPLOS[panel]).radio).forEach(([n, v]) => { const r = raiz.querySelector(`input[name="${n}"][value="${ej ? v : 'no'}"]`); if (r) r.checked = true; });
+    calcular[panel]();
+    irA(panel, 1);
+  }
+  function mostrar(panel, paso) {
+    document.querySelectorAll('.elige button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.panel === panel)));
+    document.querySelectorAll('.panel').forEach((s) => { s.hidden = s.id !== panel; });
+    calcular[panel]();
+    irA(panel, paso || PASO[panel]);
+  }
+
+  /* ---------- eventos ---------- */
+  document.querySelectorAll('.elige button').forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.panel)));
+  document.querySelectorAll('[data-ejemplo]').forEach((b) => b.addEventListener('click', () => llenar(b.dataset.ejemplo, EJEMPLOS[b.dataset.ejemplo])));
+  document.querySelectorAll('[data-limpiar]').forEach((b) => b.addEventListener('click', () => llenar(b.dataset.limpiar, null)));
+  Object.keys(calcular).forEach((panel) => {
+    const raiz = document.getElementById(panel);
+    const cambio = (ev) => {
+      const t = ev.target;
+      if (t.dataset && t.dataset.cotejo) { COTEJO[panel][t.checked ? 'add' : 'delete'](t.value); return; } // marcar el párrafo no recalcula
+      if (t.matches && t.matches('[data-pegar]')) return;
+      if (t.classList) t.classList.remove('de-tabla');
+      calcular[panel]();
+    };
+    raiz.addEventListener('input', cambio);
+    raiz.addEventListener('change', cambio);
+    raiz.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => irA(panel, +b.dataset.ir, true)));
+    raiz.querySelector('[data-anterior]').addEventListener('click', () => irA(panel, PASO[panel] - 1, true));
+    raiz.querySelector('[data-siguiente]').addEventListener('click', () => irA(panel, PASO[panel] + 1, true));
+    raiz.querySelectorAll('details').forEach((dt) => dt.addEventListener('toggle', () => ajustarAlto(panel)));
+    // deslizar con el dedo (no sobre una figura que se desplaza de lado)
+    const car = raiz.querySelector('.carrusel');
+    let x0 = null, y0 = null;
+    car.addEventListener('touchstart', (ev) => { if (ev.target.closest('.fig, input, textarea')) { x0 = null; return; } x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    car.addEventListener('touchend', (ev) => {
+      if (x0 === null) return;
+      const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) irA(panel, PASO[panel] + (dx < 0 ? 1 : -1), true);
+      x0 = null;
+    }, { passive: true });
+  });
+  // la altura del carrusel sigue al paso activo cuando su contenido crece o se achica
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver((entradas) => entradas.forEach((en) => { const a = en.target, panel = a.closest('.panel').id; if (+a.dataset.n === PASO[panel]) ajustarAlto(panel); }));
+    document.querySelectorAll('.paso').forEach((a) => ro.observe(a));
+  }
+  document.querySelectorAll('[data-pegar]').forEach((ta) => {
+    ta.addEventListener('paste', (ev) => {
+      if (!ev.clipboardData) return;
+      ev.preventDefault();
+      procesarPegado(ta.closest('.panel').id, ev.clipboardData.getData('text/html'), ev.clipboardData.getData('text/plain'));
+      ta.value = '';
+    });
+  });
+  document.addEventListener('click', (ev) => {
+    const t = ev.target.closest('.termino');
+    if (t) { ev.preventDefault(); if (popDe === t) cerrarDef(); else abrirDef(t); return; }
+    if (!ev.target.closest('#definicion')) cerrarDef();
+    const a = ev.target.closest('[data-apa]');
+    if (a) { copiarAPA(a.dataset.apa, a); return; }
+    const b = ev.target.closest('[data-copiar]');
+    if (!b) return;
+    const txt = document.getElementById(b.dataset.copiar).textContent;
+    const ok = () => { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, () => {});
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') { cerrarDef(); return; }
+    if ((ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') || ev.altKey || ev.metaKey || ev.ctrlKey) return;
+    if (ev.target.closest && ev.target.closest('input, textarea, select, [contenteditable]')) return;
+    const panel = [...document.querySelectorAll('.panel')].find((s) => !s.hidden);
+    if (panel) { ev.preventDefault(); irA(panel.id, PASO[panel.id] + (ev.key === 'ArrowRight' ? 1 : -1), true); }
+  });
+  window.addEventListener('resize', () => { cerrarDef(); Object.keys(PASO).forEach(ajustarAlto); });
+
+  // el menú «Apariencia» de las clases (la misma elección se guarda para todas)
+  const cajaAp = document.querySelector('[data-apariencia]');
+  if (window.Apariencia && cajaAp) window.Apariencia.menu(cajaAp, { t: (s) => s });
+
+  // #grupos, #grupos-p3: el panel y el paso
+  const leerHash = () => { const [h, n] = (location.hash || '').slice(1).split('-p'); return [calcular[h] ? h : null, Math.max(1, Math.min(5, +n || 1))]; };
+  const [panelInicial, pasoInicial] = leerHash();
+  Object.keys(calcular).forEach((pn) => calcular[pn]());
+  mostrar(panelInicial || 'grupos', pasoInicial);
+  // ?ejemplo abre la herramienta ya llena con el ejemplo de clase (para enlazarla así)
+  if (new URLSearchParams(location.search).has('ejemplo')) { const pn = panelInicial || 'grupos'; llenar(pn, EJEMPLOS[pn]); irA(pn, pasoInicial); }
+  window.addEventListener('hashchange', () => { const [h, n] = leerHash(); if (h) mostrar(h, n); });
+})();
+</script>
+</body>
+</html>
