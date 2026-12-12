@@ -1,0 +1,10 @@
+/* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
+   motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* Nota del docente (puerta 3, 11 dic): de la D11 en adelante, la definición va primero, a la izquierda, en un cuadro de color,
+   y el ejemplo, que es constante, a la derecha. Un solo cuadro para toda la clase (lo usan 04-medir y 05-analizar). */
+.def-caja { box-sizing: border-box; margin: 0; padding: 24px 30px 26px; background: var(--principal-tinte);
+  border-left: 8px solid var(--principal); border-radius: 0 16px 16px 0; }
+.def-caja > * { margin: 0; }
+.def-caja > * + * { margin-top: 12px; }
+.def-caja .def-nombre { font: 600 26px/1.2 var(--sans); color: var(--principal); letter-spacing: .04em; text-transform: uppercase; }

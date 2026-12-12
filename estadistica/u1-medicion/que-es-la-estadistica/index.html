@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es" data-paleta="naranja crema">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué es la estadística?</title>
+<!-- credito -->
+<meta name="author" content="Mateo Belalcazar">
+<meta name="citation_author" content="Belalcazar, Mateo">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="materiales" content="estadistica">
+<meta name="materiales-tipo" content="clase">
+<meta name="citation_title" content="¿Qué es la estadística?">
+<meta name="citation_publication_date" content="2026">
+<!-- /credito -->
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+<!-- secuencias:css -->
+<link rel="stylesheet" href="secuencias/01-apertura.css">
+<link rel="stylesheet" href="secuencias/02-puntos.css">
+<link rel="stylesheet" href="secuencias/03-taller.css">
+<link rel="stylesheet" href="secuencias/04-medir.css">
+<link rel="stylesheet" href="secuencias/05-analizar.css">
+<link rel="stylesheet" href="secuencias/06-ejemplos.css">
+<!-- /secuencias:css -->
+</head>
+<body>
+<!-- ¿Qué es la estadística?. Diapositivas web hechas con el motor (copia fija en motor/; uso en motor/MOTOR.md).
+     El contenido sale del Word base de la clase; cada marca se traduce con la tabla de MOTOR.md.
+     Revisar después de cada cambio: uv run ~/Desktop/Cursos/diapositivas-web/herramientas/clase.py revisar <carpeta de la clase> -->
+<main id="lienzo" data-titulo="¿Qué es la estadística?">
+
+  <!-- Las diapositivas viven en secuencias/NN-*.html (y .js/.css) y `clase.py unir` las arma aquí, entre las marcas.
+       No se edita entre las marcas: se edita el archivo de cada secuencia. Contrato en diapositivas-web/SISTEMA.md. -->
+  <!-- secuencias -->
+<!-- secuencias/00-portada.html -->
+<!-- Portada: el curso (antetítulo), el nombre técnico del tema, «Mateo Belalcazar» y sus títulos abreviados; nunca la universidad (DECISIONES.md).
+     El curso y los títulos los pone clase.py portada (publicacion.json, cursos.json y herramientas/autor.json). -->
+<section class="diapositiva portada">
+  <p class="antetitulo">Estadística</p>
+  <h1 class="largo">¿Qué es la estadística?</h1>
+  <hr class="regla">
+  <p class="pie">Mateo Belalcazar</p>
+  <p class="titulos">Ps., M.Sc. en Estadística</p>
+</section>
+
+
+<!-- secuencias/01-apertura.html -->
+<!-- 01-apertura: D2 a D5 del Word, cuatro diapositivas sueltas (guion del 11 dic).
+     D2 · C10: la pregunta de la clase y la cita de Wells (1903) con sus dos pasajes subrayados (receta cita-subrayado);
+          debajo, en el secundario, la paráfrasis de Wilks (1951).
+     D3 · C6: Lamina3 a página completa; al primer clic se encoge a una franja a la izquierda y se queda (GAP-local,
+          01-apertura.js). Las empresas más valiosas de 2006 y 2026 en dos paneles con la misma escala (figure.barras,
+          DATOS.empresas); cada viñeta junto a su panel y la cita de The Economist al final.
+     D4 · C4: Lamina4 → franja; las tres barras de tokens (DATOS.tokens), sin cifra; viñetas a la derecha.
+     D5 · C3: Lamina5 → franja; la escalera de los «me gusta» (GAP-local: cada peldaño con su número, DATOS.megusta).
+     Las capas se ubican en px absolutos (01-apertura.css). Lo que no es declarativo (la franja, el subrayado que pasa,
+     lo que baja al 60 % fuera del paso siguiente) está en 01-apertura.js. -->
+
+<!-- D2 · La pregunta de hoy -->
+<section class="diapositiva apertura" id="apertura-d2" data-composicion="C10">
+  <!-- Lámina L2 (puerta 3, 11 dic, aprobada por el docente): Wells y La máquina del tiempo, a la derecha desde el primer paso -->
+  <figure class="ap-wells">
+    <img src="medios/laminas/L2-wells-maquina.jpg" width="1440" height="1920"
+         alt="Ilustración de H. G. Wells hacia 1895, con bigote y traje victoriano, escribiendo a mano junto a una lámpara de aceite; de las páginas sale, translúcida y dorada, la máquina del tiempo de su novela, con hojas sueltas volando">
+  </figure>
+  <h2>La pregunta de hoy</h2>
+  <p class="pregunta ap-pregunta-grande">¿Cómo se pasa de unos <span class="subraya">datos</span> a una <span class="subraya">decisión</span> en la que se pueda confiar?</p>
+  <blockquote class="ap-cita" data-paso="1">
+    <p>«Puede que no esté muy lejano el tiempo en que se entienda que, para formarse por completo como ciudadano eficiente de uno de los nuevos grandes Estados complejos y mundiales que ahora se desarrollan, es tan necesario <span class="ap-pas ap-pas1">saber calcular, pensar en promedios, máximos y mínimos</span>, <span class="ap-pas ap-pas2">como lo es ahora saber leer y escribir</span>» (Wells, 1903, traducción propia).</p>
+  </blockquote>
+  <p class="ap-wilks" data-paso="4">La frase que se conoce: «El pensamiento estadístico será algún día tan necesario para el ciudadano eficiente como la habilidad de leer y escribir». Es una paráfrasis de Wilks (1951).</p>
+</section>
+
+<!-- D3 · Lo que más vale hoy -->
+<section class="diapositiva arriba apertura" id="apertura-d3" data-composicion="C6">
+  <figure class="medio lamina ap-lamina">
+    <img src="medios/laminas/L3-petroleo-datos.jpg" width="1920" height="1080"
+         alt="Un balancín de petróleo quieto, en sombra, delante de la pared lisa de un centro de datos nuevo que recibe el sol de la tarde; junto al balancín, un pequeño estanque seco y agrietado">
+  </figure>
+  <h2>Lo que más vale hoy</h2>
+  <p class="ap-pregunta">¿Qué tienen en común las empresas más valiosas del mundo?</p>
+  <div class="ap-fig" data-paso="1">
+    <figure class="barras" id="apertura-empresas" data-barras="a2006=DATOS.empresas.a2006; a2026=DATOS.empresas.a2026"
+            data-detalle="sector" data-paneles="a2006=2006 | a2026=2026" data-tonos="a2006=secundario; a2026=principal"
+            data-dominio="0 6000" data-marcas="0 2000 4000 6000" data-ancho="330" data-grosor="24"
+            data-estados="entra=a2006 | foco=a2006.detalles | entra=a2026; atenuar=a2006; foco=no | foco=a2026.nombres | foco=no" data-pasos-en="2 3 4 5 6"
+            aria-label="Barras del valor en bolsa de las cinco empresas más valiosas en 2006 y en 2026, en la misma escala"></figure>
+    <p class="ap-fuente">Valor en bolsa a finales de septiembre de cada año, en miles de millones de dólares, sin ajustar por inflación. Financial Times (2006) y CompaniesMarketCap (2026).</p>
+  </div>
+  <i data-paso="3" data-verbo="contener" data-de="#apertura-empresas .p-a2006 :is(.nombre-barra, .detalle-barra)" data-margen="12"></i>
+  <i data-paso="5" data-verbo="contener" data-de="#apertura-empresas .p-a2026 :is(.nombre-barra, .detalle-barra)" data-margen="12"></i>
+  <ul class="lista ap-v2006"><li data-paso="3" data-sale="atenuar">En 2006 dominaban el <b>petróleo</b>, la <b>industria</b> y la <b>banca</b>.</li></ul>
+  <ul class="lista ap-v2026"><li data-paso="5">En 2026 las cinco son de <b>tecnología</b>, y su negocio depende de los <b>datos</b>.</li></ul>
+  <p class="ap-economist" data-paso="6">«El recurso más valioso del mundo ya no es <span class="ap-c2006">el petróleo</span>, sino <span class="ap-c2026">los datos</span>» <span class="ap-fuente">(The Economist, 2017, traducción propia).</span></p>
+</section>
+
+<!-- D4 · La IA está hecha de datos -->
+<section class="diapositiva arriba apertura" id="apertura-d4" data-composicion="C4">
+  <figure class="medio lamina ap-lamina">
+    <img src="medios/laminas/L4-libros-datos.jpg" width="1920" height="1080"
+         alt="Una operadora, de espaldas, pasa las páginas de un libro en un escáner de cámaras, con carros y estantes llenos de libros detrás, en la sala de digitalización de una biblioteca">
+  </figure>
+  <h2>La IA está hecha de datos</h2>
+  <p class="ap-pregunta">¿De dónde aprende una inteligencia artificial como ChatGPT?</p>
+  <div class="ap-fig" data-paso="1">
+    <figure class="barras" id="apertura-tokens" data-barras="DATOS.tokens.barras" data-detalle="anio" data-sin-cifra
+            data-tonos-barras="publico=tinta" data-dominio="0 300" data-marcas="0 100 200 300" data-ancho="330" data-grosor="70"
+            data-eje="Billones de tokens"
+            data-estados="entra=gpt3 | entra=llama3 | entra=publico" data-pasos-en="2 3 4"
+            aria-label="Tres barras en la misma escala, de 0 a 300 billones de tokens: GPT-3, Llama 3 y todo el texto público"></figure>
+  </div>
+  <i data-paso="2" data-verbo="señalar" data-de="#apertura-tokens .b-gpt3 rect.barra" data-recinto="circulo" data-nota="casi no se ve" data-lado="derecha" data-atenuar="no"></i>
+  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#apertura-tokens .b-gpt3 rect.barra"></i>
+  <div class="ap-texto">
+    <ul class="lista">
+      <li class="ap-t1" data-paso="2">GPT-3 aprendió de unos 300 mil millones de fragmentos de texto (<b>tokens</b>) de internet y de libros (Brown et al., 2020).</li>
+      <li class="ap-t2" data-paso="3">Llama 3 aprendió de más de 15 billones, unas <b>50 veces más</b> (Meta, 2024).</li>
+      <li data-paso="4">Todo el texto público escrito por personas suma unos 300 billones, y los modelos podrían <b>agotarlo</b> entre 2026 y 2032 (Villalobos et al., 2024).</li>
+    </ul>
+    <p class="ap-conclusion" data-paso="5">Lo que un modelo de IA sabe hacer sale de los <b>datos</b> con los que se entrenó.</p>
+  </div>
+</section>
+
+<!-- D5 · Tus datos dicen quién eres -->
+<section class="diapositiva arriba apertura" id="apertura-d5" data-composicion="C3">
+  <figure class="medio lamina ap-lamina">
+    <img src="medios/laminas/L5-pareja-celular.jpg" width="1920" height="1080"
+         alt="Una pareja joven en la sala de su apartamento al anochecer: él mira el celular, con la luz de la pantalla en la cara, y ella lo mira a él con media sonrisa">
+  </figure>
+  <h2>Tus datos dicen quién eres</h2>
+  <p class="ap-pregunta">¿Quién conoce mejor tu personalidad, tu pareja o un algoritmo?</p>
+  <p class="ap-estudio" data-paso="1">Un estudio con más de 86.000 personas comparó el juicio de un modelo que solo veía sus «me gusta» de Facebook con el de personas cercanas (Youyou et al., 2015).</p>
+  <ol class="ap-escalera">
+    <li data-paso="2" data-sale="atenuar" style="--k: 1"><span class="ap-peldano">10</span><span class="ap-cuerpo">Con 10 «me gusta», el modelo acertó más que un <b>compañero de trabajo</b>.</span></li>
+    <li data-paso="3" data-sale="atenuar" style="--k: 2"><span class="ap-peldano">70</span><span class="ap-cuerpo">Con 70, más que un <b>amigo</b> o alguien con quien se vive.</span></li>
+    <li data-paso="4" data-sale="atenuar" style="--k: 3"><span class="ap-peldano">150</span><span class="ap-cuerpo">Con 150, más que un <b>familiar</b>.</span></li>
+    <li data-paso="5" style="--k: 4"><span class="ap-peldano">300</span><span class="ap-cuerpo">Con 300, más que <b id="apertura-pareja" class="ap-marco">la pareja</b>.</span></li>
+  </ol>
+  <p class="ap-conclusion" data-paso="6">Lo que hacemos en el celular deja <b>datos</b>, y esos datos dicen mucho de cómo somos.</p>
+</section>
+
+
+<!-- secuencias/02-puntos.html -->
+<!-- S2-puntos (puerta 3, 11 dic: la D6 se partió en tres): la consigna, las cinco rondas a pantalla completa, las manos
+     de cada ronda, lo que respondimos y qué es la estadística.
+     Escenario: el campo de puntos en 3D (figure.campo con data-3d, DATOS.puntos.rondas), que llena la diapositiva de las
+     rondas y sale, y una pila con las barras del acierto (figure.barras), el registro de las manos (figure.registro) y
+     las cuentas reales (la tabla del Word, traspuesta). La pila es la misma en las tres últimas diapositivas: el registro
+     entra grande y al centro, se encoge y sube a la izquierda bajo las barras, y pasa a la derecha en la definición.
+     En vivo el registro arranca vacío (sin datos de ejemplo); el ejemplo solo va en la lectura (PDF, ?imprimir y celular).
+     GAP-local (02-puntos.js): las rondas con exposición, el ejemplo solo en la lectura, los aciertos y el porcentaje
+     desde el registro (las barras crecen animadas al escribir) y los marcos que guían la mirada sobre la pila. -->
+<section class="secuencia" id="puntos">
+  <div class="escenario">
+    <figure class="campo" id="puntos-campo" data-3d data-posiciones="DATOS.puntos.rondas" data-lados="izquierda derecha"
+            data-ancho="900" data-alto="500" data-radio="9" data-color="tinta"
+            data-en="2.0" data-pasos-en="2.1 2.3 2.5 2.7 2.9" data-sale-en="3.0" data-sale="ocultar"
+            aria-label="Una superficie con una línea al centro; en cada ronda caen esferas a los dos lados, se ven unos segundos y se ocultan"></figure>
+
+    <div class="pila puntos-pila" id="puntos-pila">
+      <figure class="barras" id="puntos-acierto" data-en="4.0" data-orientacion="vertical" data-valores="0 0 0 0 0"
+              data-dominio="0 100" data-marcas="0 50 100" data-unidad=" %" data-decimales="0" data-alto="180"
+              data-margen="165" data-ancho="590" data-grosor="64" data-referencia="50"
+              data-eje="Acierto (%)" data-estados="entra=todas | entra=ref | foco=cifras | foco=no | foco=ref | foco=no"
+              data-pasos-en="4.2 4.3 5.4 5.5 5.6 5.7" data-clase-en="5.2:m-atenuado 5.4:-m-atenuado"
+              aria-label="Barras del porcentaje de acierto en cada ronda, con la línea del 50 % de adivinar"></figure>
+      <figure class="registro" id="puntos-registro" data-en="3.0" data-columnas="Ronda 1 | Ronda 2 | Ronda 3 | Ronda 4 | Ronda 5"
+              data-filas="izq=Izquierda | der=Derecha" data-rotulo-filas="Manos" data-calculadas="ok=Acertaron"
+              data-ancho-rotulos="165" data-ancho-columna="118"
+              data-estados="entra=ok; recuadro=ok | recuadro=no"
+              data-pasos-en="4.1 4.3" data-clase-en="5.4:m-atenuado 5.7:-m-atenuado"
+              aria-label="Tabla para escribir las manos a la izquierda y a la derecha en cada una de las cinco rondas"></figure>
+      <span class="puntos-adivinar" id="puntos-adivinar">adivinar</span>
+      <div class="puntos-marco" id="puntos-marco-a" aria-hidden="true"></div>
+      <div class="puntos-marco" id="puntos-marco-b" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- La consigna (C1): solo el título, la pregunta y las tres viñetas; sin campo ni registro -->
+  <div class="diapositiva" id="puntos-consigna" data-composicion="C1">
+    <h2>El experimento de los puntos</h2>
+    <p class="pregunta">¿En qué lado de la línea hay más puntos?</p>
+    <ul class="lista puntos-reglas" data-cascada>
+      <li>En cada ronda aparecen puntos a los dos lados de una línea durante unos segundos.</li>
+      <li>Cada uno anota en una hoja si cree que hay más a la izquierda o a la derecha.</li>
+      <li>Después levanta la mano por el lado que eligió.</li>
+    </ul>
+  </div>
+
+  <!-- Las rondas (C3): el campo 3D llena la diapositiva; dos pasos por ronda: caen, se ven 2 s y se ocultan, y después
+       una pausa en blanco para levantar la mano, así el clic siguiente no arranca la otra ronda (docente, 11 dic) -->
+  <div class="diapositiva arriba" id="puntos-rondas" data-composicion="C3">
+    <h2 class="puntos-sin-ver">El experimento de los puntos</h2>
+    <p class="puntos-ronda" data-paso="1" data-sale="ocultar">Ronda 1</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="2" data-sale="ocultar">Ronda 1 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="3" data-sale="ocultar">Ronda 2</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="4" data-sale="ocultar">Ronda 2 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="5" data-sale="ocultar">Ronda 3</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="6" data-sale="ocultar">Ronda 3 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="7" data-sale="ocultar">Ronda 4</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="8" data-sale="ocultar">Ronda 4 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="9" data-sale="ocultar">Ronda 5</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="10">Ronda 5 · ¿izquierda o derecha? Levanten la mano</p>
+  </div>
+
+  <!-- Las manos (C3): el registro, grande y al centro, donde el docente escribe las manos por lado de las cinco rondas -->
+  <div class="diapositiva arriba" id="puntos-manos" data-composicion="C3">
+    <h2>Las manos de cada ronda</h2>
+  </div>
+
+  <!-- Lo que respondimos (C4): la pila a la izquierda (barras y registro, con la fila «Acertaron»; sin las cuentas reales,
+       docente, 11 dic); la viñeta, al lado -->
+  <div class="diapositiva arriba" id="puntos-resp" data-composicion="C4" data-escenario="izquierda">
+    <h2>Lo que respondimos</h2>
+    <div class="puntos-lado">
+      <ul class="lista">
+        <li data-paso="1">Cada uno revisa su hoja y dice si acertó en cada ronda.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Qué es la estadística (C8): la definición a la izquierda; la misma pila (barras y registro), a la derecha -->
+  <div class="diapositiva arriba" id="puntos-def" data-composicion="C8">
+    <h2>Qué es la estadística</h2>
+    <p class="puntos-preg">¿Qué hicimos con las respuestas del curso?</p>
+    <ul class="lista puntos-def">
+      <li data-paso="1">Esto es la <b>estadística</b>: «el arte de aprender a partir de los datos», que los recopila, los describe y los analiza para extraer conclusiones (Ross, 2007).</li>
+      <li data-paso="2">Ríus Díaz et al. (1998) la definen por lo que hace con los datos:</li>
+      <li class="puntos-verbo" data-paso="2"><b>Recoger.</b> Las manos de cada ronda.</li>
+      <li class="puntos-verbo" data-paso="3"><b>Clasificar.</b> Las respuestas por lado y por ronda.</li>
+      <li class="puntos-verbo" data-paso="4"><b>Resumir.</b> El porcentaje de acierto de cada ronda.</li>
+      <li class="puntos-verbo" data-paso="5"><b>Hallar regularidades.</b> El acierto baja cuando los dos lados se parecen.</li>
+      <li class="puntos-verbo" data-paso="6"><b>Analizar.</b> Decidir si mirar sirve más que adivinar.</li>
+      <li data-paso="7">Todo esto, cuando la <b>variabilidad</b> y la <b>incertidumbre</b> son parte de los datos.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- secuencias/03-taller.html -->
+<!-- S3-taller (D9 y D10): la historia del taller contra el estrés, en 3D (GAP-local: figure.taller3d en 03-taller.js,
+     con Tres.escena y respaldo SVG), y la definición de Ocaña-Riola con la escena final reducida y al 60 %.
+     Datos: DATOS.taller (simulados, semilla 409). -->
+<section class="secuencia" id="taller">
+  <div class="escenario">
+    <figure class="taller3d" id="taller-fig" data-pasos-en="1.1 1.2 1.3 1.4 2.0 2.1 2.2 2.3 2.4"
+            aria-label="Cuarenta columnas, una por estudiante, con la altura de su estrés antes y al terminar el taller; una franja de diez semanas y la coordinadora de Bienestar frente a las columnas"></figure>
+    <p class="taller-nota" id="taller-nota">Datos simulados</p>
+  </div>
+
+  <div class="diapositiva" id="taller-d9" data-composicion="C4" data-escenario="izquierda">
+    <h2>Para qué sirve la estadística</h2>
+    <ul class="lista">
+      <li>Bienestar Universitario ofrece a <b>40 estudiantes</b> de tercer semestre un taller de manejo del estrés académico de ocho sesiones.</li>
+      <li>Mide su estrés con una escala antes del taller y al terminar, y tiene que <b>decidir si el taller funcionó</b>.</li>
+      <li class="taller-cond" data-paso="1"><b>Variabilidad.</b> Al terminar, unos bajaron mucho su estrés, otros nada y algunos subieron.</li>
+      <li class="taller-cond" data-paso="2"><b>Incertidumbre.</b> La medición final coincidió con el fin de los parciales, y no se sabe si el estrés bajó por el taller o por eso.</li>
+      <li class="taller-cond" data-paso="3"><b>Falta de información.</b> Solo 25 de los 40 respondieron la escala final, y los que faltan pueden ser los que no mejoraron.</li>
+    </ul>
+  </div>
+
+  <div class="diapositiva" id="taller-d10" data-composicion="C8" data-escenario="izquierda">
+    <h2>Decidir con datos</h2>
+    <ul class="lista">
+      <li>La estadística estudia los fenómenos teniendo en cuenta su <b class="taller-k" data-k="1">variabilidad</b>, en condiciones de <b class="taller-k" data-k="2">incertidumbre</b> y de <b class="taller-k" data-k="3">falta de información</b> (Ocaña-Riola, 2017).</li>
+      <li data-paso="4">Por eso sirve para <b>decidir con datos</b>, y no con la impresión de unos pocos.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- secuencias/04-construccion.html -->
+<!-- 04-construccion: título de sección entre la D10 y el hecho (nota del docente, puerta 3, 11 dic).
+     Va antes de 04-medir por el orden de nombre («04-c» < «04-m»). -->
+
+<section class="diapositiva titulo-seccion" id="construccion-seccion" data-composicion="C1">
+  <h2>El proceso de construcción de datos</h2>
+</section>
+
+
+<!-- secuencias/04-medir.html -->
+<!-- S4-medir (D11 a D16 del Word, guion del 11 dic): el hecho y los datos del experimento del curso.
+     Escenario: la cadena (figure.cadena, esquema de la meta, DATOS.esquemas.cadena), en una franja arriba a todo el ancho.
+     Entra con «Hecho» nombrado (D11, junto con su definición), «medir» en D12 (y se señala en D15) y «Datos» al entrar a D16. En D13 se oculta.
+     Nota del docente (puerta 3, 11 dic): desde el hecho, la definición primero, a la izquierda, en .def-caja (clase.css), y el ejemplo constante a la derecha.
+     GAP-local: la tira de papel (D14), Müller-Lyer con la regla (D15) y la fila de un participante (D16, DATOS.experimento.filas[0]). -->
+<section class="secuencia" id="medir">
+  <div class="escenario">
+    <figure class="cadena" id="medir-cad" data-esquema="DATOS.esquemas.cadena" data-nombrar="no"
+            data-estados="nombrar=hecho; foco=hecho | llenar=hecho:DATOS.esquemas.cadena.experimento.hecho; foco=hecho | nombrar=medir; foco=medir | foco=no | foco=medir | nombrar=datos; foco=datos | llenar=datos:DATOS.esquemas.cadena.experimento.datos; foco=datos"
+            data-pasos-en="1.0 1.3 2.1 5.0 5.4 6.0 6.4"
+            aria-label="La cadena del hecho a la evidencia: cuatro cajas en fila unidas por flechas, que se nombran y se llenan logro a logro"></figure>
+  </div>
+
+  <!-- D11 · El hecho (C8) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d11" data-composicion="C8" data-escenario="140 185 1640 215">
+    <h2>El hecho</h2>
+    <div class="m-cuerpo m-dosc m-d11">
+      <div class="def-caja m-defc">
+        <ul class="lista">
+          <li>Un <b>hecho</b> es un fenómeno que nos interesa estudiar como investigadores.</li>
+          <li>Los hechos no son realidades que esperan ser descubiertas: son el resultado de una <b>interpretación teórica</b> sobre la realidad (Chalmers, 1976/2010).</li>
+          <li>Por eso, antes de estudiarlos hay que <b>definirlos</b>.</li>
+        </ul>
+      </div>
+      <div class="m-ejc">
+        <p class="m-preg" data-paso="1" data-sale="atenuar">¿Qué queremos estudiar?</p>
+        <p data-paso="1" data-sale="atenuar">¿Qué ejemplos conocen?</p>
+        <ul class="lista m-ej">
+          <li data-paso="2" data-sale="atenuar">La pobreza (¿cómo la definimos?).</li>
+          <li data-paso="2" data-sale="atenuar">La violencia de género.</li>
+          <li data-paso="2" data-sale="atenuar">La deserción escolar.</li>
+        </ul>
+        <p data-paso="3">En el experimento del curso estudiaremos la <b>memoria de trabajo</b> y la <b>atención</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- D12 · Tarea 1. Memoria de trabajo (C12) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d12" data-composicion="C12" data-escenario="140 185 1640 215">
+    <h2>Tarea 1. Memoria de trabajo</h2>
+    <div class="m-cuerpo m-dosc m-d12">
+      <div class="def-caja m-defc">
+        <p class="m-defmt">La <b>memoria de trabajo</b> es un sistema de capacidad limitada que mantiene la información por poco tiempo y la usa en tareas como comprender, aprender y razonar (Baddeley, 2003).</p>
+      </div>
+      <div class="m-der">
+        <h3 data-paso="2">Span de dígitos</h3>
+        <ol class="instrucciones m-ins">
+          <li data-paso="2" data-sale="atenuar">El participante se sienta de espaldas a la pantalla.</li>
+          <li data-paso="3" data-sale="atenuar">El evaluador lee en voz alta cada secuencia de la diapositiva siguiente, un dígito por segundo.</li>
+          <li data-paso="4" data-sale="atenuar">El participante la repite en el mismo orden.</li>
+          <li data-paso="5">Cada secuencia es <b>acierto</b> (completa y en orden) o <b>error</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- D13 · Span de dígitos: las secuencias (C9; la cadena no se ve). Solo la A, una por longitud (docente, 11 dic) -->
+  <div class="diapositiva arriba" id="medir-d13" data-composicion="C9" data-escenario="oculto">
+    <h2>Span de dígitos: las secuencias</h2>
+    <p class="m-solo">Solo el evaluador mira la pantalla.</p>
+    <table class="tabla m-span">
+      <thead><tr><th>Dígitos</th><th>Secuencia</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>8 5 9</td></tr>
+        <tr><td>4</td><td>1 6 2 5</td></tr>
+        <tr><td>5</td><td>2 7 9 3 6</td></tr>
+        <tr><td>6</td><td>2 8 4 1 9 7</td></tr>
+        <tr><td>7</td><td>7 9 4 1 6 3 8</td></tr>
+        <tr><td>8</td><td>5 2 8 6 4 1 9 3</td></tr>
+        <tr><td>9</td><td>7 2 4 9 3 5 8 6 1</td></tr>
+      </tbody>
+    </table>
+    <ul class="lista ancho m-reglas">
+      <li>Se leen en orden, de arriba abajo.</li>
+      <li>Si el participante falla una, se detiene, y las que faltan cuentan como error.</li>
+    </ul>
+  </div>
+
+  <!-- D14 · Tarea 2. Atención (C12), con la tira (GAP-local) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d14" data-composicion="C12" data-escenario="140 185 1640 215">
+    <h2>Tarea 2. Atención</h2>
+    <div class="m-cuerpo m-d14">
+      <div class="def-caja m-defc">
+        <p class="m-defat">La <b>atención</b>, en esta tarea, es responder rápido a algo que ocurre sin aviso.</p>
+      </div>
+        <div class="m-izq">
+          <h3 data-paso="1">La tira que cae</h3>
+          <ol class="instrucciones m-ins">
+            <li data-paso="1" data-sale="atenuar">El participante pone el pulgar y el índice abiertos, sin tocarse.</li>
+            <li data-paso="2" data-sale="atenuar">El evaluador sostiene una tira de papel de 15 cm entre los dos dedos.</li>
+            <li data-paso="3" data-sale="atenuar">La suelta sin aviso, cinco veces.</li>
+            <li data-paso="4" class="m-ult">Cada intento es <b>acierto</b> (la agarra) o <b>error</b> (se le escapa).</li>
+          </ol>
+        </div>
+        <svg class="m-dib m-tira" id="medir-tira" viewBox="0 0 500 480" data-paso="1"
+             role="img" aria-label="Una tira de papel vertical sostenida arriba por el evaluador; abajo, el pulgar y el índice del participante, abiertos a los lados de la tira">
+          <!-- los dedos con su huella (docente, 11 dic: «más parecidos a dedos») -->
+          <g class="m-dedo-g"><path class="m-dedo-ev" d="M176 -4 C176 39 175 70 185 85 Q196 95 207 85 C217 70 216 39 216 -4"/><path class="m-huella" d="M184.0 67.2 a12.0 15.6 0 1 0 24.0 0 a12.0 15.6 0 1 0 -24.0 0 M187.6 67.2 a8.4 10.9 0 1 0 16.8 0 a8.4 10.9 0 1 0 -16.8 0 M191.2 67.2 a4.8 6.2 0 1 0 9.6 0 a4.8 6.2 0 1 0 -9.6 0 M194.4 67.2 a1.6 2.1 0 1 0 3.2 0 a1.6 2.1 0 1 0 -3.2 0"/><path class="m-huella" d="M182 23 Q196 17 210 23"/></g>
+          <g class="m-dedo-g"><path class="m-dedo-ev" d="M254 -4 C254 39 253 70 263 85 Q274 95 285 85 C295 70 294 39 294 -4"/><path class="m-huella" d="M262.0 67.2 a12.0 15.6 0 1 0 24.0 0 a12.0 15.6 0 1 0 -24.0 0 M265.6 67.2 a8.4 10.9 0 1 0 16.8 0 a8.4 10.9 0 1 0 -16.8 0 M269.2 67.2 a4.8 6.2 0 1 0 9.6 0 a4.8 6.2 0 1 0 -9.6 0 M272.4 67.2 a1.6 2.1 0 1 0 3.2 0 a1.6 2.1 0 1 0 -3.2 0"/><path class="m-huella" d="M260 23 Q274 17 288 23"/></g>
+                              <text class="m-txt inicio" x="300" y="50">evaluador</text>
+          <rect class="m-papel" id="medir-papel" x="210" y="50" width="50" height="240" rx="3"/>
+                              <g class="m-dedo-g"><path class="m-dedo" d="M133 354 C133 296 132 249 143 232 Q156 221 169 232 C180 249 179 296 179 354"/><path class="m-huella" d="M142.2 252.5 a13.8 17.9 0 1 0 27.6 0 a13.8 17.9 0 1 0 -27.6 0 M146.3 252.5 a9.7 12.6 0 1 0 19.3 0 a9.7 12.6 0 1 0 -19.3 0 M150.5 252.5 a5.5 7.2 0 1 0 11.0 0 a5.5 7.2 0 1 0 -11.0 0 M154.2 252.5 a1.8 2.4 0 1 0 3.7 0 a1.8 2.4 0 1 0 -3.7 0"/><path class="m-huella" d="M140 318 Q156 324 172 318"/></g>
+          <g class="m-dedo-g"><path class="m-dedo" d="M291 354 C291 296 290 249 301 232 Q314 221 327 232 C338 249 337 296 337 354"/><path class="m-huella" d="M300.2 252.5 a13.8 17.9 0 1 0 27.6 0 a13.8 17.9 0 1 0 -27.6 0 M304.3 252.5 a9.7 12.6 0 1 0 19.3 0 a9.7 12.6 0 1 0 -19.3 0 M308.5 252.5 a5.5 7.2 0 1 0 11.0 0 a5.5 7.2 0 1 0 -11.0 0 M312.2 252.5 a1.8 2.4 0 1 0 3.7 0 a1.8 2.4 0 1 0 -3.7 0"/><path class="m-huella" d="M298 318 Q314 324 330 318"/></g>
+          <text class="m-txt inicio" x="350" y="270">participante</text>
+          <g class="m-cota" data-paso="2">
+            <path class="m-cota-l" id="medir-cota-l" d="M95 50 L125 50 M110 50 L110 290 M95 290 L125 290"/>
+            <text class="m-txt m-cota-t fin" id="medir-cota-t" x="92" y="170">15 cm</text>
+          </g>
+        </svg>
+    </div>
+    <i data-paso="3" data-verbo="transformar" data-de="#medir-papel" data-a="y=200"></i>
+    <i data-paso="3" data-verbo="transformar" data-de="#medir-cota-l" data-a="M95 200 L125 200 M110 200 L110 440 M95 440 L125 440"></i>
+    <i data-paso="3" data-verbo="transformar" data-de="#medir-cota-t" data-a="y=320"></i>
+    <i data-paso="4" data-verbo="señalar" data-de="#medir-d14 .m-ult" data-entre="#medir-d14 .m-ins > li:not(.m-ult)" data-color="tinta"></i>
+  </div>
+
+  <!-- D15 · Mirar no es medir (C2): Müller-Lyer (1889) con la regla (GAP-local) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d15" data-composicion="C2" data-escenario="140 185 1640 215">
+    <h2>Mirar no es medir</h2>
+    <div class="m-cuerpo m-d15">
+      <svg class="m-dib m-ml" id="medir-ml" viewBox="0 0 900 480" role="img"
+           aria-label="La ilusión de Müller-Lyer: dos segmentos iguales, A con puntas hacia adentro y B con puntas hacia afuera, y una regla que mide los dos">
+        <g class="m-seg">
+          <path d="M150 110 L750 110 M235 25 L150 110 L235 195 M665 25 L750 110 L665 195"/>
+          <path d="M150 330 L750 330 M65 245 L150 330 L65 415 M835 245 L750 330 L835 415"/>
+        </g>
+        <text class="m-letra" x="450" y="66">A</text>
+        <text class="m-letra" x="450" y="288">B</text>
+        <g class="m-guias" data-paso="3">
+          <path d="M150 110 L150 450 M750 110 L750 450"/>
+        </g>
+        <g class="m-regla" id="medir-regla" data-paso="2">
+          <rect class="m-regla-c" x="120" y="205" width="660" height="34" rx="4"/>
+          <path class="m-regla-m" d="M180 205 v12 M210 205 v12 M240 205 v12 M270 205 v12 M300 205 v12 M330 205 v12 M360 205 v12 M390 205 v12 M420 205 v12 M450 205 v18 M480 205 v12 M510 205 v12 M540 205 v12 M570 205 v12 M600 205 v12 M630 205 v12 M660 205 v12 M690 205 v12 M720 205 v12"/>
+          <path class="m-regla-x" d="M150 196 v52 M750 196 v52"/>
+        </g>
+      </svg>
+      <div class="m-der">
+        <p class="m-preg">¿Qué línea es más larga?</p>
+        <ul class="lista">
+          <li data-paso="1">A simple vista, una línea parece más larga que la otra.</li>
+          <li data-paso="3">Con una regla, las dos miden lo mismo.</li>
+          <li data-paso="4">La impresión no es un dato: el dato sale de un <b>instrumento</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <i data-paso="4" data-verbo="contener" data-de="#medir-cad .flecha.f-1" data-como="rect" data-margen="10"></i>
+  </div>
+
+  <!-- D16 · Los datos (C4): la definición en el cuadro; a la derecha, la fila de un participante en tres renglones (GAP-local, DATOS.experimento.filas[0]) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d16" data-composicion="C4" data-escenario="140 185 1640 215">
+    <h2>Los datos</h2>
+    <div class="m-cuerpo m-dosc m-d16">
+      <div class="def-caja m-defc">
+        <ul class="lista">
+          <li>Un <b>dato</b> es el resultado de la medición de un hecho.</li>
+          <li>Los datos se construyen con <b>instrumentos</b>, como entrevistas, encuestas, observaciones o pruebas, y pueden ser números, palabras o imágenes.</li>
+        </ul>
+      </div>
+      <div class="m-ejc">
+        <p class="m-preg" data-paso="1">¿Qué anotamos de cada participante?</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar">Las horas que durmió anoche.</li>
+          <li data-paso="2" data-sale="atenuar">Acierto o error en cada secuencia de dígitos.</li>
+          <li data-paso="3" data-sale="atenuar">Acierto o error en cada intento con la tira.</li>
+          <li data-paso="5">En jamovi, una fila por participante y una columna por cada dato.</li>
+        </ul>
+        <div class="m-filas">
+        <svg class="m-dib m-fila" id="medir-fila" viewBox="0 0 980 290" role="img"
+             aria-label="La fila de datos de un participante: sus horas de sueño, un 1 o un 0 por cada una de las 7 secuencias y por cada uno de los 5 intentos">
+          <text class="m-txt m-tag fin" x="980" y="274"></text>
+          <g class="f-grupo f-horas"></g>
+          <g class="f-grupo f-sec"></g>
+          <g class="f-grupo f-int"></g>
+        </svg>
+        <!-- la hoja de datos de jamovi (docente, 11 dic: «la parte de jamovi de datos va en datos»), con datos de ejemplo -->
+        <figure class="pantalla m-jam" id="medir-jam" data-paso="5" data-recorte="0 322 1162 296"
+                aria-label="jamovi, con datos de ejemplo: la hoja de datos, una fila por participante con sus horas de sueño y un 1 o un 0 en cada una de las 7 secuencias">
+          <img src="medios/jamovi/datos.png" width="2560" height="1600" alt="La hoja de datos de jamovi con 15 participantes: id, horas y las secuencias s1 a s7, con datos de ejemplo">
+        </figure>
+        </div>
+      </div>
+    </div>
+    <i data-paso="1" data-verbo="aparecer" data-de="#medir-fila .f-horas > *, #medir-fila .m-tag"></i>
+    <i data-paso="1" data-verbo="señalar" data-de="#medir-fila .f-horas" data-entre="#medir-fila .f-grupo"></i>
+    <i data-paso="2" data-verbo="aparecer" data-de="#medir-fila .f-sec > *" data-cascada="0.04"></i>
+    <i data-paso="2" data-verbo="señalar" data-de="#medir-fila .f-sec" data-entre="#medir-fila .f-grupo"></i>
+    <i data-paso="3" data-verbo="aparecer" data-de="#medir-fila .f-int > *" data-cascada="0.05"></i>
+    <i data-paso="3" data-verbo="señalar" data-de="#medir-fila .f-int" data-entre="#medir-fila .f-grupo"></i>
+    <i data-paso="4" data-verbo="señalar" data-de="#medir-fila .f-grupo" data-como="soltar"></i>
+    <i data-paso="4" data-verbo="contener" data-de="#medir-fila .f-grupo" data-como="rect" data-margen="10"></i>
+  </div>
+</section>
+
+
+<!-- secuencias/05-analizar.html -->
+<!-- S5-analizar (D17 a D20 del Word, guion del 11 dic): la información, la evidencia y describir o generalizar.
+     Escenario (una caja fija, 140 185 1640 815, y cada figura en px):
+       · la cadena (figure.cadena, esquema de la meta, DATOS.esquemas.cadena), en la misma franja de arriba que en 04-medir;
+         llega con «Hecho», «medir» y «Datos»; se nombran «analizar» e «Información» en D17 e «interpretar» y «Evidencia» en D18;
+       · dos nubes (figure.nube) con los datos de ejemplo, horas de sueño con memoria y con atención (D17; antes eran recortes de jamovi);
+       · la población en 3D (figure.campo con data-3d, DATOS.esquemas.poblacion) en D19, y el mismo dibujo en 2D en D20.
+     Nota del docente (puerta 3, 11 dic): la definición primero, a la izquierda, en .def-caja (clase.css); el ejemplo constante a la derecha. -->
+<section class="secuencia" id="analizar">
+  <div class="escenario">
+    <figure class="cadena" id="analizar-cad" data-esquema="DATOS.esquemas.cadena" data-nombrar="hecho medir datos"
+            data-llenar="hecho:DATOS.esquemas.cadena.experimento.hecho; datos:DATOS.esquemas.cadena.experimento.datos"
+            data-estados="nombrar=analizar informacion; foco=analizar informacion | llenar=informacion:DATOS.esquemas.cadena.experimento.informacion; foco=informacion | nombrar=interpretar evidencia; foco=interpretar evidencia | llenar=evidencia:DATOS.esquemas.cadena.experimento.evidencia; foco=evidencia"
+            data-pasos-en="1.0 1.4 2.0 2.4" data-sale-en="3.0" data-sale="ocultar"
+            aria-label="La cadena del hecho a la evidencia: cuatro cajas en fila unidas por flechas, que se nombran y se llenan logro a logro"></figure>
+
+    <!-- D17: la información en dos nubes con los datos de ejemplo (docente, 11 dic: diagramas de dispersión en lugar de la
+         matriz de jamovi; la hoja de datos de jamovi pasó a «Los datos») -->
+    <figure class="nube a-nube" id="analizar-n1" data-x="DATOS.experimento.horas" data-y="DATOS.experimento.memoria"
+            data-eje-x="Horas de sueño" data-eje-y="Memoria" data-dominio-x="4 9" data-dominio-y="0 7"
+            data-ancho="200" data-alto="180" data-radio="7"
+            data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado"
+            aria-label="Diagrama de dispersión de las horas de sueño y los aciertos de memoria de los 15 participantes, con su recta y su r"></figure>
+    <figure class="nube a-nube a-nube2" id="analizar-n2" data-x="DATOS.experimento.horas" data-y="DATOS.experimento.atencion"
+            data-eje-x="Horas de sueño" data-eje-y="Atención" data-dominio-x="4 9" data-dominio-y="0 5"
+            data-ancho="200" data-alto="180" data-radio="7"
+            data-en="1.2" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado"
+            aria-label="Diagrama de dispersión de las horas de sueño y los aciertos de atención de los 15 participantes, con su recta y su r"></figure>
+    <p class="a-pie" id="analizar-pie" data-en="1.3" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado"><i>r</i>: la correlación de las horas de sueño con cada total</p>
+    <p class="a-tag" id="analizar-tag" data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado">Datos de ejemplo</p>
+
+    <!-- D19: la muestra dentro de la población, en 3D -->
+    <figure class="campo a-pob3" id="analizar-pob" data-3d data-esquema="DATOS.esquemas.poblacion" data-en="3.0"
+            data-estados="encender=muestra 15; caer=encendidas; acercar=encendidas | caer=resto; acercar=no | agrupar=si | recinto=encendidas | flecha=si"
+            data-pasos-en="3.1 3.2 3.3 3.4 3.5" data-sale-en="4.0" data-sale="ocultar"
+            aria-label="Una nube de 200 esferas, la población, de la que se separa un grupo de 15, la muestra; un recinto rodea la muestra, «describir», y una flecha va de la muestra a la nube, «generalizar»"></figure>
+    <!-- D20: el mismo dibujo en 2D, con el estado ya puesto -->
+    <figure class="campo a-pob2" id="analizar-pob2" data-esquema="DATOS.esquemas.poblacion" data-en="4.0" data-letra="36"
+            data-inicio="encender=muestra 15; agrupar=si; recinto=encendidas; flecha=si"
+            data-estados="foco=recinto | foco=flecha | foco=no; recinto=resto:población | recinto=encendidas:muestra"
+            data-pasos-en="4.1 4.2 4.3 4.4"
+            aria-label="La muestra de 15 marcas separada de la población de 200, con el recinto «describir» y la flecha «generalizar»"></figure>
+  </div>
+
+  <!-- D17 · La información (C4): la definición en el cuadro, las viñetas al lado y las dos nubes a la derecha, bajo la cadena -->
+  <div class="diapositiva arriba a-bajo" id="analizar-d17" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La información</h2>
+    <div class="a-tres">
+      <div class="def-caja a-defc">
+        <p>La <b>información</b> es el resultado de procesar o analizar los datos con un método.</p>
+      </div>
+      <div class="a-ejc">
+        <p class="a-preg" data-paso="1">¿Qué dicen todos los datos juntos?</p>
+        <p data-paso="1">Con los datos del curso:</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar"><b>Memoria.</b> El total de secuencias que cada participante repitió bien.</li>
+          <li data-paso="2" data-sale="atenuar"><b>Atención.</b> El total de veces que cada participante agarró la tira.</li>
+          <li data-paso="3" data-sale="atenuar"><b>Sueño y aciertos.</b> Si quienes durmieron más tuvieron más aciertos (la correlación).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- D18 · La evidencia (C8): la cadena arriba; la definición en el cuadro a la izquierda y el ejemplo a la derecha -->
+  <div class="diapositiva arriba a-bajo" id="analizar-d18" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>La evidencia</h2>
+    <div class="a-dos">
+      <div class="def-caja a-defc">
+        <ul class="lista">
+          <li>La <b>evidencia</b> es una postura, interpretación o reflexión crítica sobre la información.</li>
+          <li>Requiere un <b>contexto teórico</b>, considerar <b>explicaciones alternativas</b> y reconocer las <b>limitaciones</b>.</li>
+          <li>Aparece en la discusión de los artículos, en las conclusiones de los informes y en las recomendaciones de política pública.</li>
+        </ul>
+      </div>
+      <div class="a-ejc">
+        <p class="a-preg" data-paso="1">¿Qué concluimos?</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar"><b>Lo que muestra la información.</b> Si quienes durmieron más acertaron más, y en qué tarea.</li>
+          <li data-paso="2" data-sale="atenuar"><b>Otras explicaciones.</b> El ruido del salón, el ritmo con que cada evaluador leyó o que algunos ya conocían la tarea.</li>
+          <li data-paso="3"><b>Límites.</b> Solo participó la mitad del curso, y cada uno dijo sus horas de sueño.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- D19 · Describir o generalizar (C4): las definiciones en el cuadro a la izquierda; la pregunta, las viñetas y la población en 3D a la derecha -->
+  <div class="diapositiva arriba" id="analizar-d19" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Describir o generalizar</h2>
+    <div class="a-lado">
+      <div class="def-caja a-defc">
+        <ul class="lista">
+          <li><b>Describir</b> es decir cómo les fue a quienes participaron.</li>
+          <li><b>Generalizar</b> es usar lo que pasó en la muestra para decir algo de la población, sabiendo que puede fallar.</li>
+        </ul>
+      </div>
+      <div class="a-ejc">
+        <p class="a-preg" data-paso="1">¿Lo que encontramos vale solo para este curso o para los estudiantes de psicología en general?</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar">Participó la mitad del curso: es una <b>muestra</b>.</li>
+          <li data-paso="2" data-sale="atenuar">Los estudiantes de psicología en general son la <b>población</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <i data-paso="4" data-verbo="señalar" data-de="#analizar-d19 .a-defc li:nth-child(1)" data-entre="#analizar-d19 .a-defc li" data-color="tinta"></i>
+    <i data-paso="5" data-verbo="señalar" data-de="#analizar-d19 .a-defc li:nth-child(2)" data-entre="#analizar-d19 .a-defc li" data-color="tinta"></i>
+  </div>
+
+  <!-- D20 · Estadística descriptiva e inferencial (C9): las definiciones en el cuadro a la izquierda; el experimento y la población en 2D a la derecha -->
+  <div class="diapositiva arriba" id="analizar-d20" data-composicion="C9" data-escenario="140 185 1640 815">
+    <h2>Estadística descriptiva e inferencial</h2>
+    <div class="a-ramas">
+      <div class="def-caja a-defc">
+        <ul class="lista">
+          <li><b>Descriptiva.</b> «Describe, analiza y representa un grupo de datos utilizando métodos numéricos y gráficos que resumen y presentan la información contenida en ellos» (Ríus Díaz et al., 1998).</li>
+          <li><b>Inferencial.</b> «Apoyándose en el cálculo de probabilidades, se efectúan estimaciones, decisiones, predicciones o generalizaciones sobre un conjunto mayor de datos» (Ríus Díaz et al., 1998).</li>
+          <li><b>Población.</b> El conjunto total de elementos en los que estamos interesados (Ross, 2007).</li>
+          <li><b>Muestra.</b> Un subgrupo de la población que se estudia en detalle (Ross, 2007).</li>
+        </ul>
+      </div>
+      <div class="a-ejc">
+        <h3 data-paso="1">En el experimento</h3>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar"><b>Descriptiva.</b> Los aciertos y la correlación de quienes participaron.</li>
+          <li data-paso="2"><b>Inferencial.</b> Decir si el sueño se relaciona con los aciertos en los estudiantes de psicología.</li>
+        </ul>
+      </div>
+    </div>
+    <i data-paso="1" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(1)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+    <i data-paso="2" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(2)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+    <i data-paso="3" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(3)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+    <i data-paso="4" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(4)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+  </div>
+</section>
+
+
+<!-- secuencias/06-ejemplos.html -->
+<!-- 06-ejemplos (D21 y D22 del Word, guion del 11 dic, y las referencias): sueltas.
+     · La cadena (figure.cadena, esquema de la meta, DATOS.esquemas.cadena) vuelve completa, con el mismo dibujo (ancho 1640,
+       3 renglones por caja), y la tabla del Word va en columnas bajo cada caja (estado columna=).
+     · La población (figure.campo 2D, DATOS.esquemas.poblacion) vuelve con la disposición de la D20 (muestra agrupada a la
+       derecha); «describir» y «generalizar» son estados (recinto= y flecha=), con data-letra alto para que sus rótulos
+       queden sobre 26 px a este tamaño. -->
+
+<!-- El ejemplo de la edad de ingreso a la escuela (Ross, 2007, con datos de Angrist y Krueger, 1992) salió de la clase
+     por decisión del docente (puerta 3, ronda 2, 11 dic). -->
+
+<!-- D22 · Síntesis (C8): la cadena con la definición de cada paso; la segunda oración de Información, centrada bajo la flecha «analizar»
+     (como rótulo de la flecha, a 178 px, quedaba en 7 renglones pegados a la columna de Información) -->
+<section class="diapositiva arriba ejemplos" id="ejemplos-d22" data-composicion="C8">
+  <h2>Síntesis</h2>
+  <figure class="cadena ej-cad" id="ejemplos-cad22" data-esquema="DATOS.esquemas.cadena"
+          data-estados="columna=hecho:Un fenómeno que interesa estudiar, definido desde una teoría; foco=hecho | columna=datos:El resultado de medir el hecho con un instrumento; foco=datos | columna=informacion:Los datos procesados o analizados con un método.; foco=informacion | foco=analizar | columna=evidencia:Una interpretación crítica de la información; foco=evidencia | foco=no"
+          data-pasos-en="1 2 3 4 5 6"
+          aria-label="La cadena del hecho a la evidencia con la definición de cada paso bajo su caja; bajo la flecha «analizar», la estadística"></figure>
+  <p class="ej-est" data-paso="4">En el paso de los datos a la información está <b>la estadística</b>: recoger, clasificar, resumir, hallar regularidades y analizar.</p>
+  <div class="ej-bajo ej-bajo22">
+    <p class="ej-linea" data-paso="6"><b>Describir</b> es hablar de quienes se estudiaron; <b>generalizar</b> es pasar de la muestra a la población.</p>
+    <figure class="campo ej-pob" id="ejemplos-pob22" data-esquema="DATOS.esquemas.poblacion" data-letra="54"
+            data-inicio="encender=muestra 15; agrupar=si; recinto=encendidas"
+            data-estados="flecha=si" data-pasos-en="6"
+            aria-label="La muestra de 15 marcas separada de la población de 200, con el recinto «describir»; una flecha, «generalizar», va de la muestra a la población"></figure>
+  </div>
+</section>
+
+<!-- Referencias (fija). Verificadas el 12 dic: «Díaz, Font y Guijosa (2010)» era Ríus Díaz et al. (1998); Ocaña-Riola (2017) completa; Davies (2003) no se encontró y el docente la cambió por Chalmers (1976/2010). -->
+<section class="diapositiva arriba referencias" id="ejemplos-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias ej-refs">
+    <li>Baddeley, A. (2003). Working memory: Looking back and looking forward. <i>Nature Reviews Neuroscience, 4</i>(10), 829–839.</li>
+    <li>Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., … Amodei, D. (2020). Language models are few-shot learners. <i>Advances in Neural Information Processing Systems, 33</i>, 1877–1901.</li>
+    <li>Chalmers, A. F. (2010). <i>¿Qué es esa cosa llamada ciencia?</i> (E. Pérez Sedeño, P. López Máñez y J. A. Padilla Villate, Trads.; 4.ª ed.). Siglo XXI de España. (Obra original publicada en 1976)</li>
+    <li>CompaniesMarketCap. (2026, 1 de octubre). <i>Companies ranked by market cap</i>. https://companiesmarketcap.com/</li>
+    <li>The Economist. (2017, 6 de mayo). The world's most valuable resource is no longer oil, but data. <i>The Economist</i>.</li>
+    <li>Financial Times. (2006). <i>FT Global 500: Third quarter 2006</i>.</li>
+    <li>Meta. (2024, 18 de abril). <i>Introducing Meta Llama 3: The most capable openly available LLM to date</i>. https://ai.meta.com/blog/meta-llama-3/</li>
+    <li>Ocaña-Riola, R. (2017). La necesidad de convertir la Estadística en profesión regulada. <i>Estadística Española, 59</i>(194), 193–212.</li>
+    <li>Ríus Díaz, F., Barón López, F. J., Sánchez Font, E., &amp; Parras Guijosa, L. (1998). <i>Bioestadística: Métodos y aplicaciones</i>. Universidad de Málaga.</li>
+    <li>Ross, S. M. (2007). <i>Introducción a la estadística</i>. Reverté.</li>
+    <li>Villalobos, P., Ho, A., Sevilla, J., Besiroglu, T., Heim, L., &amp; Hobbhahn, M. (2024). Will we run out of data? Limits of LLM scaling based on human-generated data. <i>Proceedings of the 41st International Conference on Machine Learning</i>, PMLR 235.</li>
+    <li>Wells, H. G. (1903). <i>Mankind in the making</i>. Chapman &amp; Hall.</li>
+    <li>Wilks, S. S. (1951). Undergraduate statistical education. <i>Journal of the American Statistical Association, 46</i>(253), 1–18.</li>
+    <li>Youyou, W., Kosinski, M., &amp; Stillwell, D. (2015). Computer-based personality judgments are more accurate than those made by humans. <i>Proceedings of the National Academy of Sciences, 112</i>(4), 1036–1040. https://doi.org/10.1073/pnas.1418680112</li>
+  </ul>
+</section>
+
+<!-- /secuencias -->
+
+</main>
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="i18n/en.js"></script>
+<script src="motor/apariencia.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/tres/tres.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/datos.js"></script>
+<script src="motor/senderos.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/interaccion.js"></script>
+<script src="datos/esquemas.js"></script>
+<script src="datos/empresas.js"></script>
+<script src="datos/tokens.js"></script>
+<script src="datos/megusta.js"></script>
+<script src="datos/puntos.js"></script>
+<script src="datos/taller.js"></script>
+<script src="datos/experimento.js"></script>
+<script src="clase.js"></script>
+<!-- secuencias:js -->
+<script src="secuencias/01-apertura.js"></script>
+<script src="secuencias/02-puntos.js"></script>
+<script src="secuencias/03-taller.js"></script>
+<script src="secuencias/04-medir.js"></script>
+<!-- /secuencias:js -->
+</body>
+</html>

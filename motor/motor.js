@@ -56,7 +56,11 @@ const MOTOR_EN = {
   'Bermellón y azul': 'Vermilion and blue', 'Ámbar y azul marino': 'Amber and navy', 'Rosa e índigo': 'Rose and indigo',
   'Azul pálido': 'Pale blue', 'Magenta y azul': 'Magenta and blue', 'Naranja y violeta': 'Orange and violet',
   'Esmeralda y fucsia': 'Emerald and fuchsia', 'Rojo y celeste': 'Red and sky blue', 'Índigo y ámbar': 'Indigo and amber',
-  'Frambuesa y turquesa': 'Raspberry and teal', 'Para daltonismo': 'For color blindness'
+  'Frambuesa y turquesa': 'Raspberry and teal', 'Para daltonismo': 'For color blindness',
+  /* el registro en vivo (interaccion.js) */
+  'Borrar': 'Clear', '¿Borrar todo?': 'Clear all?', 'Datos de ejemplo': 'Example data',
+  /* los botones de figure.categorias (datos.js) */
+  'Barajar': 'Shuffle', 'Cambiar los códigos': 'Change the codes'
 };
 /* los rótulos propios del motor: se traducen sin pasar a i18n/en.js de la clase */
 const tm = s => EN ? (MOTOR_EN[s] || s) : s;
@@ -605,7 +609,11 @@ function planearSecuencia(S) {
     /* un objeto con pasos propios en el escenario (una recta, un bloque con foco, una figura 3D): cada paso va en el
        momento que diga data-pasos-en="1.1 1.2 2.1"; sin él, en los pasos de la primera diapositiva */
     $$('[data-m-pasos]', esc).forEach(nodo => {
-      const lista = (nodo.dataset.pasosEn || '').trim().split(/\s+/).filter(Boolean);
+      /* «3.1-16» vale por «3.1 3.2 … 3.16» (11 dic): las piezas de muchos pasos, como las tarjetas */
+      const lista = (nodo.dataset.pasosEn || '').trim().split(/\s+/).filter(Boolean).flatMap(t => {
+        const r = t.match(/^(\d+)\.(\d+)-(\d+)$/);
+        return r && +r[3] >= +r[2] ? Array.from({ length: +r[3] - +r[2] + 1 }, (_, i) => r[1] + '.' + (+r[2] + i)) : [t];
+      });
       let k = 0;
       ctl.get(nodo).pasos().forEach((p, i) => {
         k = p.paso ?? k + 1;

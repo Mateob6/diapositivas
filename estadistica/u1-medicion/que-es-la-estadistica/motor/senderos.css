@@ -1,0 +1,81 @@
+/* motor/senderos.css — estilos de motor/senderos.js (los importa motor.css).
+   Todo con la paleta (paleta.css): sirve igual en modo oscuro. Sin transiciones en fill ni stroke (chocarían con las
+   tweens de los verbos); el atenuado y el foco van por filter, como el escenario. */
+
+/* la figura llena su caja (el escenario); en una diapositiva suelta se le da una altura (style="height:640px") */
+.senderos { display: block; position: relative; margin: 0; width: 100%; height: 100%; }
+.senderos > script { display: none; }
+.senderos > svg.sd { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* formas y trazos: 3 px, puntas llenas */
+.sd :is(.borde, .trazo, .division) { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sd .trazo { stroke-linecap: butt; }
+.sd .division { stroke-width: 2; }
+.sd .punta { fill: var(--tinta); stroke: none; }
+.sd .fondo { fill: var(--fondo); stroke: none; }
+
+/* latente: elipse con el tinte de su papel; nombre en Source Serif */
+.sd .latente.principal .fondo { fill: var(--principal-tinte); }
+.sd .latente.secundario .fondo { fill: var(--secundario-tinte); }
+.sd text { fill: var(--tinta); stroke: none; text-anchor: middle; dominant-baseline: central; }
+.sd .latente .nombre { font: 600 30px var(--serif); }
+.sd .indicador .nombre { font: 400 26px var(--sans); }
+.sd .simbolo { font: italic 400 28px var(--serif); fill: var(--tinta-2); text-anchor: start; }
+.sd .perturbacion .simbolo { text-anchor: middle; }
+.sd tspan.sub { font-size: 70%; baseline-shift: sub; }
+
+/* el papel colorea el trazo, la punta y la cifra (latente, carga, relación, indicador) */
+.sd .principal :is(.borde, .trazo) { stroke: var(--principal); }
+.sd .secundario :is(.borde, .trazo) { stroke: var(--secundario); }
+.sd .tenue :is(.borde, .trazo) { stroke: var(--tinta-2); }
+.sd .principal .punta { fill: var(--principal); }
+.sd .secundario .punta { fill: var(--secundario); }
+.sd .tenue .punta { fill: var(--tinta-2); }
+.sd :is(.unica, .perturbacion) .trazo { stroke: var(--tinta-2); }
+.sd :is(.unica, .perturbacion) .punta { fill: var(--tinta-2); }
+.sd .tenue .trazo { stroke-width: 2; }
+
+/* la comunalidad: el tramo común del rectángulo, con el relleno del color de su latente */
+.sd .comun { fill: var(--linea); stroke: none; }
+.sd .tono-principal .comun { fill: var(--principal-relleno); }
+.sd .tono-secundario .comun { fill: var(--secundario-relleno); }
+
+/* las cifras: Plex Mono, alineadas a la derecha en su columna; la verdadera con relleno y la estimada con contorno
+   (solo cuando el diagrama tiene estimadas; STYLE §4) */
+.sd .cifra { font: 500 26px var(--mono); fill: var(--tinta); text-anchor: end; }
+.sd .principal .cifra { fill: var(--principal); }
+.sd .secundario .cifra { fill: var(--secundario); }
+.sd .tenue .cifra { fill: var(--tinta-2); }
+.sd .marca { stroke: none; fill: var(--linea); }
+.sd .principal .marca.relleno { fill: var(--principal-tinte); }
+.sd .secundario .marca.relleno { fill: var(--secundario-tinte); }
+.sd .marca.contorno { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 2; }
+.sd .principal .marca.contorno { stroke: var(--principal); }
+.sd .secundario .marca.contorno { stroke: var(--secundario); }
+
+/* fichas (para arrastrar con interaccion.js): esquinas redondas y el gris de la línea */
+.sd .indicador.ficha :is(.borde, .fondo, .comun) { rx: 22px; }
+.sd .indicador.ficha .fondo { fill: var(--linea); }
+.sd .indicador.ficha { cursor: grab; touch-action: none; }
+.sd .indicador.ficha.m-arrastrando { cursor: grabbing; }
+/* la ficha conectada toma el color de su latente (a mano o en la propuesta) */
+.sd .indicador.ficha.tono-principal .borde { stroke: var(--principal); }
+.sd .indicador.ficha.tono-principal .fondo { fill: var(--principal-tinte); }
+.sd .indicador.ficha.tono-secundario .borde { stroke: var(--secundario); }
+.sd .indicador.ficha.tono-secundario .fondo { fill: var(--secundario-tinte); }
+/* la latente bajo la ficha que se arrastra */
+.sd .latente.m-encima .borde { stroke-width: 6; }
+
+/* atenuado y foco: por filter (otro canal que la opacidad de las entradas), con transición */
+.sd .sd-parte { transition: filter .45s; }
+.sd .sd-aten, .sd.sd-hay-foco .sd-parte:not(.sd-foco) { filter: opacity(var(--atenuado)); }
+/* el foco toma el principal en lo que es de tinta; lo que ya tiene su papel lo conserva (un color, un significado) */
+.sd .sd-foco:not(.principal, .secundario, .tono-secundario) :is(.borde, .trazo) { stroke: var(--principal); }
+.sd .sd-foco:not(.principal, .secundario, .tono-secundario) :is(.punta, .cifra) { fill: var(--principal); }
+.sd .indicador.sd-foco.tono-secundario .borde { stroke: var(--secundario); }
+.sd .indicador.sd-foco:not(.principal, .secundario, .tono-secundario) .fondo { fill: var(--principal-tinte); }
+.sd .indicador.sd-foco.tono-secundario .fondo { fill: var(--secundario-tinte); }
+.sd .sd-foco :is(.borde, .trazo) { stroke-width: 4; }
+
+/* en la lectura (PDF y celular) nada queda atenuado */
+:is(body.imprimir, body.desplazar) .sd :is(.sd-parte, .sd-aten) { filter: none !important; }

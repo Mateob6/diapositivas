@@ -1,0 +1,729 @@
+# MOTOR.md: cómo se usa el motor de diapositivas web
+
+El motor es lo que comparten todas las clases: el estilo (`DESIGN-v3.md`), los objetos (`OBJETOS-GAMMA.md`), las animaciones y la navegación. Funciona sin internet, porque GSAP y las fuentes están en la carpeta. Este archivo viaja con cada copia del motor.
+
+El motor central vive en `~/Desktop/Cursos/diapositivas-web/motor/` y sus objetos andando están en `diapositivas-web/muestrario/index.html`.
+
+## Una clase es una carpeta autocontenida
+
+Cada clase vive en la carpeta de su curso y tiene adentro todo lo que necesita. Se arma con la herramienta y no se copia a mano.
+
+```
+<curso>/Clase NN - Tema/
+├── Clase NN - Tema.docx                 Word base (el docente escribe aquí sus notas)
+├── Clase NN - Tema (diapositivas).html  un solo archivo para compartir (Classroom, correo, USB)
+├── CLAUDE.md                            decisiones y estado de la clase
+├── diapositivas/                        la clase web; se abre index.html y se publica tal cual
+│   ├── index.html · clase.js · clase.css  (en el sistema nuevo, index.html se arma con `unir` desde secuencias/)
+│   ├── secuencias/                      un archivo por secuencia: NN-nombre.html, .js y .css (desde el 26 nov; SISTEMA.md)
+│   ├── datos/ · medios/
+│   ├── i18n/en.js                       la traducción al inglés (se llena al terminar, con clase.py traducir)
+│   └── motor/                           copia fija del motor (VERSION dice de cuándo); no se edita.
+│                                        Lleva tres/ (figuras 3D) solo si index.html enlaza motor/tres/tres.js
+├── fuente/                              generador del Word, respaldos y material reciclado
+└── revision/                            capturas, hojas e informe de la última revisión
+```
+
+- **El motor se copia, no se enlaza.** Cuesta unos 700 KB por clase y deja cada clase estable: si el motor central cambia, las clases ya hechas siguen iguales hasta que se actualicen a propósito.
+- **`diapositivas/` nunca lleva datos de estudiantes.** Publicar es copiar esa carpeta.
+- **Lo propio de la clase** (una figura, una simulación) va en `clase.js` y `clase.css`. Si sirve para otras clases, se sube al motor central.
+- **Los datos de la clase** van en `datos/*.js` (`window.DATOS = …`), porque `fetch` no funciona al abrir el archivo desde el disco.
+
+### La herramienta `clase.py`
+
+```bash
+C=~/Desktop/Cursos/diapositivas-web/herramientas/clase.py
+uv run $C nueva "<carpeta de la clase>"      # arma la carpeta (o completa una existente)
+uv run $C unir "<carpeta>"                   # arma index.html desde diapositivas/secuencias/ (los demás comandos lo hacen solos)
+uv run $C revisar "<carpeta>"                # capturas, recorrido de pasos e informe en revision/
+uv run $C revisar "<carpeta>" --pasos        # además, una captura por cada paso
+uv run $C revisar "<carpeta>" --pasos --solo 28-30   # captura e informa solo ese tramo (la prueba recorre toda la clase); lo usa equipo.py
+uv run $C empaquetar "<carpeta>"             # el .html único, con fuentes y GSAP adentro
+uv run $C motor "<carpeta>"                  # copia el motor central actual (con tres/ si la clase usa 3D) y vuelve a revisar
+uv run $C pdf "<carpeta>"            # el PDF de la clase (una diapositiva por página, estado final)
+uv run $C traducir "<carpeta>"       # al terminar: extrae los textos y completa i18n/en.js (la versión en inglés)
+uv run $C publicar "<carpeta>"       # al sitio público, en curso/unidad/clase, con su PDF; Materiales se actualiza solo
+uv run $C cursos                     # sube cursos.json (los cursos y sus unidades) y reconstruye Materiales
+uv run $C estado                             # lista las clases y si su motor está al día (y su 3D, si lo usan)
+uv run $C quitar "<carpeta>" 17 --simular    # (3 dic) qué cambiaría al quitar la D17; sin --simular, la quita y renumera
+```
+
+- **Clases fuera de `~/Desktop/Cursos`** (un taller, una charla). `nueva` y `revisar` las anotan en `herramientas/clases_fuera.json`, y así las ven `estado` y `portada --todas`. `nueva` no les crea `publicacion.json`: el de la plantilla dice «estadistica», y `portada` pondría ese curso en el antetítulo. Si se publican, ese archivo se escribe a mano (26 nov 2026).
+
+- **`motor` y `estado` comparan los archivos**, no lo que dice `VERSION`. La documentación (`.md`) no cuenta, y `motor/tres/` tiene su propia huella (`huella-3d` en `VERSION`): una clase sin 3D sigue «al día» aunque cambie el 3D.
+- **Las clases con figuras 3D se capturan con la GPU.** `revisar`, `pdf` y las miniaturas de `publicar` abren esas clases sin `--disable-gpu`, para que salgan en 3D. En este Mac, Chrome sin ventana no trae WebGL por software (SwiftShader): sin GPU saldría el respaldo SVG. Las demás clases se capturan como siempre.
+
+- **`nueva`** copia la plantilla (`diapositivas-web/plantilla/`) y el motor. Si en la carpeta hay un generador del Word suelto, lo mueve a `fuente/` y lo deja escribiendo el Word en la carpeta de la clase.
+- **`revisar` es el paso fijo después de cada cambio.**
+  - Abre la clase con `?prueba`, que la recorre entera de ida y vuelta.
+  - Anota los errores, lo que se sale del área útil (140 px a los lados y nada por debajo de 1000 px) y las diapositivas con más de 110 palabras (sin contar el texto de las figuras).
+  - Captura cada diapositiva en su último paso y arma hojas de seis.
+  - Avisa de las **cifras repetidas** (3 dic; `STYLE.md`, «Cantidad de información», regla 6): el mismo número con decimales o con % escrito dos veces o más en el texto visible de una diapositiva, sin el título, las referencias ni las figuras SVG. Es un aviso, no un error: un umbral repetido («< 0,05» y «≥ 0,05») también sale.
+  - Todo queda en `revision/informe.md`, `revision/hoja-NN.png` y `revision/capturas/`. Tarda unos 10 segundos con 26 diapositivas.
+- **`quitar` (3 dic)** quita la diapositiva N (su número en la clase) y renumera los momentos de su secuencia.
+  - **Qué renumera.** Los atributos del escenario (`data-en`, `data-sale-en`, `data-foco-en`, `data-clase-en`, `data-pasos-en`, `data-camara-en`, `data-recuadro-en`, `data-desde` y el `en` del JSON de senderos) y, en el `.js` de la secuencia, las claves `'d.k':` de `momentos` y los `en: "d.k"`. En las capas no toca nada: ahí los números son pasos de la diapositiva.
+  - **Qué hace con los momentos de la diapositiva quitada.** Pasan a la entrada de la siguiente (`d.0`) y salen en «Para revisar a mano», igual que dos estados que quedan en el mismo momento. Si era la última de la secuencia, quedan sin cambiar para corregirlos a mano. Los momentos de la secuencia en `clase.js` solo se avisan.
+  - **Antes de escribir** guarda una copia en `revision/antes-quitar-<fecha>/` y después corre `unir`. Con `--simular` solo dice lo que haría. El Word no se toca. Una diapositiva fuera de `secuencias/`, o la única de su secuencia, se quita a mano.
+  - Después va `revisar`.
+- **`unir`** arma el `index.html` de una clase desde `diapositivas/secuencias/NN-*.html`, `.js` y `.css` (contrato en `SISTEMA.md` §1).
+  - Solo escribe entre las marcas `<!-- secuencias:css -->`, `<!-- secuencias -->` y `<!-- secuencias:js -->`, cada una con su cierre `<!-- /… -->`.
+  - Pone un `<link>` por cada `.css`, el contenido de cada `.html` (con un comentario con su nombre) y un `<script src>` por cada `.js`, en el orden del prefijo numérico. Es idempotente.
+  - **No se edita `index.html` entre las marcas**: se edita el archivo de la secuencia.
+  - Una clase sin `secuencias/` o sin marcas (las hechas a mano) no se toca. `revisar`, `empaquetar`, `pdf`, `traducir`, `motor` y `publicar` lo corren solos antes de empezar.
+  - `nueva` crea `secuencias/` (con `00-portada.html` y `01-ejemplo.html`) solo en clases nuevas, y `portada` escribe en `00-portada.html` cuando la clase usa secuencias.
+- **Código de las secuencias (29 nov).** `revisar` busca en `diapositivas/secuencias/*` colores fijos (`#hex`, `rgb(`, `hsl(` en CSS o en atributos de color), `setTimeout` y `setInterval`, valores relativos (`'+='`) y subíndices Unicode, y los lista con archivo y línea en la sección «Código de las secuencias» del informe. Era la pasada de código del Verificador.
+- **Alarma de composición.** `revisar` lee `data-composicion` de cada diapositiva y agrega al informe la sección «Composición» con avisos de:
+  - una misma composición más de 2 veces seguidas (salvo C3, C4 o C5 dentro de una misma secuencia);
+  - una composición en más del 35 %;
+  - recuadro al pie (`p.recuadro` último hijo de la capa) en más del 25 %;
+  - columna con línea lateral (`.linea-lateral`) en más del 25 %;
+  - diapositivas sin `data-composicion`.
+
+  No cuentan la portada, las referencias (`.referencias`), el cierre (`.cierre`) ni lo marcado `data-composicion="fija"`. Las proporciones solo se juzgan con 6 o más diapositivas que cuenten (`MIN_PROPORCION`). Una clase sin ninguna composición declarada (las anteriores al 26 nov) da un solo aviso.
+- **`pdf`** imprime la clase con Chrome sin ventana sobre `index.html?imprimir`: todas las diapositivas en su estado final (sin atenuar), una por página de 1920 × 1080, con el texto seleccionable y los enlaces activos. Deja `<Clase> (diapositivas).pdf` en la carpeta de la clase.
+- **`traducir`** es el último paso de cada presentación (regla del 22 nov). Recorre la clase con `?prueba`, junta todos los textos (los del HTML y los que arma `clase.js` con `Motor.t`) y deja en `diapositivas/i18n/en.js` las claves nuevas con el texto en español, más la lista de lo que falta en `i18n/pendientes.json`. Claude traduce cada valor al inglés (el HTML interno se conserva: `<b>`, `<sub>`, `<span class="sim">`) y vuelve a correr `traducir` hasta que diga «faltan 0». Después, `revisar` (que revisa también el inglés: «Inglés: N de M» y lo que se sale del área con `?en`). Si el inglés no cabe, se acorta el inglés, no el español.
+- **`publicar`** lee `<carpeta>/publicacion.json` (curso, unidad, clase, orden, resumen y resumen_en, rutas_anteriores; la plantilla está en `plantilla/publicacion.json`) y valida curso y unidad contra `herramientas/cursos.json`, el registro de cursos con sus unidades en español e inglés. Si el curso no está, se agrega ahí primero. Después:
+  - copia `diapositivas/`, los dos PDF (español y `-en.pdf`) y cuatro miniaturas (`miniatura.webp`, `miniatura-oscura.webp`, `miniatura-en.webp` y `miniatura-en-oscura.webp`, 960 × 540, de la diapositiva que dice `miniatura` en `publicacion.json`; por defecto la 2) a `curso/unidad/clase/` del repositorio público [Mateob6/diapositivas](https://github.com/Mateob6/diapositivas) (copia local en `diapositivas-web/publicacion/`). Cada semestre la clase se reemplaza en la misma dirección;
+  - rehace `clases.json` (conserva el `doi` y el `doi_concepto` de la clase, que toma del registro de Zenodo; antes del 8 dic republicar los borraba) y copia `cursos.json`, deja un desvío en cada ruta anterior y en la portada del sitio, que lleva a https://mateob6.github.io/materials;
+  - sube los cambios, espera a que GitHub Pages sirva el índice nuevo y pide la reconstrucción del perfil (`gh workflow run deploy.yml -R Mateob6/Mateob6.github.io`). La página Materiales del perfil lee esos dos archivos al construirse.
+  La dirección no lleva la universidad ni el semestre. **Ojo:** `publicar` no revisa por código los datos de estudiantes ni las rutas del disco (lo revisa la sesión; `zenodo` sí comprueba rutas y correos en el `.html` único). Lo que se publica es la presentación y su PDF; el `.html` único no se ofrece para descargar.
+- **Crédito** (8 dic, `credito` y `metadatos_pdf` en `clase.py`). Lo escriben `portada` (y por ella `publicar`), `pdf` y `empaquetar`, así que todo lo que se sube lo lleva. Una clase sin `publicacion.json` no lo tiene.
+  - **En el `<head>` de `index.html`**, entre `<!-- credito -->` y `<!-- /credito -->`: `author`, `citation_author`, `link rel="license"` (CC BY 4.0), `materiales` (el curso), `materiales-tipo` (clase o taller), `citation_title` (el título del registro de Zenodo, `zenodo_admin.titulo_registro`), `citation_publication_date` y, si la presentación ya tiene registro, `citation_doi` (el DOI concepto). De ahí los lee el motor (ver «Marco y crédito»).
+  - **En cada PDF** (Info y XMP, con `pypdf`): título (en inglés en el `-en.pdf`), autor, tema («Diapositivas de clase · <curso> · <autor> · CC BY 4.0»), palabras clave de `publicacion.json`, licencia, DOI y página del curso. Chrome solo ponía el título.
+- **`zenodo`** (30 nov, `herramientas/zenodo_admin.py`, registro en `herramientas/zenodo.json`). **Un DOI por presentación, más el registro del curso.**
+  - **`clase.py zenodo <carpeta>`** arma el borrador (privado) del registro de la presentación, o una versión nueva si ya existe y cambiaron los archivos.
+  - **`--simular`** muestra los metadatos y los archivos sin tocar Zenodo.
+  - **`--publicar`**, solo con el sí del docente, publica el borrador, anota el DOI y lo escribe en `clases.json` del sitio.
+  - **`clase.py zenodo-curso <curso>`** hace lo mismo con la versión del semestre del curso, al cierre. Los talleres no tienen registro de curso.
+  - **Archivos:** los dos PDF y el `.html` único (`empaquetar`).
+  - **Metadatos:** tipo lesson y CC BY 4.0, con el autor y su ORCID, la descripción en los dos idiomas y `palabras_clave` de `publicacion.json`, y las relaciones `isVariantFormOf` (web), `isPartOf` y `hasPart` (curso ↔ clases).
+  - **La versión** es el semestre («2026-2»; «2026-2.1» si se corrige en el mismo semestre).
+  - **Antes de enviar** imprime el filtro del perfil para que el docente lo confirme.
+  - **El token** es `ZENODO_TOKEN` (`~/.zshrc`), y nunca se imprime.
+- **El Word no se pierde al regenerarlo.** Si ya existe, el generador lo copia antes a `fuente/respaldos/` con la fecha, por si tenía notas del docente.
+
+## Archivos del motor
+
+| Archivo | Qué tiene |
+|---|---|
+| `paleta.css` | **la paleta y las fuentes, en un solo lugar**. El CSS la usa con `var(--nombre)` y el JavaScript la lee con `Motor.color('nombre')`; cambiar la paleta por defecto es cambiar este archivo |
+| `apariencia.js` | **el menú «Apariencia» (30 nov)**: idioma, pareja de color y fondo, o colores propios. Calcula en OKLCH los 13 tonos de `paleta.css` para el fondo elegido **respetando la luminosidad natural de cada tono** (el más claro de la pareja queda claro y el otro profundo, así X e Y se distinguen también en gris), corrige el contraste y avisa si X e Y se confunden con daltonismo; los escribe como variables en `<html>`. Va antes de `motor.js` (`clase.py` lo asegura en `index.html`). `paleta.css` guarda los mismos valores de la combinación por defecto |
+| `fuentes.css`, `fuentes/` | Source Serif 4, IBM Plex Sans (con itálica) e IBM Plex Mono, en latino, latino extendido y griego (ρ, χ, α, σ) |
+| `motor.css` | lo base: lienzo, títulos, texto, portada, pregunta, recuadro, cifra, etiquetas, tabla, columnas, marco y modo celular. Importa los otros tres CSS |
+| `objetos.css` | las pieles del bloque y los demás objetos |
+| `motor.js` | el núcleo: escenario, navegación, pasos declarativos, utilidades de animación y el modo `?prueba` |
+| `objetos.js` | el bloque con sus pieles, la recta numérica, el diagrama, la cita, el temporizador y la tabla por pasos |
+| `verbos.js`, `verbos.css` | **los 15 verbos del léxico** (26 nov; ver «Verbos»). `verbos.css` lo importa `motor.css` |
+| `vendor/gsap.min.js` | GSAP 3.15.1 (licencia estándar gratuita de GSAP) |
+| `tres/tres.js` | **las figuras 3D** (0,8 MB): three.js r187, el escenario `Tres.escena` y la máquina de Galton (`galton3d`). Lo genera `herramientas/tres/` con `npm run build`; no se edita. Solo se copia a las clases que lo enlazan (ver «Figuras 3D») |
+| `tres/estudio-hdri.js` | la foto de estudio que ilumina las figuras 3D (Brown Photostudio 02, de Poly Haven, CC0; 2,2 MB). Se carga tarde y nunca en el celular |
+
+El `index.html` de una clase enlaza, en este orden:
+
+```html
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+…
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/tres/tres.js"></script>   <!-- solo si la clase tiene figuras 3D -->
+<script src="clase.js"></script>
+```
+
+## Navegación
+
+- **Avanzar.** Flecha derecha o abajo, espacio, Enter, Av Pág (clicker), clic o deslizar en pantalla táctil.
+- **Retroceder.** Flecha izquierda o arriba, Re Pág o Retroceso. Al volver, el paso queda dibujado sin animar.
+- **F** pone pantalla completa; **Inicio** y **Fin** van a la primera y a la última.
+- **La dirección guarda diapositiva y paso.** `#7` es la diapositiva 7 y `#7.2`, su paso 2. Recargar deja todo donde estaba.
+- `?en` abre la clase en inglés (lo mismo que el botón «English» de la portada, que recarga con o sin `?en` y conserva `#N.P`).
+- `?estatico` muestra todo sin animación (para revisar o capturar), `?prueba` es el recorrido automático de `revisar`, y `?movil` fuerza la lectura con desplazamiento, que es la que sale sola en un celular en vertical. En esa lectura cada diapositiva aparece en su último paso y nada queda atenuado.
+
+## Marco y crédito (8 dic)
+
+- **El pie.** A la izquierda, el título de la clase (en la portada, la ayuda de navegación). A la derecha, el **crédito** y el número: «Mateo Belalcazar · CC BY 4.0 · mateob6.github.io/es/materials/<curso>» y «5 / 31». En inglés la página va sin `/es`. Es la variante «B · Junto al número», que eligió el docente en una hoja comparativa frente al crédito centrado (chocaba con títulos largos) y a dos líneas. La portada no lleva crédito: ya tiene el nombre y los títulos.
+- **En el PDF y en el celular** cada página lleva su propio pie (`.pie-pagina`, armado en `piesDePagina()`), porque el marco de la pantalla es uno solo y en esos modos se oculta. Antes del 8 dic el PDF salía sin pie, así que una página suelta no decía de quién era.
+- **La diapositiva «Cómo citar esta presentación»** (`.cita-final`, `data-composicion="fija"`) la agrega el motor al final (`agregarCita()`, antes de `numerar()`): la referencia APA 7 con el DOI concepto (si aún no hay registro, con la página del curso), la licencia y la página del curso. Es la misma cita que muestra el perfil en cada presentación (`deckCitation`). El título es el corto (el `<title>`, sin el antetítulo de la portada como «Pruebas inferenciales parte 1»), decisión del docente del 8 dic; en inglés va con su traducción, como pide APA 7: «*Correlación y chi cuadrado* [Correlation and chi-square; Lecture slides]». En un taller la última línea dice «del taller». Cuenta en el número, en el PDF y en `revisar` (que la captura), pero no en `diapositivas` de `clases.json` ni en el «(N diapositivas)» de Zenodo.
+- **Los datos** salen del `<head>` (ver «Crédito» en la herramienta). Sin ellos no hay crédito, ni cita, ni pie en el PDF y el celular: la clase se ve como antes.
+- **Un título largo** en el pie se corta con «…» a los 600 px, para no pisar el crédito.
+- **Las miniaturas** salen de la vista web, así que traen el crédito.
+
+## Estructura de una diapositiva
+
+```html
+<section class="diapositiva">
+  <h2>Título</h2>
+  <p class="bajada">Una línea bajo el título (opcional)</p>
+  …contenido…
+</section>
+```
+
+- **El contenido se centra** en el espacio que queda bajo el título, un poco por encima del centro. Con `class="diapositiva arriba"` queda pegado al título.
+- **Portada.** `<section class="diapositiva portada">` con `p.antetitulo` (**el curso**, obligatorio), `h1`, `hr.regla`, `p.sub`, `p.pie` (el nombre) y `p.titulos` (**los títulos abreviados**, obligatorio); `h1.largo` para títulos largos y `.motivo` para una figura a la derecha. El curso y los títulos los pone `clase.py portada` desde `publicacion.json`, `cursos.json` y `herramientas/autor.json`; `revisar` avisa si faltan o no coinciden.
+- **Pregunta grande.** `<p class="pregunta">`, que entra palabra por palabra. Las variables van en `<span class="subraya x">` o `y`, y el subrayado se dibuja.
+- **Composición.** `.columnas` reparte en columnas iguales (`style="--n:3"`) o con medidas propias (`style="--plantilla: 620px 1fr"`). `.pila` apila con separación y `.abajo` empuja un elemento al fondo.
+
+## De la marca del Word al HTML
+
+La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué escribir.
+
+| Objeto (marca) | HTML |
+|---|---|
+| pregunta grande | `<p class="pregunta">` |
+| texto | `<p>`; las palabras clave en `<b>`, y las variables en `<b class="x">` o `<b class="y">` |
+| lista | `<ul class="lista">` con viñetas, con la misma letra del texto (36 px). **Se prefiere a los párrafos**: una idea por línea (decisión del 21 nov). `lista ancho` usa todo el ancho y funciona también dentro de un bloque |
+| línea lateral con foco | `<ul class="bloque linea-lateral" data-foco>` |
+| cajas sólidas | `<ol class="bloque cajas">` |
+| cajas delineadas | `<ol class="bloque cajas delineadas">` |
+| cajas con línea lateral | `<ul class="bloque cajas con-linea">` |
+| cajas con número | `<ol class="bloque cajas numeradas">` |
+| etapas | `<ol class="bloque etapas">` |
+| flechas | `<ol class="bloque flechas">` |
+| línea de tiempo | `<ol class="bloque linea-tiempo">` con `data-rotulo` en cada `li`; `linea-tiempo vertical` para el eje vertical |
+| ciclo | `<ol class="bloque ciclo" data-centro="Texto del centro">` |
+| pirámide | `<ol class="bloque piramide">`, de la cúspide a la base |
+| embudo | `<ol class="bloque embudo">`, de arriba abajo |
+| escalera | `<ol class="bloque escalera">` |
+| cifra grande | `<div class="cifra" data-contar>` (`mediana`, `principal`) |
+| anillo | `<ul class="bloque anillos">` con `data-valor` en cada `li` |
+| barras | `<ul class="bloque barras" data-max="…">` con `data-valor` |
+| cuadrícula de puntos | `<ul class="bloque puntos">` con `data-valor` (y `data-total`, 100 por defecto) |
+| recta numérica | `<figure class="recta" data-de data-a data-marcas data-activa>`. `data-activa` admite tramos («a b; c d») o **puntos** («0; 0,5; 1»); `data-rotulos="0=Imposible; 1=Seguro"` pone rótulos en posiciones exactas (el más cercano al punto activo va en negrilla) y `data-espera` hace que el primero también espere su paso |
+| recta de decisión (esquema de la meta) | `<figure class="decision" data-esquema="DATOS.esquemas.valorp" data-puntos="a=0,035">` (3 dic): cortes, zonas con su veredicto y su segunda línea, tramo partido, puntos y tramos. Ver «Figuras e interacción» |
+| marco de hipótesis (esquema de la meta) | `<figure class="hipotesis" data-h0="…" data-h1="…" data-simbolos="…">` (3 dic): H<sub>0</sub> y H<sub>1</sub> y la decisión entre ellas, sin tachar. Ver «Figuras e interacción» |
+| fórmula con fracción | `<span class="fraccion"><span>numerador</span><span>denominador</span></span>`, dentro de una cifra o de un texto |
+| burbuja explicativa | `<span data-explica="las medias son iguales">=</span>`: al pasar el puntero sale la burbuja (solo CSS). **En SVG (29 nov)**, `data-explica` en cualquier elemento de la figura (una casilla, un nodo): la burbuja la arma `interaccion.js` (encima del elemento, con la letra escalada al lienzo; no sale en `?estatico`, el PDF ni el celular). Solo para información complementaria (`DECISIONES.md`, «Burbujas al pasar el puntero») |
+| deslizador | `<div class="control"><span class="rotulo-control">…</span><input type="range" class="deslizador"></div>`; lo conecta el `clase.js` |
+| tabla | `<table class="tabla">` (APA, solo líneas horizontales). **Siempre centrada en su espacio** (regla del 1 dic): el motor le pone `margin-inline: auto`, así que una tabla más angosta que su caja queda al centro de la página o de su columna. Una secuencia nunca le pone `margin: 0`; si necesita una nota a la derecha, se angosta la tabla |
+| dos columnas | `<div class="columnas">` |
+| cita de autor | `<blockquote class="cita"><p>…</p><cite>Autor (año, p. N)</cite></blockquote>` |
+| burbujas de diálogo | `<ol class="bloque burbujas">` con `data-quien` en cada `li` |
+| menú «Apariencia» (antes, botón de modo oscuro) | no se escribe: el motor lo pone en la `section.portada` (solo ahí). Trae el idioma, **8 parejas** de color (versión 3): terracota y azul (la del sistema), seis vivas sobre la paleta de Tailwind CSS (magenta y azul, naranja y violeta, esmeralda y fucsia, rojo y celeste, índigo y ámbar, frambuesa y turquesa) y **una «Para daltonismo»** (Okabe e Ito, aparte al final). Las vivas conservan tono y saturación (el trazo se oscurece solo lo justo para el contraste; los rellenos, con toda la saturación que cabe); la de siempre y la de daltonismo separan la luminosidad para distinguirse también en gris, **9 fondos** (crema, azul pálido, blanco, marfil, gris cálido y arena; carbón, azul noche y pizarra) y **Personalizar** (X, Y y fondo libres; un fondo propio se lleva a un claro o un oscuro tranquilos). El navegador recuerda la elección para todas las clases (`motor-apariencia`); «Restablecer» vuelve a la del curso. La clase abre con la paleta de su curso: `<html data-paleta="pareja fondo">`, que `clase.py` pone desde `cursos.json` (`paleta`). En la dirección: `?color=…&fondo=…` fuerza una combinación sin guardarla, `?oscuro` el fondo carbón, `?claro` un fondo claro y `?apariencia` abre el menú (para capturarlo). Cambia el color en vivo y avisa con el evento `motor:apariencia`; `data-tema` sigue diciendo si el fondo es oscuro. Si una figura propia mezcla áreas, usa `mix-blend-mode: var(--mezcla)`, y el texto sobre el color principal, `var(--sobre-principal)`. **Una figura nunca nombra un color en el texto** («la línea roja»): con otra pareja mentiría |
+| recuadro | `<p class="recuadro">` (`secundario` para el otro tono). Debajo de una fila de cajas, flechas, etapas, anillos o línea de tiempo horizontal **va centrado solo** (regla del 22 nov); en cualquier otro lugar queda alineado a la izquierda |
+| subíndices | `H<sub>0</sub>`, `μ<sub>1</sub>`. **Nunca los subíndices Unicode** (₀, ₁): las fuentes no los traen y en los títulos con serif «H₀» sale como «Ho» |
+| diagrama geométrico | `<svg class="diagrama" viewBox="0 0 1640 H">` escrito a mano (ver abajo) |
+| figura del motor, video, lámina | `<figure class="medio"><img o video o iframe><figcaption>` |
+| figura 3D | `<figure class="galton3d" data-…>` (la máquina de Galton), `<figure class="campo" data-3d>` (el campo de marcas con esferas; ver «Figuras e interacción») o una figura propia con `Tres.escena`; ver «Figuras 3D» |
+| actividad | `<ol class="instrucciones">` (el `.temporizador` existe en el motor, pero por decisión del docente no se usa) |
+| etiquetas de variable | `<div class="etiquetas"><span class="etiqueta x" data-letra="X">…</span></div>` |
+| referencias | `<ul class="referencias">` (sangría francesa) |
+
+**Cada celda del bloque** es un `<li>` con `<h3>` y `<p>`, o solo texto. `data-columnas` cambia el número de columnas; `class="secundario"` en el bloque o en una celda cambia su tono (por ejemplo, castigo frente a refuerzo); `class="es-foco"` en una celda la deja resaltada sin pasos.
+
+## Pasos: la animación de la marca
+
+| Animación (marca) | Cómo se escribe |
+|---|---|
+| entrada | nada: todo entra con la diapositiva, en cascada |
+| foco por pasos | `data-foco` en el bloque: una celda por paso, la actual resaltada y las anteriores al 60 % (`--atenuado`), que se siguen leyendo |
+| (acumular) | `data-foco="acumular"`: una celda por paso, sin atenuar las anteriores (es lo que usan burbujas, anillos, barras y puntos) |
+| (Emphasize) | `data-foco="mover"`: todas visibles; cada paso mueve el resaltado |
+| trazo que se dibuja | `svg.diagrama`, `hr.regla`, `.subraya`, la recta y los ejes se dibujan solos |
+| los puntos cambian | la recta con `data-activa="a b; c d; …"`; un tramo por paso |
+| contador | `data-contar` en una cifra; anillos, barras y puntos cuentan solos |
+| proceso por clic | grupos `<g data-paso>` en un diagrama, una figura 3D o JavaScript propio |
+
+**Cualquier elemento con `data-paso` entra en el siguiente paso**, en orden de documento. `data-paso="2"` lo pone en el paso 2, junto con lo que ya esté ahí. `data-sale="atenuar"` o `"ocultar"` lo baja en el paso siguiente, y con `data-paso="0"` entra con la diapositiva y sale en el paso 1.
+
+**`.relevo`** pone a sus hijos en el mismo lugar. El que tiene `data-paso` reemplaza al anterior, como los pies de un diagrama que cambian con cada paso.
+
+## Secuencias (26 nov)
+
+Una secuencia son varias diapositivas seguidas que comparten un escenario: los objetos se dibujan una vez y cambian de estado con cada clic (`STYLE.md`, principio 1; contrato en `SISTEMA.md` §2). Página de prueba: `muestrario-secuencias/`.
+
+```html
+<section class="secuencia" id="senderos">
+  <div class="escenario"><svg class="diagrama" viewBox="0 0 1200 700">…</svg></div>
+  <div class="diapositiva" data-composicion="C3"><h2>…</h2></div>
+  <div class="diapositiva" data-composicion="C4" data-escenario="izquierda">…</div>
+</section>
+```
+
+- **Numeración.** `#N.P`, el contador y el PDF cuentan las capas como diapositivas.
+- **Al pasar de una capa a la siguiente** el escenario sigue en su estado. La capa cambia con un fundido de 0,3 s y el escenario se mueve en 0,8 s si cambia la composición.
+- **Dónde va el escenario:**
+  - C3 y C6, a pantalla completa;
+  - C4 y C2, a un lado (columna de texto de 620 px);
+  - C5, mitad y mitad (780 px);
+  - C8 y C7, reducido (1000 px de texto);
+  - las demás lo ocultan.
+  - `data-escenario` acepta `izquierda`, `oculto` o `x y ancho alto`. Las medidas están en CSS: `--esc-arriba`, `--esc-abajo`, `--esc-hueco`, `--capa-c4`, `--capa-c5` y `--capa-c8`.
+- **El escenario se diseña para su caja más chica** (con un `viewBox` que quepa en C4): el SVG se ajusta sin deformarse.
+- **Momentos** `d.k` (k = 0 es la entrada de la diapositiva d de la secuencia):
+  - `data-en`: el elemento entra en ese momento;
+  - `data-sale-en` con `data-sale="atenuar|ocultar"`: sale;
+  - `data-foco-en="1.2 3.1"`: toma el principal y lo demás baja al 60 %; lo suelta en el momento siguiente;
+  - `data-clase-en="3.0:resalta 4.0:-resalta"`: pone o quita una clase;
+  - `data-pasos-en="1.1 1.2 2.1"`: ubica los pasos de un objeto con pasos propios (una recta, la Galton 3D); sin él, van en la primera diapositiva.
+  - Lo que no tiene momento entra con la primera diapositiva. **En el escenario no se usa `data-paso`.**
+- **El atenuado del escenario va por `filter: opacity()`**, para no chocar con la opacidad de las entradas; `ocultar` sí usa la opacidad. El foco colorea el trazo y el texto del SVG, y el `color` de lo que no es SVG; una forma con relleno propio necesita su regla.
+- **Los pasos de cada capa** (`data-paso`, `data-foco`…) se mezclan con los momentos en el mismo clic.
+- **JavaScript propio:** `Motor.secuencia('id', { preparar(sec), momentos: {'3.2': (sec, tl, at) => …}, reiniciar(sec), detener(sec) })`. Los momentos usan `fromTo` o `set` con valores absolutos, y `reiniciar` devuelve lo que movieron.
+- **Verbos.** Un elemento con `data-paso` (en una capa) o `data-en` (en el escenario) y `data-verbo` llama `Motor.verbos[nombre](nodo, tl, at, op)`. `op` trae los `data-*` del nodo, más `actores` (lo que dice `data-de`, buscado en la capa y en el escenario) y `raiz`. `sostener` no anima. Si el verbo no existe, el elemento entra como siempre y `revisar` avisa «Verbo desconocido».
+- **Retroceder o saltar** reconstruye la secuencia desde su primera diapositiva con `progress(1)`, después de `Motor.verbos.reiniciar`. `?prueba` recorre primero y mide después: **marca error si un estado queda distinto al ir que al volver**, y también si un momento está mal escrito, si `data-de` no encuentra actores o si hay `data-paso` en el escenario.
+- **En el PDF y el celular** la secuencia se copia una vez por diapositiva, cada copia con su escenario en su estado y sin atenuar.
+- **Límites.** En esas copias se repiten los `id`, así que un `url(#id)` del SVG apunta a la primera copia; un escenario 3D abre un contexto WebGL por copia. Las palabras que cuenta `revisar` son las de la capa, no las del escenario. El diagrama de base se dibuja a 0,1 s por hoja: con 20 hojas, la entrada dura unos 2,7 s.
+
+## Verbos (26 nov)
+
+`motor/verbos.js` realiza los 15 verbos del léxico (`STYLE.md` §5; léxico compartido con Modelar). Una diapositiva los declara con `data-paso`, y un escenario con `data-en`, más `data-verbo="nombre"`. Las opciones van en `data-*` y la cabecera de `verbos.js` las explica verbo por verbo. `data-de` señala actores que ya están en pantalla; sin `data-de`, el actor es el propio elemento. Página de prueba: `muestrario-verbos/` (una diapositiva por verbo, con un ejemplo de clase).
+
+| Verbo | Qué hace | Opciones principales | Ejemplo |
+|---|---|---|---|
+| APARECER | trazos que se dibujan; texto que sube, en cascada | `data-cascada` | `<g data-paso data-verbo="aparecer">` |
+| SEÑALAR | el actor toma el principal y lo demás baja al 60 %; nota señalada | `data-nota`, `data-lado`, `data-recinto="circulo"`, `data-atenuar="no"`, `data-como="soltar"` | `<i data-paso data-verbo="señalar" data-de="#c" data-nota="la más alta"></i>` |
+| NEGAR | tachado por renglón (texto) o cruz, 6 px, en el principal | `data-como="tachar\|cruz"`, `data-atenuar` | `<i data-paso data-verbo="negar" data-de="#frase"></i>` |
+| UNIR | se acercan hasta compartir borde | `data-hacia` (el que no se mueve), `data-eje`, `data-hueco` | `data-de="#a, #b"` |
+| SEPARAR | las partes se alejan, con una línea entre ellas | `data-eje`, `data-distancia`, `data-linea="no"` | `data-de="#comun, #unica"` |
+| CONVERGER | viajan a un punto y aparece el resultado | `data-hacia` (`#id` o «x y»), `data-resultado`, `data-quedan="si"` | `data-de=".puntaje" data-hacia="#media"` |
+| CONECTAR | flecha de borde a borde, con rótulo | `data-desde`, `data-hacia`, `data-rotulo`, `data-curva`, `data-puntas="2"` | `<path data-paso data-verbo="conectar" data-desde="#F" data-hacia="#x1">` |
+| CONTENER | recinto alrededor del grupo, con rótulo; si los actores se mueven en el mismo clic, espera a que lleguen y los mide ahí (3 dic) | `data-rotulo`, `data-como="elipse"`, `data-margen` | `data-de=".verbal" data-rotulo="Verbal"` |
+| COMPARAR | escala común, guía punteada y la diferencia rotulada | `data-eje`, `data-como="alinear\|superponer\|quietos"` | `data-de="#t, #c"` |
+| ESCALAR | cifra que cuenta; largo, radio o factor | `data-a` («320; 0,8», en orden de documento) | `data-de="#tramo" data-a="1120"` |
+| ORDENAR | fila por `data-valor`, por el número del texto o por la posición | `data-hacia`, `data-orden="desc"` | `data-de=".ficha" data-hacia="#fila"` |
+| TRANSFORMAR | el mismo objeto cambia de forma o de papel | `data-hacia=".molde"`, `data-a="M…"` o «cx=300 r=40», `data-papel` | `data-de=".pt" data-hacia=".molde"` |
+| MULTIPLICAR | copias por lotes acumulados; cifra que cuenta | `data-lote`, `data-cifra` | una marca por lote: `data-lote="10"` |
+| SOPORTAR | los bloques caen de la base a la cima | `data-como="apilar"` | `data-de="#base, #conf, #val"` |
+| SOSTENER | no anima: el paso es para hablar | — | `<i data-paso data-verbo="sostener"></i>` |
+
+- **Lo que entra con un verbo empieza oculto** (los actores de APARECER, MULTIPLICAR y SOPORTAR, y el resultado de CONVERGER); en JavaScript lleva la clase `entra`.
+- **Desde JavaScript:** `Motor.verbos.unir(nodo, tl, at, { de, hacia… })`.
+- **Canales.** Los verbos atenúan con `filter`, nunca con `opacity`, y el color va por clases de la paleta (sirve en modo oscuro). No se ponen transiciones CSS en `fill` ni `stroke`: chocan con las tweens.
+- **Lo que dibujan los verbos** (flechas, cruces, recintos, notas) se crea en el momento, y `Motor.verbos.reiniciar(raiz)` lo borra y devuelve todo a su estado original. En un SVG va en unidades de la figura; sobre HTML, en una capa propia.
+- **Las marcas `<i data-paso data-verbo>` vacías** no ocupan lugar en la composición (`motor.css`).
+- **Lectura.** En el PDF y en el celular nada queda atenuado.
+- **Límites.** MULTIPLICAR necesita una marca por lote (el motor llama una vez por elemento). SEÑALAR y `data-foco-en` en el mismo elemento conviven, pero el foco del verbo no deshace el atenuado del escenario. TRANSFORMAR hacia una caja supone que el objeto no está girado. `filter` en SVG está verificado solo en Chrome.
+
+## Figuras e interacción (27 nov)
+
+Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta todas sus opciones en su cabecera; aquí va lo esencial. Página de prueba: `muestrario-figuras/` (armada con `secuencias/` y `unir`). Todos funcionan en una diapositiva suelta y en el escenario de una secuencia (`data-pasos-en`), son reconstruibles al ir y al volver, usan solo la paleta y quedan en su estado final en el PDF y el celular.
+
+**`datos.js`: figuras de datos.** Cada objeto es un `<figure>` (o un `<svg>` anidado en el `svg.diagrama` de un escenario).
+- **Objetos.** `.matriz`, la matriz de correlaciones o de residuos (`data-valores`, `data-nombres`, `data-forma`, `data-orden`, `data-clic`). `.nube`, puntos con recta y *r* (`data-puntos`, `data-x`, `data-y`, `data-enlace="#m"` para seguir a la celda elegida). `.serie`, puntos con línea, como la sedimentación o una curva de adquisición. `.campo`, una marca por persona (`data-n`, `data-grupos`, `data-forma`, `data-semilla`).
+- **Los esquemas de la meta (3 dic; `STYLE.md`, principio 12).** Se escriben una vez en `datos/esquemas.js` (`DATOS.esquemas = { valorp: {…}, hipotesis: {…} }`, con las mismas claves de los `data-*` en camelCase) y cada aparición los usa con **`data-esquema="DATOS.esquemas.valorp"`**, poniendo solo lo propio del caso (sus puntos, sus enunciados y sus estados). Así vuelven con el mismo dibujo en cada recorrido. `data-esquema` sirve para cualquier figura de `datos.js`; manda `data-*`, después el JSON del `<script>` y al final el esquema. Los atributos están en la cabecera de `datos.js` (bloques DECISIÓN e HIPÓTESIS), y el ejemplo vivo, en `muestrario-figuras/secuencias/06-esquemas.*` (D36 a D40). Receta: `memoria/recetas/esquemas-meta.md`.
+  - **`figure.decision`, la recta de decisión.** Cortes que dividen la recta en zonas, cada una con su nombre y su segunda línea («se rechaza H<sub>0</sub>» y «es significativo»), en un tono (`principal`, `secundario`, `tenue`, `fuerte` o `no`). Tramo partido con `data-partida="0,10 0,5"` (decisión del docente, 3 dic: de 0 a 0,10 ocupa la mitad y la zona de α tiene siempre el mismo ancho). Puntos que entran, viajan y se atenúan, y tramos que crecen desde su punto; la zona del último punto queda entera y en negrilla y las demás bajan al 60 % (`zona=auto`). Sirve también para los criterios sin datos del taller (asimetría, KMO, RMSEA, cargas). Los números que no caben se callan solos; los nombres de zona que chocan suben con una línea guía.
+    - **Dos papeles, un dibujo (6 dic; GAP C de la Clase 15).** `data-tonos-puntos="e=principal; c=secundario; lev=tinta"` da a cada punto su color (por ejemplo, el de su grupo) y `data-sin-cifra="e c"` (o `todos`) quita el rótulo de valor de esos puntos, para que la cifra vaya en un solo lugar, el texto. El estado `subzonas=…` cambia la segunda línea con un fundido: la misma recta pasa de supuesto («no se cumple | se cumple») a prueba («es significativo | no es significativo»). Como el «|» separa estados, el valor es una referencia (`subzonas=DATOS.esquemas.subzonasPrueba`) o va con «/» (`subzonas=es significativo / no es significativo`). Necesita `data-subzonas` al construir. Prueba: `muestrario-figuras`, D57 (`09-decision-papeles`).
+  - **Punto arrastrable de la recta (6 dic).** Con `data-arrastrar="a"` (y los límites `data-arrastrar-de="0,0005"` y `data-arrastrar-a="0,9"`), el punto `a` se arrastra sobre la misma escala de la recta, tramo partido incluido: la perilla y la recta son una sola línea, con el 0 a la izquierda. Funciona con el ratón, el dedo y las flechas del teclado (con el foco en el punto). Tiene la pista tácita de la perilla: mientras queden estados que lo muevan (`data-estados="a=0,05 | a=0,0009"`) va guiado, y después del último queda libre, con un aro, y late una vez. Lo hecho a mano dura hasta el próximo cambio de paso y la zona de `zona=auto` lo sigue. **El valor se escucha** con `Motor.controlador(fig).escuchar((v, d) => …)` (llama ya y en cada cambio) o con el evento `motor:perilla` en la figura, con el mismo `detail` de la perilla (`valor`, `posicion`, `origen`, `final`). `Motor.perilla.escuchar` y las frases `data-vivo` son solo de las `.perilla`: con el punto arrastrable, la frase la escribe quien escucha. Ejemplo vivo en `08-grupos-arbol.*` (la última diapositiva de la recta).
+  - **`figure.hipotesis`, el marco de H<sub>0</sub> y H<sub>1</sub>.** Dos cajas (lado a lado, o `data-forma="pila"` para una columna) con nombre, enunciado y forma simbólica, de la misma altura. `foco=h0|h1`; `decision=rechaza` deja H<sub>0</sub> al 60 % con «se rechaza» y H<sub>1</sub> en el principal con «los datos la respaldan»; `decision=mantiene`, H<sub>0</sub> con «no se rechaza» y H<sub>1</sub> al 60 % con «sin evidencia suficiente». Sin tachar (decisión del docente, 3 dic). Con `h0=…; h1=…` en un estado, el texto cambia con un fundido (otro caso, el mismo dibujo).
+- **`figure.grupos` (6 dic; GAP A de la Clase 15).** Una variable cuantitativa por grupo, con una marca por persona: `data-valores` y `data-grupos` (dos vectores), `data-nombres`, `data-eje`, `data-dominio` y `data-clase` (el ancho de clase del histograma). El primer grupo va en el principal, el segundo en el secundario y los demás en tinta.
+  - **Vistas** (`vista=`), rehechas el 6 dic con las notas del docente («que parezca lo que es»):
+    - `puntos`: una franja por grupo, cada persona en su valor;
+    - `cajas`: el diagrama clásico de Tukey. Caja de Q1 a Q3 (cuartiles tipo 7, como JAMOVI), mediana en línea gruesa, bigotes con tapa hasta el último dato dentro de 1,5 RIC y atípicos como puntos, **sin la nube de puntos**. Con `media=si`, la media es un rombo pequeño, sin cifra;
+    - `histograma`: barras contiguas con el ancho de `data-clase` y, encima, **la curva de densidad** (KDE gaussiana, ancho de banda de Silverman, escalada a conteos para vivir en la escala de las barras). `data-tope` fija el conteo más alto de la escala;
+    - `rangos`: todos en una fila, de menor a mayor, con el color de su grupo (`numeros=si` pone las posiciones 1, 5, 10…).
+    - Entre vistas, las marcas viajan a su lugar (a su barra o a su caja) y se funden.
+  - **Estados.** `puntos=si|no`, `media=`, `mediana=` y `bandas=` (±1 DE) con `si`, `no` o las claves de los grupos; `tramo=si` (la diferencia de medias con una marca cada error estándar); `desplazar=E 2,5` y `dispersar=C 0,4` (el grupo entero se corre o se ensancha desde su media; la media, la banda, la caja y el tramo lo siguen, y **las barras y la curva del histograma se recalculan** con los valores nuevos); `converger=` (las marcas van a su media; solo en la vista de puntos); `atenuar=`; `cifras=no` (la media sin cifra); `rotulo=Datos simulados`; `ver=`.
+  - **Selector de vistas.** Una `.perilla` con `<button data-valor="puntos">`, `cajas` e `histograma`, y la figura con `data-perilla="#id"` y `vista=perilla`; con `data-tutorial="cajas; histograma"` el motor la mueve en dos pasos y después queda libre.
+  - **Desde JavaScript** (una perilla local de la clase): `Motor.controlador(fig).desplazar('E', d)` y `.dispersar('C', k)`, al instante, y `.calculo()` con las medias, las DE, la diferencia, el EE, *t* y los gl de lo que se ve (evento `grupos:cambio`).
+  - **Partes para los verbos.** `circle.marca.g-<grupo>` (`.alta` o `.baja` según su mitad en el orden de todos), `g.grupo-personas.g-<grupo>`, `g.media`, `rect.banda-de`, `g.tramo-diferencia` y `text.nombre-grupo`.
+  - **Bandas y tramo** funcionan sobre las tres vistas; en las cajas, el tramo se une al rombo de cada media con una línea corta. Ejemplo vivo en `muestrario-figuras/secuencias/08-grupos-arbol.*` (D46 a D52).
+- **`figure.arbol` (6 dic; GAP B de la Clase 15; esquema de la meta).** Árbol de decisión horizontal que se escribe una vez en `datos/esquemas.js` (`raiz`, `nodos: [{ id, texto, ramas: [{ rotulo, va }], nota }]` (la `nota`, desde el 7 dic, es un texto pequeño bajo la caja para lo que no merece rama, como «Si es ordinal: U de Mann-Whitney»), `hojas: [{ id, texto }]` y `caminos: { student: 'cuanti:Sí normal:Sí homog:Sí' }`) y se usa con `data-esquema`. Las hojas van en la última columna y una hoja puede recibir ramas de varias preguntas. Va en tinta y tenue.
+  - **Estados.** `camino=student` (un nombre de `caminos`, una hoja con todos sus caminos, o tramos `nodo:rama`; varios con `+`, como `mw+mwOrdinal`): las ramas se dibujan una tras otra en el principal y a 6 px. Con `atenuar=auto`, lo demás baja al 60 % solo cuando el camino llega a una hoja, así un camino a medias (`camino=cuanti:Sí`) no apaga el resto. `foco=<nodo>` deja esa pregunta y sus ramas y baja lo demás. `ver=si|no`.
+  - **Tamaño.** El árbol de tres preguntas de la Clase 15 mide unos 1280 px de ancho con letra de 26 px: va en C3 o a todo el ancho. `data-ancho-nodo` (220) y `data-ancho-hoja` (210) lo ajustan. Un rótulo con paréntesis se parte en dos renglones.
+  - **Partes para los verbos.** `g.nodo.n-<id>`, `g.hoja.h-<id>` y `g.rama.r-<nodo>-<k>` (la rama k de ese nodo, desde 1). Ejemplo vivo en `08-grupos-arbol.*` (D53 a D56), con un segundo árbol de otro tema (pruebas de relación).
+- **`figure.arbol` vertical: la jerarquía que crece, con bandejas (11 dic; GAP B de la Clase 3 de Estadística PUJ 2027-1; esquema de la meta).** Con `orientacion: 'vertical'` en el esquema (o `data-orientacion="vertical"`), el mismo esquema de nodos y hojas se dibuja de arriba abajo: los tipos de variables, cuantitativas en discretas y continuas, refuerzo y castigo, las fuentes de evidencia de validez. El árbol horizontal de la Clase 15 sigue igual.
+  ```html
+  <figure class="arbol" id="tipos" data-esquema="DATOS.esquemas.tipos" data-ocultos="nominal ordinal"
+          data-estados="entra=cuali | entra=cuanti | foco=cuali | foco=no; bandejas=cuali cuanti" data-pasos-en="1.1 1.2 1.3 3.0"></figure>
+  ```
+  - **Dibujo.** Todas las cajas del mismo ancho (`data-ancho-nodo`, 300 como máximo) y letra de 28 px (`data-letra`). **Cada hoja va a su profundidad**, así una hoja de la segunda fila no se mueve cuando otra rama crece (`hojasEnSuProfundidad: false` las lleva todas a la última fila). Una caja sin hijos a la vista se dibuja como hoja y se vuelve nodo cuando le llegan. Las ramas pueden llevar rótulo, y `raiz` es el título sobre la primera caja. Medidas: `data-hueco` (36, entre columnas) y `data-fila` (64, entre filas).
+  - **Crece por estados.** `entra=<cajas>` y `sale=` (también una rama, «nodo:número», o `todo`): la rama crece desde el padre y después aparece la caja. **Lo que entra en algún estado empieza oculto**, y `data-ocultos` suma lo que esta aparición nunca muestra. El lugar de cada caja es fijo: lo oculto guarda su sitio. Siguen `camino=`, `foco=`, `atenuar=` y `ver=`.
+  - **Bandejas.** `bandejas=<cajas>|no` (o `data-bandejas`, para que estén desde la entrada) pone una bandeja bajo esas cajas, donde caen las tarjetas (abajo, en `interaccion.js`). Cada bandeja pide `data-ancho-bandeja` (420) a sus columnas y todas llegan al mismo fondo (`data-alto-bandeja`, 360, la más corta). Al ponerlas o quitarlas, las mismas cajas se corren a su lugar y el dibujo crece hacia abajo (TRANSFORMAR, 0,8 s). La bandeja de un nodo sin hijos a la vista cubre todas sus columnas.
+  - **En un escenario** el dibujo va arriba y centrado en su caja y **no crece más allá de su tamaño natural** (la letra queda en 28 px si cabe); `data-escala="libre"` lo deja llenar la caja. Con tres bandejas de 420 mide unos 1350 px de ancho.
+  - **Un estado puede ser una ruta a su texto** (vale para todas las figuras de `datos.js`): `data-estados="DATOS.esquemas.tipos.momentos.dosRamas | …"`.
+  - **Partes para los verbos.** Las del árbol, más `g.bandeja.b-<id>` con `rect.marco-bandeja` y, en HTML, `div.bandeja-caja.b-<id>` (con `data-bandeja="<id>"`), dentro de `div.arbol-capa`, que va encima del dibujo y a su escala. `Motor.controlador(fig).bandeja(id)` da esa caja y `.medidas()`, el ancho, el alto y las bandejas.
+  - **Límites.** Las bandejas son solo del árbol vertical y de un `<figure>` (no de un `svg` anidado). En vertical, una hoja con dos padres cuelga del más profundo y su otra rama puede cruzar cajas. Prueba: `muestrario-figuras`, D63 a D67 (`11-arbol-tarjetas`), con otro tema (aprendizaje asociativo).
+- **`figure.escala`: las escalas de respuesta (11 dic; GAP A y F de la Clase 3 de Estadística PUJ 2027-1).** La escala de respuesta de un instrumento, con su rótulo y sus extremos, una marca por persona y la casilla «Se registra» que la sigue: la intensidad del dolor, una escala de satisfacción, la Likert, el diferencial semántico o el formato de respuesta de un ítem. Los datos de cada escala se escriben una vez y vuelven con `data-esquema`:
+  ```html
+  <figure class="escala" id="verbal" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas"
+          data-estados="marca=a | marca=b | resta=a b | negar=si" data-pasos-en="1 2 3 4"></figure>
+  <figure class="escala" id="eva" data-esquema="DATOS.dolor.escalas.analogica" data-personas="a b" data-registra="no"
+          data-estados="marca=a:57 | marca=b:32 | comparar=a b; arrastrar=b"></figure>
+  ```
+  - **Tipos** (`tipo`, o sale de los datos). `verbal`: `categorias` («No dolor | Dolor leve | …»), con `registro` (lo que se registra de cada una, «no dolor | leve | …») y un tinte que sube (`tinte`: principal, secundario, tinta o `no`). `numerica`: casillas de `de` a `a` con `salto`. `analogica`: una línea de `mm` (100) con su `unidad`, y «0» y «100 mm» bajo los topes. Las dos últimas llevan `extremos` a los lados («No dolor | El peor de los dolores», partidos a `ancho-extremos`, 210).
+  - **Medidas.** `ancho` (1400) es todo el dibujo y la letra va a 28 px a escala 1: lado a lado, cada escala con `data-ancho="790"`. `registra="no"` quita la casilla; `rotulo-registra="no"` quita solo su rótulo (para ponerlo una vez en tres escalas apiladas). `anotacion="si"` guarda las filas de la cota y del rótulo aunque esa aparición no las use, así el dibujo mide lo mismo. Las tres escalas apiladas del muestrario miden unos 226, 164 y 202 px de alto con 1400 de ancho.
+  - **Personas.** `data-personas="a b"` (la primera en el principal, la segunda en el secundario y las demás en tinta), `a=secundario`, o la lista de los datos (`[{ clave, tono, verbal, numerica, analogica }]`; una sola con `DATOS.dolor.personas[0]`). Con la lista, `marca=a` toma el valor de esa persona para el tipo de la escala.
+  - **Estados.** `marca=a:moderado b:leve` (la casilla por su clave, que es su registro sin tildes ni espacios, o por su número; en las otras, el valor; `a:no` la quita): la marca aparece o se desliza, y la casilla «Se registra» escribe la palabra, el número o «57 mm». `cota=a` (del comienzo de la escala a la marca; crece, ESCALAR). `comparar=a b` (numérica y analógica: dos guías, el tramo y «57 − 32 = 25 mm más», COMPARAR; `data-sufijo-comparar`). `resta=a b` («moderado − leve» entre las dos marcas) y `negar=si` (la tacha, NEGAR). `atenuar=resto` (las casillas sin marca al 60 %), `atenuar=todo` (la escala entera) o `no`. `arrastrar=<personas>|no` y `ver=si|no`. Cada uno tiene su `data-*` para el estado inicial.
+  - **Arrastre con tutorial tácito.** Una marca nombrada en `arrastrar` va guiada mientras queden estados con `marca=` para ella; desde el último queda libre, con un aro (o el marco punteado), y late una vez. Se arrastra con el ratón o el dedo, con las flechas (con el foco en la marca) o tocando la pista, que lleva ahí la marca libre más cercana; en la verbal y la numérica salta de casilla en casilla. Lo hecho a mano dura hasta el próximo cambio de paso, y la casilla, la cota, el tramo y su rótulo se recalculan. Para que una marca quede libre más tarde que su último `marca=`, se pone `arrastrar=b` en ese estado y no en `data-arrastrar`.
+  - **Partes para los verbos.** `g.marca.m-<persona>` (`.tono-…`; `rect.marco`, o `line.trazo` y `circle.cabeza`), `g.casilla.c-<clave>` (en la numérica, `c-1` a `c-11`) con `rect.cuadro` y `text.palabra` o `text.numero-casilla`, `path.linea-escala`, `text.extremo`, `g.registra` con `text.valor-registra.r-<persona>`, `g.cota`, `g.comparar` (`line.tramo`, `text.rotulo-comparar`) y `g.resta` (`text.rotulo-resta`, `line.tachado`).
+  - **JS.** `Motor.controlador(fig)` da `aplicar('marca=a:6', tl, at)`, `estado()`, `poner('b', 40)`, `calculo()` (`{ tipo, valores, registros, diferencia }`), `medidas()` y `escuchar((valor, d) => …)`, con `d.persona`, `d.texto`, `d.valores` y `d.origen` (paso, mano o vuelta). Eventos `motor:perilla` y `escala:cambio`. Las frases `data-vivo` son solo de las `.perilla`: aquí la frase la escribe quien escucha.
+  - **Límites.** Un texto de un estado no lleva «|» ni «=». En la verbal no hay `comparar` (avisa). Dentro de un escenario cada escala necesita su `data-caja`, y se encoge si la caja es más baja que el dibujo. Prueba: `muestrario-figuras`, D69 (las tres apiladas en un escenario, con una persona) y D70 (verbal y analógica con dos personas), con otro tema (la satisfacción con un servicio).
+- **`figure.medida`: la recta de medida, «la recta con su cero» (11 dic; GAP A de la Clase 4 de Estadística PUJ 2027-1; esquema de la meta).** Una regla horizontal con su unidad, o varias en paralelo sobre una misma propiedad, y una marca por caso que lee su valor: una nota, un año, un puntaje directo con su T y su percentil, un puntaje *z* (restar la media corre el cero), Celsius y Kelvin. Los datos de cada regla se escriben una vez y vuelven con `data-esquema`:
+  ```html
+  <figure class="medida" data-esquema="DATOS.medidas.hermanos" data-estados="foco=valores | foco=no; marca=h:0>1>2>3 | negar=2,5; marca=h:3; arrastrar=h"></figure>
+  <figure class="medida" data-esquema="DATOS.medidas.nota" data-estados="marca=n:4,0>4,5>3,8>4,25 | dominio=4 5; marca=n:4,15 | dominio=4,1 4,2; marca=n:4,152 | dominio=no; arrastrar=n"></figure>
+  <figure class="medida" data-esquema="DATOS.medidas.anio" data-inicial="marca=a b; diferencia=a b; veces=a b" data-estados="cero=500 | cero=0; arrastrar=cero"></figure>
+  <figure class="medida" data-esquema="DATOS.medidas.dinero" data-estados="marca=a b; veces=a b | cero=intenta; arrastrar=b cero"></figure>
+  <figure class="medida" data-esquema="DATOS.medidas.calificaciones" data-casos="DATOS.medidas.calificaciones.estudiantes"
+          data-estados="desempeno=0,5>0,8 | desempeno=0; piso=si; arrastrar=desempeno | desempeno=no; piso=no; marca=e1 e2 e3; atenuar=r110 r0100 | diferencia=e1 e2 | bajo-piso=si"></figure>
+  ```
+  - **Tipos.** `discreta` (`tipo`, o `salto` sin `decimales`): un punto por valor y la marca salta de uno al siguiente. `continua`: rayas menores, la marca se desliza con `decimales` (hasta `decimales-min`, 1: «4,0», «4,15», «4,152») y la escala se estira con `dominio=`. Sin tipo, es continua.
+  - **La regla.** `de`, `a`, `marcas-cada` (el paso de los números; si falta, sale solo), `unidad` (al final de la regla y en el rótulo de la diferencia), `nombre`, `menores="no"`, `piso` y `techo` (dos topes con su rótulo; `rotulo-piso`, `rotulo-techo`) y `bajo-piso` (cuánto sigue la propiedad a la izquierda del piso, en unidades de la regla).
+  - **El cero.** Con `cero` en un valor (casi siempre 0) la regla lleva un **tirador** en su cero, y sigue a los dos lados. `cero=500` corre la numeración mientras las marcas se quedan en su lugar y sus lecturas se recalculan; `cero=300>0` va y vuelve en un mismo paso. Límites `cero-de` y `cero-a`; `cero-paso` es lo que corre con las flechas y `cero-salto`, el grano al arrastrar. Con `cero="fijo"` lleva un **candado**: `cero=intenta` hace temblar el tirador, con una cruz breve, y vuelve (lo mismo si se arrastra con `arrastrar=cero`).
+  - **Varias reglas en paralelo.** `reglas = [{ clave, rotulo, de, a, decimales, marcasCada }]`, alineadas en el piso y en el techo. `desempeno=0,5>0,8` es la marca que las cruza (0 en el piso, 1 en el techo) y lee su valor en cada una; su tono va en `desempeno: { tono }`. Cada caso nombra su regla (`regla`) y su rótulo va con su valor («Ana · 30»). Aquí no hay cero, dominio, copias, `negar` ni `resaltar` (avisa).
+  - **Medidas.** `ancho` (1400) es todo el dibujo y la letra va de 26 a 28 px a escala 1. Una sola regla mide de 150 a 330 px de alto, según lleve nombre, tirador, copias y tramo; `anotacion="si"` guarda las filas de las copias y del tramo aunque esa aparición no las use, así el dibujo mide lo mismo. Tres reglas en paralelo miden unos 350 px.
+  - **Casos.** `data-casos="a b"` (la primera en el principal, la segunda en el secundario y las demás en tinta), `a=secundario`, o la lista de los datos (`casos`, `personas` o un solo objeto en `marca`: `{ clave, valor, tono, rotulo, regla }`). **El valor de una marca es su lugar sobre la regla con el cero en 0**; su lectura es ese lugar menos el cero.
+  - **Estado inicial.** Va en `data-inicial`, escrito como un estado (`data-inicial="marca=a b; diferencia=a b"`). No hay `data-marca` ni `data-negar`, porque esas palabras ya son claves de los datos de la clase.
+  - **Estados.**
+    - `marca=a:1000 b` (`b` sola toma su valor de los datos; `h:0>1>2>3` es un camino; `a:no` la quita) y `tono=a:tinta b:principal`.
+    - `cero=…` y `dominio=4 5|no` (TRANSFORMAR).
+    - `diferencia=a b|no`: el tramo entre dos marcas con «1000 años» (COMPARAR), que no cambia al correr el cero. En paralelo lleva dos guías y no lleva rótulo (`rotulo-diferencia`).
+    - `veces=a b|no`: desde el cero (o el piso), copias del tramo hasta `a`, una tras otra hacia `b`, con «× 2» (MULTIPLICAR), que se recalcula con el cero. Con `veces=a c, b c` son dos filas y la primera baja al 60 %.
+    - `negar=2,5` tacha ese punto de la regla, sin cifra; `negar=veces` tacha las copias y su «× 2»; `negar=no` quita los dos.
+    - `resaltar=2 3|no`: un recuadro en ese tramo (en la continua, lleno en el principal; en la discreta queda vacío).
+    - `bajo-piso=si|no`, y `piso=si|no` o `techo=si|no` (un recuadro en los pisos o en los techos).
+    - `atenuar=<marcas, reglas, desempeno>|todo|no`, `foco=valores|regla|no` (los valores o la línea toman el principal), `cifras=si|no`, `arrastrar=<marcas> cero desempeno|todas|no` y `ver=si|no`.
+  - **Arrastre con tutorial tácito.** Como en `figure.escala`: una marca, el tirador (`cero`) o el desempeño van guiados mientras queden estados que los muevan, y desde el último quedan libres, con un aro, y laten una vez. Se arrastran con el ratón o el dedo y con las flechas (con Mayús, diez pasos). Lo hecho a mano dura hasta el próximo cambio de paso, y las lecturas, el tramo y el «× 2» se recalculan. El arrastre es una pieza común del módulo (`asasDe`), que `figure.escala` todavía no usa.
+  - **Partes para los verbos.** `g.regla.r-<clave>` (`path.linea-regla`, `g.ticks` con `line.tic`, `circle.punto` y `text.numero`, `text.unidad`, `g.piso`, `g.techo` y `g.tirador`, con `.candado` si está fijo), `g.marca.m-<caso>` (`.tono-…`; `line.trazo`, `circle.cabeza`, `text.cifra-marca`), `g.tramo` (`line.cuerpo`, `text.rotulo-tramo`), `g.copias` (`g.fila.f-1`, con `line.copia`, `text.rotulo-veces` y `line.tachado`), `path.negado`, `g.resaltar`, `g.bajo-piso`, `rect.recuadro-piso`, `rect.recuadro-techo` y `g.desempeno` (`text.lectura`).
+  - **JS.** `Motor.controlador(fig)` da `aplicar('cero=500', tl, at)`, `estado()`, `poner('b' | 'cero' | 'desempeno', v)`, `calculo()` (`{ cero, valores, posiciones, diferencia, veces, desempeno, lecturas }`), `medidas()` y `escuchar((valor, d) => …)`, con `d.quien` (la marca, `cero` o `desempeno`), `d.texto`, `d.origen` (paso, mano o vuelta) y lo de `calculo()`. Eventos `motor:perilla` y `medida:cambio` (este sirve en el `preparar` de la diapositiva, cuando la figura todavía no tiene controlador). La frase viva la escribe quien escucha.
+  - **Límites.** Un tirador y una sola fila de copias por pareja; el cero y el dominio no se combinan. Las rayas y los números de una sola regla se vuelven a dibujar cuando cambian el cero o el dominio, así que no sirven de actores de un verbo que dure (los demás sí). En una regla angosta los números se saltan solos. Dentro de un escenario la figura necesita su `data-caja`. Prueba: `muestrario-figuras`, D78 a D81 (`14-medida-media`), con otro tema (los goles y el tiempo de una carrera, Celsius y Kelvin, una prueba de vocabulario y tres reglas para un mismo desempeño).
+- **`figure.escala` con filas y perfil (11 dic; GAP A de la Clase 3b de Estadística PUJ 2027-1).** Con `data-filas`, la misma figura apila varias filas con una sola escala numérica y las casillas en las mismas columnas, y une las marcas de cada persona con una línea quebrada, su perfil. Sirve para los pares de un diferencial semántico bajo su concepto, para el perfil de medias de dos grupos en las subescalas de un instrumento y para los pares de Osgood de una palabra:
+  ```html
+  <figure class="escala" id="dif" data-esquema="DATOS.esquemas.diferencial" data-concepto="DATOS.gaseosa.concepto"
+          data-filas="DATOS.gaseosa.pares" data-personas="DATOS.gaseosa.personas" data-respuestas="DATOS.gaseosa.respuestas"
+          data-estados="marca=a | perfil=a | marca=b; perfil=a b; atenuar=a | atenuar=no; foco=agradable | foco=no"></figure>
+  ```
+  - **Datos.** `filas` es una lista `[{ clave, extremos: "Saludable | Dañina" }]` (o `[{ clave, nombre }]`, con un solo rótulo a la izquierda), o un texto con «;» entre filas (`"Buena | Mala; fuerte=Fuerte | Débil"`). `concepto` (o `nombre`) es el rótulo común, centrado sobre las casillas. La escala es numérica: `de` (1), `a` (7) y `salto`. `personas` como en la de una fila (también `[{ clave, nombre, tono }]`), y sus valores por fila en `respuestas` (`{ a: [6, 2, 1, 2] }`) o en `valores` de cada persona.
+  - **Números.** `numeros="no"` deja las casillas vacías (el número sigue saliendo en «Se registra»), `numeros="arriba"` los escribe una vez, sobre la primera fila, y `si` (por defecto) en cada casilla. `numeros="no"` vale también en la numérica de una sola fila.
+  - **La marca.** Con valores enteros es el marco de la casilla (dos personas en la misma: el segundo marco va por fuera). **Con decimales** (medias) es un punto, que cae entre casillas (dos en el mismo lugar: el segundo es un anillo), y «Se registra» escribe los decimales que traen los datos (`decimales`). `forma="punto|marco"` lo fuerza.
+  - **Medidas.** `ancho` (1400), `alto-fila` (96; crece si un extremo ocupa dos renglones), `ancho-extremos` (260, donde se parten), `registra="no"`, `rotulo-registra` («Se registra», una vez arriba; «Media») y `ancho-registra`. Cuatro filas con concepto miden unos 500 px de alto. `data-ocultas="cercano"` empieza sin esas filas (guardan su lugar).
+  - **Estados.** `marca=a` (todas sus filas, con los valores de los datos, en cascada de arriba abajo), `marca=a:6 2 1 2` (uno por fila; «-» deja esa fila como está y «no» la quita), `a:no` y `no`. `perfil=a b|todas|no`: la línea se dibuja de arriba abajo (CONECTAR, 0,9 s), une solo las filas que se ven y tienen marca, y sigue a la marca que cambia o se arrastra. `foco=<fila>|extremos|casillas|registra|concepto|perfil|no`, o de una fila, `foco=agradable:extremos` (también `:casillas` y `:registra`): un recuadro en el principal y lo demás al 60 % (`perfil` no lleva recuadro). `atenuar=<personas>|todo|no`: las marcas, el perfil y los números de esas personas al 60 %. `entra=<filas>|todas` y `sale=`. `arrastrar=<personas>|no` (tutorial tácito, como en la de una fila; cada marca se mueve en su fila, con el ratón, las flechas o un toque en la fila) y `ver=si|no`. Cada uno tiene su `data-*` para el estado inicial, salvo `entra` y `sale`.
+  - **Partes para los verbos.** `g.fila.f-<clave>` (con `g.extremos`, `g.casillas` > `g.casilla.c-<n>` y `g.registra`), `g.perfil.p-<persona>` (`path.linea-perfil`, `circle.nudo`), `g.marca.m-<persona>.mf-<fila>`, `text.concepto-escala`, `text.valor-registra.r-<persona>` y `rect.foco-escala`.
+  - **JS.** `Motor.controlador(fig)` da `aplicar`, `estado()`, `poner('a', 'dulce', 3)`, `escuchar((valor, d) => …)` (con `d.persona` y `d.fila`), `medidas()` (con la *y* de cada fila) y `calculo()`: `{ filas, valores, registros, medias, diferencias }` (las diferencias por fila, con dos personas).
+  - **Límites.** Solo la numérica tiene filas: todas comparten `de`, `a` y `salto`, y no hay `cota`, `comparar`, `resta` ni `negar` (avisa). El recuadro del foco es del principal, igual que la primera persona. Si dos perfiles pasan por los mismos puntos, sus tramos se tapan. El «;» separa filas en el texto de `data-filas`, así que dentro de `data-estados` las filas van por ruta o en el esquema. En un escenario necesita su `data-caja`, y la letra baja de 26 px si la caja es más angosta que `ancho`: se reduce `ancho`, no la caja. Prueba: `muestrario-figuras`, `15-escala-perfil`, con otros temas (las medias de dos grupos en cinco subescalas y los pares de Osgood de «Hogar»).
+- **`figure.escalera`: la escalera acumulativa (11 dic; GAP B de la Clase 4 de Estadística PUJ 2027-1; esquema de la meta).** N peldaños de abajo arriba, alineados a la izquierda. Cada peldaño es una barra de segmentos: los de los peldaños de abajo, en tinta, y el suyo, con su símbolo, en el principal. Así la escalera sube hacia la derecha y cada peldaño conserva lo de los de abajo: las escalas de medida con sus operaciones, la taxonomía de Bloom, lo que permite concluir cada diseño. El nombre va a la izquierda y, a la derecha, columnas de texto con su encabezado. Se escribe una vez en `datos/esquemas.js` y vuelve con `data-esquema`:
+  ```js
+  escalera: { peldanos: [{ clave: 'nominal', nombre: 'Nominal', ops: '= ≠' }, { clave: 'ordinal', nombre: 'Ordinal', ops: '> <' }],
+              columnas: { d24: { encabezados: ['Qué se puede decir', 'Ejemplo'], nominal: ['…', '…'], ordinal: ['…', '…'] } },
+              momentos: { debut: 'entra=nominal ordinal; foco=ordinal', d24: 'columnas=DATOS.esquemas.escalera.columnas.d24' } }
+  ```
+  ```html
+  <figure class="escalera" data-esquema="DATOS.esquemas.escalera" data-estados="entra=nominal | entra=ordinal | foco=ordinal; atenuar=resto"></figure>
+  <figure class="escalera" data-esquema="DATOS.esquemas.escalera" data-ancho="1640" data-caja="2 16 96 72" data-pasos-en="1.1 1.2 4.0"
+          data-estados="columnas=d24; celdas=nominal; foco=nominal; atenuar=resto | celdas=+ordinal; foco=ordinal; atenuar=no | DATOS.esquemas.escalera.momentos.d27"></figure>
+  ```
+  - **Esquema.** `peldanos`, de abajo arriba (`[{ clave, nombre, ops }]`; sin `ops` el segmento va vacío). `columnas` es el diccionario de conjuntos de columnas (`{ encabezados: […], <clave del peldaño>: […], anchos }`) y `momentos`, textos de estados que se usan por su ruta. Las demás claves no estorban.
+  - **Medidas.** `ancho` es todo el dibujo: sin columnas, el natural (nombres y barra), y con columnas, 1640 si no se dice. `segmento` es el ancho de cada segmento (si falta, el del símbolo más ancho más 30, con 64 de mínimo) y `alto`, el mínimo de cada peldaño (64). El alto real lo dan los renglones de la celda más larga de todos los conjuntos que esa aparición usa (o `lineas`), así los peldaños no cambian de tamaño al cambiar de columnas. `anchos="50 50; 36 26 38"` reparte las columnas (una lista por cada número de columnas); si falta, el reparto sale del texto más largo de cada una. `hueco` (32) y `letra` (28; nunca bajo 26). Los nombres van a 30 px y los símbolos a 28. Con los cuatro peldaños de las escalas y sin columnas mide unos 480 × 270 px; tres peldaños con tres columnas en 1640 px miden unos 270 px de alto.
+  - **Estado inicial.** Va en `data-inicial`, escrito como un estado o como la ruta a un momento (`data-inicial="DATOS.esquemas.escalera.momentos.d27"`). No hay `data-columnas` ni `data-foco`, porque `columnas` ya es una clave de los datos. Los peldaños están todos desde la entrada, salvo los que entran en algún estado y los de `data-ocultos`.
+  - **Estados.**
+    - `entra=<peldaños>|todo` (SOPORTAR: cada uno se coloca sobre el anterior, de abajo arriba, con 0,28 s entre uno y otro) y `sale=<peldaños>`.
+    - `foco=<peldaños>|no`: esos quedan con su segmento y su nombre en el principal y los demás pasan a tinta, sin bajar. Con `no`, cada peldaño lleva su segmento en el principal y los nombres van en tinta.
+    - `atenuar=<peldaños>|resto|todo|no`: al 60 %, con sus celdas. `resto` son los que no tienen el foco.
+    - `columnas=<clave del conjunto o su ruta>|no`: las que hay se van y entran las nuevas, con su encabezado (un fundido).
+    - `celdas=<peldaños>|+<peldaños>|todas|no`: qué peldaños muestran sus celdas (por defecto, todas). Con `+` se suman, para que cada peldaño gane su frase en su paso.
+    - `ver=si|no`.
+  - **A quién se nombra.** Un peldaño por su clave, su nombre o `p1` (el de abajo), `p2`…
+  - **Partes para los verbos.** `g.peldano.p-<clave>` (`.en-foco`, `.sin-foco`) con `text.nombre-peldano` y `g.segmento.s-<clave>` (`.propio` o `.heredado`; `rect.marco-segmento` y `text.simbolo`); `g.columnas > g.encabezado > g.celda.e-<n>` y `g.celdas.cel-<clave> > g.textos-celdas > g.celda.c-<n>`. Por ejemplo, el recinto sobre el segmento propio de Razón: `data-de="#esc .p-razon .segmento.propio"`.
+  - **JS.** `Motor.controlador(fig)` da `aplicar('foco=razon', tl, at)`, `estado()` (`{ visibles, foco, atenuados, columnas, celdas, ver }`) y `medidas()` (`{ ancho, alto, natural, peldano, segmento, nombres, lineas, columnas }`), y el evento `escalera:cambio`. No tiene nada que se arrastre, así que no hay `escuchar`.
+  - **Límites.** La geometría es fija para cada aparición: una figura sin columnas es más baja que otra con columnas, así que «el mismo dibujo» es la misma barra con los mismos segmentos, y para que midan igual se fija `alto` o `lineas`. Dentro de un escenario el dibujo se ajusta a su `data-caja`; si la caja es más angosta que `data-ancho`, la letra baja y `revisar` da error. Si una palabra no cabe en su columna, avisa. Un conjunto de columnas se nombra por su ruta o su clave, no se escribe en el estado. Prueba: `muestrario-figuras`, D85 a D87 (`16-escalera`), con otro tema (lo que permite concluir cada diseño, y la taxonomía de Bloom con seis peldaños sin símbolo).
+- **`figure.tabla-esquema`: la ficha como tabla esquema (11 dic; GAP A y F de la Clase 3 de Estadística PUJ 2027-1; esquema de la meta).** Una banda «campo: valor» arriba y, debajo, una tabla con una fila por caso: la ficha de la variable, la tabla de operacionalización de una entrega o la tabla de especificaciones de una escala. Es HTML de solo lectura (no sale de `figure.registro`, que es para escribir números): ocupa el ancho de su caja, el texto se parte en su celda y la letra queda en 28 px.
+  ```js
+  ficha: { banda: [{ clave: 'concepto', nombre: 'Concepto' }, { clave: 'conceptual', nombre: 'Definición conceptual' }],
+           columnas: [{ clave: 'pregunta', nombre: 'Pregunta' }, { clave: 'opciones', nombre: 'Opciones de respuesta' },
+                      { clave: 'tipo', nombre: 'Tipo' }, { clave: 'escala', nombre: 'Escala' }],
+           filas: 3, momentos: { vacia: 'tenue=tipo escala', tipo: 'tenue=escala; foco=tipo' } }
+  ```
+  ```html
+  <figure class="tabla-esquema" id="ficha" data-esquema="DATOS.esquemas.ficha" data-anchos="30 34 18 18" data-lineas="2"
+          data-estados="DATOS.esquemas.ficha.momentos.vacia | llenar=concepto:El dolor; 1:pregunta:¿Dónde le duele? | DATOS.esquemas.ficha.momentos.tipo | llenar=1:tipo:Cualitativa | foco=no"></figure>
+  ```
+  - **Esquema.** `banda` y `columnas` («A | B», «clave=Nombre» o `[{ clave, nombre }]`), `filas` (un número, o sus claves), `anchos` (la proporción de cada columna), `lineas` (los renglones que guarda cada fila), `ancho` (el máximo, en px) y `letra`. Las claves del esquema que no son atributos (como `momentos`) no estorban.
+  - **Estados.** `tenue=<lista>|no`. `foco=<lista>|no`: un recuadro en el principal alrededor de la columna (con su encabezado), la fila o el campo, y lo demás al 60 %; lo que toma el foco deja de ser tenue. `entra=<lista>` y `sale=<lista>`, con `data-ocultos` para lo que todavía no entra (su lugar queda guardado). `llenar=<fila>:<columna>:<texto>` o `<campo>:<texto>`, varios con «;»; el texto puede ser una ruta, «no» lo quita, y también vale una ruta a `{ campo: texto, 1: { columna: texto } }` o a una lista de filas. `ver=si|no`. Se nombra un campo o una columna por su clave o su nombre, una fila por su número, `f2` o su clave, y `banda`, `columnas`, `filas` y `todo`.
+  - **Partes.** `div.te-campo.b-<clave>`, `th.c-<columna>` y `tr.f-<fila> > td.c-<columna>` (con `data-foco`, `data-tenue` y `data-borde`), cada una con `div.te-celda > span.te-texto`. Sirven de actores, aunque el recuadro propio (`foco=`) no se monta sobre el texto.
+  - **JS.** `aplicar('llenar=2:tipo:Cuantitativa', tl, at)`, `estado()` (`{ tenue, foco, ocultos, textos }`) y el evento `tabla:cambio`.
+  - **Límites.** Un texto escrito en el estado no lleva «|» ni «=» (va como ruta). En otra caja la tabla no se encoge: el texto se vuelve a partir, así que «el mismo dibujo» es la misma estructura. Prueba: `muestrario-figuras`, D71 y D72 (una tabla de especificaciones que se llena, recibe filas, pone una columna y una fila en foco y vuelve en una caja más angosta).
+- **`figure.categorias`: las categorías de una variable, con una marca por persona (11 dic; GAP D y E de la Clase 3 de Estadística PUJ 2027-1).** Cada categoría va en su caja, con su código debajo, y cada persona es una marca sobre la suya: la red social que más usa, el tipo de apego, el nivel de formación, las opciones de un ítem. En fila (nominal) o, con `data-forma="recta"`, sobre una recta con la flecha del orden (ordinal).
+  ```html
+  <!-- nominal: las personas caen, las cajas se barajan con sus personas, los códigos cambian y los botones quedan libres -->
+  <figure class="categorias" id="redes" data-categorias="DATOS.redes.categorias" data-personas="DATOS.redes.personas"
+          data-botones="barajar codigos" data-ancho="1000"
+          data-estados="entra=todas | barajar=DATOS.redes.barajado | codigos=DATOS.redes.codigosNuevos | categorias=instagram tiktok whatsapp | categorias=instagram tiktok whatsapp otra nouso; reubicar=youtube:otra"></figure>
+  <!-- ordinal: barajar rompe el orden; la perilla cambia las distancias sin cambiarlo -->
+  <figure class="categorias" id="formacion" data-forma="recta" data-categorias="DATOS.formacion.categorias" data-personas="DATOS.formacion.personas"
+          data-flecha="Menos formación | Más formación" data-botones="barajar" data-perilla="#dist" data-posiciones="perilla"
+          data-posiciones-perilla="DATOS.formacion.codigosOtros"
+          data-estados="entra=todas | barajar=DATOS.formacion.barajado | barajar=no | codigos=DATOS.formacion.codigosOtros" data-pasos-en="1 2 3 5"></figure>
+  <div class="perilla" id="dist" data-de="0" data-a="1" data-salto="0,01" data-valor="0" data-cifra="no" data-tutorial="1" data-pasos="4">
+    <span class="rotulo-control">Distancias</span></div>
+  ```
+  - **Datos.** `data-categorias` es la lista completa (`{ clave, nombre, codigo }`, o «seguro=Seguro | evitativo=Evitativo») y `data-visibles`, las que están al entrar. `data-personas` son objetos con la clave de su categoría en un campo (`data-campo="red"`; si falta, el primero que nombre una categoría) o una lista de categorías. Van en tinta (`data-tonos-personas="p1=principal"`).
+  - **Estados.**
+    - `barajar=<orden>` (ORDENAR): cada caja viaja a su puesto con sus personas y su código. El orden es una ruta, una lista de claves, `azar 3` (con semilla) o `no`. En la recta, las marcas de la recta y la flecha no se mueven, así se ve que el orden se rompe.
+    - `codigos=<juego>` (TRANSFORMAR): el mismo código cambia y, si es un número, cuenta. Una ruta a `{ clave: código }` o a una lista, «50 44 31», `azar 3`, `original` o `no`.
+    - `categorias=<lista>|todas`: las cajas a la vista. Las demás se van, las que quedan se juntan y **las personas sin caja suben afuera**, en el principal (`data-afuera="si"`). `reubicar=youtube:otra` lleva las personas de una categoría a otra.
+    - `posiciones=<juego>|iguales|perilla` (solo la recta): las distancias según un valor por categoría, de menor a mayor, así el orden no cambia. Con `perilla`, un deslizador va de iguales (su mínimo) a `data-posiciones-perilla` (su máximo). `data-dominio="0 100"` fija los valores de los extremos (para mostrar el cero).
+    - `entra=<personas>|todas` (caen en cascada; se nombran por su clave o por su categoría; lo que entra en un estado empieza oculto, y `data-ocultas` suma), `sale=`, `libres=` y `ver=`.
+    - Estado inicial: `data-barajar`, `data-codigos` («no», sin códigos), `data-posiciones`, `data-reubicar` y `data-libres`.
+  - **Botones** (`data-botones="barajar codigos"`), bajo la figura: «Barajar» y «Cambiar los códigos». Tienen tutorial tácito: van guiados mientras queden estados con `barajar=` o `codigos=`, y después quedan libres y laten una vez (`libres=todos`, `libres=no` o `data-libres` lo fijan a mano). Al tocarlos barajan y recodifican al azar (en la recta, los códigos al azar van de menor a mayor). Lo hecho a mano dura hasta el próximo cambio de paso. En el PDF y el celular no se ven.
+  - **Renglones de la recta.** Una caja que no cabe junto a las de su renglón sube al siguiente con sus personas, unida a su marca por una guía. Con distancias muy desiguales es inevitable: en la Clase 3, con `data-ancho="1000"`, «Especialización» sube sobre «Pregrado». La figura guarda arriba los renglones que pidan sus estados.
+  - **Partes para los verbos.** La caja, `g.categoria.c-<clave>` (con `rect.caja` y `text.nombre-categoria`); el código, `text.codigo.k-<clave>`; la marca, `circle.marca.m-<persona>.de-<categoria>`. Por ejemplo, el recinto sobre dos personas: `data-de="#redes .marca.m-2, #redes .marca.m-3"`.
+  - **JS.** `aplicar()`, `estado()`, `barajar(semilla)` y `recodificar(semilla)` (como a mano), `calculo()` (`{ orden, codigos, conteos, afuera, posiciones }`), `medidas()` y el evento `categorias:cambio`.
+  - **Medidas y límites.** `data-ancho` (1200) es todo el dibujo y la letra va a 28 px a escala 1: en una caja más angosta, se baja `data-ancho`. En fila, las cajas tienen el mismo ancho si caben y, si no, cada una el de su nombre. Las posiciones son solo de la recta. Un código con letras se funde en lugar de contar. Prueba: `muestrario-figuras`, D73 y D74 (el tipo de apego: barajar, códigos, quitar y agregar cajas) y D75 (la gravedad de los síntomas, en la recta, con el deslizador).
+- **`figure.cadena` (11 dic; GAP A de la Clase 2 de Estadística PUJ 2027-1; esquema de la meta).** N cajas en fila unidas por flechas con su verbo: Hecho → Datos → Información → Evidencia (con «medir», «analizar» e «interpretar»), antecedente → conducta → consecuencia, constructo → ítems → puntajes → interpretación, o la tira de los pasos de una prueba. Se escribe una vez en `datos/esquemas.js` y vuelve con `data-esquema`:
+  ```js
+  cadena: { cajas: 'Hecho | Datos | Información | Evidencia', claves: 'hecho datos informacion evidencia',
+            flechas: 'medir | analizar | interpretar', rotulos: ' | la estadística | ', ancho: 1640, lineas: 3 }
+  ```
+  - **Esquema.** `cajas` (o «clave=Nombre»), `claves`, `flechas` (los verbos), `rotulos` (la segunda línea de cada flecha cuando se nombra), `ancho` (todo el dibujo), `hueco` (el largo de las flechas) y `lineas` (los renglones que guarda cada caja para su rótulo) o `alto`. **Para que vuelva igual en cada recorrido, fije `ancho` y `lineas` en el esquema**: si no, cada aparición mide las cajas con sus propios rótulos. Con 4 cajas y «la estadística» bajo «analizar», `ancho` 1640 da cajas de 264 × 177 px con 3 renglones (los rótulos de la cadena de la Clase 2 caben) y flechas de 190; por debajo de unos 1410, «Información» no cabe y `?prueba` da error.
+  - **Estado inicial.** `data-nombrar="no"` (las cajas y las flechas vacías, en tenue) o la lista de lo que ya tiene nombre (por defecto, todo); `data-llenar`, `data-columna` y `data-rotulo` («caja:texto; caja:texto», o una ruta a un objeto `{ caja: texto }`), `data-foco` y `data-atenuar`.
+  - **Estados.** `nombrar=hecho` (suma: la caja recibe su nombre, la flecha su verbo y su rótulo); `llenar=hecho:texto` (un rótulo corto en la caja, de 26 px; el texto puede ser una ruta, `llenar=hecho:DATOS.esquemas.cadena.experimento.hecho`); `columna=hecho:texto` (el texto del caso en una columna bajo la caja, con `<br>` entre párrafos: la tabla «Paso · En el estudio» de los ejemplos); `rotulo=analizar:texto` (la segunda línea bajo el verbo, partida al largo de la flecha); `foco=` (al principal, lo demás al 60 %), `atenuar=` y `ver=`. Con `no`, el texto se quita. Se nombra una caja por su clave, su nombre o `c2`; una flecha por `f1`, su verbo («medir») o «hecho-datos»; también `cajas`, `flechas` y `todo`. Un texto con «|» va como ruta.
+  - **Partes para los verbos.** `g.caja.c-<clave>` (`.nombrada`, `.en-foco`) con `rect.marco-caja`, `text.nombre-caja` y `g.rotulo-caja`; `g.columna.col-<clave>`; `g.flecha.f-<k>` (desde 1) con `path.linea-flecha`, `path.punta`, `text.verbo` y `g.rotulo-flecha`. Por ejemplo, el recinto sobre «medir»: `data-de="#cad .flecha.f-1"`.
+  - **JS.** `aplicar()`, `estado()`, `medidas()` (ancho, alto, caja, hueco y renglones) y el evento `cadena:cambio`. Prueba: `muestrario`, D29 y D30 (otro tema, con columnas), y `muestrario-figuras`, D61 y D62 (en el escenario, nombrada logro a logro y llena con la tabla de un segundo recorrido).
+- **`figure.barras` (11 dic; GAP B de la Clase 2 de Estadística PUJ 2027-1).** Barras de datos horizontales o verticales (`data-orientacion="vertical"`), en uno o varios paneles con la misma escala: frecuencias, porcentajes, montos, la tasa de respuesta por condición. El nombre va junto a la barra, con su detalle entre paréntesis («ExxonMobil (petróleo)»), y la cifra al final (`data-sin-cifra` la quita).
+  - **Un panel.** `data-valores`, `data-nombres`, `data-detalles` y `data-claves`, o `data-barras="DATOS.tokens.barras"` (objetos `{ clave, nombre, detalle, valor, tono }`; `data-detalle="sector"` toma el detalle de otro campo).
+  - **Varios paneles.** `data-barras="a2006=DATOS.empresas.a2006; a2026=DATOS.empresas.a2026"` con `data-paneles="a2006=2006 | a2026=2026"` (el orden y los títulos) y `data-tonos="a2006=secundario; a2026=principal"`. `data-tonos-barras="publico=tinta"` da el color de una barra.
+  - **Eje y referencia.** `data-dominio`, `data-marcas`, `data-eje`, `data-fuente`, `data-unidad` (« %»), `data-decimales`, `data-rejilla="no"`, y `data-referencia="50"` con `data-referencia-rotulo="adivinar"` (la línea punteada). Medidas: `data-ancho` (el área de datos), `data-alto` (vertical), `data-grosor` y `data-margen` (de la izquierda al comienzo de las barras).
+  - **Estados.** `entra=` (ESCALAR: la barra crece desde 0 con su nombre y la cifra cuenta; lo que entra en un estado empieza oculto), `sale=`, `valores=<ruta>` (van a los valores nuevos y las cifras cuentan), `foco=` (las palabras nombradas toman el principal y lo demás baja al 60 %), `atenuar=`, `titulo=panel:texto` y `ver=`. Se nombra un panel (sus barras y su título), una barra (su clave en todos los paneles, o `a2006.microsoft`), `todas`, `ref` y las palabras `nombres`, `detalles` y `cifras` (o `a2006.detalles`).
+  - **Orden (11 dic; GAP E de la Clase 3 de Estadística PUJ 2027-1).** El estado `orden=desc|asc|original` es ORDENAR: cada barra viaja a su lugar con su nombre y su cifra, en todos los paneles (las frecuencias de una nominal de mayor a menor, el diagrama de Pareto). `data-orden` es el inicial. El lugar sale de los valores de ese estado (los empates quedan en su orden), así que con `valores=` las barras se reordenan solas. Con **`orden=perilla`** siguen a un selector, como `vista=perilla` de `figure.grupos`:
+    ```html
+    <figure class="barras" data-orientacion="vertical" data-perilla="#sel" data-orden="perilla" data-barras="redes=DATOS.resultados.redes; frecuencia=DATOS.resultados.frecuencia" …></figure>
+    <div class="perilla" id="sel" data-valor="original" data-tutorial="desc; original" data-pasos="2 4">
+      <button type="button" data-valor="original">En su orden</button><button type="button" data-valor="desc">De mayor a menor</button></div>
+    ```
+    `calculo()` trae además `orden` y `puestos` (las claves de cada panel en el orden en que se ven). Sin `orden`, las barras se comportan como antes. Prueba: `muestrario-figuras`, D76 (dos paneles con el selector) y D77 (horizontal, por estados).
+  - **La media sobre el eje de las categorías (11 dic; GAP C de la Clase 4 de Estadística PUJ 2027-1).** El estado `media=<paneles>|todas|no` (solo con `data-orientacion="vertical"`) pone una línea corta y un triángulo bajo el eje, en el promedio de las categorías ponderado por sus frecuencias, con «promedio = 3,0» bajo los nombres. Entra desde la primera categoría y se desliza (ESCALAR) cuando crecen o cambian las barras; un panel sin barras a la vista no la muestra. `data-media` es el inicial, `data-media-rotulo` cambia la palabra, `data-media-cifra="no"` quita la cifra y `data-media-decimales` (1) la ajusta. El valor de cada categoría es su nombre si es un número («1» a «5»), o su puesto. Parte: `g.media.m-<panel>`; `calculo().medias`. Sin `media=`, la figura queda igual que antes. Prueba: `muestrario-figuras`, D82.
+  - **Datos en vivo.** `Motor.controlador(fig).valores([…])` sin línea de tiempo cambia los datos al instante; duran al volver o al saltar, y las barras que todavía no entraron no se muestran. Con línea de tiempo, es un paso animado.
+  - **Partes para los verbos.** `g.panel.p-<panel>` con `text.titulo-panel`; `g.barra.b-<clave>` con `rect.barra`, `text.nombre-barra`, `text.detalle-barra` y `text.cifra-barra`; `g.referencia` con `line.linea-referencia`. Por ejemplo, el recuadro sobre los sectores: `data-de="#b .p-a2006 .detalle-barra"`. Evento `barras:cambio`. Prueba: `muestrario`, D31 y D32, y `muestrario-figuras`, D59 y D60.
+  - **Para alinear con un registro** (una barra encima de cada columna): las dos en un `div.pila` con `align-items: flex-start` (en la capa o en el escenario), la figura con `style="width: fit-content"`, `data-margen` igual a `data-ancho-rotulos` del registro y `data-ancho` igual a las columnas por `data-ancho-columna`. Así la figura queda a escala 1, sin estirarse a su caja.
+- **`.titulo-seccion` y `.paso-titulo` con `.paso-n` (6 dic; GAP D de la Clase 15, nacen en la Clase 14).** En `motor.css`. Una `section.diapositiva.titulo-seccion` con solo su `h2` es el título grande que abre un bloque (C1), con una raya del principal encima. `<p class="paso-titulo"><span class="paso-n">Paso 1.</span> Hipótesis</p>` es el paso de un recorrido de la meta, con «Paso N.» resaltado. Prueba: `muestrario`, D27 y D28.
+- **`figure.curva` (29 nov).** Una o dos curvas de distribución con áreas que calcula el objeto: el valor *p* como área, la zona de rechazo de una o dos colas, la curva bajo H₁, la potencia y el puntaje *z*. Los atributos y estados están en la cabecera de `datos.js` (bloque «CURVA»), y el ejemplo vivo, en `muestrario-figuras/secuencias/05-curva.*` (D31 a D35). Receta: `memoria/recetas/curva-areas.md`.
+- **Valores.** Pueden ser rutas (`DATOS.nueve.residuos.0`).
+- **Estados.** `data-estados="a=…; b=… | c=…"` define uno por paso. La matriz tiene `valores`, `orden`, `color`, `cifras` y `elegir`; la nube, `par` y `franja`; el campo, `encender`, `contrastar`, `separar`, `agrupar` y los del 11 dic (abajo).
+- **El campo en 3D, con posiciones, lados, caída, recinto y flecha (11 dic; GAP D de la Clase 2 de Estadística PUJ 2027-1).** Los atributos y estados completos están en la cabecera de `datos.js` (bloque «CAMPO»), y el ejemplo vivo, en `muestrario` (D33 a D35).
+  ```html
+  <!-- los puntos a los dos lados de una línea: cada ronda cae, se ve 2 s y se oculta -->
+  <figure class="campo" data-3d data-posiciones="DATOS.puntos.rondas" data-lados="izquierda derecha"
+          data-ancho="1100" data-alto="500" data-radio="11" data-estados="caer=tanda 1; exponer=2 | caer=tanda 2; exponer=2"></figure>
+  <!-- la muestra dentro de la población: el esquema (n, semilla, forma, color, recinto, flecha) va en datos/esquemas.js -->
+  <figure class="campo" data-3d data-esquema="DATOS.esquemas.poblacion"
+          data-estados="encender=muestra 15; caer=encendidas; acercar=encendidas | caer=resto; acercar=no | agrupar=si | recinto=encendidas | flecha=si"></figure>
+  <!-- el mismo dibujo en 2D, con el estado ya puesto -->
+  <figure class="campo" data-esquema="DATOS.esquemas.poblacion" data-inicio="encender=muestra 15; agrupar=si; recinto=encendidas"></figure>
+  ```
+  - **`data-3d`.** Las marcas son esferas con la luz de estudio, sobre un piso inclinado hacia la cámara (`data-inclinacion`, 55°). La clase enlaza `motor/tres/tres.js`. Sin WebGL, sin `tres.js` o con `?plano` va el SVG, que tiene la misma disposición: por eso el esquema vuelve con el mismo dibujo en 2D. El ancho va con `--ancho` (o la caja del escenario).
+  - **`data-posiciones`.** Posiciones de 0 a 1: una lista de `[x, y]`, o, con `data-lados`, un objeto con una lista por zona (`izquierda` y `derecha`, o `posIzquierda` y `posDerecha`). Una lista de esos objetos son **tandas**, que se nombran con «tanda 2». El tamaño del campo va en `data-ancho` y `data-alto` (px del dibujo).
+  - **`data-lados="izquierda derecha"`.** Dos zonas a los lados de una línea, sobre una superficie. Las marcas van en tinta salvo que se enciendan.
+  - **Estados nuevos.** `caer=<sel>` (lo que cae en algún estado empieza oculto; `data-ocultas` oculta lo que maneje el JS), `ocultar=<sel>`, `exponer=<s>` (lo que cayó se oculta a los *s* segundos, dentro del mismo paso), `recinto=<sel>[:<texto>]` (rodea esas marcas y pasa de un grupo a otro; las encendidas llevan el rótulo de `data-recinto`), `flecha=si` (de la muestra agrupada a la nube, con el rótulo de `data-flecha`), `foco=recinto|flecha|no` y `acercar=<sel>|no` (solo en 3D). Selecciones nuevas: «tanda N», «lado X», «encendidas» y «resto».
+  - **`data-inicio`.** Un estado ya puesto cuando la figura entra, para las apariciones siguientes del esquema.
+  - **En 3D no hay partes para los verbos.** El recinto y la flecha son estados de la figura, no CONTENER ni CONECTAR. Lo que queda visible tras el último paso es lo que sale en el PDF: con `exponer` en todos los pasos, el campo queda vacío.
+- **Cifras.** Siempre caben: la celda se mide con Plex Mono y la letra nunca baja de 26 px; si la caja la achica, `?prueba` da error.
+- **Partes como actores de los verbos.** `g.celda.con-<clave>`, `circle.punto.p<k>`, `circle.marca.m<k>`.
+
+**`senderos.js`: diagrama de senderos.** `<figure class="senderos" id="sd">` con sus datos (JSON en `data-datos` o `Motor.senderos.datos(id, {…})`): latentes, indicadores, cargas (`valor`, `est`), relaciones (1 o 2 puntas), únicas y perturbaciones.
+- **Geometría.** Latentes a la izquierda e indicadores en columna. La cifra de cada carga va sobre su tramo horizontal, en una columna propia, así que nunca choca con una flecha. ε va a la derecha y lo estimado, con contorno.
+- **Estados.** Cada estado es un clic (`en: "d.k"`) con operaciones absolutas:
+  - qué entra, qué sale y qué toma el foco;
+  - `nombres` y `valores` (que cuentan);
+  - `unir` y `separar` (un factor ↔ dos);
+  - `comunalidad`;
+  - `formativo` y `reflectivo`;
+  - `puntas`;
+  - `generico` (η, Y, λ, ε);
+  - `fichas`.
+- **Partes.** `#sd-F1`, `#sd-F1-x1`, `.latente`, `.indicador`, `.carga`… sirven de actores para SEÑALAR, NEGAR, CONTENER, COMPARAR y ESCALAR. Lo que mueve la geometría lo hace el objeto, no el verbo UNIR genérico.
+- **Escala.** El diagrama se diseña para la caja más chica y avisa si se aprieta: con 10 indicadores en 750 px las cifras pueden tocarse.
+
+**`camara.js`: cámara, pantallas y mapa.**
+- **Cámara.** En cualquier `<svg>` con `viewBox`: `data-camara-en="1.2:cola 2.0:#id 2.1:x,y,w,h 3.0:-"` (con `-` vuelve a la vista completa y `a+b` une regiones), `data-regiones`, `data-zoom-max` (2,5 en un svg). Anima el `viewBox`, no rasteriza. Lo que el JS dibuje después va dentro de `svg.m-camara`.
+- **Pantalla.** `<figure class="pantalla">` con varias `<img width height data-regiones data-desde="2.0">`: fundido entre capturas alineadas, `data-recuadro-en` y `data-rotulos="región=texto"`. Con **`data-lados="región=derecha"`** (28 nov) la nota va del lado que se pida (arriba, abajo, derecha o izquierda) para no tapar lo que se lee. Con **`data-velo`** (28 nov, GAP J del taller), mientras hay recuadros lo demás de la captura baja al 60 % (la guía de mirada sobre una imagen); sirve también en cualquier svg con cámara y no se pone en el PDF ni en el celular. Las capturas van en PNG a resolución original y la región agrandada se lee en el proyector. Con **`data-recorte="x y ancho alto"`** (3 dic, en píxeles de la captura) la figura muestra solo ese recorte, con su proporción; las regiones siguen en píxeles de la captura y reemplaza el svg anidado a mano de la receta vieja. **La nota del recuadro no baja de 26 px** (3 dic) fuera del escenario: en una figura angosta crece sola (en el escenario no, porque su caja se anima).
+- **Mapa de la secuencia.** `<ol class="mapa-pasos" id="afe" hidden>` declarado una vez, y `data-mapa="afe 3"` en cada diapositiva. Al presentar hay un solo mapa arriba a la derecha.
+- **En `motor.js`.** `Motor.momentosDe(selector, construir)`, el evento `motor:cambio` en cada cambio de diapositiva o paso (lo usa `interaccion.js`) y `Motor.leyendo` (PDF o celular).
+
+**`interaccion.js`: interacción en vivo** (sin *hover*; la clase sigue avanzando con el clicker).
+- **Perilla.** `<div class="perilla" data-de data-a data-salto data-valor data-tutorial="0,5; 0,8">`: deslizador, o selector con `<button data-valor>`. Con el **tutorial tácito** se mueve sola en un paso por valor y después queda libre. La figura la escucha con `Motor.perilla.escuchar(fig, fn)` o con el evento `motor:perilla`.
+- **Frase viva.** `<span data-vivo="100 * normal(v)">` o `Motor.vivo('nombre', fn)`.
+- **Arrastre.** `.arrastre` con `.ficha` (`data-va="#zona"`; con dos zonas, la ficha es la ambigua) y `.zona`: imán, «Ver propuesta» (o `data-propuesta` como paso) y «Empezar de nuevo». Funciona con ratón y con dedo, y soltar no avanza.
+- **Regla de lo hecho a mano.** Lo que el docente mueve dura hasta el próximo cambio de paso. Al avanzar vuelve al estado del paso; al retroceder se reconstruye.
+- **Registro en vivo (11 dic; GAP C de la Clase 2 de Estadística PUJ 2027-1).** Una tabla de casillas numéricas que el docente llena con el teclado sin que la diapositiva avance: el conteo a mano alzada, las monedas de una simulación, las respuestas del grupo.
+  ```html
+  <figure class="registro" id="manos" data-columnas="Ronda 1 | Ronda 2 | Ronda 3" data-filas="izq=Izquierda | der=Derecha"
+          data-ejemplo="DATOS.puntos.ejemplo.manos" data-calculadas="ok=Acertaron"></figure>
+  ```
+  - **Los valores son datos, no estado.** Duran entre pasos y diapositivas, no vuelven atrás al retroceder y, al presentar, se guardan en el navegador por clase (localStorage, con la llave `data-guardar` o el `id`). «Borrar» los quita con dos clics. `?prueba`, `?estatico`, el PDF y el celular no leen lo guardado: muestran el ejemplo, la regla «lo hecho a mano» no aplica.
+  - **El ejemplo.** `data-ejemplo` es un objeto por fila (`{ izq: [24, 8, …] }`), una matriz o «24 8 …; 6 22 …». Una casilla vacía lo muestra en tenue y, mientras haya alguna, se ve «Datos de ejemplo» (`data-rotulo-ejemplo` lo cambia). En el PDF va escrito en tenue, sin el botón.
+  - **Teclado.** Enter o ↓ pasan a la casilla siguiente (por columna), ↑ a la anterior y Esc suelta la casilla. El control remoto (PageDown, PageUp) sigue pasando diapositivas, y al cambiar de paso la casilla suelta el foco para que las flechas vuelvan a mandar. Un clic en el registro no avanza.
+  - **Atributos.** `data-columnas` y `data-filas` («clave=Nombre | …»; sin clave, las columnas son 1, 2, … y las filas, el nombre sin tildes), `data-rotulo-filas` (la esquina), `data-calculadas` (filas de solo lectura, debajo), `data-decimales` (los de esas filas) y `data-ancho-rotulos` con `data-ancho-columna` (px, para alinear con una figura). En el escenario, `data-caja="x y ancho"` (en %) lo ubica si va suelto.
+  - **Estados** (`data-estados` y `data-pasos-en`, como las figuras de datos): `entra=` filas o columnas (lo que entra en un estado empieza oculto, sin mover la tabla), `sale=`, `atenuar=`, `recuadro=` una fila o una columna (un marco en el principal que viaja de una a otra, y el encabezado de la columna toma el principal) y `ver=`.
+  - **Desde JavaScript.** `Motor.registro.calcular('#manos', 'ok', (E, d) => […])` llena una fila calculada con un valor por columna y se recalcula con cada cambio; una columna con algún dato de ejemplo va en tenue. `Motor.registro.escuchar('#manos', d => …)` llama ya y en cada cambio. Las dos sirven antes de que el registro exista, al cargar el JavaScript de la clase, y en el PDF llegan a cada copia de la secuencia. El evento `motor:registro` (burbujea) trae `d = { valores (null donde no hay dato), efectivos (con el ejemplo), ejemplo, filas, columnas, cambio, origen, registro }`. `Motor.registro.de('#manos')` da `valores()`, `efectivos()`, `ejemplos()`, `poner()`, `borrar()`, `calcular()` y `escuchar()`.
+  - **Partes.** `th.col.c-<columna>`, `tr.fila.f-<fila>` (`.calculada`), `td.casilla.c-<columna>` e `input.casilla-entrada`. Prueba: `muestrario`, D32 (con barras que se recalculan), y `muestrario-figuras`, D59 y D60 (en el escenario, con el recuadro por ronda).
+- **Tarjetas de clasificación (11 dic; GAP C de la Clase 3 de Estadística PUJ 2027-1).** Una tarjeta por ejemplo, tomada de `DATOS`, que entra al centro, se resuelve y cae en su bandeja del árbol, encogida a su título. Sirve para «¿cualitativa o cuantitativa?», «¿refuerzo o castigo?», elegir la prueba o la fuente de evidencia.
+  ```html
+  <!-- sin botones: cada tarjeta entra al centro y en el paso siguiente cae en su bandeja (16 pasos en un atributo) -->
+  <div class="tarjetas" id="ej" data-tarjetas="DATOS.tarjetas.d10" data-arbol="#tipos" data-caja="3 40 30"
+       data-ritmo="entra-cae" data-pasos-en="3.1-16"></div>
+  <!-- el quiz: tres botones, y la tarjeta cae en el árbol completo -->
+  <div class="tarjetas" data-tarjetas="DATOS.tarjetas.d22" data-arbol="#tipos" data-ritmo="entra-cae"></div>
+  <!-- corregir: lado a lado, varias respuestas correctas, retro por botón y revelación -->
+  <div class="tarjetas" data-tarjetas="DATOS.tarjetas.d17" data-lugares="fila" data-ritmo="entra-revela"></div>
+  ```
+  - **Los datos.** Una lista de tarjetas, o `{ lista: […], botones: [{ clave, texto }], va }` con lo común. Cada tarjeta: `tema`, el título (`titulo`, `variable` o `pregunta`), el detalle (`detalle`, `registro`, `categorias` u `opciones`), `va` (la caja del árbol donde cae y, con botones, la respuesta correcta), `razon`, `par` (las del mismo par van juntas) y `clave`. Para corregir: `correctas: […]`, `tambien: […]`, `retro: { clave: texto }` y `correccion: […]` (un texto reemplaza el detalle; dos lo separan en dos partes).
+  - **Dos formas.** La grande vive en la caja del `.tarjetas`, que ubica la clase (`data-caja="x y ancho"` en el escenario; el ancho de la tarjeta va en `--ancho-tarjeta`, 620 px). La chica vive en `[data-bandeja="<va>"]` del árbol de `data-arbol` (necesita `bandejas=…` con esa caja), así que se mueve y se encoge con él. **La chica que acaba de llegar va abierta**, en el principal y con lo que diga `data-abierta` (`razon` por defecto, `detalle razon`, `detalle` o `no`), y se cierra cuando llega otra.
+  - **Estados.** `entra=` (al centro), `cae=` (queda resuelta y va a su bandeja: desde el centro vuela y se encoge; si no estaba, entra ya en su bandeja), `resuelve=` (marca su respuesta y muestra su razón), `revela=` (además, la corrección), `sale=`, `abierta=<tarjetas>|no` y `atenuar=<tarjetas>|no`. Se nombra una tarjeta por su número, su clave, su par o `todas`. `data-inicio="cae=todas"` deja un estado ya puesto.
+  - **`data-ritmo`** arma los estados de siempre, un grupo por paso: `entra-cae`, `cae`, `entra-revela` (las anteriores bajan al 60 %) y `entra`. Los de `data-estados` van después. **En un escenario, `data-pasos-en="3.1-16"` vale por «3.1 3.2 … 3.16»** (sirve para cualquier pieza).
+  - **Botones.** Al tocar uno queda marcado (✓ acierto, ✕ fallo tachado, + también) y sale su línea de retro: la de `retro` o, si no hay, «Sí.» con la razón o «No.» (`data-acierto` y `data-fallo` las cambian). Otro toque lo desmarca. Con todas las correctas marcadas, la revelación sale sin esperar el paso. No guarda votos. **Lo tocado dura hasta el próximo cambio de paso** y el paso deja el estado resuelto; si la revelación ya salió a mano, el paso solo la confirma.
+  - **Lectura.** En el PDF y el celular va el estado final de cada diapositiva y los botones no responden. `?prueba` avisa si lo que cayó no cabe en su bandeja.
+  - **Partes.** `article.tarjeta.t-<clave>` (`.resuelta`, `.revelada`) con `p.t-tema`, `p.t-titulo`, `p.t-detalle`, `div.t-correccion > p.t-parte`, `button.t-boton` (`.marcado` con `.acierto`, `.fallo` o `.tambien`) y `div.t-retro`; en la bandeja, `div.tarjeta-chica.t-<clave>` (`.abierta`). Sirven de actores: un recuadro sobre una chica es `data-de="#tipos .tarjeta-chica.t-5"`. Evento `motor:tarjeta` al tocar un botón; `Motor.tarjetas.de('#ej')` da `estado()` y `aplicar('cae=3')`. Prueba: `muestrario-figuras`, D64, D65, D67 y D68.
+
+
+**Hecho (27 nov, segunda tanda).**
+- **Fichas sobre senderos.** `<i class="arrastre" data-fichas="#sd" data-propuesta data-pasos-en="k.1">`. Las flechas siguen a la ficha y al soltarla se dibuja su flecha sin cifra. Los destinos van en el estado del diagrama, `fichas: {x1: "F1", x5: "F2 F1"}` (con dos latentes, la ficha es la ambigua), y la propuesta, en `propuesta: true` o `data-propuesta`. Los botones salen en cada `.botones-arrastre` de la secuencia.
+- **La base como rejilla de tonos.** Va dentro de la matriz: `data-base="DATOS.nueve.puntajes"`, `data-vista="base"` y el estado `base=si|no`. La base se pliega en la matriz y desde ahí se despliega; con `orden`, también se mueven sus columnas. Conviene la forma completa con `data-diagonal="no"`.
+- **El núcleo.** El evento `motor:mostrado` sale cuando terminan la cámara, la entrada y los pasos. `entradaUnidad` llama la entrada de los componentes anidados (`Motor.esComponente`, `Motor.hojasPropias`), y `svg.diagrama` ya no dibuja las hojas de un componente que lleve adentro.
+- **Senderos en la lectura.** Probado en el PDF y en el celular.
+
+**Pendientes conocidos.**
+- **La base en forma triangular sin diagonal.** Sus 9 columnas no coinciden con los rótulos de las 8 celdas.
+- **Arrastre sobre senderos sin paso de propuesta.** En el PDF no muestra la propuesta; hay que escribirla como estado.
+- **`motor:mostrado`.** No sale en el PDF ni en el celular.
+- **La cámara.** Agranda también trazos y rótulos.
+
+## Diagramas geométricos
+
+Se escriben en SVG con medidas exactas, en un `viewBox` de 1640 de ancho (el ancho útil de la diapositiva). El motor los dibuja trazo a trazo.
+
+```html
+<svg class="diagrama" viewBox="0 0 1640 470">
+  <rect x="80" y="320" width="480" height="130"/>
+  <text x="320" y="385">Variable A</text>
+  <g data-paso="0" data-sale="atenuar"><path class="flecha" d="M580 385 L1078 385"/></g>
+  <g data-paso> … lo que entra en el paso 1 … </g>
+</svg>
+```
+
+- `class="flecha"` en un `path` o `line` le pone la punta triangular llena.
+- **Clases de color.** `principal`, `secundario` y `tenue`. `grueso` da 6 px, y `relleno` es una superficie de tinte sin borde.
+- **Texto.** Va centrado en su punto. `inicio` o `fin` cambian el anclaje, y `nota` es la sans itálica gris de los rótulos de las flechas.
+
+## JavaScript propio de una clase
+
+Para lo que no es declarativo (un gráfico de datos, una actividad interactiva), en `clase.js`, que va después de `objetos.js`:
+
+```html
+<script>
+Motor.diapositiva('id-de-la-section', {
+  preparar(el) { /* una vez, al cargar: construir el SVG */ },
+  entrada(el, tl) { /* se suma a la entrada automática */ },
+  pasos: [ (el, tl) => { /* paso propio */ } ]   // o { 3: fn } para sumarse al paso 3
+});
+</script>
+```
+
+`detener(el)` se llama al salir de la diapositiva, para parar lo que se repite solo (un carrusel, una simulación); lo que se arranca en la entrada se arranca solo si `!Motor.instantaneo`. `automatico: false` apaga la entrada y los pasos declarativos de esa diapositiva. Las utilidades están en `Motor.anim`:
+- **Entradas.** `sube`, `aparece`, `mascara` y `atenuar`.
+- **Trazos.** `dibujar` y `ocultarTrazo`.
+- **Grupos SVG.** `dibujarGrupo` y `ocultarGrupo`.
+- **Cifras.** `contar`.
+
+También están:
+- `Motor.svg(tag, attrs, padre)` y `Motor.flecha(path)` para dibujar.
+- `Motor.fmt(v, decimales)`, que escribe con coma (punto en inglés) y signo menos tipográfico.
+- `Motor.t(texto)`, que traduce **todo texto que arme `clase.js`** (rótulos, títulos de figuras, resultados). En español lo deja igual y lo anota para `traducir`; en inglés lo busca en `i18n/en.js`. Lo que está en el HTML se traduce solo.
+- `Motor.color('principal')` para leer la paleta.
+- `Motor.componente(selector, construir)`, para registrar un objeto nuevo.
+
+## Figuras 3D
+
+Las figuras 3D usan three.js (r187) y viven en `motor/tres/`, aparte del resto del motor. Pesan unos 3 MB (el paquete y la foto de estudio), así que solo se copian a las clases que las enlazan. Nacieron en el piloto `diapositivas-web/demo-galton-3d/` (25 nov 2026).
+
+- **Cuándo.** Solo cuando el concepto es un objeto físico o un proceso en el espacio (una máquina, un experimento, una superficie), y como guía, un momento 3D por clase.
+- **Cuánto realismo.** Hasta la luz de estudio y el desenfoque en los acercamientos. Sin lugares, mesas ni objetos de decorado, que distraen del concepto (decisión del 25 nov, en `DECISIONES.md`).
+- **Siempre con respaldo.** Sin WebGL, la figura dibuja su versión SVG con los mismos datos y los mismos pasos.
+- **Cómo se enlaza.** `<script src="motor/tres/tres.js"></script>` después de `objetos.js`, y después `clase.py motor <carpeta>`, para que la copia de la clase reciba `motor/tres/`.
+
+### La máquina de Galton (`galton3d`)
+
+```html
+<figure class="galton3d" data-semilla="2026" data-marcas="C S" data-rotulo="Número de caras"
+        data-unidad="cara caras" aria-label="Máquina de Galton con el histograma de caras"></figure>
+```
+
+| Atributo | Qué | Por defecto |
+|---|---|---|
+| `data-semilla` | la semilla de las 1.000 personas: un número al azar por clavo, y la cuenta va a la derecha si es menor que *p* | 2026 |
+| `data-marcas` | la marca de cada clavo, a la derecha y a la izquierda (`C S`, `+1 0`) | `C S` |
+| `data-rotulo` | el nombre del eje (se traduce solo) | ninguno |
+| `data-unidad` | el resultado en singular y plural (`punto puntos`) | `cara caras` |
+| `data-curva` | `normal`, o `binomial` (la exacta, que sigue al deslizador) | `normal` |
+| `data-pasos-desde` | el número del primer paso de la figura | 1 |
+| `data-pmax` | la proporción de la casilla más llena, que da el alto de los montones | 0,27 con la normal y 0,40 con la binomial |
+| `data-deslizador`, `data-cifra` | selectores, dentro de la diapositiva, del deslizador de la probabilidad de acertar y de la cifra que la muestra | ninguno |
+| `--ancho` | el ancho de la figura (`style="--ancho: 780px"` o en `clase.css`) | 900px |
+
+- **Pasos con número fijo**, desde `data-pasos-desde`: 1 a 3, una persona cada uno (la cámara se acerca y la sigue, con la marca de cada clavo y su resultado); 4, cien; 5, mil y la curva. El texto de la diapositiva usa esos mismos números (`data-paso="5"`).
+- **Resultados.** Los `<b data-resultado="0">` (1 y 2) de la diapositiva reciben el resultado de cada persona («6 caras»), traducido con `Motor.t`.
+- **Deslizador.** Si lo hay, el campo de clavos se inclina, cada cuenta salta a su nueva casilla y la curva binomial cambia. La figura lo vuelve a 0,50 al entrar.
+- **Interacción.** Al arrastrar, la máquina gira hasta ±25° y vuelve sola. Un clic corto avanza.
+- **`?plano`** muestra el respaldo SVG para comparar, y **`?sinfoto`**, la luz de código sin la foto de estudio.
+
+### El campo de marcas (`figure.campo` con `data-3d`)
+
+Es el campo de `datos.js` dibujado con esferas (11 dic): una malla con instancias, el piso inclinado hacia la cámara y el recinto y la flecha planos sobre el piso. Su código está en `datos.js` y no en `tres.js`, porque comparte la geometría y los estados con la versión SVG, que es su respaldo. Uso en «Figuras e interacción».
+
+### Lo que el motor hace solo (`Tres.escena`)
+
+Todo lo que no es de la figura lo pone el escenario, así que una figura nueva no lo repite:
+- **Lienzo transparente** (la figura flota sobre el fondo de la diapositiva) con tono neutro, sombras suaves y una sombra CSS bajo el lienzo.
+- **Luz de estudio.** Un sol rasante desde arriba a la izquierda y un relleno. La foto de estudio reemplaza a la luz de código cuando llega, después de la entrada y en un momento libre. Nunca se carga en el celular, ni en el archivo único de `empaquetar`, que se queda con la luz de código.
+- **Modo oscuro y apariencia.** La figura se vuelve a pintar con la paleta cuando cambia `data-tema` o llega el aviso `motor:apariencia` (otra pareja o fondo del menú).
+- **Cámara.** Vista general ajustada a la caja de la figura, entrada desde un poco más lejos, paralaje con el puntero y acercamiento que sigue el foco de la figura, con los bordes del lienzo desvanecidos.
+- **Rótulos en SVG** encima del lienzo, con las clases CSS de siempre y `Motor.t`, proyectados desde el 3D en cada cuadro y ocultos si salen del cuadro.
+- **Desenfoque de cámara**, solo en los acercamientos, enfocado en el foco de la figura.
+- **Rendimiento.** Solo dibuja mientras la diapositiva está a la vista y solo si algo cambió. Compila los shaders antes de mostrarse, para que la entrada no dé un tirón. Baja la resolución si los cuadros tardan bastante más que la cadencia del navegador (el tope de 30 Hz del ahorro de energía no cuenta como lentitud). En la lectura (celular, PDF) dibuja un solo cuadro, el final.
+
+### Una figura propia
+
+Se escribe en `clase.js` sin compilar nada: `Tres.THREE` es three.js completo.
+
+```js
+Motor.componente('.mi-figura', fig => {
+  const est = { gira: 0 };                         // lo que mueven las tweens de los pasos
+  if (!Tres.soporta()) return null;                // sin WebGL: aquí iría el respaldo SVG
+  const { THREE } = Tres, esc = Tres.escena(fig);
+  const cubo = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshStandardMaterial());
+  cubo.castShadow = true;
+  esc.grupo.add(cubo);                             // todo cuelga de esc.grupo, que gira al arrastrar
+  esc.rotulo(Motor.t('Un cubo'), 'rot', [0, -1.7, 0], () => 1);
+  esc.figura({
+    caja: { x: 0, y: 0, ancho: 3, alto: 4 },       // lo que encuadra la vista general
+    actualizar() { cubo.rotation.y = est.gira; return false; },   // ¿se mueve algo fuera de las tweens?
+    pintar() { cubo.material.color.copy(esc.color('principal')); },
+    firma: () => est.gira                          // si no cambia, no se dibuja
+  });
+  return {
+    reset() { est.gira = 0; esc.reiniciar(); },
+    entrada(tl, at) { esc.entrada(tl, at); esc.activar(); },
+    pasos: () => [{ entrar: esc.paso(tl => tl.to(est, { gira: Math.PI, duration: 1.2 }, 0)) }],
+    detener: esc.pausar
+  };
+});
+```
+
+- **La figura necesita un tamaño** en `clase.css` (por ejemplo, `.mi-figura { width: 700px; aspect-ratio: 4 / 3; }`); el lienzo la llena.
+- **Lo que se ve es una función de unos números que mueven las tweens** de los pasos. Así, retroceder, `?estatico` y el modo instantáneo (que rehace la diapositiva de una) dejan el estado exacto. `esc.paso(fn)` arma el paso en su propia línea de tiempo y, si el motor está rehaciendo la diapositiva, hace saltar la cámara en vez de viajar.
+- **Si algo se mueve fuera de las tweens** (un arrastre, un deslizador), `actualizar` devuelve `true` mientras se mueve, o se llama a `esc.marcar()`.
+- **Para el acercamiento**, la figura da `foco: () => ({ mira, nitido })` (dos `Vector3` en coordenadas de `esc.grupo`) y un paso mueve `esc.vista.zoom` de 0 a 1.
+- **Colores**, siempre de la paleta con `esc.color('nombre')`, dentro de `pintar(oscuro)`.
+- **Al construirse, todo queda visible**, para que se compile de antemano; `actualizar` pone después cada cosa en su estado.
+- **Opciones de `Tres.escena(fig, op)`:** `fov` (28), `margen` alrededor de la caja (0,55), `apertura` del desenfoque (0,008), `giro` máximo al arrastrar (0,44 rad), `vuelve: false` para que la figura se quede donde la dejan al soltarla (por defecto vuelve sola a 0; 11 dic, D9 de la Clase 2 de Estadística PUJ) y `foto: false`.
+
+### Presupuesto y medición
+
+- **La máquina de Galton** (Mac M4, 26 nov): 23 llamadas de dibujo, unos 440.000 triángulos por cuadro (cuentas y sombras) y 0,9 ms de CPU. La GPU tarda unos 5 ms por cuadro y 8 ms con desenfoque. Al entrar, ningún cuadro pasa de 18 ms, y con la figura quieta no se dibuja nada.
+- **Medir** con `Tres.figuras.<id de la diapositiva>.info()` en la consola, antes y después de cada cambio. La GPU se mide leyendo un píxel (`readPixels`), porque `gl.finish()` no espera en Chrome sobre Metal.
+- **Contar antes de optimizar** (skill `threejs-performance`): instancias para lo repetido, pocos segmentos en lo pequeño y piezas fijas con la matriz compuesta una vez.
+
+### Límites
+
+- El archivo único de `empaquetar` lleva el 3D, pero no la foto de estudio.
+- `tres.js` es un script clásico, no un módulo ES, porque `empaquetar` solo incorpora `<script src>` y Chrome bloquea los módulos desde `file://`.
+- En un computador sin WebGL va el respaldo SVG, y en uno con tarjeta gráfica débil, la resolución baja sola.
+- **La fuente** está en `diapositivas-web/herramientas/tres/` (ver su `CLAUDE.md`) y se construye con `npm run build`.
+
+## Lo que el motor ya cumple
+
+- **Movimiento.** La entrada sube 20 px en 0,7 s con `power4.out`, en cascada de 0,12 s. El cambio de diapositiva es un fundido de 0,3 s, lo anterior queda al 60 % (se sigue leyendo) y el texto nunca rebota.
+- **Color.** Sale solo de `paleta.css`. X va en el principal y Y en el secundario, y sobre los rellenos solo va tinta.
+- **Escritura.** Los números van en español (0,05; −0,59; 99,7 %); en inglés, con punto (0.05).
+- **Idioma.** La clase está en español; con `?en` o el botón de la portada, el motor reemplaza antes de preparar las diapositivas cada bloque (títulos, párrafos, viñetas, celdas, rótulos SVG), los textos sueltos, los atributos (`data-explica`, `aria-label`, `alt`, `data-rotulos`…) y el título de la página, con el diccionario `window.TRADUCCION_EN` de `i18n/en.js` (clave: el `innerHTML` en español con los espacios normalizados). Lo que no esté en el diccionario queda en español.

@@ -1,4 +1,5 @@
-/* motor/interaccion.js — perilla con tutorial tácito y frase viva (D), arrastrar fichas (E).
+/* motor/interaccion.js — perilla con tutorial tácito y frase viva (D), arrastrar fichas (E), registro en vivo (F, 11 dic)
+   y tarjetas de clasificación (G, 11 dic).
    Módulo del motor (27 nov 2026; GAP del taller de AFE). Contrato: SISTEMA.md. Uso: MOTOR.md.
    Orden: gsap → motor.js → objetos.js → verbos.js → datos.js → senderos.js → camara.js → interaccion.js → (la clase).
    Sus componentes se construyen al final de cada raíz (diapositiva o escenario): encuentran ya hechas las figuras de los
@@ -91,7 +92,69 @@
      origen: 'mano'|'propuesta'|'sueltas'|'vuelta', instantaneo }. Motor.arrastre.de(nodo) da { ver(), reiniciar(),
      estado() }.
 
-   ══════ LO HECHO A MANO (las dos piezas) ══════
+   ══════ F · REGISTRO EN VIVO (11 dic 2026; GAP C de la Clase 2 de Estadística PUJ 2027-1) ══════
+   <figure class="registro" id="manos" data-columnas="Ronda 1 | Ronda 2 | Ronda 3" data-filas="izq=Izquierda | der=Derecha"
+           data-ejemplo="DATOS.puntos.ejemplo.manos" data-calculadas="ok=Acertaron"></figure>
+   - Una tabla de casillas numéricas que el docente llena con el teclado sin que la diapositiva avance: un conteo a mano
+     alzada, las respuestas del grupo, las monedas de una simulación. data-columnas y data-filas («clave=Nombre | …»; sin
+     clave, las columnas son 1, 2, … y las filas, el nombre sin tildes), data-rotulo-filas (la esquina), data-calculadas
+     (filas de solo lectura, debajo: las llena una función, ver abajo), data-decimales (los de las filas calculadas),
+     data-ancho-rotulos y data-ancho-columna (px: para alinear las columnas con una figura, como las barras de cada ronda).
+   - Los valores son datos, no estado: duran entre pasos y diapositivas y no vuelven atrás al retroceder. Al presentar se
+     guardan en el navegador por clase (localStorage, con la llave data-guardar o el id) y el botón «Borrar» (dos clics)
+     los quita. ?prueba, ?estatico, el PDF y el celular no leen lo guardado: muestran el ejemplo.
+   - El ejemplo: data-ejemplo (un objeto por fila, { izq: [24, 8, …] }, una matriz o «24 8 …; 6 22 …»). Una casilla vacía
+     lo muestra en tenue y, mientras haya alguna, se ve el rótulo «Datos de ejemplo» (data-rotulo-ejemplo lo cambia). En el
+     PDF y el celular va escrito en tenue. Una fila calculada va en tenue en las columnas con algún dato de ejemplo.
+   - Teclado: Enter o ↓ pasan a la casilla siguiente (por columna: izquierda y derecha de la ronda 1, después la ronda 2…),
+     ↑ a la anterior, Esc suelta la casilla. El control remoto (PageDown, PageUp) sigue pasando diapositivas, y al cambiar
+     de paso la casilla suelta el foco. Un clic en el registro no avanza.
+   - Estados (lo visual; data-estados y data-pasos-en, como en datos.js): entra=<filas o columnas> (lo que entra en un
+     estado empieza oculto, sin mover la tabla) · sale · atenuar=<lista>|no (al 60 %) · recuadro=<fila o columna>|no (un
+     marco en el principal que viaja de una a otra; el encabezado de la columna toma el principal) · ver=si|no.
+     data-atenuar y data-recuadro dan el estado inicial. En el escenario, data-caja="x y ancho" (en %) lo ubica.
+   - Partes: table.registro-tabla > th.col.c-<columna>, tr.fila.f-<fila> (.calculada) > td.casilla.c-<columna> >
+     input.casilla-entrada (u output); .registro-ejemplo, .registro-borrar, .registro-recuadro. Sirven de actores.
+   - Evento 'motor:registro' (burbujea) al construir (origen «inicio») y con cada cambio («mano», «borrar», «otro»: llegó
+     de otra copia), con d = { valores (null donde no hay dato), efectivos (con el ejemplo donde falta), ejemplo (true donde
+     se ve el ejemplo), filas, columnas, cambio: { fila, columna, valor }, origen, registro }.
+   - Desde JavaScript: Motor.registro.de('#manos') da { valores(), efectivos(), ejemplos(), poner(fila, columna, v),
+     borrar(), calcular(fila, fn), escuchar(fn) }. Motor.registro.calcular('#manos', 'ok', (E, d) => [ … ]) llena una fila
+     calculada (un valor por columna) y se recalcula con cada cambio; Motor.registro.escuchar('#manos', d => …) llama ya
+     y en cada cambio. Las dos sirven antes de que el registro exista (al cargar el JavaScript de la clase).
+
+   ══════ G · TARJETAS DE CLASIFICACIÓN (11 dic 2026; GAP C de la Clase 3 de Estadística PUJ 2027-1) ══════
+   <div class="tarjetas" id="tj" data-tarjetas="DATOS.tarjetas.ejemplos" data-arbol="#tipos" data-ritmo="entra-cae"></div>
+   - Una tarjeta por ejemplo, tomada de DATOS: una lista de { tema, titulo (o variable, o pregunta), detalle (o registro,
+     categorias, opciones), va, razon, par, clave }, o { lista: […], botones: […], va } con lo común. Cada tarjeta tiene
+     dos formas: la grande, que entra al centro (la caja del .tarjetas, que ubica la clase), y la chica, encogida a su
+     título, que vive en su bandeja: el elemento con data-bandeja="<va>" del árbol que diga data-arbol (figure.arbol
+     vertical con bandejas=…, datos.js) o, sin data-arbol, de su secuencia o diapositiva. La chica que acaba de llegar va
+     abierta (en el principal, con lo que diga data-abierta: «razon» por defecto, «detalle razon», «detalle» o «no») y se
+     cierra cuando llega la siguiente. Las tarjetas con el mismo «par» van juntas, lado a lado.
+   - Estados (data-estados y data-pasos-en, como las figuras de datos; se nombra una tarjeta por su número, su clave, su
+     par o «todas»): entra=<tarjetas> (al centro) · cae=<tarjetas> (queda resuelta y va a su bandeja: si estaba en el
+     centro, vuela y se encoge; si no, entra ya en su bandeja) · resuelve= (marca su respuesta y muestra su razón, sin
+     moverse) · revela= (además, la corrección: el detalle pasa al corregido o, con dos, se separa en dos partes) ·
+     sale= · abierta=<tarjetas>|no · atenuar=<tarjetas>|no (al 60 %). data-inicio="cae=todas" deja un estado ya puesto.
+   - data-ritmo arma los estados de siempre, un grupo por paso: «entra-cae» (entra y en el paso siguiente cae), «cae»
+     (cada una entra ya en su bandeja), «entra-revela» (entra y en el siguiente se revela; las anteriores bajan al
+     60 %) y «entra». Los de data-estados van después. data-lugares="fila" pone las grandes lado a lado, cada una en su
+     lugar (por defecto, todas en el mismo lugar, una a la vez).
+   - Botones (opcional): data-botones="nominal=Nominal | ordinal=Ordinal" o botones: [{ clave, texto }] en los datos. La
+     respuesta correcta de cada tarjeta es su «va» o su lista «correctas» (una o varias); «tambien» son las que no son
+     la de fondo pero valen. Al tocar un botón queda marcado (✓ acierto, ✕ fallo, + también) y sale su línea de retro:
+     retro: { clave: texto } en la tarjeta o, si no, «Sí.» con su razón o «No.» (data-acierto y data-fallo los cambian).
+     Con todas las correctas marcadas, la revelación sale sin esperar el paso. No guarda votos. Lo tocado dura hasta
+     el próximo cambio de paso; el paso deja el estado resuelto (si ya estaba a mano, solo lo confirma).
+   - Lectura (PDF y celular): el estado final de cada diapositiva; los botones no responden.
+   - Partes: article.tarjeta.t-<clave> (.resuelta, .revelada) > p.t-tema, p.t-titulo, div.t-cuerpo > p.t-detalle y
+     div.t-correccion > p.t-parte, div.t-botones > button.t-boton (.marcado.acierto|.fallo|.tambien), div.t-retro; en la
+     bandeja, div.tarjeta-chica.t-<clave> (.abierta) > p.t-titulo, p.t-detalle, p.t-razon. Sirven de actores.
+   - Evento 'motor:tarjeta' (burbuja) al tocar un botón, con d = { tarjeta, boton, marcado, acierto, revelada, tarjetas }.
+     Motor.tarjetas.de('#tj') da { estado(), aplicar('cae=3') }. ?prueba avisa si lo que cayó no cabe en su bandeja.
+
+   ══════ LO HECHO A MANO (las piezas) ══════
    El estado es función de (diapositiva, paso). Lo que el docente hace a mano (mover la perilla, arrastrar una ficha,
    «Ver propuesta» o «Empezar de nuevo») vive hasta el próximo cambio de paso: al avanzar, la pieza vuelve animada al
    estado del paso nuevo (o hace el paso, si es el suyo, desde donde quedó); al retroceder o saltar, se reconstruye al
@@ -915,6 +978,694 @@ function arrastre(cont) {
 }
 M.componente('.arrastre', arrastre);
 M.arrastre = { de: nodo => arrastres.get(nodo && nodo.closest ? nodo.closest('.arrastre') || nodo : nodo) || null };
+
+/* ======================= F · registro en vivo (11 dic 2026; GAP C de la Clase 2 de Estadística PUJ 2027-1) ======================= */
+const registros = new Map();       // elemento .registro → api
+const hermanos = new Map();        // llave de guardado → Set de api (las copias del PDF, o dos registros con la misma llave)
+const pendientesR = [];            // Motor.registro.calcular / escuchar antes de construir: { ref, clave?, fn, tipo }
+/* lo escrito se guarda en el navegador solo al presentar; ?prueba, ?estatico, el PDF y el celular muestran el ejemplo */
+const GUARDA = !(P.has('prueba') || P.has('estatico') || P.has('imprimir'));
+const leerDatos = v => (M.datos && M.datos.leer ? M.datos.leer(v) : v);
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'x';
+/* «clave=Nombre | clave=Nombre» (sin «=», la clave sale del nombre; en columnas, 1, 2, …), un arreglo o una ruta */
+function conClaves(v, numerar) {
+  v = leerDatos(v);
+  const l = Array.isArray(v) ? v.map(String) : String(v ?? '').split('|');
+  return l.map(s => s.trim()).filter(Boolean).map((s, i) => {
+    const m = s.match(/^([\w-]+)\s*=\s*(.+)$/);
+    return m ? { k: m[1], nombre: m[2].trim() } : { k: numerar ? String(i + 1) : slug(s), nombre: s };
+  });
+}
+/* un número escrito a mano: «12», «12,5», «1.250» (miles) o «−3»; vacío o sin número es null */
+function leerNumero(t) {
+  t = String(t ?? '').trim().replace(/−/g, '-');
+  if (!t) return null;
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const v = M.numero(t);
+  return Number.isFinite(v) ? v : null;
+}
+/* estados «a=1; b=2 | c=3» (como en datos.js) */
+function estadosR(v) {
+  if (v == null || !String(v).trim()) return [];
+  return String(v).split('|').map(e => {
+    const o = {};
+    e.split(';').forEach(par => { const i = par.indexOf('='); const k = (i < 0 ? par : par.slice(0, i)).trim(); if (k) o[k] = i < 0 ? '' : par.slice(i + 1).trim(); });
+    return o;
+  });
+}
+/* al cambiar de paso o de diapositiva, una casilla con el foco lo suelta: las flechas vuelven a pasar diapositivas */
+document.addEventListener('motor:cambio', () => {
+  const a = document.activeElement;
+  if (a && a.matches && a.matches('.m-registro input.casilla-entrada')) a.blur();
+});
+
+function registro(el) {
+  const filas = conClaves(el.dataset.filas), cols = conClaves(el.dataset.columnas, true), calc = conClaves(el.dataset.calculadas);
+  if (!filas.length || !cols.length) { avisar(`registro ${describir(el)}: faltan data-filas o data-columnas («clave=Nombre | …»)`); return null; }
+  const quien = `registro ${describir(el)}`;
+  const vistas = new Set();
+  [...filas, ...calc].forEach(f => { if (vistas.has(f.k)) avisar(`${quien}: la fila «${f.k}» está dos veces`); vistas.add(f.k); });
+  const dec = el.dataset.decimales != null ? Math.max(0, +el.dataset.decimales || 0) : 0;
+  const fmt = v => (v == null || v === '' ? '' : typeof v === 'number' ? (Number.isFinite(v) ? M.fmt(v, Number.isInteger(v) ? 0 : dec) : '—') : M.t(String(v)));
+  const leyendoYa = leyendo();
+
+  /* ---------- el ejemplo: un objeto por fila ({ izq: [24, 8, …] }), una matriz o «24 8 …; 6 22 …» ---------- */
+  const E = Object.fromEntries(filas.map(f => [f.k, cols.map(() => null)]));
+  {
+    let x = leerDatos(el.dataset.ejemplo);
+    if (typeof x === 'string') x = x.split(';').map(f => f.trim().split(/\s+/).filter(Boolean));
+    const fila = (k, l) => { if (E[k] && Array.isArray(l)) cols.forEach((_, j) => { E[k][j] = l[j] == null ? null : leerNumero(l[j]); }); };
+    if (Array.isArray(x)) filas.forEach((f, i) => fila(f.k, x[i]));
+    else if (x && typeof x === 'object') for (const k in x) { if (E[k]) fila(k, x[k]); else avisar(`${quien}: el ejemplo trae la fila «${k}», que no está en data-filas`); }
+  }
+
+  /* ---------- la tabla ---------- */
+  const nuevo = (tag, cls, padre, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (padre) padre.append(e); return e; };
+  [...el.children].forEach(c => { if (!c.matches('figcaption')) c.remove(); });
+  el.classList.add('m-registro');
+  el.setAttribute('data-interactivo', '');
+  const tabla = nuevo('table', 'registro-tabla');
+  el.prepend(tabla);
+  const wRot = el.dataset.anchoRotulos, wCol = el.dataset.anchoColumna;
+  if (wRot || wCol) {
+    const cg = nuevo('colgroup', '', tabla);
+    nuevo('col', '', cg).style.width = wRot ? parseFloat(wRot) + 'px' : '';
+    cols.forEach(() => { nuevo('col', '', cg).style.width = wCol ? parseFloat(wCol) + 'px' : ''; });
+    tabla.classList.add('fija');
+  }
+  const trH = nuevo('tr', '', nuevo('thead', '', tabla));
+  const esquina = nuevo('th', 'esquina', trH, el.dataset.rotuloFilas ? M.t(el.dataset.rotuloFilas) : '');
+  esquina.scope = 'col';
+  const thC = cols.map(c => { const th = nuevo('th', `col c-${slug(c.k)}`, trH, M.t(c.nombre)); th.scope = 'col'; return th; });
+  const tb = nuevo('tbody', '', tabla);
+  const celdas = { f: {}, c: {} };                          // las celdas de cada fila y de cada columna (para los estados)
+  cols.forEach((c, j) => { celdas.c[c.k] = [thC[j]]; });
+  const entradas = {}, salidas = {};
+  const filaHTML = (f, calculada) => {
+    const tr = nuevo('tr', `fila f-${slug(f.k)}${calculada ? ' calculada' : ''}`, tb);
+    const th = nuevo('th', '', tr, M.t(f.nombre)); th.scope = 'row';
+    celdas.f[f.k] = [th];
+    const ins = cols.map((c, j) => {
+      const td = nuevo('td', `casilla c-${slug(c.k)}`, tr);
+      celdas.f[f.k].push(td); celdas.c[c.k].push(td);
+      if (calculada) return nuevo('output', '', td);
+      const i = nuevo('input', 'casilla-entrada', td);
+      Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false });
+      i.setAttribute('aria-label', `${M.t(f.nombre)} · ${M.t(c.nombre)}`);
+      i.dataset.fila = f.k; i.dataset.columna = j;
+      return i;
+    });
+    (calculada ? salidas : entradas)[f.k] = ins;
+  };
+  filas.forEach(f => filaHTML(f, false));
+  calc.forEach(f => filaHTML(f, true));
+  const pie = nuevo('div', 'registro-pie', el);
+  const rotEj = nuevo('span', 'registro-ejemplo', pie, M.t(el.dataset.rotuloEjemplo || 'Datos de ejemplo'));
+  const borrar = nuevo('button', 'registro-borrar', pie, M.t('Borrar'));
+  borrar.type = 'button';
+  const recuadro = nuevo('div', 'registro-recuadro', el);
+  recuadro.setAttribute('aria-hidden', 'true');
+  const cap = el.querySelector(':scope > figcaption');
+  if (cap) el.append(cap);
+  /* en el escenario de una secuencia, data-caja="x y ancho" (en % de su caja) lo ubica, como a las figuras de datos.js */
+  if (el.closest('.escenario')) {
+    const c = String(el.dataset.caja || '').trim().split(/[\s,]+/).map(Number);
+    if (c.length >= 3 && c.every(Number.isFinite)) Object.assign(el.style, { left: c[0] + '%', top: c[1] + '%', width: c[2] + '%' });
+  }
+
+  /* ---------- los valores: datos, no estado (duran entre pasos y diapositivas y se guardan en el navegador) ---------- */
+  const llave = el.dataset.guardar || el.id ? `motor-registro:${location.pathname}:${el.dataset.guardar || el.id}` : '';
+  if (!llave) avisar(`${quien}: sin id ni data-guardar, lo escrito no se guarda en el navegador`);
+  const V = Object.fromEntries(filas.map(f => [f.k, cols.map(() => null)]));
+  const puedeGuardar = GUARDA && !leyendoYa && !!llave;
+  if (puedeGuardar) {
+    try {
+      const g = JSON.parse(localStorage.getItem(llave) || 'null');
+      if (g && typeof g === 'object') filas.forEach(f => { if (Array.isArray(g[f.k])) cols.forEach((_, j) => { const v = g[f.k][j]; V[f.k][j] = typeof v === 'number' && Number.isFinite(v) ? v : null; }); });
+    } catch (e) { /* sin almacenamiento (un navegador que lo bloquea): se escribe igual, sin guardar */ }
+  }
+  const guardar = () => {
+    if (!puedeGuardar) return;
+    try {
+      if (filas.every(f => V[f.k].every(v => v == null))) localStorage.removeItem(llave);
+      else localStorage.setItem(llave, JSON.stringify(V));
+    } catch (e) { /* idem */ }
+  };
+  const copia = o => Object.fromEntries(Object.entries(o).map(([k, l]) => [k, l.slice()]));
+  const efectivos = () => Object.fromEntries(filas.map(f => [f.k, V[f.k].map((v, j) => (v != null ? v : E[f.k][j]))]));
+  const ejemplos = () => Object.fromEntries(filas.map(f => [f.k, V[f.k].map((v, j) => v == null && E[f.k][j] != null)]));
+  const calculos = new Map();      // fila calculada → fn(efectivos, d) → un valor por columna
+  const oyentesR = new Set();
+
+  /* lo que se ve: en vivo, el ejemplo es el placeholder (tenue) de la casilla vacía; en la lectura (PDF, celular) va escrito
+     en tenue y la casilla es de solo lectura */
+  function pintar() {
+    const ej = ejemplos();
+    filas.forEach(f => entradas[f.k].forEach((i, j) => {
+      const v = V[f.k][j], e = E[f.k][j];
+      if (leyendoYa) { i.value = fmt(v != null ? v : e); i.readOnly = true; i.classList.toggle('es-ejemplo', ej[f.k][j]); return; }
+      if (document.activeElement !== i) i.value = v != null ? fmt(v) : '';
+      i.placeholder = e != null ? fmt(e) : '';
+      i.classList.toggle('es-ejemplo', false);
+    }));
+    const hayEj = filas.some(f => ej[f.k].some(Boolean));
+    rotEj.classList.toggle('oculto', !hayEj);
+    /* las filas calculadas: una función de lo que se ve; una columna con algún dato de ejemplo va en tenue */
+    const ef = efectivos(), colEj = cols.map((_, j) => filas.some(f => ej[f.k][j])), d = detalle('calculo', null);
+    calc.forEach(f => {
+      const fn = calculos.get(f.k);
+      let r = [];
+      if (fn) { try { r = fn(ef, d) || []; } catch (err) { console.error(err); } }
+      salidas[f.k].forEach((o, j) => { o.textContent = fmt(r[j]); o.classList.toggle('es-ejemplo', colEj[j] && r[j] != null && r[j] !== ''); });
+    });
+  }
+  function detalle(origen, cambio) {
+    return { valores: copia(V), efectivos: efectivos(), ejemplo: ejemplos(), filas: filas.map(f => f.k), columnas: cols.map(c => c.k),
+      cambio, origen, registro: el, instantaneo: !!M.instantaneo };
+  }
+  function emitir(origen, cambio) {
+    pintar();
+    const d = detalle(origen, cambio);
+    oyentesR.forEach(fn => { try { fn(d); } catch (err) { console.error(err); } });
+    el.dispatchEvent(new CustomEvent('motor:registro', { detail: d, bubbles: true }));
+  }
+  /* lo escrito en una copia (la misma llave) pasa a las demás */
+  const avisarHermanos = () => (hermanos.get(llave) || []).forEach(h => { if (h !== api) h._recibir(V); });
+
+  /* ---------- escribir con el teclado (no avanza la diapositiva) ---------- */
+  const orden = cols.flatMap((_, j) => filas.map(f => entradas[f.k][j]));   // por columna: izquierda y derecha de la ronda 1, …
+  const ir = (i, paso) => { const k = orden.indexOf(i) + paso; if (k >= 0 && k < orden.length) { orden[k].focus(); orden[k].select(); } else i.blur(); };
+  el.addEventListener('input', e => {
+    const i = e.target;
+    if (!i.matches || !i.matches('input.casilla-entrada') || leyendoYa) return;
+    const limpio = i.value.replace(/[^\d.,−-]/g, '');
+    if (limpio !== i.value) i.value = limpio;
+    const f = i.dataset.fila, j = +i.dataset.columna, v = leerNumero(limpio);
+    if (V[f][j] === v) return;
+    V[f][j] = v;
+    guardar(); avisarHermanos();
+    emitir('mano', { fila: f, columna: cols[j].k, valor: v });
+  });
+  el.addEventListener('keydown', e => {
+    const i = e.target;
+    if (!i.matches || !i.matches('input.casilla-entrada')) return;
+    const k = e.key;
+    /* el control remoto (PageDown, PageUp) sigue pasando diapositivas; lo demás se queda en la casilla */
+    if (k === 'PageDown' || k === 'PageUp') { i.blur(); return; }
+    e.stopPropagation();
+    if (k === 'Enter' || k === 'ArrowDown') { e.preventDefault(); ir(i, 1); }
+    else if (k === 'ArrowUp') { e.preventDefault(); ir(i, -1); }
+    else if (k === 'Escape') i.blur();
+  });
+  el.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input.casilla-entrada')) e.target.select(); });
+  el.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input.casilla-entrada')) pintar(); });
+  /* «Borrar»: dos clics (el primero pide confirmar, por 4 s), para no perder lo escrito con un clic suelto */
+  let confirmar = null;
+  const normalBoton = () => { clearTimeout(confirmar); confirmar = null; borrar.classList.remove('confirmar'); borrar.textContent = M.t('Borrar'); };
+  borrar.addEventListener('click', e => {
+    e.stopPropagation(); borrar.blur();
+    if (leyendoYa) return;
+    if (!confirmar) { borrar.classList.add('confirmar'); borrar.textContent = M.t('¿Borrar todo?'); confirmar = setTimeout(normalBoton, 4000); return; }
+    normalBoton();
+    filas.forEach(f => V[f.k].fill(null));
+    guardar(); avisarHermanos();
+    emitir('borrar', null);
+  });
+
+  /* ---------- estados (lo visual): filas o columnas que entran, salen o se atenúan, y el recuadro ---------- */
+  const refs = new Map();
+  filas.concat(calc).forEach(f => refs.set(f.k, { tipo: 'f', k: f.k }));
+  cols.forEach(c => { if (refs.has(c.k)) avisar(`${quien}: «${c.k}» es una fila y una columna; los estados la toman como fila`); else refs.set(c.k, { tipo: 'c', k: c.k }); });
+  const resolver = t => {
+    if (/^tod[oa]s?$/i.test(t)) return [...refs.keys()].filter(k => refs.get(k).tipo === 'f');
+    if (refs.has(t)) return [t];
+    const s = [...refs.keys()].find(k => slug(k) === slug(t));
+    if (s) return [s];
+    avisar(`${quien}: «${t}» no es una fila (${[...filas, ...calc].map(f => f.k).join(', ')}) ni una columna (${cols.map(c => c.k).join(', ')})`);
+    return [];
+  };
+  const listaR = v => { const s = String(v ?? '').trim(); if (!s || /^no$/i.test(s)) return []; return [...new Set(s.split(/[\s,]+/).filter(Boolean).flatMap(resolver))]; };
+  const CLAVES_E = ['entra', 'sale', 'atenuar', 'recuadro', 'ver'];
+  const normal = e => {
+    const o = {};
+    for (const k0 in e) {
+      const k = k0.trim(), v = String(e[k0] ?? '').trim();
+      if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
+      if (k === 'recuadro') o.recuadro = /^no$/i.test(v) || !v ? '' : (resolver(v)[0] || '');
+      else if (k === 'ver') o.ver = !/^(no|false|0)$/i.test(v);
+      else o[k] = listaR(v);
+    }
+    return o;
+  };
+  const estados = estadosR(el.dataset.estados).map(normal);
+  const entran = new Set(estados.flatMap(e => e.entra || []));
+  const inicial = { ver: true, ocultas: [...entran], aten: listaR(el.dataset.atenuar), recuadro: el.dataset.recuadro ? (resolver(el.dataset.recuadro)[0] || '') : '' };
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const siguiente = (s0, e) => {
+    const s = clon(s0), oc = new Set(s.ocultas);
+    (e.entra || []).forEach(k => oc.delete(k));
+    (e.sale || []).forEach(k => oc.add(k));
+    s.ocultas = [...oc];
+    if (e.aten) s.aten = e.aten;
+    if (e.recuadro != null) s.recuadro = e.recuadro;
+    if (e.ver != null) s.ver = e.ver;
+    return s;
+  };
+  const ATEN = () => (leyendo() ? 1 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--atenuado')) || .6));
+  /* el nivel de cada celda: oculta (0), atenuada (60 %) o entera, según su fila y su columna */
+  const todasCeldas = [esquina, ...thC, ...Object.values(celdas.f).flatMap(l => l)];
+  const nivelDe = s => {
+    const oc = new Set(s.ocultas), at = new Set(s.aten), n = ATEN(), m = new Map();
+    const marcar = (c, k) => { const o = m.get(c) || { oc: false, at: false }; if (oc.has(k)) o.oc = true; if (at.has(k)) o.at = true; m.set(c, o); };
+    Object.entries(celdas.f).forEach(([k, l]) => l.forEach(c => marcar(c, k)));
+    Object.entries(celdas.c).forEach(([k, l]) => l.forEach(c => marcar(c, k)));
+    m.set(esquina, { oc: false, at: false });
+    return new Map([...m].map(([c, o]) => [c, o.oc ? 0 : o.at ? n : 1]));
+  };
+  /* el recuadro: la caja de una fila (de su nombre a la última casilla) o de una columna (de su encabezado a la última fila visible) */
+  const cajaDe = (k, s) => {
+    const r = refs.get(k);
+    if (!r) return null;
+    const oc = new Set(s.ocultas);
+    let l = r.tipo === 'f' ? celdas.f[k] : celdas.c[k].filter(c => { const f = Object.keys(celdas.f).find(fk => celdas.f[fk].includes(c)); return !f || !oc.has(f); });
+    if (!l.length) return null;
+    const base = el.getBoundingClientRect(), esc = el.offsetWidth ? base.width / el.offsetWidth : 1;
+    const rs = l.map(c => c.getBoundingClientRect());
+    const x0 = Math.min(...rs.map(q => q.left)), y0 = Math.min(...rs.map(q => q.top)), x1 = Math.max(...rs.map(q => q.right)), y1 = Math.max(...rs.map(q => q.bottom));
+    const M_ = 6;
+    return { left: (x0 - base.left) / esc - M_, top: (y0 - base.top) / esc - M_, width: (x1 - x0) / esc + 2 * M_, height: (y1 - y0) / esc + 2 * M_ };
+  };
+  let st = null;
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const n0 = nivelDe(s0), n1 = nivelDe(s1);
+    if (s0.ver !== s1.ver) tl.fromTo(el, { opacity: s0.ver ? 1 : 0 }, { opacity: s1.ver ? 1 : 0, duration: .45, immediateRender: false }, at);
+    todasCeldas.forEach(c => { const a = n0.get(c) ?? 1, b = n1.get(c) ?? 1; if (a !== b) tl.fromTo(c, { opacity: a }, { opacity: b, duration: .45, immediateRender: false }, at); });
+    if (s0.recuadro !== s1.recuadro) {
+      const b = s1.recuadro ? cajaDe(s1.recuadro, s1) : null, a = s0.recuadro ? cajaDe(s0.recuadro, s0) : null;
+      if (b && a) tl.fromTo(recuadro, Object.assign({ opacity: 1 }, a), Object.assign({ opacity: 1 }, b, { duration: .6, ease: MOV.cambio, immediateRender: false }), at);
+      else if (b) { tl.set(recuadro, b, at); tl.fromTo(recuadro, { opacity: 0 }, { opacity: 1, duration: .35, immediateRender: false }, at); }
+      else if (a) tl.fromTo(recuadro, { opacity: 1 }, { opacity: 0, duration: .3, immediateRender: false }, at);
+      const th0 = s0.recuadro && refs.get(s0.recuadro)?.tipo === 'c' ? thC[cols.findIndex(c => c.k === s0.recuadro)] : null;
+      const th1 = s1.recuadro && refs.get(s1.recuadro)?.tipo === 'c' ? thC[cols.findIndex(c => c.k === s1.recuadro)] : null;
+      tl.call(() => { if (th0) th0.classList.remove('en-recuadro'); if (th1) th1.classList.add('en-recuadro'); }, null, at + .1);
+    }
+  };
+  /* si la caja del escenario cambia de tamaño (otra composición), el recuadro sigue a su fila o columna */
+  if (window.ResizeObserver) new ResizeObserver(() => { if (st && st.recuadro && !gsap.isTweening(recuadro)) { const b = cajaDe(st.recuadro, st); if (b) gsap.set(recuadro, b); } }).observe(tabla);
+
+  const api = {
+    el,
+    valores: () => copia(V), efectivos, ejemplos,
+    /* escribe una casilla desde JavaScript (como si la escribiera el docente) */
+    poner(fila, columna, v) {
+      const j = typeof columna === 'number' && !cols.some(c => c.k === String(columna)) ? columna : cols.findIndex(c => c.k === String(columna));
+      if (!V[fila] || j < 0 || j >= cols.length) { avisar(`${quien}: poner(${fila}, ${columna}): no hay esa casilla`); return; }
+      V[fila][j] = v == null || v === '' ? null : leerNumero(v);
+      guardar(); avisarHermanos(); emitir('mano', { fila, columna: cols[j].k, valor: V[fila][j] });
+    },
+    borrar() { filas.forEach(f => V[f.k].fill(null)); guardar(); avisarHermanos(); emitir('borrar', null); },
+    /* una fila calculada: fn(efectivos, d) devuelve un valor por columna (número o texto); se recalcula con cada cambio */
+    calcular(clave, fn) {
+      if (!salidas[clave]) { avisar(`${quien}: calcular('${clave}'): no es una fila de data-calculadas`); return; }
+      calculos.set(clave, fn); pintar();
+    },
+    escuchar(fn) { oyentesR.add(fn); fn(detalle('inicio', null)); return () => oyentesR.delete(fn); },
+    _recibir(W2) { filas.forEach(f => { V[f.k] = W2[f.k].slice(); }); emitir('otro', null); }
+  };
+  if (llave) { if (!hermanos.has(llave)) hermanos.set(llave, new Set()); hermanos.get(llave).add(api); }
+  registros.set(el, api);
+  pendientesR.forEach(p => { if (coincide(el, p.ref)) (p.tipo === 'calcular' ? api.calcular(p.clave, p.fn) : api.escuchar(p.fn)); });
+  pintar();
+  emitir('inicio', null);
+
+  const c = {
+    api,
+    reset() {
+      st = clon(inicial);
+      gsap.set(el, { opacity: 1 });
+      const n = nivelDe(st);
+      todasCeldas.forEach(cel => gsap.set(cel, { opacity: n.get(cel) ?? 1 }));
+      thC.forEach(th => th.classList.remove('en-recuadro'));
+      const b = st.recuadro ? cajaDe(st.recuadro, st) : null;
+      gsap.set(recuadro, { clearProps: 'left,top,width,height' });
+      gsap.set(recuadro, Object.assign({ opacity: b ? 1 : 0 }, b || {}));
+      if (b && refs.get(st.recuadro).tipo === 'c') thC[cols.findIndex(x => x.k === st.recuadro)].classList.add('en-recuadro');
+      normalBoton();
+    },
+    entrada(tl, at) { if (entraSola(el)) A.sube(el, tl, at); },
+    /* en una diapositiva, data-pasos-en="2 3" fija el paso de cada estado (como en datos.js); en un escenario, «1.1 2.0» */
+    pasos: estados.length ? () => {
+      const fijos = el.closest('.escenario') ? [] : partes(el.dataset.pasosEn ?? el.dataset.pasos).map(Number);
+      return estados.map((e, i) => ({ paso: Number.isInteger(fijos[i]) && fijos[i] > 0 ? fijos[i] : null, entrar: (tl, at) => _ir(siguiente(st, e), tl, at) }));
+    } : undefined,
+    detener() { normalBoton(); }
+  };
+  Object.assign(c, api);
+  return c;
+}
+/* ¿el registro es el que nombra una referencia? (un elemento, o un selector: en el PDF, todas las copias con ese id) */
+function coincide(el, ref) {
+  if (!ref) return false;
+  if (typeof ref === 'string') { try { return el.matches(ref); } catch (e) { return false; } }
+  return el === ref;
+}
+M.componente('.registro', registro);
+
+M.registro = {
+  /* la api del registro de un nodo (o de un selector): valores(), efectivos(), ejemplos(), poner(), borrar(), calcular(), escuchar() */
+  de(nodo) {
+    const e = typeof nodo === 'string' ? document.querySelector(nodo) : nodo;
+    const r = e && (e.matches('.registro') ? e : e.closest('.registro'));
+    return (r && registros.get(r)) || null;
+  },
+  /* una fila calculada de un registro, aunque todavía no esté hecho (la clase lo escribe al cargar su JavaScript) */
+  calcular(ref, clave, fn) {
+    pendientesR.push({ ref, clave, fn, tipo: 'calcular' });
+    registros.forEach((api, el) => { if (coincide(el, ref)) api.calcular(clave, fn); });
+  },
+  /* fn(d) con cada cambio (y ya, si el registro está hecho); d = { valores, efectivos, ejemplo, cambio, origen, registro } */
+  escuchar(ref, fn) {
+    pendientesR.push({ ref, fn, tipo: 'escuchar' });
+    const quitar = [];
+    registros.forEach((api, el) => { if (coincide(el, ref)) quitar.push(api.escuchar(fn)); });
+    return () => { quitar.forEach(q => q()); const i = pendientesR.findIndex(p => p.fn === fn); if (i >= 0) pendientesR.splice(i, 1); };
+  }
+};
+
+/* ======================= G · tarjetas de clasificación (11 dic 2026; GAP C de la Clase 3 de Estadística PUJ 2027-1) ======================= */
+const tarjeteros = new Map();      // elemento .tarjetas → api
+function tarjetas(el) {
+  const quien = `tarjetas ${describir(el)}`;
+  const D0 = leerDatos(el.dataset.tarjetas);
+  const comun = D0 && typeof D0 === 'object' && !Array.isArray(D0) ? D0 : {};
+  const crudas = Array.isArray(D0) ? D0 : Array.isArray(comun.lista) ? comun.lista : null;
+  if (!crudas || !crudas.length) { avisar(`${quien}: faltan las tarjetas (data-tarjetas="DATOS.tarjetas.ejemplos": una lista, o { lista: […], botones: […], va })`); return null; }
+  const T = s => M.t(String(s));
+  const campo = (c, nombres) => { for (const k of nombres) if (c[k] != null && String(c[k]).trim()) return String(c[k]); return ''; };
+  const nuevo = (tag, cls, padre, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (padre) padre.append(e); return e; };
+  /* los botones: «clave=Texto | clave=Texto», o una lista de { clave, texto } (en data-botones o en los datos) */
+  const botones = (() => {
+    const v = el.dataset.botones != null ? leerDatos(el.dataset.botones) : comun.botones;
+    if (Array.isArray(v) && v.every(b => b && typeof b === 'object')) return v.map(b => ({ k: String(b.clave ?? slug(b.texto)), nombre: String(b.texto ?? b.clave) }));
+    return v == null ? [] : conClaves(v);
+  })();
+  const ACIERTO = el.dataset.acierto ?? 'Sí.', FALLO = el.dataset.fallo ?? 'No.';
+  const abre = partes(el.dataset.abierta ?? 'razon');
+  const vaComun = comun.va ?? el.dataset.va ?? null;
+
+  /* ---------- las tarjetas: la grande (en el centro) y la chica (en su bandeja) ---------- */
+  [...el.children].forEach(c => c.remove());
+  el.classList.add('m-tarjetas');
+  if (/^fila$/i.test(el.dataset.lugares || '')) el.classList.add('en-fila');
+  /* en el escenario de una secuencia, data-caja="x y ancho" (en % de su caja) las ubica, como al registro */
+  if (el.closest('.escenario') && el.dataset.caja) {
+    const q = String(el.dataset.caja).trim().split(/[\s,]+/).map(Number);
+    if (q.length >= 2 && q.every(Number.isFinite)) Object.assign(el.style, { left: q[0] + '%', top: q[1] + '%' }, q[2] ? { width: q[2] + '%' } : {});
+  }
+  const centro = nuevo('div', 'tarjetas-centro', el);
+  const grupos = [];
+  let grupoEl = null, parPrevio;
+  const cartas = crudas.map((d, i) => {
+    const k = String(d.clave ?? i + 1), par = d.par != null ? String(d.par) : null;
+    const va = d.va ?? vaComun, razon = campo(d, ['razon']);
+    const c = { i, k, par, va: va == null ? null : String(va), razon,
+      correctas: (Array.isArray(d.correctas) ? d.correctas : va != null ? [va] : []).map(String),
+      tambien: (Array.isArray(d.tambien) ? d.tambien : []).map(String),
+      correccion: d.correccion == null ? [] : (Array.isArray(d.correccion) ? d.correccion : [d.correccion]).map(String) };
+    const tema = campo(d, ['tema']), titulo = campo(d, ['titulo', 'variable', 'pregunta']), detalle = campo(d, ['detalle', 'registro', 'categorias', 'opciones']);
+    if (!titulo) avisar(`${quien}: la tarjeta ${k} no tiene título (titulo, variable o pregunta)`);
+    if (!grupoEl || par == null || par !== parPrevio) { grupoEl = nuevo('div', 't-grupo', centro); grupos.push([]); }
+    parPrevio = par;
+    grupos[grupos.length - 1].push(k);
+    c.el = nuevo('article', `tarjeta t-${slug(k)}`, grupoEl);
+    if (tema) nuevo('p', 't-tema', c.el, T(tema));
+    nuevo('p', 't-titulo', c.el, T(titulo));
+    if (detalle || c.correccion.length) {
+      const cuerpo = nuevo('div', 't-cuerpo', c.el);
+      if (detalle) c.det = nuevo('p', 't-detalle', cuerpo, T(detalle));
+      if (c.correccion.length) { c.cor = nuevo('div', 't-correccion' + (c.correccion.length > 1 ? ' partida' : ''), cuerpo); c.partes = c.correccion.map(t => nuevo('p', 't-parte', c.cor, T(t))); }
+    }
+    c.botones = [];
+    c.retros = [];
+    const retro = (botones.length || razon) ? nuevo('div', 't-retro') : null;
+    if (botones.length) {
+      const fila = nuevo('div', 't-botones', c.el);
+      botones.forEach(b => {
+        const bt = nuevo('button', 't-boton', fila, T(b.nombre));
+        bt.type = 'button'; bt.dataset.clave = b.k;
+        c.botones.push({ k: b.k, el: bt });
+        const propio = d.retro && d.retro[b.k] != null ? T(d.retro[b.k]) : c.correctas.includes(b.k) ? T(ACIERTO) + (razon ? ' ' + T(razon) : '') : T(FALLO);
+        c.retros.push({ k: b.k, el: nuevo('span', '', retro, propio) });
+        bt.addEventListener('click', ev => { ev.stopPropagation(); bt.blur(); tocar(c, b.k); });
+      });
+    }
+    if (retro) { if (razon) c.retros.push({ k: '_razon', el: nuevo('span', '', retro, T(razon)) }); c.el.append(retro); }
+    c.chip = nuevo('div', `tarjeta-chica t-${slug(k)}`);
+    c.chip.hidden = true;
+    nuevo('p', 't-titulo', c.chip, T(titulo));
+    const dentro = nuevo('div', '', nuevo('div', 't-extra', c.chip));
+    if (abre.includes('detalle') && detalle) nuevo('p', 't-detalle', dentro, T(detalle));
+    if (abre.includes('razon') && razon) nuevo('p', 't-razon', dentro, T(razon));
+    return c;
+  });
+  const porClave = Object.fromEntries(cartas.map(c => [c.k, c]));
+
+  /* ---------- las bandejas: [data-bandeja="<va>"] del árbol que diga data-arbol o, sin él, de su secuencia o diapositiva ---------- */
+  const bandejaDe = va => {
+    const sel = `[data-bandeja="${String(va).replace(/["\\]/g, '\\$&')}"]`;
+    if (el.dataset.arbol) { const a = buscar(el, el.dataset.arbol)[0]; return a ? a.querySelector(sel) : null; }
+    return buscar(el, sel)[0] || null;
+  };
+  const colocar = () => cartas.forEach(c => { if (c.chip.isConnected || c.va == null) return; const b = bandejaDe(c.va); if (b) b.append(c.chip); });
+  colocar();
+
+  /* ---------- estados ---------- */
+  const lista = v => {
+    const s = String(v ?? '').trim();
+    if (!s || /^no$/i.test(s)) return [];
+    return [...new Set(s.split(/[\s,]+/).filter(Boolean).flatMap(t => {
+      if (/^tod[oa]s?$/i.test(t)) return cartas.map(c => c.k);
+      if (porClave[t]) return [t];
+      if (/^\d+$/.test(t) && cartas[+t - 1]) return [cartas[+t - 1].k];
+      const p = cartas.filter(c => c.par === t).map(c => c.k);
+      if (p.length) return p;
+      avisar(`${quien}: «${t}» no es una tarjeta (su número, su clave, su par o «todas»)`);
+      return [];
+    }))];
+  };
+  const CLAVES_E = ['entra', 'cae', 'resuelve', 'revela', 'sale', 'abierta', 'atenuar'];
+  const normal = e => {
+    const o = {};
+    for (const k0 in e) {
+      const k = k0.trim();
+      if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
+      o[k] = Array.isArray(e[k0]) ? e[k0].slice() : lista(e[k0]);
+    }
+    return o;
+  };
+  /* data-ritmo arma los estados de siempre: «entra-cae» (entra al centro y en el paso siguiente cae), «cae» (cada una
+     entra ya en su bandeja), «entra-revela» (entra y en el siguiente se revela; las anteriores bajan al 60 %) y «entra» */
+  const estados = [];
+  {
+    const r = String(el.dataset.ritmo || '').trim().toLowerCase(), antes = [];
+    if (r && !['entra-cae', 'cae', 'entra-revela', 'entra'].includes(r)) avisar(`${quien}: data-ritmo="${r}" (entra-cae, cae, entra-revela o entra)`);
+    grupos.forEach(g => {
+      if (r === 'entra-cae') estados.push({ entra: g, abierta: [] }, { cae: g });
+      else if (r === 'cae') estados.push({ cae: g });
+      else if (r === 'entra-revela') estados.push({ entra: g, atenuar: antes.slice() }, { revela: g });
+      else if (r === 'entra') estados.push({ entra: g });
+      antes.push(...g);
+    });
+    estadosR(el.dataset.estados).forEach(e => estados.push(normal(e)));
+  }
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const vacio = () => ({ lugar: Object.fromEntries(cartas.map(c => [c.k, 'fuera'])), res: [], rev: [], abiertas: [], aten: [] });
+  const siguiente = (s0, e) => {
+    const s = clon(s0), mas = (l, ks) => ks.forEach(k => { if (!l.includes(k)) l.push(k); });
+    (e.entra || []).forEach(k => { s.lugar[k] = 'centro'; });
+    (e.cae || []).forEach(k => { s.lugar[k] = 'bandeja'; });
+    if (e.cae) { mas(s.res, e.cae); s.abiertas = e.cae.slice(); }
+    if (e.resuelve) mas(s.res, e.resuelve);
+    if (e.revela) { mas(s.res, e.revela); mas(s.rev, e.revela); }
+    (e.sale || []).forEach(k => { s.lugar[k] = 'fuera'; });
+    if (e.sale) s.abiertas = s.abiertas.filter(k => !e.sale.includes(k));
+    if (e.abierta) s.abiertas = e.abierta.slice();
+    if (e.atenuar) s.aten = e.atenuar.slice();
+    return s;
+  };
+  const inicial = el.dataset.inicio ? siguiente(vacio(), normal(estadosR(el.dataset.inicio)[0] || {})) : vacio();
+  const ATEN = () => (leyendo() ? 1 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--atenuado')) || .6));
+
+  /* ---------- lo hecho a mano: los botones tocados, hasta el próximo cambio de paso ---------- */
+  let st = null, mano = { marcas: {}, ultima: {}, rev: [] };
+  const pieza = { volver: () => {
+    const rev = mano.rev;
+    mano = { marcas: {}, ultima: {}, rev: [] };
+    if (!st) return;
+    cartas.forEach(c => { if (rev.includes(c.k) && !st.rev.includes(c.k)) revelar(c, false); pintar(c, st); });
+  } };
+  /* los botones, la línea de retro y la revelación de una tarjeta: una función del estado y de lo tocado */
+  function pintar(c, s) {
+    const res = s.res.includes(c.k), rev = s.rev.includes(c.k) || mano.rev.includes(c.k), m = mano.marcas[c.k] || [];
+    c.botones.forEach(b => {
+      const bien = c.correctas.includes(b.k), tam = c.tambien.includes(b.k), on = m.includes(b.k) || ((res || rev) && bien);
+      b.el.classList.toggle('marcado', on);
+      b.el.classList.toggle('acierto', on && bien);
+      b.el.classList.toggle('tambien', on && !bien && tam);
+      b.el.classList.toggle('fallo', on && !bien && !tam);
+      b.el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const cual = mano.ultima[c.k] ?? (res && c.razon && (s.lugar[c.k] === 'centro' || c.botones.length) ? '_razon' : null);
+    c.retros.forEach(r => r.el.classList.toggle('ver', r.k === cual));
+    c.el.classList.toggle('resuelta', res);
+    c.el.classList.toggle('revelada', rev);
+  }
+  /* la revelación: el detalle pasa al corregido en su lugar; con dos partes, se separan (cada una se aleja del medio) */
+  const DY = 22;
+  function revelar(c, on, tl, at) {
+    if (!c.cor) return;
+    if (!tl) {
+      gsap.killTweensOf([c.det, c.cor, ...c.partes].filter(Boolean));
+      if (c.det) gsap.set(c.det, { opacity: on ? 0 : 1 });
+      gsap.set(c.cor, { opacity: on ? 1 : 0 });
+      if (c.partes.length > 1) c.partes.forEach((p, i) => gsap.set(p, { y: on ? 0 : (i ? -DY : DY) }));
+      return;
+    }
+    if (c.det) tl.fromTo(c.det, { opacity: on ? 1 : 0 }, { opacity: on ? 0 : 1, duration: .3, immediateRender: false }, at);
+    tl.fromTo(c.cor, { opacity: on ? 0 : 1 }, { opacity: on ? 1 : 0, duration: .4, immediateRender: false }, at + (on ? .2 : 0));
+    if (c.partes.length > 1) c.partes.forEach((p, i) => tl.fromTo(p, { y: on ? (i ? -DY : DY) : 0 }, { y: on ? 0 : (i ? -DY : DY), duration: .6, ease: MOV.cambio, immediateRender: false }, at + (on ? .2 : 0)));
+  }
+  function tocar(c, clave) {
+    if (leyendo() || !st || st.lugar[c.k] !== 'centro') return;
+    const m = mano.marcas[c.k] || (mano.marcas[c.k] = []), i = m.indexOf(clave);
+    if (i >= 0) { m.splice(i, 1); delete mano.ultima[c.k]; } else { m.push(clave); mano.ultima[c.k] = clave; }
+    /* con todas las respuestas correctas marcadas, la revelación sale sin esperar el paso */
+    if (c.correccion.length && c.correctas.length && c.correctas.every(k => m.includes(k)) && !mano.rev.includes(c.k) && !st.rev.includes(c.k)) {
+      mano.rev.push(c.k);
+      const t = gsap.timeline();
+      revelar(c, true, t, 0);
+      if (M.instantaneo) t.progress(1);
+    }
+    pintar(c, st);
+    ensuciar(pieza);
+    el.dispatchEvent(new CustomEvent('motor:tarjeta', { bubbles: true, detail: { tarjeta: c.k, boton: clave, marcado: i < 0, acierto: c.correctas.includes(clave), revelada: mano.rev.includes(c.k), tarjetas: el } }));
+  }
+
+  /* ---------- de un estado al siguiente ---------- */
+  const medir = c => {
+    const a = c.el.getBoundingClientRect(), b = c.chip.getBoundingClientRect();
+    if (!a.width || !b.width || !c.el.offsetWidth) return { x: 0, y: 0, s: 1 };
+    const e = a.width / c.el.offsetWidth;                 // la escala con que se ve la tarjeta (la del lienzo)
+    return { x: (b.left - a.left) / e, y: (b.top - a.top) / e, s: Math.min(1, b.width / a.width) };
+  };
+  /* fuera del centro, la grande no ocupa lugar (con data-lugares="fila" sí: cada una guarda el suyo) */
+  const enFila = el.classList.contains('en-fila');
+  const guardar = (c, v) => { if (!enFila) c.el.hidden = v; };
+  const _ir = (s1, tl, at) => {
+    /* el paso parte de lo que se ve: si la revelación ya salió a mano, solo la confirma */
+    const s0 = clon(st);
+    mano.rev.forEach(k => { if (!s0.rev.includes(k)) s0.rev.push(k); });
+    mano = { marcas: {}, ultima: {}, rev: [] };
+    limpiar(pieza);
+    st = s1;
+    const n = ATEN(), cierra = s0.abiertas.some(k => !s1.abiertas.includes(k));
+    cartas.forEach(c => {
+      const a = s0.lugar[c.k], b = s1.lugar[c.k], at0 = s0.aten.includes(c.k) ? n : 1, at1 = s1.aten.includes(c.k) ? n : 1;
+      const enBandeja = b === 'bandeja' && c.chip.isConnected;
+      if (b === 'bandeja' && !c.chip.isConnected) avisar(`${quien}: la tarjeta ${c.k} no tiene bandeja donde caer (va: «${c.va}»; el árbol necesita bandejas=… con esa caja, o un elemento con data-bandeja="${c.va}")`);
+      if (s0.res.includes(c.k) !== s1.res.includes(c.k) || s0.rev.includes(c.k) !== s1.rev.includes(c.k) || a !== b) tl.call(pintar, [c, s1], at);
+      else pintar(c, s1);
+      if (s0.rev.includes(c.k) !== s1.rev.includes(c.k)) revelar(c, s1.rev.includes(c.k), tl, at);
+      if (s0.abiertas.includes(c.k) !== s1.abiertas.includes(c.k)) tl.call(() => c.chip.classList.toggle('abierta', s1.abiertas.includes(c.k)), null, at);
+      if (a === b) {
+        if (at0 !== at1 && a !== 'fuera') tl.fromTo(a === 'centro' ? c.el : c.chip, { opacity: at0 }, { opacity: at1, duration: .45, immediateRender: false }, at);
+        return;
+      }
+      /* sale de donde estaba */
+      if (a === 'centro' && enBandeja) {
+        /* cae: vuela a su lugar en la bandeja y se encoge a su variable (primero marca su respuesta, si tiene botones) */
+        const t0 = at + (c.botones.length ? .6 : cierra ? .4 : 0);
+        let d = null;
+        const dst = () => d || (d = medir(c));
+        tl.call(() => { c.chip.hidden = false; d = null; }, null, at);
+        tl.fromTo(c.el, { x: 0, y: 0, scale: 1 }, { x: () => dst().x, y: () => dst().y, scale: () => dst().s, duration: .8, ease: MOV.cambio, immediateRender: false }, t0);
+        tl.fromTo(c.el, { autoAlpha: at0 }, { autoAlpha: 0, duration: .3, immediateRender: false }, t0 + .5);
+        tl.fromTo(c.chip, { opacity: 0, y: 0 }, { opacity: at1, y: 0, duration: .35, immediateRender: false }, t0 + .55);
+        /* ya oculta, la grande vuelve a su lugar: lo que queda no depende de lo que se midió */
+        tl.set(c.el, { x: 0, y: 0, scale: 1 }, t0 + .9);
+        tl.call(guardar, [c, true], t0 + .9);
+        return;
+      }
+      if (a === 'centro') { tl.fromTo(c.el, { autoAlpha: at0 }, { autoAlpha: 0, duration: .3, immediateRender: false }, at); tl.call(guardar, [c, true], at + .3); }
+      if (a === 'bandeja' && c.chip.isConnected) { tl.fromTo(c.chip, { opacity: at0 }, { opacity: 0, duration: .3, immediateRender: false }, at); tl.call(() => { c.chip.hidden = true; }, null, at + .3); }
+      /* llega a donde va */
+      if (b === 'centro') tl.call(guardar, [c, false], at + (a === 'fuera' ? 0 : .3));
+      if (b === 'centro') tl.fromTo(c.el, { autoAlpha: 0, x: 0, y: 20, scale: 1 }, { autoAlpha: at1, x: 0, y: 0, scale: 1, duration: MOV.duracion, ease: MOV.entrada, immediateRender: false }, at + (a === 'fuera' ? 0 : .3));
+      if (enBandeja) {
+        tl.call(() => { c.chip.hidden = false; }, null, at);
+        tl.fromTo(c.chip, { opacity: 0, y: 16 }, { opacity: at1, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at + (cierra ? .2 : 0));
+      }
+    });
+  };
+
+  const api = {
+    el,
+    estado: () => { const s = clon(st || inicial); return Object.assign(s, { marcas: clon(mano.marcas) }); },
+    /* un estado desde JavaScript («cae=3», { entra: [1] }): animado, o al instante si el motor está reconstruyendo */
+    aplicar(e, tl, at) {
+      const nn = typeof e === 'string' ? normal(estadosR(e)[0] || {}) : normal(e);
+      if (tl) return _ir(siguiente(st, nn), tl, at || 0);
+      const t = gsap.timeline();
+      _ir(siguiente(st, nn), t, 0);
+      if (M.instantaneo || leyendo()) { t.progress(1); t.kill(); }
+    }
+  };
+  tarjeteros.set(el, api);
+  const c = {
+    api,
+    reset() {
+      limpiar(pieza);
+      mano = { marcas: {}, ultima: {}, rev: [] };
+      colocar();
+      st = vacio();
+      cartas.forEach(k => {
+        gsap.killTweensOf([k.el, k.chip]);
+        gsap.set(k.el, { autoAlpha: 0, x: 0, y: 0, scale: 1 });
+        guardar(k, true);
+        k.chip.hidden = true; k.chip.classList.remove('abierta');
+        gsap.set(k.chip, { opacity: 0, y: 0 });
+        revelar(k, false);
+        pintar(k, st);
+      });
+    },
+    /* lo que data-inicio deja puesto (las tarjetas que ya están en su bandeja) entra con la pieza */
+    entrada(tl, at) { if (el.dataset.inicio) _ir(clon(inicial), tl, at); },
+    pasos: estados.length ? () => {
+      const fijos = el.closest('.escenario') ? [] : partes(el.dataset.pasosEn ?? el.dataset.pasos).map(Number);
+      return estados.map((e, i) => ({ paso: Number.isInteger(fijos[i]) && fijos[i] > 0 ? fijos[i] : null, entrar: (tl, at) => _ir(siguiente(st, e), tl, at) }));
+    } : undefined,
+    /* ?prueba: lo que cayó en cada bandeja cabe en ella */
+    detener() {
+      if (!P.has('prueba') || !aLaVista(el)) return;
+      new Set(cartas.map(k => k.chip.parentElement).filter(Boolean)).forEach(b => {
+        if (b.scrollHeight > b.clientHeight + 4 && getComputedStyle(b).opacity !== '0') avisar(`${quien}: las tarjetas no caben en la bandeja «${b.dataset.bandeja}» (${b.scrollHeight} px en ${b.clientHeight}); suba data-alto-bandeja o data-ancho-bandeja del árbol`);
+      });
+    }
+  };
+  Object.assign(c, api);
+  return c;
+}
+M.componente('.tarjetas', tarjetas);
+M.tarjetas = {
+  /* la api de las tarjetas de un nodo (o de un selector): estado() y aplicar(estado) */
+  de(nodo) {
+    const e = typeof nodo === 'string' ? document.querySelector(nodo) : nodo;
+    const r = e && (e.matches('.tarjetas') ? e : e.closest('.tarjetas'));
+    return (r && tarjeteros.get(r)) || null;
+  }
+};
 
 /* ======================= burbuja en SVG (29 nov) =======================
    data-explica="texto" en cualquier elemento de un SVG (una casilla, un nodo, una barra): al pasar el puntero sale una

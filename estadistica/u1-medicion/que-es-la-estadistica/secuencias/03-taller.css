@@ -1,0 +1,35 @@
+/* S3-taller: la historia del taller en 3D (D9) y la definición con la escena reducida (D10) */
+#taller-d9 { --capa-c4: 740px; }
+#taller-d9 .lista > li { font-size: 32px; }
+#taller-d9 .lista > li + li { margin-top: 10px; }
+#taller-d10 { --capa-c8: 900px; }
+#taller .taller-cond { filter: opacity(var(--t-at, 1)); }
+#taller .taller-k { color: color-mix(in srgb, var(--principal) calc(var(--t-k, 0) * 100%), var(--tinta)); }
+
+#taller > .escenario { display: flex; flex-direction: column; justify-content: center; align-items: stretch; pointer-events: none; }
+#taller .taller3d { display: block; margin: 0; width: 100%; aspect-ratio: 860 / 640; flex: none; pointer-events: auto; }
+#taller .taller3d.plano { cursor: auto; }
+#taller .taller-nota { margin: 6px 0 0; font: 400 26px/1.2 var(--sans); color: var(--tinta-2); text-align: center; }
+
+/* rótulos (3D: proyectados sobre el lienzo; respaldo: en el SVG) */
+#taller .taller3d .rotulos text, #taller .taller3d svg.plano-fig text {
+  font: 500 26px var(--sans); fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+#taller .taller3d svg.plano-fig text { paint-order: stroke; stroke: var(--fondo); stroke-width: 5px; stroke-linejoin: round; }
+#taller .taller3d text.r-baja { fill: var(--principal); font-weight: 600; }
+#taller .taller3d text.r-sube { fill: var(--secundario); font-weight: 600; }
+#taller .taller3d text.r-tenue { fill: var(--tinta-2); }
+#taller .taller3d text.r-l2 { transform: translateY(34px); }
+/* nota del docente (11 dic): la pregunta de la coordinadora en otro color, más grande */
+#taller .taller3d text.r-pregunta { fill: var(--principal); font-weight: 700; font-size: 34px; }
+
+/* respaldo SVG (sin WebGL o con ?plano) */
+#taller .taller3d svg.plano-fig { display: block; width: 100%; height: 100%; overflow: visible; }
+#taller .taller3d .p-col { --c: var(--tinta-2); fill: color-mix(in srgb, var(--c) calc(var(--tc, 0) * 100%), var(--tinta-2)); stroke: var(--fondo); stroke-width: 1.5; }
+#taller .taller3d .p-col.t-baja { --c: var(--principal); }
+#taller .taller3d .p-col.t-sube { --c: var(--secundario); }
+#taller .taller3d .p-col.p-oscura { fill: var(--tinta); }
+#taller .taller3d .p-anillo { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
+#taller .taller3d .p-sem { fill: color-mix(in srgb, var(--tinta-2) calc(var(--on, 0) * 100%), var(--linea)); }
+#taller .taller3d .p-barra, #taller .taller3d .p-pin, #taller .taller3d .p-coord { fill: var(--tinta); }
+#taller .taller3d .p-coord { fill: color-mix(in srgb, var(--principal) calc(var(--on, 0) * 100%), var(--tinta)); }
+#taller .taller3d .p-rec { fill: none; stroke: var(--principal); stroke-width: 4; }

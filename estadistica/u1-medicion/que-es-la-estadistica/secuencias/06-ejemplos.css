@@ -1,0 +1,27 @@
+/* 06-ejemplos (D21, D22 y referencias): sueltas */
+.ejemplos > h2 { margin-bottom: 0; }
+.ejemplos > * + * { margin-top: 0; }
+#ejemplos-d22 > h2 { margin-bottom: 20px; }
+.ejemplos .ej-pregunta { margin: 8px 0 0; max-width: 1640px; font: 400 40px/1.25 var(--serif); color: var(--tinta); }
+
+/* la cadena: el mismo dibujo que en 04-medir y 05-analizar (1640 px de ancho) */
+.ejemplos figure.cadena.ej-cad { width: 1640px; margin: 12px 0 0; }
+
+/* abajo: el texto a la izquierda y la población a la derecha */
+.ejemplos .ej-bajo { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; width: 1640px; margin-top: -14px; }
+.ejemplos .ej-bajo > * + * { margin-top: 0; }
+.ejemplos .ej-izq { flex: 1 1 auto; }
+.ejemplos .ej-izq > * + * { margin-top: 10px; }
+.ejemplos .ej-dg, .ejemplos .ej-gen { margin: 0; font: 400 34px/1.3 var(--sans); color: var(--tinta); }
+.ejemplos .ej-fuente { margin: 18px 0 0; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+.ejemplos figure.campo.ej-pob { flex: 0 0 auto; width: 560px; margin: 0; }
+.ejemplos .ej-linea { flex: 1 1 auto; margin: 0; max-width: 960px; font: 400 36px/1.35 var(--sans); color: var(--tinta); }
+#ejemplos-d22 .ej-bajo22 { margin-top: 40px; align-items: center; }
+#ejemplos-d22 .ej-est { width: 1000px; margin: 22px 0 0 320px; text-align: center; font: 400 32px/1.35 var(--sans); color: var(--tinta); }
+
+/* referencias: dos columnas para que quepan las quince */
+#ejemplos-refs.referencias, #ejemplos-refs .ej-refs { max-width: none; }
+#ejemplos-refs > h2 { margin-bottom: 0; }
+#ejemplos-refs .ej-refs { width: 1640px; columns: 2; column-gap: 60px; margin-top: 28px; }
+#ejemplos-refs .ej-refs > li { font: 400 26px/1.3 var(--sans); padding-left: 1.4em; text-indent: -1.4em; break-inside: avoid; overflow-wrap: anywhere; }
+#ejemplos-refs .ej-refs > li + li { margin-top: 12px; }

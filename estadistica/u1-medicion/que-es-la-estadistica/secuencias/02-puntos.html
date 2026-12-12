@@ -1,0 +1,94 @@
+<!-- S2-puntos (puerta 3, 11 dic: la D6 se partió en tres): la consigna, las cinco rondas a pantalla completa, las manos
+     de cada ronda, lo que respondimos y qué es la estadística.
+     Escenario: el campo de puntos en 3D (figure.campo con data-3d, DATOS.puntos.rondas), que llena la diapositiva de las
+     rondas y sale, y una pila con las barras del acierto (figure.barras), el registro de las manos (figure.registro) y
+     las cuentas reales (la tabla del Word, traspuesta). La pila es la misma en las tres últimas diapositivas: el registro
+     entra grande y al centro, se encoge y sube a la izquierda bajo las barras, y pasa a la derecha en la definición.
+     En vivo el registro arranca vacío (sin datos de ejemplo); el ejemplo solo va en la lectura (PDF, ?imprimir y celular).
+     GAP-local (02-puntos.js): las rondas con exposición, el ejemplo solo en la lectura, los aciertos y el porcentaje
+     desde el registro (las barras crecen animadas al escribir) y los marcos que guían la mirada sobre la pila. -->
+<section class="secuencia" id="puntos">
+  <div class="escenario">
+    <figure class="campo" id="puntos-campo" data-3d data-posiciones="DATOS.puntos.rondas" data-lados="izquierda derecha"
+            data-ancho="900" data-alto="500" data-radio="9" data-color="tinta"
+            data-en="2.0" data-pasos-en="2.1 2.3 2.5 2.7 2.9" data-sale-en="3.0" data-sale="ocultar"
+            aria-label="Una superficie con una línea al centro; en cada ronda caen esferas a los dos lados, se ven unos segundos y se ocultan"></figure>
+
+    <div class="pila puntos-pila" id="puntos-pila">
+      <figure class="barras" id="puntos-acierto" data-en="4.0" data-orientacion="vertical" data-valores="0 0 0 0 0"
+              data-dominio="0 100" data-marcas="0 50 100" data-unidad=" %" data-decimales="0" data-alto="180"
+              data-margen="165" data-ancho="590" data-grosor="64" data-referencia="50"
+              data-eje="Acierto (%)" data-estados="entra=todas | entra=ref | foco=cifras | foco=no | foco=ref | foco=no"
+              data-pasos-en="4.2 4.3 5.4 5.5 5.6 5.7" data-clase-en="5.2:m-atenuado 5.4:-m-atenuado"
+              aria-label="Barras del porcentaje de acierto en cada ronda, con la línea del 50 % de adivinar"></figure>
+      <figure class="registro" id="puntos-registro" data-en="3.0" data-columnas="Ronda 1 | Ronda 2 | Ronda 3 | Ronda 4 | Ronda 5"
+              data-filas="izq=Izquierda | der=Derecha" data-rotulo-filas="Manos" data-calculadas="ok=Acertaron"
+              data-ancho-rotulos="165" data-ancho-columna="118"
+              data-estados="entra=ok; recuadro=ok | recuadro=no"
+              data-pasos-en="4.1 4.3" data-clase-en="5.4:m-atenuado 5.7:-m-atenuado"
+              aria-label="Tabla para escribir las manos a la izquierda y a la derecha en cada una de las cinco rondas"></figure>
+      <span class="puntos-adivinar" id="puntos-adivinar">adivinar</span>
+      <div class="puntos-marco" id="puntos-marco-a" aria-hidden="true"></div>
+      <div class="puntos-marco" id="puntos-marco-b" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- La consigna (C1): solo el título, la pregunta y las tres viñetas; sin campo ni registro -->
+  <div class="diapositiva" id="puntos-consigna" data-composicion="C1">
+    <h2>El experimento de los puntos</h2>
+    <p class="pregunta">¿En qué lado de la línea hay más puntos?</p>
+    <ul class="lista puntos-reglas" data-cascada>
+      <li>En cada ronda aparecen puntos a los dos lados de una línea durante unos segundos.</li>
+      <li>Cada uno anota en una hoja si cree que hay más a la izquierda o a la derecha.</li>
+      <li>Después levanta la mano por el lado que eligió.</li>
+    </ul>
+  </div>
+
+  <!-- Las rondas (C3): el campo 3D llena la diapositiva; dos pasos por ronda: caen, se ven 2 s y se ocultan, y después
+       una pausa en blanco para levantar la mano, así el clic siguiente no arranca la otra ronda (docente, 11 dic) -->
+  <div class="diapositiva arriba" id="puntos-rondas" data-composicion="C3">
+    <h2 class="puntos-sin-ver">El experimento de los puntos</h2>
+    <p class="puntos-ronda" data-paso="1" data-sale="ocultar">Ronda 1</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="2" data-sale="ocultar">Ronda 1 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="3" data-sale="ocultar">Ronda 2</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="4" data-sale="ocultar">Ronda 2 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="5" data-sale="ocultar">Ronda 3</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="6" data-sale="ocultar">Ronda 3 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="7" data-sale="ocultar">Ronda 4</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="8" data-sale="ocultar">Ronda 4 · ¿izquierda o derecha? Levanten la mano</p>
+    <p class="puntos-ronda" data-paso="9" data-sale="ocultar">Ronda 5</p>
+    <p class="puntos-ronda puntos-pausa" data-paso="10">Ronda 5 · ¿izquierda o derecha? Levanten la mano</p>
+  </div>
+
+  <!-- Las manos (C3): el registro, grande y al centro, donde el docente escribe las manos por lado de las cinco rondas -->
+  <div class="diapositiva arriba" id="puntos-manos" data-composicion="C3">
+    <h2>Las manos de cada ronda</h2>
+  </div>
+
+  <!-- Lo que respondimos (C4): la pila a la izquierda (barras y registro, con la fila «Acertaron»; sin las cuentas reales,
+       docente, 11 dic); la viñeta, al lado -->
+  <div class="diapositiva arriba" id="puntos-resp" data-composicion="C4" data-escenario="izquierda">
+    <h2>Lo que respondimos</h2>
+    <div class="puntos-lado">
+      <ul class="lista">
+        <li data-paso="1">Cada uno revisa su hoja y dice si acertó en cada ronda.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Qué es la estadística (C8): la definición a la izquierda; la misma pila (barras y registro), a la derecha -->
+  <div class="diapositiva arriba" id="puntos-def" data-composicion="C8">
+    <h2>Qué es la estadística</h2>
+    <p class="puntos-preg">¿Qué hicimos con las respuestas del curso?</p>
+    <ul class="lista puntos-def">
+      <li data-paso="1">Esto es la <b>estadística</b>: «el arte de aprender a partir de los datos», que los recopila, los describe y los analiza para extraer conclusiones (Ross, 2007).</li>
+      <li data-paso="2">Ríus Díaz et al. (1998) la definen por lo que hace con los datos:</li>
+      <li class="puntos-verbo" data-paso="2"><b>Recoger.</b> Las manos de cada ronda.</li>
+      <li class="puntos-verbo" data-paso="3"><b>Clasificar.</b> Las respuestas por lado y por ronda.</li>
+      <li class="puntos-verbo" data-paso="4"><b>Resumir.</b> El porcentaje de acierto de cada ronda.</li>
+      <li class="puntos-verbo" data-paso="5"><b>Hallar regularidades.</b> El acierto baja cuando los dos lados se parecen.</li>
+      <li class="puntos-verbo" data-paso="6"><b>Analizar.</b> Decidir si mirar sirve más que adivinar.</li>
+      <li data-paso="7">Todo esto, cuando la <b>variabilidad</b> y la <b>incertidumbre</b> son parte de los datos.</li>
+    </ul>
+  </div>
+</section>

@@ -77,6 +77,22 @@ svg.d-svg { overflow: visible; }
 .d-campo circle.marca.contraste { fill: var(--secundario); fill-opacity: 1; }
 .d-campo circle.hueco { fill: none; stroke: var(--tinta-2); stroke-width: 2; stroke-dasharray: 3 4; }
 .d-campo text.rotulo-grupo { font: 600 30px var(--sans); fill: var(--tinta); }
+/* 11 dic 2026: la superficie con dos lados, el recinto y la flecha (estados del campo), en 2D y sobre la escena 3D */
+.d-campo rect.superficie { fill: color-mix(in srgb, var(--tinta) 5%, var(--fondo)); stroke: var(--linea); stroke-width: 2; }
+.d-campo line.linea-lados { stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.d-campo rect.recinto-campo { fill: none; stroke: var(--tinta-2); stroke-width: 3; transition: stroke .45s; }
+.d-campo rect.recinto-campo.en-foco { stroke: var(--principal); }
+.d-campo .flecha-campo path.linea-flecha { fill: none; stroke: var(--tinta-2); stroke-width: 3; transition: stroke .45s; }
+.d-campo .flecha-campo path.punta { fill: var(--tinta-2); stroke: none; transition: fill .45s; }
+.d-campo .flecha-campo.en-foco path.linea-flecha { stroke: var(--principal); }
+.d-campo .flecha-campo.en-foco path.punta { fill: var(--principal); }
+.d-campo text.rotulo-recinto, .d-campo text.rotulo-flecha,
+figure.campo.tres > svg.rotulos text:is(.rotulo-recinto, .rotulo-flecha, .rotulo-grupo) { font: 600 30px var(--sans); fill: var(--tinta); transition: fill .45s; }
+:is(.d-campo, figure.campo.tres > svg.rotulos) text:is(.rotulo-recinto, .rotulo-flecha).en-foco { fill: var(--principal); }
+figure.campo.tres > svg.rotulos text.inicio { text-anchor: start; }
+/* el campo en 3D (data-3d): la figura da el tamaño y el lienzo la llena; --ancho lo cambia */
+figure.campo.d-campo3d { display: block; max-width: 100%; }
+.escenario > figure.campo.d-campo3d { max-width: none; }
 
 /* ======================= curva de distribución con áreas ======================= */
 /* lo teórico en tinta (o el tono de cada curva), lo simulado y las áreas en el principal; las áreas se mezclan
@@ -205,6 +221,56 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-arbol tspan.sim { font: italic 400 1.1em var(--serif); }
 .d-arbol tspan.sub { font-size: .78em; baseline-shift: sub; }
 
+/* ======================= cadena (esquema de la meta, 11 dic 2026) ======================= */
+/* una caja o una flecha sin nombre va en tenue; con nombre, en tinta; en foco, en el principal y más gruesa */
+.d-cadena rect.marco-caja { fill: var(--fondo); stroke: var(--linea); stroke-width: 3; transition: stroke .4s, stroke-width .4s; }
+.d-cadena .caja.nombrada rect.marco-caja { stroke: var(--tinta); }
+.d-cadena .caja.en-foco rect.marco-caja { stroke: var(--principal); stroke-width: 5; }
+.d-cadena text.nombre-caja { font: 600 32px var(--sans); fill: var(--tinta); transition: fill .4s; }
+.d-cadena .caja.en-foco text.nombre-caja { fill: var(--principal); }
+.d-cadena .rotulo-caja text { font: 400 26px var(--sans); fill: var(--tinta); }
+.d-cadena .columna text { font: 400 26px var(--sans); fill: var(--tinta); }
+.d-cadena path.linea-flecha { fill: none; stroke: var(--linea); stroke-width: 4; stroke-dasharray: 1; transition: stroke .4s, stroke-width .4s; }
+.d-cadena path.punta { fill: var(--linea); stroke: none; transition: fill .4s; }
+.d-cadena .flecha.nombrada path.linea-flecha { stroke: var(--tinta-2); }
+.d-cadena .flecha.nombrada path.punta { fill: var(--tinta-2); }
+.d-cadena .flecha.en-foco path.linea-flecha { stroke: var(--principal); stroke-width: 6; }
+.d-cadena .flecha.en-foco path.punta { fill: var(--principal); }
+.d-cadena text.verbo { font: italic 400 28px var(--sans); fill: var(--tinta); transition: fill .4s; }
+.d-cadena .flecha.en-foco text.verbo { fill: var(--principal); font-weight: 600; }
+.d-cadena .rotulo-flecha text { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-cadena .flecha.en-foco .rotulo-flecha text { fill: var(--principal); }
+.d-cadena tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-cadena tspan.sub { font-size: .78em; baseline-shift: sub; }
+.d-cadena tspan.neg, .d-arbol tspan.neg { font-weight: 600; }
+
+/* ======================= barras de datos (11 dic 2026) ======================= */
+/* el color de cada barra es el de su panel o el suyo (principal, secundario, tinta o tenue); la cifra va en el mismo tono */
+.d-barras .tono-principal { --d-b: var(--principal); }
+.d-barras .tono-secundario { --d-b: var(--secundario); }
+.d-barras .tono-tinta { --d-b: var(--tinta); }
+.d-barras .tono-tenue { --d-b: var(--tinta-2); }
+.d-barras rect.barra { fill: var(--d-b, var(--principal)); stroke: none; }
+.d-barras text.nombre-barra { font: 400 28px var(--sans); fill: var(--tinta); }
+.d-barras text.detalle-barra { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-barras text.cifra-barra { font: 500 28px var(--mono); fill: var(--d-b, var(--principal)); }
+.d-barras text.en-foco { fill: var(--principal); }
+.d-barras text.titulo-panel { font: 600 30px var(--sans); fill: var(--d-b, var(--tinta)); }
+.d-barras line.base-barras { stroke: var(--tinta); stroke-width: 3; }
+.d-barras line.rejilla { stroke: var(--linea); stroke-width: 2; }
+.d-barras line.linea-referencia { stroke: var(--tinta); stroke-width: 3; stroke-dasharray: 12 9; }
+.d-barras text.rotulo-referencia { font: italic 400 26px var(--sans); fill: var(--tinta); }
+.d-barras .referencia.en-foco line.linea-referencia { stroke: var(--principal); stroke-width: 4; }
+.d-barras .referencia.en-foco text.rotulo-referencia { fill: var(--principal); font-weight: 600; }
+/* la media sobre el eje de las categorías (11 dic; GAP C de la Clase 4) */
+.d-barras .media line.linea-media { stroke: var(--d-b, var(--principal)); stroke-width: 4; stroke-linecap: round; }
+.d-barras .media path.triangulo-media { fill: var(--d-b, var(--principal)); stroke: none; }
+.d-barras .media text.rotulo-media { font: italic 400 26px var(--sans); fill: var(--d-b, var(--principal)); }
+.d-barras text.nombre-eje { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-barras text.fuente { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-barras tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-barras tspan.sub { font-size: .78em; baseline-shift: sub; }
+
 /* ---------- lectura (PDF y celular): cada estado en su final, sin transiciones y nada atenuado ---------- */
 :is(body.imprimir, body.desplazar) .d-svg, :is(body.imprimir, body.desplazar) .d-svg * { transition: none !important; }
 :is(body.imprimir, body.desplazar) .d-nube circle.punto.afuera { fill-opacity: .55; }
@@ -215,3 +281,199 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-decision g.punto.tono-secundario text.valor { fill: var(--secundario); }
 .d-decision g.punto.tono-tinta circle.punto { fill: var(--tinta); }
 .d-decision g.punto.tono-tinta text.valor { fill: var(--tinta); }
+
+/* figure.arbol vertical (11 dic; GAP B de la Clase 3 de Estadística PUJ 2027-1): la jerarquía que crece, con bandejas */
+.d-arbol.vertical .nodo text, .d-arbol.vertical .hoja text { font: 600 var(--d-letra, 28px) var(--sans); }
+.d-arbol.vertical text.rotulo-rama { font-size: calc(var(--d-letra, 28px) - 2px); }
+.d-arbol.vertical text.raiz-arbol { font: 600 var(--d-letra, 28px) var(--sans); }
+.d-arbol.vertical .nodo.sin-hijos rect { fill: var(--linea); stroke: var(--tinta-2); }
+.d-arbol.vertical .nodo rect { transition: stroke .4s, stroke-width .4s, fill .4s; }
+.d-arbol.vertical .en-foco text { fill: var(--principal); }
+.d-arbol .bandeja rect.marco-bandeja { fill: color-mix(in srgb, var(--linea) 30%, var(--fondo)); stroke: var(--linea); stroke-width: 3; stroke-dasharray: 12 9; }
+.escenario figure.arbol.arbol-tope { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); justify-items: center; align-items: start; }
+.escenario figure.arbol.arbol-tope > svg.d-svg { max-width: var(--arbol-w); max-height: var(--arbol-h); }
+figure.arbol > .arbol-capa { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.arbol-capa > .bandeja-caja { position: absolute; box-sizing: border-box; margin: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; opacity: 0; }
+
+/* figure.escala (11 dic; GAP A de la Clase 3 de Estadística PUJ 2027-1): escalas de respuesta con una marca por persona */
+:is(.d-escala, .d-medida) .tono-principal { --d-t: var(--principal); }
+:is(.d-escala, .d-medida) .tono-secundario { --d-t: var(--secundario); }
+:is(.d-escala, .d-medida) .tono-tinta { --d-t: var(--tinta); }
+.d-escala rect.pista { fill: transparent; stroke: none; pointer-events: none; }
+.d-escala rect.pista[data-libre="si"] { pointer-events: all; cursor: pointer; }
+.d-escala text.nombre-escala { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-escala text.extremo, .d-escala text.palabra { font: 400 28px var(--sans); fill: var(--tinta); }
+.d-escala text.largo { font: 400 26px var(--mono); fill: var(--tinta-2); }
+.d-escala .casilla { transition: opacity .35s; }
+.d-escala .casilla rect.cuadro { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 2; }
+.d-escala .casilla rect.cuadro.tinte-principal { fill: color-mix(in srgb, var(--principal) calc(var(--k, .5) * 100%), var(--fondo)); }
+.d-escala .casilla rect.cuadro.tinte-secundario { fill: color-mix(in srgb, var(--secundario) calc(var(--k, .5) * 100%), var(--fondo)); }
+.d-escala .casilla rect.cuadro.tinte-tinta { fill: color-mix(in srgb, var(--tinta) calc(var(--k, .5) * 100%), var(--fondo)); }
+.d-escala text.numero-casilla { font: 500 30px var(--mono); fill: var(--tinta); }
+.d-escala path.linea-escala { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.d-escala line.tope { stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.d-escala .marca rect.marco { fill: none; stroke: var(--d-t); stroke-width: 6; }
+:is(.d-escala, .d-medida) .marca line.trazo { stroke: var(--d-t); stroke-width: 7; stroke-linecap: round; }
+:is(.d-escala, .d-medida) .marca circle.cabeza { fill: var(--d-t); stroke: var(--fondo); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .3s; }
+:is(.d-escala, .d-medida) .marca circle.aro { fill: none; stroke: var(--d-t); stroke-width: 3; opacity: 0; transition: opacity .3s; }
+:is(.d-escala, .d-medida) .marca text.cifra-marca { font: 500 26px var(--mono); fill: var(--d-t); }
+:is(.d-escala, .d-medida) .marca rect.toque { fill: transparent; stroke: none; pointer-events: none; }
+:is(.d-escala, .d-medida) .marca.libre { cursor: ew-resize; touch-action: none; outline: none; }
+:is(.d-escala, .d-medida) .marca.libre rect.toque { pointer-events: all; }
+:is(.d-escala, .d-medida) .marca.libre circle.aro { opacity: .55; }
+.d-escala .marca.libre rect.marco { stroke-dasharray: 16 8; }
+:is(.d-escala, .d-medida) .marca.libre:focus-visible circle.aro, :is(.d-escala, .d-medida) .marca.arrastrando circle.aro { opacity: 1; stroke-width: 4; }
+.d-escala .marca.libre:focus-visible rect.marco, .d-escala .marca.arrastrando rect.marco { stroke-width: 8; }
+:is(.d-escala, .d-medida) .marca.recien circle.cabeza { transform: scale(1.5); }
+.d-escala .marca.recien rect.marco { stroke-width: 10; }
+.d-escala text.rotulo-registra { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-escala rect.caja-registra { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 3; }
+.d-escala text.valor-registra { font: 500 30px var(--mono); fill: var(--d-t); }
+.d-escala .cota line { stroke: var(--d-t); stroke-linecap: round; }
+.d-escala .cota line.cuerpo { stroke-width: 5; }
+.d-escala .cota line.tic { stroke-width: 3; }
+.d-escala .comparar line.guia { stroke: var(--tinta-2); stroke-width: 2; stroke-dasharray: 6 7; }
+.d-escala .comparar line.tramo { stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; }
+.d-escala .comparar line.tic { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-escala text.rotulo-comparar, .d-escala text.rotulo-resta { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-escala .resta line.tachado { stroke: var(--principal); stroke-width: 5; stroke-linecap: round; }
+/* figure.escala con data-filas (11 dic; GAP A de la Clase 3b): filas apiladas, el perfil de cada persona y el recuadro del foco */
+.d-escala text.concepto-escala { font: 600 34px var(--sans); fill: var(--tinta); }
+.d-escala text.numero-columna { font: 500 26px var(--mono); fill: var(--tinta-2); }
+.d-escala rect.foco-escala { fill: none; stroke: var(--principal); stroke-width: 4; pointer-events: none; }
+.d-escala .perfil path.linea-perfil { fill: none; stroke: var(--d-t); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.d-escala .perfil circle.nudo { fill: var(--d-t); pointer-events: none; }
+.d-escala .marca circle.punto { fill: var(--d-t); stroke: var(--fondo); stroke-width: 3; }
+.d-escala .marca circle.punto.coincide { fill: none; stroke: var(--d-t); stroke-width: 4; }
+.d-escala .marca.recien circle.punto { r: 17px; }
+:is(body.imprimir, body.desplazar) :is(.d-escala, .d-medida) circle.aro { opacity: 0; }
+:is(body.imprimir, body.desplazar) .d-escala .marca rect.marco { stroke-dasharray: none; }
+
+/* figure.tabla-esquema (11 dic; GAP F de la Clase 3 de Estadística PUJ 2027-1): banda «campo: valor» y tabla por filas */
+figure.d-tabla-esquema { width: 100%; }
+.escenario > figure.d-tabla-esquema { pointer-events: none; }
+.d-tabla-esquema .te-raiz { margin: 0 auto; font: 400 var(--te-letra, 28px)/1.3 var(--sans); color: var(--tinta); }
+.d-tabla-esquema .te-raiz * { margin: 0; }
+.d-tabla-esquema .te-banda { border-top: 2px solid var(--tinta); }
+.d-tabla-esquema .te-campo { border-bottom: 2px solid var(--linea); padding: 10px 16px; min-height: calc(1.3em + 20px); box-sizing: border-box; }
+.d-tabla-esquema .te-campo .te-celda { display: flex; gap: 0 18px; align-items: baseline; }
+.d-tabla-esquema .te-nombre { font-weight: 600; flex: none; }
+.d-tabla-esquema .te-nombre::after { content: ':'; }
+.d-tabla-esquema .te-tabla { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 14px 0 0; border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); font: inherit; }
+.d-tabla-esquema .te-banda + .te-tabla { border-top: 0; margin-top: 0; }
+.d-tabla-esquema .te-tabla thead tr { border-bottom: 2px solid var(--tinta); }
+.d-tabla-esquema .te-tabla tbody tr + tr { border-top: 2px solid var(--linea); }
+.d-tabla-esquema .te-tabla th { font-weight: 600; text-align: left; vertical-align: bottom; padding: 12px 16px; }
+.d-tabla-esquema .te-tabla td { vertical-align: top; padding: 10px 16px; height: calc(var(--te-lineas, 1) * 1.3em + 20px); }
+.d-tabla-esquema [data-borde] { --ba: 0px; --bb: 0px; --bi: 0px; --bd: 0px; transition: box-shadow .35s, color .35s;
+  box-shadow: inset 0 var(--ba) 0 var(--principal), inset 0 calc(-1 * var(--bb)) 0 var(--principal), inset var(--bi) 0 0 var(--principal), inset calc(-1 * var(--bd)) 0 0 var(--principal); }
+.d-tabla-esquema [data-borde*="a"] { --ba: 4px; }
+.d-tabla-esquema [data-borde*="b"] { --bb: 4px; }
+.d-tabla-esquema [data-borde*="i"] { --bi: 4px; }
+.d-tabla-esquema [data-borde*="d"] { --bd: 4px; }
+.d-tabla-esquema [data-tenue="si"] { color: color-mix(in srgb, var(--tinta-2) 55%, var(--fondo)); }
+.d-tabla-esquema th[data-foco="si"], .d-tabla-esquema .te-campo[data-foco="si"] .te-nombre { color: var(--principal); }
+.d-tabla-esquema sub { font-size: .7em; }
+:is(body.imprimir, body.desplazar) .d-tabla-esquema [data-borde] { transition: none; }
+
+/* figure.categorias (11 dic; GAP D de la Clase 3 de Estadística PUJ 2027-1): las categorías de una variable, con su código y
+   una marca por persona; en fila (nominal) o sobre la recta del orden (ordinal) */
+.d-categorias rect.caja { fill: var(--fondo) !important; stroke: var(--tinta); stroke-width: 3; }
+.d-categorias text.nombre-categoria { font: 600 var(--d-letra, 28px) var(--sans); fill: var(--tinta); }
+.d-categorias text.codigo { font: 500 30px var(--mono); fill: var(--tinta); }
+.d-categorias line.guia { stroke: var(--linea); stroke-width: 3; }
+.d-categorias path.linea-orden { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.d-categorias path.punta-orden { fill: var(--tinta); stroke: none; }
+.d-categorias line.tic { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-categorias text.extremo-orden { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-categorias circle.marca { fill: var(--tinta); stroke: var(--fondo); stroke-width: 2; transition: fill .35s; }
+.d-categorias circle.marca.tono-principal { fill: var(--principal); }
+.d-categorias circle.marca.tono-secundario { fill: var(--secundario); }
+.d-categorias circle.marca[data-afuera="si"] { fill: var(--principal); }
+.d-categorias .boton { pointer-events: none; outline: none; }
+.d-categorias .boton rect { fill: var(--fondo); stroke: var(--linea); stroke-width: 2; transition: stroke .3s, stroke-width .3s; }
+.d-categorias .boton text { font: 500 28px var(--sans); fill: var(--tinta-2); transition: fill .3s; }
+.d-categorias .boton.libre { pointer-events: all; cursor: pointer; }
+.d-categorias .boton.libre rect { stroke: var(--principal); stroke-width: 3; }
+.d-categorias .boton.libre text { fill: var(--principal); }
+.d-categorias .boton.libre:focus-visible rect, .d-categorias .boton.recien rect { stroke-width: 8; }
+.d-categorias tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-categorias tspan.sub { font-size: .78em; baseline-shift: sub; }
+:is(body.imprimir, body.desplazar) .d-categorias .botones { display: none; }
+
+/* figure.medida (11 dic; GAP A de la Clase 4 de Estadística PUJ 2027-1): la recta de medida, «la recta con su cero». La marca
+   (trazo, cabeza, aro, cifra) es la de figure.escala (arriba) */
+.d-medida text.nombre-medida { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-medida path.linea-regla { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; transition: stroke .35s; }
+.d-medida.discreta path.linea-regla { stroke: var(--tinta-2); stroke-width: 3; }
+.d-medida line.tic { stroke: var(--tinta-2); stroke-width: 2; stroke-linecap: round; }
+.d-medida line.tic.mayor { stroke: var(--tinta); stroke-width: 3; }
+.d-medida .regla line.tope { stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; }
+.d-medida circle.punto { fill: var(--tinta); stroke: var(--fondo); stroke-width: 3; transition: fill .35s; }
+.d-medida text.numero { paint-order: stroke; stroke: var(--fondo); stroke-width: 6px; stroke-linejoin: round; transition: fill .35s; }
+.d-medida text.numero.extremo { fill: var(--tinta); font-weight: 500; }
+.d-medida text.unidad, .d-medida text.rotulo-tope { font: 400 26px var(--sans); fill: var(--tinta-2); }
+.d-medida text.rotulo-regla { font: 400 28px var(--sans); fill: var(--tinta); }
+.d-medida.foco-valores circle.punto, .d-medida.foco-regla circle.punto { fill: var(--principal); }
+.d-medida.foco-valores text.numero { fill: var(--principal); }
+.d-medida.foco-regla path.linea-regla { stroke: var(--principal); }
+.d-medida .marca text.cifra-marca, .d-medida .desempeno text.lectura { paint-order: stroke; stroke: var(--fondo); stroke-width: 6px; stroke-linejoin: round; }
+.d-medida .marca line.trazo, .d-medida .marca text.cifra-marca { transition: stroke .35s, fill .35s; }
+/* el tirador del cero y su candado */
+.d-medida .tirador line.cero { stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; }
+.d-medida .tirador text.numero.cero { font: 600 28px var(--mono); fill: var(--tinta); }
+.d-medida .tirador circle.pomo { fill: var(--fondo); stroke: var(--tinta); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .3s, stroke .3s; }
+.d-medida .tirador path.flechas { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.d-medida .tirador circle.aro { fill: none; stroke: var(--principal); stroke-width: 3; opacity: 0; transition: opacity .3s; }
+.d-medida .tirador rect.toque, .d-medida .desempeno rect.toque { fill: transparent; stroke: none; pointer-events: none; }
+.d-medida .tirador.libre, .d-medida .desempeno.libre { cursor: ew-resize; touch-action: none; outline: none; }
+.d-medida .tirador.candado.libre { cursor: not-allowed; }
+.d-medida .tirador.libre rect.toque, .d-medida .desempeno.libre rect.toque { pointer-events: all; }
+.d-medida .tirador.libre:not(.candado) circle.pomo, .d-medida .tirador.libre:not(.candado) path.flechas { stroke: var(--principal); }
+.d-medida .tirador.libre circle.aro { opacity: .55; }
+.d-medida .tirador.libre:focus-visible circle.aro, .d-medida .tirador.arrastrando circle.aro { opacity: 1; stroke-width: 4; }
+.d-medida .tirador.recien circle.pomo { transform: scale(1.35); }
+.d-medida .tirador .cerrojo path.arco { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
+.d-medida .tirador .cerrojo rect.cuerpo { fill: var(--tinta); stroke: none; }
+.d-medida .tirador path.cruz, .d-medida path.negado { fill: none; stroke: var(--principal); stroke-width: 5; stroke-linecap: round; }
+/* el desempeño, que cruza las reglas en paralelo */
+.d-medida .desempeno line.trazo { stroke: var(--d-t); stroke-width: 6; stroke-linecap: round; }
+.d-medida .desempeno circle.cabeza { fill: var(--d-t); stroke: var(--fondo); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .3s; }
+.d-medida .desempeno circle.aro { fill: none; stroke: var(--d-t); stroke-width: 3; opacity: 0; transition: opacity .3s; }
+.d-medida .desempeno.libre circle.aro { opacity: .55; }
+.d-medida .desempeno.libre:focus-visible circle.aro, .d-medida .desempeno.arrastrando circle.aro { opacity: 1; stroke-width: 4; }
+.d-medida .desempeno.recien circle.cabeza { transform: scale(1.5); }
+.d-medida .desempeno text.lectura { font: 500 26px var(--mono); fill: var(--d-t); }
+/* la diferencia (el tramo), las copias y lo demás */
+.d-medida .tramo line.cuerpo { stroke: var(--principal); stroke-width: 6; stroke-linecap: round; }
+.d-medida .tramo line.tic { stroke: var(--principal); stroke-width: 3; }
+.d-medida .tramo line.guia { stroke: var(--tinta-2); stroke-width: 2; stroke-dasharray: 6 7; }
+.d-medida text.rotulo-tramo { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-medida .copias .fila { transition: opacity .35s; }
+.d-medida .copias line.copia { stroke: var(--d-t, var(--principal)); stroke-width: 7; stroke-linecap: round; }
+.d-medida .copias line.copia.par { stroke: color-mix(in srgb, var(--d-t, var(--principal)) 55%, var(--fondo)); }
+.d-medida .copias line.tic { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.d-medida .copias text.rotulo-veces { font: 600 28px var(--sans); fill: var(--tinta); }
+.d-medida line.tachado { stroke: var(--principal); stroke-width: 5; stroke-linecap: round; }
+.d-medida rect.recuadro { fill: none; stroke: var(--principal); stroke-width: 4; }
+.d-medida .resaltar line.lleno { stroke: var(--principal); stroke-width: 9; stroke-linecap: round; }
+.d-medida .bajo-piso line.linea-bajo { stroke: var(--tinta-2); stroke-width: 4; stroke-dasharray: 3 11; stroke-linecap: round; }
+.d-medida .bajo-piso path.punta-bajo { fill: none; stroke: var(--tinta-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+:is(body.imprimir, body.desplazar) .d-medida .tirador circle.aro { opacity: 0; }
+
+/* ======================= escalera acumulativa (esquema de la meta, 11 dic 2026) ======================= */
+.d-escalera rect.marco-segmento { fill: color-mix(in srgb, var(--tinta) 7%, var(--fondo)); stroke: var(--tinta-2); stroke-width: 2; transition: fill .4s, stroke .4s, stroke-width .4s; }
+.d-escalera text.simbolo { font: 600 28px var(--sans); fill: var(--tinta-2); transition: fill .4s; }
+.d-escalera .segmento.propio rect.marco-segmento { fill: var(--principal-tinte); stroke: var(--principal); stroke-width: 4; }
+.d-escalera .segmento.propio text.simbolo { fill: var(--principal); }
+.d-escalera .peldano.sin-foco .segmento.propio rect.marco-segmento { fill: color-mix(in srgb, var(--tinta) 7%, var(--fondo)); stroke: var(--tinta); stroke-width: 3; }
+.d-escalera .peldano.sin-foco .segmento.propio text.simbolo { fill: var(--tinta); }
+.d-escalera text.nombre-peldano { font: 600 30px var(--sans); fill: var(--tinta); transition: fill .4s; }
+.d-escalera .peldano.en-foco text.nombre-peldano { fill: var(--principal); }
+.d-escalera text.encabezado-columna { font: 600 var(--d-letra, 28px) var(--sans); fill: var(--tinta-2); }
+.d-escalera text.texto-celda { font: 400 var(--d-letra, 28px) var(--sans); fill: var(--tinta); }
+.d-escalera line.raya { stroke: var(--tinta-2); stroke-width: 2; }
+.d-escalera line.renglon { stroke: var(--linea); stroke-width: 2; }
+.d-escalera tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-escalera tspan.sub { font-size: .78em; baseline-shift: sub; }
+.d-escalera tspan.neg { font-weight: 600; }

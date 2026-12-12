@@ -1,0 +1,193 @@
+<!-- S4-medir (D11 a D16 del Word, guion del 11 dic): el hecho y los datos del experimento del curso.
+     Escenario: la cadena (figure.cadena, esquema de la meta, DATOS.esquemas.cadena), en una franja arriba a todo el ancho.
+     Entra con «Hecho» nombrado (D11, junto con su definición), «medir» en D12 (y se señala en D15) y «Datos» al entrar a D16. En D13 se oculta.
+     Nota del docente (puerta 3, 11 dic): desde el hecho, la definición primero, a la izquierda, en .def-caja (clase.css), y el ejemplo constante a la derecha.
+     GAP-local: la tira de papel (D14), Müller-Lyer con la regla (D15) y la fila de un participante (D16, DATOS.experimento.filas[0]). -->
+<section class="secuencia" id="medir">
+  <div class="escenario">
+    <figure class="cadena" id="medir-cad" data-esquema="DATOS.esquemas.cadena" data-nombrar="no"
+            data-estados="nombrar=hecho; foco=hecho | llenar=hecho:DATOS.esquemas.cadena.experimento.hecho; foco=hecho | nombrar=medir; foco=medir | foco=no | foco=medir | nombrar=datos; foco=datos | llenar=datos:DATOS.esquemas.cadena.experimento.datos; foco=datos"
+            data-pasos-en="1.0 1.3 2.1 5.0 5.4 6.0 6.4"
+            aria-label="La cadena del hecho a la evidencia: cuatro cajas en fila unidas por flechas, que se nombran y se llenan logro a logro"></figure>
+  </div>
+
+  <!-- D11 · El hecho (C8) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d11" data-composicion="C8" data-escenario="140 185 1640 215">
+    <h2>El hecho</h2>
+    <div class="m-cuerpo m-dosc m-d11">
+      <div class="def-caja m-defc">
+        <ul class="lista">
+          <li>Un <b>hecho</b> es un fenómeno que nos interesa estudiar como investigadores.</li>
+          <li>Los hechos no son realidades que esperan ser descubiertas: son el resultado de una <b>interpretación teórica</b> sobre la realidad (Chalmers, 1976/2010).</li>
+          <li>Por eso, antes de estudiarlos hay que <b>definirlos</b>.</li>
+        </ul>
+      </div>
+      <div class="m-ejc">
+        <p class="m-preg" data-paso="1" data-sale="atenuar">¿Qué queremos estudiar?</p>
+        <p data-paso="1" data-sale="atenuar">¿Qué ejemplos conocen?</p>
+        <ul class="lista m-ej">
+          <li data-paso="2" data-sale="atenuar">La pobreza (¿cómo la definimos?).</li>
+          <li data-paso="2" data-sale="atenuar">La violencia de género.</li>
+          <li data-paso="2" data-sale="atenuar">La deserción escolar.</li>
+        </ul>
+        <p data-paso="3">En el experimento del curso estudiaremos la <b>memoria de trabajo</b> y la <b>atención</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- D12 · Tarea 1. Memoria de trabajo (C12) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d12" data-composicion="C12" data-escenario="140 185 1640 215">
+    <h2>Tarea 1. Memoria de trabajo</h2>
+    <div class="m-cuerpo m-dosc m-d12">
+      <div class="def-caja m-defc">
+        <p class="m-defmt">La <b>memoria de trabajo</b> es un sistema de capacidad limitada que mantiene la información por poco tiempo y la usa en tareas como comprender, aprender y razonar (Baddeley, 2003).</p>
+      </div>
+      <div class="m-der">
+        <h3 data-paso="2">Span de dígitos</h3>
+        <ol class="instrucciones m-ins">
+          <li data-paso="2" data-sale="atenuar">El participante se sienta de espaldas a la pantalla.</li>
+          <li data-paso="3" data-sale="atenuar">El evaluador lee en voz alta cada secuencia de la diapositiva siguiente, un dígito por segundo.</li>
+          <li data-paso="4" data-sale="atenuar">El participante la repite en el mismo orden.</li>
+          <li data-paso="5">Cada secuencia es <b>acierto</b> (completa y en orden) o <b>error</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- D13 · Span de dígitos: las secuencias (C9; la cadena no se ve). Solo la A, una por longitud (docente, 11 dic) -->
+  <div class="diapositiva arriba" id="medir-d13" data-composicion="C9" data-escenario="oculto">
+    <h2>Span de dígitos: las secuencias</h2>
+    <p class="m-solo">Solo el evaluador mira la pantalla.</p>
+    <table class="tabla m-span">
+      <thead><tr><th>Dígitos</th><th>Secuencia</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>8 5 9</td></tr>
+        <tr><td>4</td><td>1 6 2 5</td></tr>
+        <tr><td>5</td><td>2 7 9 3 6</td></tr>
+        <tr><td>6</td><td>2 8 4 1 9 7</td></tr>
+        <tr><td>7</td><td>7 9 4 1 6 3 8</td></tr>
+        <tr><td>8</td><td>5 2 8 6 4 1 9 3</td></tr>
+        <tr><td>9</td><td>7 2 4 9 3 5 8 6 1</td></tr>
+      </tbody>
+    </table>
+    <ul class="lista ancho m-reglas">
+      <li>Se leen en orden, de arriba abajo.</li>
+      <li>Si el participante falla una, se detiene, y las que faltan cuentan como error.</li>
+    </ul>
+  </div>
+
+  <!-- D14 · Tarea 2. Atención (C12), con la tira (GAP-local) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d14" data-composicion="C12" data-escenario="140 185 1640 215">
+    <h2>Tarea 2. Atención</h2>
+    <div class="m-cuerpo m-d14">
+      <div class="def-caja m-defc">
+        <p class="m-defat">La <b>atención</b>, en esta tarea, es responder rápido a algo que ocurre sin aviso.</p>
+      </div>
+        <div class="m-izq">
+          <h3 data-paso="1">La tira que cae</h3>
+          <ol class="instrucciones m-ins">
+            <li data-paso="1" data-sale="atenuar">El participante pone el pulgar y el índice abiertos, sin tocarse.</li>
+            <li data-paso="2" data-sale="atenuar">El evaluador sostiene una tira de papel de 15 cm entre los dos dedos.</li>
+            <li data-paso="3" data-sale="atenuar">La suelta sin aviso, cinco veces.</li>
+            <li data-paso="4" class="m-ult">Cada intento es <b>acierto</b> (la agarra) o <b>error</b> (se le escapa).</li>
+          </ol>
+        </div>
+        <svg class="m-dib m-tira" id="medir-tira" viewBox="0 0 500 480" data-paso="1"
+             role="img" aria-label="Una tira de papel vertical sostenida arriba por el evaluador; abajo, el pulgar y el índice del participante, abiertos a los lados de la tira">
+          <!-- los dedos con su huella (docente, 11 dic: «más parecidos a dedos») -->
+          <g class="m-dedo-g"><path class="m-dedo-ev" d="M176 -4 C176 39 175 70 185 85 Q196 95 207 85 C217 70 216 39 216 -4"/><path class="m-huella" d="M184.0 67.2 a12.0 15.6 0 1 0 24.0 0 a12.0 15.6 0 1 0 -24.0 0 M187.6 67.2 a8.4 10.9 0 1 0 16.8 0 a8.4 10.9 0 1 0 -16.8 0 M191.2 67.2 a4.8 6.2 0 1 0 9.6 0 a4.8 6.2 0 1 0 -9.6 0 M194.4 67.2 a1.6 2.1 0 1 0 3.2 0 a1.6 2.1 0 1 0 -3.2 0"/><path class="m-huella" d="M182 23 Q196 17 210 23"/></g>
+          <g class="m-dedo-g"><path class="m-dedo-ev" d="M254 -4 C254 39 253 70 263 85 Q274 95 285 85 C295 70 294 39 294 -4"/><path class="m-huella" d="M262.0 67.2 a12.0 15.6 0 1 0 24.0 0 a12.0 15.6 0 1 0 -24.0 0 M265.6 67.2 a8.4 10.9 0 1 0 16.8 0 a8.4 10.9 0 1 0 -16.8 0 M269.2 67.2 a4.8 6.2 0 1 0 9.6 0 a4.8 6.2 0 1 0 -9.6 0 M272.4 67.2 a1.6 2.1 0 1 0 3.2 0 a1.6 2.1 0 1 0 -3.2 0"/><path class="m-huella" d="M260 23 Q274 17 288 23"/></g>
+                              <text class="m-txt inicio" x="300" y="50">evaluador</text>
+          <rect class="m-papel" id="medir-papel" x="210" y="50" width="50" height="240" rx="3"/>
+                              <g class="m-dedo-g"><path class="m-dedo" d="M133 354 C133 296 132 249 143 232 Q156 221 169 232 C180 249 179 296 179 354"/><path class="m-huella" d="M142.2 252.5 a13.8 17.9 0 1 0 27.6 0 a13.8 17.9 0 1 0 -27.6 0 M146.3 252.5 a9.7 12.6 0 1 0 19.3 0 a9.7 12.6 0 1 0 -19.3 0 M150.5 252.5 a5.5 7.2 0 1 0 11.0 0 a5.5 7.2 0 1 0 -11.0 0 M154.2 252.5 a1.8 2.4 0 1 0 3.7 0 a1.8 2.4 0 1 0 -3.7 0"/><path class="m-huella" d="M140 318 Q156 324 172 318"/></g>
+          <g class="m-dedo-g"><path class="m-dedo" d="M291 354 C291 296 290 249 301 232 Q314 221 327 232 C338 249 337 296 337 354"/><path class="m-huella" d="M300.2 252.5 a13.8 17.9 0 1 0 27.6 0 a13.8 17.9 0 1 0 -27.6 0 M304.3 252.5 a9.7 12.6 0 1 0 19.3 0 a9.7 12.6 0 1 0 -19.3 0 M308.5 252.5 a5.5 7.2 0 1 0 11.0 0 a5.5 7.2 0 1 0 -11.0 0 M312.2 252.5 a1.8 2.4 0 1 0 3.7 0 a1.8 2.4 0 1 0 -3.7 0"/><path class="m-huella" d="M298 318 Q314 324 330 318"/></g>
+          <text class="m-txt inicio" x="350" y="270">participante</text>
+          <g class="m-cota" data-paso="2">
+            <path class="m-cota-l" id="medir-cota-l" d="M95 50 L125 50 M110 50 L110 290 M95 290 L125 290"/>
+            <text class="m-txt m-cota-t fin" id="medir-cota-t" x="92" y="170">15 cm</text>
+          </g>
+        </svg>
+    </div>
+    <i data-paso="3" data-verbo="transformar" data-de="#medir-papel" data-a="y=200"></i>
+    <i data-paso="3" data-verbo="transformar" data-de="#medir-cota-l" data-a="M95 200 L125 200 M110 200 L110 440 M95 440 L125 440"></i>
+    <i data-paso="3" data-verbo="transformar" data-de="#medir-cota-t" data-a="y=320"></i>
+    <i data-paso="4" data-verbo="señalar" data-de="#medir-d14 .m-ult" data-entre="#medir-d14 .m-ins > li:not(.m-ult)" data-color="tinta"></i>
+  </div>
+
+  <!-- D15 · Mirar no es medir (C2): Müller-Lyer (1889) con la regla (GAP-local) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d15" data-composicion="C2" data-escenario="140 185 1640 215">
+    <h2>Mirar no es medir</h2>
+    <div class="m-cuerpo m-d15">
+      <svg class="m-dib m-ml" id="medir-ml" viewBox="0 0 900 480" role="img"
+           aria-label="La ilusión de Müller-Lyer: dos segmentos iguales, A con puntas hacia adentro y B con puntas hacia afuera, y una regla que mide los dos">
+        <g class="m-seg">
+          <path d="M150 110 L750 110 M235 25 L150 110 L235 195 M665 25 L750 110 L665 195"/>
+          <path d="M150 330 L750 330 M65 245 L150 330 L65 415 M835 245 L750 330 L835 415"/>
+        </g>
+        <text class="m-letra" x="450" y="66">A</text>
+        <text class="m-letra" x="450" y="288">B</text>
+        <g class="m-guias" data-paso="3">
+          <path d="M150 110 L150 450 M750 110 L750 450"/>
+        </g>
+        <g class="m-regla" id="medir-regla" data-paso="2">
+          <rect class="m-regla-c" x="120" y="205" width="660" height="34" rx="4"/>
+          <path class="m-regla-m" d="M180 205 v12 M210 205 v12 M240 205 v12 M270 205 v12 M300 205 v12 M330 205 v12 M360 205 v12 M390 205 v12 M420 205 v12 M450 205 v18 M480 205 v12 M510 205 v12 M540 205 v12 M570 205 v12 M600 205 v12 M630 205 v12 M660 205 v12 M690 205 v12 M720 205 v12"/>
+          <path class="m-regla-x" d="M150 196 v52 M750 196 v52"/>
+        </g>
+      </svg>
+      <div class="m-der">
+        <p class="m-preg">¿Qué línea es más larga?</p>
+        <ul class="lista">
+          <li data-paso="1">A simple vista, una línea parece más larga que la otra.</li>
+          <li data-paso="3">Con una regla, las dos miden lo mismo.</li>
+          <li data-paso="4">La impresión no es un dato: el dato sale de un <b>instrumento</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <i data-paso="4" data-verbo="contener" data-de="#medir-cad .flecha.f-1" data-como="rect" data-margen="10"></i>
+  </div>
+
+  <!-- D16 · Los datos (C4): la definición en el cuadro; a la derecha, la fila de un participante en tres renglones (GAP-local, DATOS.experimento.filas[0]) -->
+  <div class="diapositiva arriba m-bajo" id="medir-d16" data-composicion="C4" data-escenario="140 185 1640 215">
+    <h2>Los datos</h2>
+    <div class="m-cuerpo m-dosc m-d16">
+      <div class="def-caja m-defc">
+        <ul class="lista">
+          <li>Un <b>dato</b> es el resultado de la medición de un hecho.</li>
+          <li>Los datos se construyen con <b>instrumentos</b>, como entrevistas, encuestas, observaciones o pruebas, y pueden ser números, palabras o imágenes.</li>
+        </ul>
+      </div>
+      <div class="m-ejc">
+        <p class="m-preg" data-paso="1">¿Qué anotamos de cada participante?</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar">Las horas que durmió anoche.</li>
+          <li data-paso="2" data-sale="atenuar">Acierto o error en cada secuencia de dígitos.</li>
+          <li data-paso="3" data-sale="atenuar">Acierto o error en cada intento con la tira.</li>
+          <li data-paso="5">En jamovi, una fila por participante y una columna por cada dato.</li>
+        </ul>
+        <div class="m-filas">
+        <svg class="m-dib m-fila" id="medir-fila" viewBox="0 0 980 290" role="img"
+             aria-label="La fila de datos de un participante: sus horas de sueño, un 1 o un 0 por cada una de las 7 secuencias y por cada uno de los 5 intentos">
+          <text class="m-txt m-tag fin" x="980" y="274"></text>
+          <g class="f-grupo f-horas"></g>
+          <g class="f-grupo f-sec"></g>
+          <g class="f-grupo f-int"></g>
+        </svg>
+        <!-- la hoja de datos de jamovi (docente, 11 dic: «la parte de jamovi de datos va en datos»), con datos de ejemplo -->
+        <figure class="pantalla m-jam" id="medir-jam" data-paso="5" data-recorte="0 322 1162 296"
+                aria-label="jamovi, con datos de ejemplo: la hoja de datos, una fila por participante con sus horas de sueño y un 1 o un 0 en cada una de las 7 secuencias">
+          <img src="medios/jamovi/datos.png" width="2560" height="1600" alt="La hoja de datos de jamovi con 15 participantes: id, horas y las secuencias s1 a s7, con datos de ejemplo">
+        </figure>
+        </div>
+      </div>
+    </div>
+    <i data-paso="1" data-verbo="aparecer" data-de="#medir-fila .f-horas > *, #medir-fila .m-tag"></i>
+    <i data-paso="1" data-verbo="señalar" data-de="#medir-fila .f-horas" data-entre="#medir-fila .f-grupo"></i>
+    <i data-paso="2" data-verbo="aparecer" data-de="#medir-fila .f-sec > *" data-cascada="0.04"></i>
+    <i data-paso="2" data-verbo="señalar" data-de="#medir-fila .f-sec" data-entre="#medir-fila .f-grupo"></i>
+    <i data-paso="3" data-verbo="aparecer" data-de="#medir-fila .f-int > *" data-cascada="0.05"></i>
+    <i data-paso="3" data-verbo="señalar" data-de="#medir-fila .f-int" data-entre="#medir-fila .f-grupo"></i>
+    <i data-paso="4" data-verbo="señalar" data-de="#medir-fila .f-grupo" data-como="soltar"></i>
+    <i data-paso="4" data-verbo="contener" data-de="#medir-fila .f-grupo" data-como="rect" data-margen="10"></i>
+  </div>
+</section>

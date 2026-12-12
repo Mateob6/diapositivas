@@ -1,0 +1,132 @@
+<!-- S5-analizar (D17 a D20 del Word, guion del 11 dic): la información, la evidencia y describir o generalizar.
+     Escenario (una caja fija, 140 185 1640 815, y cada figura en px):
+       · la cadena (figure.cadena, esquema de la meta, DATOS.esquemas.cadena), en la misma franja de arriba que en 04-medir;
+         llega con «Hecho», «medir» y «Datos»; se nombran «analizar» e «Información» en D17 e «interpretar» y «Evidencia» en D18;
+       · dos nubes (figure.nube) con los datos de ejemplo, horas de sueño con memoria y con atención (D17; antes eran recortes de jamovi);
+       · la población en 3D (figure.campo con data-3d, DATOS.esquemas.poblacion) en D19, y el mismo dibujo en 2D en D20.
+     Nota del docente (puerta 3, 11 dic): la definición primero, a la izquierda, en .def-caja (clase.css); el ejemplo constante a la derecha. -->
+<section class="secuencia" id="analizar">
+  <div class="escenario">
+    <figure class="cadena" id="analizar-cad" data-esquema="DATOS.esquemas.cadena" data-nombrar="hecho medir datos"
+            data-llenar="hecho:DATOS.esquemas.cadena.experimento.hecho; datos:DATOS.esquemas.cadena.experimento.datos"
+            data-estados="nombrar=analizar informacion; foco=analizar informacion | llenar=informacion:DATOS.esquemas.cadena.experimento.informacion; foco=informacion | nombrar=interpretar evidencia; foco=interpretar evidencia | llenar=evidencia:DATOS.esquemas.cadena.experimento.evidencia; foco=evidencia"
+            data-pasos-en="1.0 1.4 2.0 2.4" data-sale-en="3.0" data-sale="ocultar"
+            aria-label="La cadena del hecho a la evidencia: cuatro cajas en fila unidas por flechas, que se nombran y se llenan logro a logro"></figure>
+
+    <!-- D17: la información en dos nubes con los datos de ejemplo (docente, 11 dic: diagramas de dispersión en lugar de la
+         matriz de jamovi; la hoja de datos de jamovi pasó a «Los datos») -->
+    <figure class="nube a-nube" id="analizar-n1" data-x="DATOS.experimento.horas" data-y="DATOS.experimento.memoria"
+            data-eje-x="Horas de sueño" data-eje-y="Memoria" data-dominio-x="4 9" data-dominio-y="0 7"
+            data-ancho="200" data-alto="180" data-radio="7"
+            data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado"
+            aria-label="Diagrama de dispersión de las horas de sueño y los aciertos de memoria de los 15 participantes, con su recta y su r"></figure>
+    <figure class="nube a-nube a-nube2" id="analizar-n2" data-x="DATOS.experimento.horas" data-y="DATOS.experimento.atencion"
+            data-eje-x="Horas de sueño" data-eje-y="Atención" data-dominio-x="4 9" data-dominio-y="0 5"
+            data-ancho="200" data-alto="180" data-radio="7"
+            data-en="1.2" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado"
+            aria-label="Diagrama de dispersión de las horas de sueño y los aciertos de atención de los 15 participantes, con su recta y su r"></figure>
+    <p class="a-pie" id="analizar-pie" data-en="1.3" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado"><i>r</i>: la correlación de las horas de sueño con cada total</p>
+    <p class="a-tag" id="analizar-tag" data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-clase-en="1.4:m-atenuado">Datos de ejemplo</p>
+
+    <!-- D19: la muestra dentro de la población, en 3D -->
+    <figure class="campo a-pob3" id="analizar-pob" data-3d data-esquema="DATOS.esquemas.poblacion" data-en="3.0"
+            data-estados="encender=muestra 15; caer=encendidas; acercar=encendidas | caer=resto; acercar=no | agrupar=si | recinto=encendidas | flecha=si"
+            data-pasos-en="3.1 3.2 3.3 3.4 3.5" data-sale-en="4.0" data-sale="ocultar"
+            aria-label="Una nube de 200 esferas, la población, de la que se separa un grupo de 15, la muestra; un recinto rodea la muestra, «describir», y una flecha va de la muestra a la nube, «generalizar»"></figure>
+    <!-- D20: el mismo dibujo en 2D, con el estado ya puesto -->
+    <figure class="campo a-pob2" id="analizar-pob2" data-esquema="DATOS.esquemas.poblacion" data-en="4.0" data-letra="36"
+            data-inicio="encender=muestra 15; agrupar=si; recinto=encendidas; flecha=si"
+            data-estados="foco=recinto | foco=flecha | foco=no; recinto=resto:población | recinto=encendidas:muestra"
+            data-pasos-en="4.1 4.2 4.3 4.4"
+            aria-label="La muestra de 15 marcas separada de la población de 200, con el recinto «describir» y la flecha «generalizar»"></figure>
+  </div>
+
+  <!-- D17 · La información (C4): la definición en el cuadro, las viñetas al lado y las dos nubes a la derecha, bajo la cadena -->
+  <div class="diapositiva arriba a-bajo" id="analizar-d17" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La información</h2>
+    <div class="a-tres">
+      <div class="def-caja a-defc">
+        <p>La <b>información</b> es el resultado de procesar o analizar los datos con un método.</p>
+      </div>
+      <div class="a-ejc">
+        <p class="a-preg" data-paso="1">¿Qué dicen todos los datos juntos?</p>
+        <p data-paso="1">Con los datos del curso:</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar"><b>Memoria.</b> El total de secuencias que cada participante repitió bien.</li>
+          <li data-paso="2" data-sale="atenuar"><b>Atención.</b> El total de veces que cada participante agarró la tira.</li>
+          <li data-paso="3" data-sale="atenuar"><b>Sueño y aciertos.</b> Si quienes durmieron más tuvieron más aciertos (la correlación).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- D18 · La evidencia (C8): la cadena arriba; la definición en el cuadro a la izquierda y el ejemplo a la derecha -->
+  <div class="diapositiva arriba a-bajo" id="analizar-d18" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>La evidencia</h2>
+    <div class="a-dos">
+      <div class="def-caja a-defc">
+        <ul class="lista">
+          <li>La <b>evidencia</b> es una postura, interpretación o reflexión crítica sobre la información.</li>
+          <li>Requiere un <b>contexto teórico</b>, considerar <b>explicaciones alternativas</b> y reconocer las <b>limitaciones</b>.</li>
+          <li>Aparece en la discusión de los artículos, en las conclusiones de los informes y en las recomendaciones de política pública.</li>
+        </ul>
+      </div>
+      <div class="a-ejc">
+        <p class="a-preg" data-paso="1">¿Qué concluimos?</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar"><b>Lo que muestra la información.</b> Si quienes durmieron más acertaron más, y en qué tarea.</li>
+          <li data-paso="2" data-sale="atenuar"><b>Otras explicaciones.</b> El ruido del salón, el ritmo con que cada evaluador leyó o que algunos ya conocían la tarea.</li>
+          <li data-paso="3"><b>Límites.</b> Solo participó la mitad del curso, y cada uno dijo sus horas de sueño.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- D19 · Describir o generalizar (C4): las definiciones en el cuadro a la izquierda; la pregunta, las viñetas y la población en 3D a la derecha -->
+  <div class="diapositiva arriba" id="analizar-d19" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Describir o generalizar</h2>
+    <div class="a-lado">
+      <div class="def-caja a-defc">
+        <ul class="lista">
+          <li><b>Describir</b> es decir cómo les fue a quienes participaron.</li>
+          <li><b>Generalizar</b> es usar lo que pasó en la muestra para decir algo de la población, sabiendo que puede fallar.</li>
+        </ul>
+      </div>
+      <div class="a-ejc">
+        <p class="a-preg" data-paso="1">¿Lo que encontramos vale solo para este curso o para los estudiantes de psicología en general?</p>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar">Participó la mitad del curso: es una <b>muestra</b>.</li>
+          <li data-paso="2" data-sale="atenuar">Los estudiantes de psicología en general son la <b>población</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <i data-paso="4" data-verbo="señalar" data-de="#analizar-d19 .a-defc li:nth-child(1)" data-entre="#analizar-d19 .a-defc li" data-color="tinta"></i>
+    <i data-paso="5" data-verbo="señalar" data-de="#analizar-d19 .a-defc li:nth-child(2)" data-entre="#analizar-d19 .a-defc li" data-color="tinta"></i>
+  </div>
+
+  <!-- D20 · Estadística descriptiva e inferencial (C9): las definiciones en el cuadro a la izquierda; el experimento y la población en 2D a la derecha -->
+  <div class="diapositiva arriba" id="analizar-d20" data-composicion="C9" data-escenario="140 185 1640 815">
+    <h2>Estadística descriptiva e inferencial</h2>
+    <div class="a-ramas">
+      <div class="def-caja a-defc">
+        <ul class="lista">
+          <li><b>Descriptiva.</b> «Describe, analiza y representa un grupo de datos utilizando métodos numéricos y gráficos que resumen y presentan la información contenida en ellos» (Ríus Díaz et al., 1998).</li>
+          <li><b>Inferencial.</b> «Apoyándose en el cálculo de probabilidades, se efectúan estimaciones, decisiones, predicciones o generalizaciones sobre un conjunto mayor de datos» (Ríus Díaz et al., 1998).</li>
+          <li><b>Población.</b> El conjunto total de elementos en los que estamos interesados (Ross, 2007).</li>
+          <li><b>Muestra.</b> Un subgrupo de la población que se estudia en detalle (Ross, 2007).</li>
+        </ul>
+      </div>
+      <div class="a-ejc">
+        <h3 data-paso="1">En el experimento</h3>
+        <ul class="lista">
+          <li data-paso="1" data-sale="atenuar"><b>Descriptiva.</b> Los aciertos y la correlación de quienes participaron.</li>
+          <li data-paso="2"><b>Inferencial.</b> Decir si el sueño se relaciona con los aciertos en los estudiantes de psicología.</li>
+        </ul>
+      </div>
+    </div>
+    <i data-paso="1" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(1)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+    <i data-paso="2" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(2)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+    <i data-paso="3" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(3)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+    <i data-paso="4" data-verbo="señalar" data-de="#analizar-d20 .a-defc li:nth-child(4)" data-entre="#analizar-d20 .a-defc li" data-color="tinta"></i>
+  </div>
+</section>

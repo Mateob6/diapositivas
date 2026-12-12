@@ -1,6 +1,25 @@
 [
  {
   "curso": "estadistica",
+  "unidad": "u1-medicion",
+  "clase": "que-es-la-estadistica",
+  "ruta": "estadistica/u1-medicion/que-es-la-estadistica",
+  "titulo": "¿Qué es la estadística?",
+  "titulo_en": "What is statistics?",
+  "resumen": "Qué es la estadística y para qué sirve, y cómo se pasa de un hecho a los datos, la información y la evidencia, con un experimento que hace el curso: memoria de trabajo, atención y horas de sueño.",
+  "resumen_en": "What statistics is and what it is for, and how we move from a fact to data, information and evidence, through an experiment the class runs on itself: working memory, attention and hours of sleep.",
+  "orden": 2,
+  "pdf": "estadistica/u1-medicion/que-es-la-estadistica/que-es-la-estadistica.pdf",
+  "diapositivas": 25,
+  "miniatura": "estadistica/u1-medicion/que-es-la-estadistica/miniatura.webp",
+  "miniatura_oscura": "estadistica/u1-medicion/que-es-la-estadistica/miniatura-oscura.webp",
+  "miniatura_en": "estadistica/u1-medicion/que-es-la-estadistica/miniatura-en.webp",
+  "miniatura_en_oscura": "estadistica/u1-medicion/que-es-la-estadistica/miniatura-en-oscura.webp",
+  "pdf_en": "estadistica/u1-medicion/que-es-la-estadistica/que-es-la-estadistica-en.pdf",
+  "actualizada": "2026-12-12"
+ },
+ {
+  "curso": "estadistica",
   "unidad": "u3-analisis-inferencial",
   "clase": "probabilidad-inferencia-y-prueba-de-hipotesis",
   "ruta": "estadistica/u3-analisis-inferencial/probabilidad-inferencia-y-prueba-de-hipotesis",

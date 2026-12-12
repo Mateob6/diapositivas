@@ -1,0 +1,86 @@
+/* S4-medir: la cadena arriba (escenario de 140 185 1640 215) y el texto debajo, desde unos 420 px */
+#medir > .diapositiva.m-bajo > h2 { margin-bottom: 245px; }
+#medir .m-cuerpo { margin-top: 0; }
+#medir .m-cuerpo > * + *, #medir .m-izq > * + *, #medir .m-der > * + * { margin-top: 22px; }
+#medir .m-preg { font: 400 44px/1.2 var(--serif); color: var(--tinta); }
+#medir .m-dib { display: block; overflow: visible; }
+#medir .m-txt { font: 400 30px var(--sans); fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+#medir .m-txt.inicio { text-anchor: start; }
+#medir .m-txt.fin { text-anchor: end; }
+
+#medir .m-d11 .m-ej > li + li { margin-top: 6px; }
+
+#medir .m-ins { max-width: none; }
+#medir .m-ins > li + li { margin-top: 20px; }
+
+/* D13: las 14 secuencias, para leer desde el fondo del salón */
+#medir-d13 > h2 { margin-bottom: 28px; }
+#medir-d13 > * + * { margin-top: 20px; }
+#medir .m-solo { margin-top: 0; }
+#medir .m-span { width: auto; }
+#medir .m-span th { font: 600 30px/1.2 var(--sans); padding: 6px 48px; text-align: left; }
+#medir .m-span th:first-child, #medir .m-span td:first-child { text-align: center; }
+#medir .m-span td { font: 500 56px/1.08 var(--mono); padding: 4px 48px; white-space: nowrap; letter-spacing: .04em; }
+#medir .m-span td:first-child { font: 500 40px/1.08 var(--mono); color: var(--tinta-2); }
+#medir .m-reglas > li { font-size: 32px; }
+#medir .m-reglas > li + li { margin-top: 6px; }
+
+#medir .m-d14 h3 { margin-top: 0; }
+#medir .m-tira { width: 470px; height: auto; }
+#medir .m-papel { fill: var(--principal-tinte); stroke: var(--principal); stroke-width: 4; }
+#medir .m-dedo, #medir .m-dedo-ev { fill: var(--fondo); stroke: var(--tinta); stroke-width: 4; }
+#medir .m-dedo, #medir .m-dedo-ev { stroke-linecap: round; }
+#medir .m-huella { fill: none; stroke: var(--tinta-2); stroke-width: 1.6; stroke-linecap: round; }
+#medir .m-dedo-ev { stroke: var(--tinta-2); }
+#medir .m-cota-l { fill: none; stroke: var(--tinta); stroke-width: 3; }
+#medir .m-cota-t { fill: var(--tinta); font-weight: 600; }
+
+/* D15: Müller-Lyer a la izquierda; la pregunta y las viñetas a la derecha */
+#medir .m-d15 { display: grid; grid-template-columns: 900px 1fr; column-gap: 80px; align-items: start; }
+#medir .m-d15 > * + * { margin-top: 0; }
+#medir .m-ml { width: 900px; height: auto; }
+#medir .m-seg path { fill: none; stroke: var(--tinta); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+#medir .m-letra { font: 600 36px var(--sans); fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+#medir .m-guias path { fill: none; stroke: var(--principal); stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+#medir .m-regla-c { fill: var(--principal-tinte); stroke: var(--principal); stroke-width: 3; }
+#medir .m-regla-m { fill: none; stroke: var(--principal); stroke-width: 2; }
+#medir .m-regla-x { fill: none; stroke: var(--principal); stroke-width: 6; stroke-linecap: round; }
+#medir .m-d15 .m-der .lista > li { font-size: 32px; }
+
+#medir .f-casilla { fill: var(--fondo); stroke: var(--tinta); stroke-width: 2.5; }
+#medir .f-valor { font: 500 30px var(--mono); }
+#medir .f-rotulo { font-size: 26px; fill: var(--tinta-2); }
+#medir .m-tag { font-size: 26px; fill: var(--tinta-2); }
+
+/* ajustes de la primera revisión: el foco de SEÑALAR colorea el borde y la cifra, no rellena la casilla */
+#medir #medir-fila .f-casilla { fill: var(--fondo) !important; }
+
+/* Nota del docente (puerta 3, 11 dic): la definición primero, a la izquierda, en .def-caja; el ejemplo constante a la derecha */
+#medir .m-dosc { display: grid; column-gap: 60px; align-items: start; }
+#medir .m-dosc > * + *, #medir .m-d14 > * + * { margin-top: 0; }
+#medir .m-defc > * { max-width: none; }
+#medir .m-defc .lista > li, #medir .m-defc p { font-size: 32px; line-height: 1.32; }
+#medir .m-defc .lista > li + li { margin-top: 10px; }
+#medir .m-ejc > * + * { margin-top: 20px; }
+#medir .m-ejc .lista > li { font-size: 32px; }
+#medir .m-ejc .lista > li + li { margin-top: 6px; }
+#medir .m-ejc > p:not(.m-preg) { font-size: 36px; }
+/* D11 (hecho) */
+#medir .m-d11 { grid-template-columns: 720px 1fr; }
+#medir .m-d11 .m-ej > li { font-size: 36px; }
+/* D12 (memoria de trabajo) */
+#medir .m-d12 { grid-template-columns: 600px 1fr; column-gap: 70px; }
+/* D14 (atención): definición, instrucciones y tira en tres columnas */
+#medir .m-d14 { display: grid; grid-template-columns: 470px 1fr 470px; column-gap: 40px; align-items: start; }
+#medir .m-d14 .m-ins > li { font-size: 32px; }
+#medir .m-d14 .m-ins > li + li { margin-top: 12px; }
+/* D16 (datos): la fila en tres renglones dentro de la columna del ejemplo */
+#medir .m-d16 { grid-template-columns: 600px 980px; }
+#medir .m-d16 .m-preg { font-size: 40px; }
+#medir .m-fila { width: 980px; height: auto; }
+#medir .f-rotulo { font-size: 28px; }
+
+/* D16 (los datos): la hoja de jamovi en el mismo lugar que la fila, en el paso 5 (docente, 11 dic) */
+#medir .m-filas { display: grid; margin-top: 16px; }
+#medir .m-filas > * { grid-area: 1 / 1; margin: 0; }
+#medir .m-filas > .m-jam { width: 980px; background: var(--fondo); margin-top: -16px; padding-top: 16px; }

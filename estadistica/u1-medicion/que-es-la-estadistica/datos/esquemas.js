@@ -1,0 +1,3 @@
+/* esquemas.js: los esquemas de la meta: la cadena y la muestra dentro de la población
+   Lo genera fuente/datos/datos_clase2.py; no se edita a mano. */
+window.DATOS = Object.assign(window.DATOS || {}, { esquemas: {"cadena":{"cajas":"Hecho | Datos | Información | Evidencia","claves":"hecho datos informacion evidencia","flechas":"medir | analizar | interpretar","rotulos":" | la estadística | ","ancho":1640,"lineas":3,"experimento":{"hecho":"memoria de trabajo y atención","datos":"horas de sueño · acierto o error","informacion":"totales y correlación","evidencia":"lo que concluimos del sueño y los aciertos"}},"poblacion":{"n":200,"semilla":12,"forma":"dispersa","color":"tenue","muestra":"muestra 15","recinto":"describir","flecha":"generalizar"}} });

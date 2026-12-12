@@ -1,0 +1,82 @@
+/* 01-apertura.css: D2 a D5 (sueltas). Todo bajo .apertura y los id #apertura-dN; solo variables de la paleta.
+   D3 a D5: la franja de la lámina va de x 140 a 380 y de y 290 a 980 (lo que se ve es la banda central de la imagen);
+   el contenido, a su derecha, en px absolutos del lienzo de 1920 × 1080. */
+
+/* ---------- D2: la pregunta, la cita de Wells y la paráfrasis de Wilks ---------- */
+#apertura-d2 p.pregunta { font-size: 56px; line-height: 1.18; max-width: 1640px; }
+#apertura-d2 .ap-cita { margin: 44px 0 0; padding: 0 0 0 36px; border-left: 4px solid var(--linea); max-width: 1640px; }
+#apertura-d2 .ap-cita p { margin: 0; max-width: 1560px; font: italic 400 40px/1.42 var(--serif);
+  color: color-mix(in srgb, var(--tinta) calc(100% - var(--ap-velo, 0) * 40%), var(--fondo)); }
+#apertura-d2 .ap-pas { --ap-pv: 0; color: color-mix(in srgb, var(--tinta) calc(100% - var(--ap-pv) * 40%), var(--fondo));
+  background-image: linear-gradient(var(--principal), var(--principal)); background-repeat: no-repeat;
+  background-position: 0 96%; background-size: 0% 4px; padding-bottom: 2px; }
+#apertura-d2 .ap-wilks { margin: 36px 0 0; max-width: 1640px; font: 400 32px/1.4 var(--sans); color: var(--secundario); }
+
+/* ---------- D3 a D5: lo común ---------- */
+.apertura > h2, .apertura > .ap-pregunta { position: relative; z-index: 1; }
+#apertura-d3 > h2, #apertura-d4 > h2, #apertura-d5 > h2 { margin-bottom: 0; }
+.apertura > .ap-pregunta { margin: 18px 0 0; max-width: 1640px; font: 400 40px/1.25 var(--serif); color: var(--tinta); }
+/* la lámina (GAP-local): a página completa en la entrada, franja a la izquierda desde el paso 1 (01-apertura.js) */
+.apertura > .ap-lamina { position: absolute; left: 140px; top: 270px; width: 240px; height: 710px; margin: 0; z-index: 0;
+  display: block; overflow: hidden; border-radius: 6px; }
+.apertura > .ap-lamina img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover;
+  object-position: 50% 50%; border-radius: 0; }
+/* en oscuro, un velo en el tercio de arriba mientras la lámina ocupa la página (la pregunta va encima) */
+.apertura > .ap-lamina::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 42%; pointer-events: none;
+  background: linear-gradient(var(--fondo) 35%, transparent); opacity: 0; }
+:root[data-tema="oscuro"] .apertura > .ap-lamina::after { opacity: var(--ap-lv, 0); }
+.apertura > .ap-fig { position: absolute; margin: 0; }
+.apertura .ap-fig figure.barras { margin: 0; width: fit-content; }
+
+/* ---------- D3: las empresas (figura de 410 a 1270) y el texto en una columna de 1300 a 1780 ---------- */
+#apertura-d3 .ap-fig { left: 410px; top: 270px; width: 1370px; }
+#apertura-d3 .ap-fuente { margin: 4px 0 0; max-width: 1370px; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+#apertura-d3 :is(.ap-v2006, .ap-v2026) { position: absolute; left: 1140px; width: 640px; margin: 0; max-width: none; }
+#apertura-d3 :is(.ap-v2006, .ap-v2026) > li { font-size: 32px; }
+#apertura-d3 .ap-v2006 { top: 330px; }
+#apertura-d3 .ap-v2026 { top: 590px; }
+#apertura-d3 .ap-economist { position: absolute; left: 1140px; top: 730px; width: 640px; margin: 0; max-width: none;
+  font: italic 400 32px/1.35 var(--serif); color: var(--tinta);
+  padding: 18px 24px; border-left: 6px solid var(--principal); background: var(--principal-tinte); border-radius: 0 12px 12px 0; }
+/* nota del docente (puerta 3, 11 dic): la cita con colores; el petróleo con el color de 2006 y los datos con el de 2026 */
+#apertura-d3 .ap-economist .ap-c2006 { color: var(--secundario); font-weight: 600; }
+#apertura-d3 .ap-economist .ap-c2026 { color: var(--principal); font-weight: 600; }
+#apertura-d3 .ap-economist .ap-fuente { font-size: 26px; color: var(--tinta-2); }
+
+/* ---------- D4: los tokens (figura de 410, centrada en el alto) y el texto de 1110 a 1780 ---------- */
+#apertura-d4 .ap-fig { left: 410px; top: 270px; height: 710px; width: 660px; display: flex; flex-direction: column; justify-content: center; }
+#apertura-d4 .ap-texto { position: absolute; margin: 0; left: 1110px; top: 270px; width: 670px; height: 710px;
+  display: flex; flex-direction: column; justify-content: center; }
+#apertura-d4 .ap-texto .lista { margin: 0; max-width: none; }
+#apertura-d4 .ap-texto .lista > li { font-size: 32px; }
+#apertura-d4 .ap-texto .lista > li + li { margin-top: 18px; }
+#apertura-d4 .ap-conclusion { margin: 34px 0 0; max-width: none; font: 400 32px/1.35 var(--sans);
+  padding-top: 22px; border-top: 2px solid var(--linea); }
+
+/* ---------- D5: la escalera de los «me gusta» (GAP-local), de 420 a 1780 ---------- */
+#apertura-d5 .ap-estudio { position: absolute; left: 420px; top: 292px; width: 1360px; margin: 0; max-width: none;
+  font: 400 32px/1.35 var(--sans); color: var(--tinta); }
+#apertura-d5 .ap-escalera { position: absolute; left: 420px; top: 420px; width: 1360px; margin: 0; padding: 0; list-style: none; }
+#apertura-d5 .ap-escalera > li { display: flex; align-items: center; column-gap: 32px; }
+#apertura-d5 .ap-escalera > li + li { margin-top: 22px; }
+#apertura-d5 .ap-peldano { flex: none; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box;
+  width: calc(var(--k) * 130px); height: 100px; padding-right: 22px; border-radius: 6px;
+  background: var(--principal-tinte); font: 500 40px/1 var(--mono); color: var(--principal); }
+#apertura-d5 .ap-escalera > li:last-child .ap-peldano { background: var(--principal-relleno); color: var(--tinta); }
+#apertura-d5 .ap-cuerpo { font: 400 32px/1.3 var(--sans); color: var(--tinta); }
+#apertura-d5 .ap-conclusion { position: absolute; left: 420px; top: 912px; width: 1360px; margin: 0; max-width: none;
+  font: 400 34px/1.3 var(--sans); color: var(--tinta); }
+/* el recuadro de «la pareja» (paso 5, en 01-apertura.js): un contorno que no mueve el texto */
+#apertura-d5 .ap-marco { --ap-m: 1; border-radius: 6px; outline-offset: 0; padding: 2px 8px; margin: 0 2px;
+  outline: 3px solid color-mix(in srgb, var(--principal) calc(var(--ap-m) * 100%), transparent); }
+
+/* ---------- D2 con la lámina L2 (puerta 3, 11 dic): el texto en una columna de 1000 px a la izquierda y Wells a la derecha,
+   de arriba hasta el pie, alineado abajo (el tercio de arriba de la lámina es fondo claro y se recorta) ---------- */
+#apertura-d2 .ap-wells { position: absolute; right: 0; top: 0; width: 700px; height: 1010px; margin: 0; z-index: 0; }
+#apertura-d2 .ap-wells img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+#apertura-d2 > h2, #apertura-d2 > p, #apertura-d2 > blockquote { position: relative; z-index: 1; max-width: 1000px; }
+#apertura-d2 p.pregunta { font-size: 48px; max-width: 1000px; }
+#apertura-d2 .ap-cita { margin-top: 36px; max-width: 1000px; }
+#apertura-d2 .ap-cita p { max-width: 960px; font-size: 34px; }
+#apertura-d2 .ap-wilks { margin-top: 28px; font-size: 28px; max-width: 1000px; }
+#apertura-d2 .ap-wells img { -webkit-mask-image: linear-gradient(to right, transparent 0, var(--tinta) 14%); mask-image: linear-gradient(to right, transparent 0, var(--tinta) 14%); }
