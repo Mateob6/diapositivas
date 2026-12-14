@@ -34,6 +34,12 @@
 
   /* el texto que va encima de un círculo o sello del color principal (números de cajas, etiquetas) */
   --sobre-principal: #FFFFFF;
+  /* acierto y fallo al soltar una tarjeta en su bandeja (13 dic): solo ahí, siempre con ✓ o ✕ (el principal puede ser rojo).
+     Contraste: acierto / fondo 4,8 · tinta / acierto-tinte 12,3 · fallo / fondo 5,3 · tinta / fallo-tinte 11,6 */
+  --acierto: #2E7D32;
+  --acierto-tinte: #DDF0DC;
+  --fallo: #C62828;
+  --fallo-tinte: #F9DEDD;
   /* cómo se mezclan dos áreas que se cruzan (curvas superpuestas): multiplicar en claro, aclarar en oscuro */
   --mezcla: multiply;
 
@@ -66,4 +72,10 @@
 
   --sobre-principal: #1D1B22;
   --mezcla: screen;
+
+  /* acierto / fondo 8,7 · tinta / acierto-tinte 11,1 · fallo / fondo 7,5 · tinta / fallo-tinte 11,6 */
+  --acierto: #7CCB86;
+  --acierto-tinte: #1E3524;
+  --fallo: #FF8A80;
+  --fallo-tinte: #432428;
 }

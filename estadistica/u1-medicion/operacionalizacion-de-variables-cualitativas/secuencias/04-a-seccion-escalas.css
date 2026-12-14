@@ -1,0 +1,2 @@
+/* Título a la izquierda; a la derecha, unos 700 px libres para la lámina de Stevens en panel (tanda C) */
+.diapositiva.seccion-escalas > h2 { max-width: 900px; }

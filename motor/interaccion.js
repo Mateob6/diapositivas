@@ -106,6 +106,7 @@
    - El ejemplo: data-ejemplo (un objeto por fila, { izq: [24, 8, …] }, una matriz o «24 8 …; 6 22 …»). Una casilla vacía
      lo muestra en tenue y, mientras haya alguna, se ve el rótulo «Datos de ejemplo» (data-rotulo-ejemplo lo cambia). En el
      PDF y el celular va escrito en tenue. Una fila calculada va en tenue en las columnas con algún dato de ejemplo.
+     data-ejemplo-en="lectura" (12 dic): el ejemplo solo en la lectura (PDF, ?imprimir y celular); en vivo, vacío.
    - Teclado: Enter o ↓ pasan a la casilla siguiente (por columna: izquierda y derecha de la ronda 1, después la ronda 2…),
      ↑ a la anterior, Esc suelta la casilla. El control remoto (PageDown, PageUp) sigue pasando diapositivas, y al cambiar
      de paso la casilla suelta el foco. Un clic en el registro no avanza.
@@ -1032,7 +1033,10 @@ function registro(el) {
   /* ---------- el ejemplo: un objeto por fila ({ izq: [24, 8, …] }), una matriz o «24 8 …; 6 22 …» ---------- */
   const E = Object.fromEntries(filas.map(f => [f.k, cols.map(() => null)]));
   {
-    let x = leerDatos(el.dataset.ejemplo);
+    /* data-ejemplo-en="lectura" (12 dic): en vivo el registro arranca vacío y el ejemplo solo va en la lectura (PDF,
+       ?imprimir y celular, M.leyendo), para que el PDF no salga vacío */
+    const soloLectura = /^lectura$/i.test(String(el.dataset.ejemploEn || '').trim());
+    let x = soloLectura && !M.leyendo ? null : leerDatos(el.dataset.ejemplo);
     if (typeof x === 'string') x = x.split(';').map(f => f.trim().split(/\s+/).filter(Boolean));
     const fila = (k, l) => { if (E[k] && Array.isArray(l)) cols.forEach((_, j) => { E[k][j] = l[j] == null ? null : leerNumero(l[j]); }); };
     if (Array.isArray(x)) filas.forEach((f, i) => fila(f.k, x[i]));
@@ -1379,6 +1383,9 @@ function tarjetas(el) {
   [...el.children].forEach(c => c.remove());
   el.classList.add('m-tarjetas');
   if (/^fila$/i.test(el.dataset.lugares || '')) el.classList.add('en-fila');
+  /* 13 dic: «mesa», todas a la vista en una cuadrícula compacta (--columnas-mesa), cada una en su lugar, para arrastrarlas en
+     cualquier orden; «fila» con data-desde="centro»: la que entra se ve en el centro y aparta= la lleva a su lugar */
+  if (/^mesa$/i.test(el.dataset.lugares || '')) el.classList.add('en-fila', 'en-mesa');
   /* en el escenario de una secuencia, data-caja="x y ancho" (en % de su caja) las ubica, como al registro */
   if (el.closest('.escenario') && el.dataset.caja) {
     const q = String(el.dataset.caja).trim().split(/[\s,]+/).map(Number);
@@ -1455,7 +1462,8 @@ function tarjetas(el) {
       return [];
     }))];
   };
-  const CLAVES_E = ['entra', 'cae', 'resuelve', 'revela', 'sale', 'abierta', 'atenuar'];
+  const CLAVES_E = ['entra', 'cae', 'resuelve', 'revela', 'sale', 'abierta', 'atenuar', 'aparta'];
+  const desdeCentro = el.classList.contains('en-fila') && !el.classList.contains('en-mesa') && /^centro$/i.test(String(el.dataset.desde || '').trim());
   const normal = e => {
     const o = {};
     for (const k0 in e) {
@@ -1466,22 +1474,28 @@ function tarjetas(el) {
     return o;
   };
   /* data-ritmo arma los estados de siempre: «entra-cae» (entra al centro y en el paso siguiente cae), «cae» (cada una
-     entra ya en su bandeja), «entra-revela» (entra y en el siguiente se revela; las anteriores bajan al 60 %) y «entra» */
+     entra ya en su bandeja), «entra-revela» (entra y en el siguiente se revela; las anteriores bajan al 60 %), «entra» y
+     «entra-arrastra» (13 dic: cada paso hace caer la que está en el centro y entra la siguiente; con data-arrastrar="si"
+     el curso la lleva a su bandeja antes del clic) */
   const estados = [];
   {
     const r = String(el.dataset.ritmo || '').trim().toLowerCase(), antes = [];
-    if (r && !['entra-cae', 'cae', 'entra-revela', 'entra'].includes(r)) avisar(`${quien}: data-ritmo="${r}" (entra-cae, cae, entra-revela o entra)`);
-    grupos.forEach(g => {
-      if (r === 'entra-cae') estados.push({ entra: g, abierta: [] }, { cae: g });
+    if (r && !['entra-cae', 'cae', 'entra-revela', 'entra', 'entra-arrastra'].includes(r)) avisar(`${quien}: data-ritmo="${r}" (entra-cae, cae, entra-revela, entra o entra-arrastra)`);
+    grupos.forEach((g, i) => {
+      if (r === 'entra-arrastra') estados.push(i ? { cae: grupos[i - 1], entra: g } : { entra: g, abierta: [] });
+      else if (r === 'entra-cae') estados.push({ entra: g, abierta: [] }, { cae: g });
       else if (r === 'cae') estados.push({ cae: g });
+      else if (r === 'entra-revela' && desdeCentro) estados.push(i ? { aparta: grupos[i - 1], entra: g, atenuar: antes.slice() } : { entra: g, atenuar: [] }, { revela: g });
       else if (r === 'entra-revela') estados.push({ entra: g, atenuar: antes.slice() }, { revela: g });
       else if (r === 'entra') estados.push({ entra: g });
       antes.push(...g);
     });
+    if (r === 'entra-arrastra' && grupos.length) estados.push({ cae: grupos[grupos.length - 1] });
+    if (r === 'entra-revela' && desdeCentro && grupos.length) estados.push({ aparta: grupos[grupos.length - 1] });
     estadosR(el.dataset.estados).forEach(e => estados.push(normal(e)));
   }
   const clon = s => JSON.parse(JSON.stringify(s));
-  const vacio = () => ({ lugar: Object.fromEntries(cartas.map(c => [c.k, 'fuera'])), res: [], rev: [], abiertas: [], aten: [] });
+  const vacio = () => ({ lugar: Object.fromEntries(cartas.map(c => [c.k, 'fuera'])), res: [], rev: [], abiertas: [], aten: [], apart: [] });
   const siguiente = (s0, e) => {
     const s = clon(s0), mas = (l, ks) => ks.forEach(k => { if (!l.includes(k)) l.push(k); });
     (e.entra || []).forEach(k => { s.lugar[k] = 'centro'; });
@@ -1493,6 +1507,9 @@ function tarjetas(el) {
     if (e.sale) s.abiertas = s.abiertas.filter(k => !e.sale.includes(k));
     if (e.abierta) s.abiertas = e.abierta.slice();
     if (e.atenuar) s.aten = e.atenuar.slice();
+    s.apart = s.apart || [];
+    if (e.aparta) mas(s.apart, e.aparta);
+    if (e.sale) s.apart = s.apart.filter(k => !e.sale.includes(k));
     return s;
   };
   const inicial = el.dataset.inicio ? siguiente(vacio(), normal(estadosR(el.dataset.inicio)[0] || {})) : vacio();
@@ -1560,6 +1577,23 @@ function tarjetas(el) {
     const e = a.width / c.el.offsetWidth;                 // la escala con que se ve la tarjeta (la del lienzo)
     return { x: (b.left - a.left) / e, y: (b.top - a.top) / e, s: Math.min(1, b.width / a.width) };
   };
+  /* data-desde="centro" (13 dic): dónde va cada tarjeta de la fila. La que no se ha apartado, en el medio; la apartada, en su
+     lugar, achicada hacia su borde (APARTE) mientras otra ocupa el medio, para que no se monten, y entera al final.
+     La medida descuenta lo que ya tiene (x, y la escala desde la esquina de arriba a la izquierda) */
+  const APARTE = .5;
+  const geo = c => {
+    const b = centro.getBoundingClientRect(), k = (b.width / (centro.offsetWidth || 1)) || 1, a = c.el.getBoundingClientRect();
+    const W = c.el.offsetWidth, L0 = a.left - (Number(gsap.getProperty(c.el, 'x')) || 0) * k, medio = L0 + W * k / 2, cx = (b.left + b.right) / 2;
+    return { dx: (cx - medio) / k, derecha: medio > cx + 1, W };
+  };
+  const lugarEn = (c, s) => {
+    if (!desdeCentro || s.lugar[c.k] !== 'centro') return { x: 0, scale: 1 };
+    const g = geo(c), ap = s.apart || [];
+    if (!ap.includes(c.k)) return { x: g.dx, scale: 1 };
+    const otra = cartas.some(o => o !== c && s.lugar[o.k] === 'centro' && !ap.includes(o.k));
+    const e = otra ? APARTE : 1;
+    return { x: g.derecha ? g.W * (1 - e) : 0, scale: e };
+  };
   /* fuera del centro, la grande no ocupa lugar (con data-lugares="fila" sí: cada una guarda el suyo) */
   const enFila = el.classList.contains('en-fila');
   const guardar = (c, v) => { if (!enFila) c.el.hidden = v; };
@@ -1571,6 +1605,13 @@ function tarjetas(el) {
     limpiar(pieza);
     st = s1;
     const n = ATEN(), cierra = s0.abiertas.some(k => !s1.abiertas.includes(k));
+    /* 13 dic: si en el mismo paso una cae del centro y otra entra (entra-arrastra), la que entra espera a que la otra se vaya;
+       con data-desde="centro", espera a que la anterior se aparte */
+    const apartan = desdeCentro ? cartas.filter(c => s1.lugar[c.k] === 'centro' && (s1.apart || []).includes(c.k) && !(s0.apart || []).includes(c.k)) : [];
+    const espera = cartas.some(c => s0.lugar[c.k] === 'centro' && s1.lugar[c.k] === 'bandeja' && c.chip.isConnected) ? .9 : apartan.length ? .7 : 0;
+
+    let nEntra = 0;
+    const cascada = el.classList.contains('en-mesa') ? .06 : 0;
     cartas.forEach(c => {
       const a = s0.lugar[c.k], b = s1.lugar[c.k], at0 = s0.aten.includes(c.k) ? n : 1, at1 = s1.aten.includes(c.k) ? n : 1;
       const enBandeja = b === 'bandeja' && c.chip.isConnected;
@@ -1581,6 +1622,15 @@ function tarjetas(el) {
       if (s0.abiertas.includes(c.k) !== s1.abiertas.includes(c.k)) tl.call(() => c.chip.classList.toggle('abierta', s1.abiertas.includes(c.k)), null, at);
       if (a === b) {
         if (at0 !== at1 && a !== 'fuera') tl.fromTo(a === 'centro' ? c.el : c.chip, { opacity: at0 }, { opacity: at1, duration: .45, immediateRender: false }, at);
+        if (desdeCentro && a === 'centro') {
+          let L = null;
+          const ll = () => L || (L = [lugarEn(c, s0), lugarEn(c, s1)]);
+          const cambia = (s0.apart || []).includes(c.k) !== (s1.apart || []).includes(c.k)
+            || cartas.some(o => o !== c && ((s0.lugar[o.k] === 'centro' && !(s0.apart || []).includes(o.k)) !== (s1.lugar[o.k] === 'centro' && !(s1.apart || []).includes(o.k))));
+          if (cambia) tl.fromTo(c.el, { x: () => ll()[0].x, scale: () => ll()[0].scale }, { x: () => ll()[1].x, scale: () => ll()[1].scale, duration: .8, ease: MOV.cambio, immediateRender: false }, at);
+        }
+        /* la que cayó arrastrada guardaba su lugar en el centro mientras su par seguía ahí (13 dic) */
+        if (a === 'bandeja') tl.call(guardar, [c, true], at + 1);
         return;
       }
       /* sale de donde estaba */
@@ -1601,14 +1651,125 @@ function tarjetas(el) {
       if (a === 'centro') { tl.fromTo(c.el, { autoAlpha: at0 }, { autoAlpha: 0, duration: .3, immediateRender: false }, at); tl.call(guardar, [c, true], at + .3); }
       if (a === 'bandeja' && c.chip.isConnected) { tl.fromTo(c.chip, { opacity: at0 }, { opacity: 0, duration: .3, immediateRender: false }, at); tl.call(() => { c.chip.hidden = true; }, null, at + .3); }
       /* llega a donde va */
-      if (b === 'centro') tl.call(guardar, [c, false], at + (a === 'fuera' ? 0 : .3));
-      if (b === 'centro') tl.fromTo(c.el, { autoAlpha: 0, x: 0, y: 20, scale: 1 }, { autoAlpha: at1, x: 0, y: 0, scale: 1, duration: MOV.duracion, ease: MOV.entrada, immediateRender: false }, at + (a === 'fuera' ? 0 : .3));
+      if (b === 'centro') tl.call(guardar, [c, false], at + (a === 'fuera' ? espera : .3));
+      if (b === 'centro') {
+        let L1 = null;
+        const l1 = () => L1 || (L1 = lugarEn(c, s1)), t1 = at + (a === 'fuera' ? espera : .3) + cascada * nEntra++;
+        tl.fromTo(c.el, { autoAlpha: 0, x: () => l1().x, y: 20, scale: () => l1().scale },
+          { autoAlpha: at1, x: () => l1().x, y: 0, scale: () => l1().scale, duration: MOV.duracion, ease: MOV.entrada, immediateRender: false }, t1);
+      }
       if (enBandeja) {
         tl.call(() => { c.chip.hidden = false; }, null, at);
         tl.fromTo(c.chip, { opacity: 0, y: 16 }, { opacity: at1, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at + (cierra ? .2 : 0));
       }
     });
   };
+
+  /* ---------- arrastrar a la bandeja (data-arrastrar="si"; 13 dic, D13 de la Clase 3 de Estadística PUJ 2027-1) ----------
+     La tarjeta grande que está en el centro, sin resolver, se arrastra con el ratón o el dedo. Al soltarla sobre la bandeja
+     o la caja del árbol de su respuesta (va o correctas): ✓ en verde, cae en su bandeja con su razón y el verde se apaga.
+     Sobre otra: ✕ en rojo, tiembla y vuelve al centro. Fuera de las dos: vuelve. Soltar no avanza; lo que cae queda en el
+     estado (el paso siguiente lo da por hecho) y al retroceder todo se reconstruye. Al leer (PDF, celular) no se arrastra. */
+  const manuales = new Set();
+  const corre = t => { manuales.add(t); t.eventCallback('onComplete', () => manuales.delete(t)); if (M.instantaneo) t.progress(1); return t; };
+  if (/^(si|sí|true|1)$/i.test(String(el.dataset.arrastrar || '').trim())) {
+    el.classList.add('m-arrastrable');
+    const vas = [...new Set(cartas.flatMap(c => c.correctas.length ? c.correctas : c.va != null ? [c.va] : []))];
+    const grupoDe = c => (grupos.find(g => g.includes(c.k)) || [c.k]).map(k => porClave[k]);
+    const cajaDe = va => {
+      const a = el.dataset.arbol ? buscar(el, el.dataset.arbol)[0] : null, id = CSS.escape(String(va));
+      return a ? a.querySelector(`g.h-${id}, g.n-${id}`) : null;
+    };
+    const visible = e => { if (!e) return false; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > .1; };
+    /* la respuesta bajo el puntero: la bandeja o la caja que lo contiene (con un imán de 24 px), la más cercana */
+    const zonaBajo = (x, y, k) => {
+      const iman = 24 * k;
+      let mejor = null, dist = Infinity;
+      vas.forEach(va => [bandejaDe(va), cajaDe(va)].filter(visible).forEach(e => {
+        const r = e.getBoundingClientRect();
+        if (x < r.left - iman || x > r.right + iman || y < r.top - iman || y > r.bottom + iman) return;
+        const d = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+        if (d < dist) { dist = d; mejor = va; }
+      }));
+      return mejor;
+    };
+    const resaltar = va => vas.forEach(v => { const b = bandejaDe(v); if (b) b.classList.toggle('m-encima', v === va); });
+    const volverAlCentro = (c, t0) => {
+      const t = gsap.timeline();
+      t.call(() => c.el.classList.remove('suelta-fallo', 'suelta-acierto'), null, t0);
+      t.to(c.el, { x: 0, y: 0, duration: .45, ease: 'power3.out' }, t0);
+      corre(t);
+    };
+    /* cae desde donde la soltaron: el estado cambia ya (un clic que llegue durante el vuelo no la vuelve a lanzar) */
+    const caerDesde = c => {
+      const s0 = st, s1 = siguiente(st, { cae: [c.k] });
+      st = s1;
+      cartas.forEach(x => { if (s0.abiertas.includes(x.k) && !s1.abiertas.includes(x.k)) x.chip.classList.remove('abierta'); });
+      pintar(c, s1);
+      let d = null;
+      const t = gsap.timeline();
+      t.call(() => { c.chip.hidden = false; gsap.set(c.chip, { opacity: 0, y: 0 }); }, null, .6);
+      t.to(c.el, { x: () => { d = medir(c); return gsap.getProperty(c.el, 'x') + d.x; }, y: () => gsap.getProperty(c.el, 'y') + d.y,
+        scale: () => d.s, duration: .8, ease: MOV.cambio }, .6);
+      t.to(c.el, { autoAlpha: 0, duration: .3 }, 1.1);
+      t.to(c.chip, { opacity: 1, duration: .35 }, 1.15);
+      t.call(() => c.chip.classList.toggle('abierta', st.abiertas.includes(c.k)), null, 1.15);
+      t.call(() => {
+        c.el.classList.remove('suelta-acierto');
+        gsap.set(c.el, { x: 0, y: 0, scale: 1 });
+        const g = grupoDe(c);
+        if (g.every(x => st.lugar[x.k] !== 'centro')) g.forEach(x => guardar(x, true));   // el par guarda su lugar hasta irse
+      }, null, 1.5);
+      corre(t);
+    };
+    let arr = null;
+    const puede = c => !leyendo() && st && st.lugar[c.k] === 'centro' && !st.res.includes(c.k) && aLaVista(el);
+    cartas.forEach(c => {
+      const e = c.el;
+      e.addEventListener('pointerdown', ev => {
+        if (ev.button > 0 || arr || !puede(c)) return;
+        ev.preventDefault(); ev.stopPropagation();
+        arr = { c, id: ev.pointerId, x: ev.clientX, y: ev.clientY, x0: 0, y0: 0, k: 1, movido: false };
+        try { e.setPointerCapture(ev.pointerId); } catch (_) { /* sin captura: sigue con los eventos que lleguen */ }
+      });
+      e.addEventListener('pointermove', ev => {
+        if (!arr || arr.c !== c || ev.pointerId !== arr.id) return;
+        if (!arr.movido) {
+          if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) < 6) return;
+          arr.movido = true;
+          gsap.killTweensOf(e, 'x,y');
+          arr.x0 = gsap.getProperty(e, 'x'); arr.y0 = gsap.getProperty(e, 'y');
+          arr.k = e.getBoundingClientRect().width / (e.offsetWidth || 1) || 1;    // la escala con que se ve (la del lienzo)
+          e.classList.remove('suelta-acierto', 'suelta-fallo');
+          e.classList.add('m-arrastrando');
+        }
+        gsap.set(e, { x: arr.x0 + (ev.clientX - arr.x) / arr.k, y: arr.y0 + (ev.clientY - arr.y) / arr.k });
+        resaltar(zonaBajo(ev.clientX, ev.clientY, arr.k));
+      });
+      const soltar = ev => {
+        if (!arr || arr.c !== c || ev.pointerId !== arr.id) return;
+        const { movido, k } = arr;
+        arr = null;
+        try { e.releasePointerCapture(ev.pointerId); } catch (_) { /* ya soltada */ }
+        if (!movido) return;                                     // un toque sin mover es un clic: avanza, como siempre
+        tragarHasta = performance.now() + 400;
+        e.classList.remove('m-arrastrando');
+        resaltar(null);
+        const va = ev.type === 'pointercancel' || !puede(c) ? null : zonaBajo(ev.clientX, ev.clientY, k);
+        if (va == null) return volverAlCentro(c, 0);
+        const bien = (c.correctas.length ? c.correctas : [c.va]).includes(va);
+        e.classList.add(bien ? 'suelta-acierto' : 'suelta-fallo');
+        el.dispatchEvent(new CustomEvent('motor:tarjeta', { bubbles: true, detail: { tarjeta: c.k, suelta: va, acierto: bien, tarjetas: el } }));
+        if (bien) return caerDesde(c);
+        const t = gsap.timeline();
+        t.to(e, { x: '+=12', duration: .06, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 0);
+        corre(t);
+        volverAlCentro(c, .7);
+      };
+      e.addEventListener('pointerup', soltar);
+      e.addEventListener('pointercancel', soltar);
+    });
+  }
 
   const api = {
     el,
@@ -1628,10 +1789,12 @@ function tarjetas(el) {
     reset() {
       limpiar(pieza);
       mano = { marcas: {}, ultima: {}, rev: [] };
+      manuales.forEach(t => t.kill()); manuales.clear();
       colocar();
       st = vacio();
       cartas.forEach(k => {
         gsap.killTweensOf([k.el, k.chip]);
+        k.el.classList.remove('suelta-acierto', 'suelta-fallo', 'm-arrastrando');
         gsap.set(k.el, { autoAlpha: 0, x: 0, y: 0, scale: 1 });
         guardar(k, true);
         k.chip.hidden = true; k.chip.classList.remove('abierta');

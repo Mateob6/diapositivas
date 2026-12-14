@@ -1,0 +1,21 @@
+/* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
+   motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* Burbujas de las tarjetas en su bandeja y de los encabezados de la ficha (clase.js, tanda A, 12 dic): la burbuja la arma
+   clase.js con la .m-burbuja del motor, así que aquí se apagan la de CSS (::after) y el subrayado punteado del motor.
+   Reciben el puntero aunque su escenario no (pointer-events: none en las secuencias). */
+:is(.tarjeta-chica, figure.tabla-esquema [data-explica])[data-explica] { text-decoration: none; }
+:is(.tarjeta-chica, figure.tabla-esquema [data-explica])[data-explica]::after { content: none; display: none; }
+.tarjeta-chica[data-explica], figure.tabla-esquema [data-explica] { pointer-events: auto; }
+
+/* El diagrama de los tipos sin gris (13 dic, docente): las hojas y los nodos sin hijos a la vista van con el fondo y el borde
+   en tinta, como «Variables». Lo que está en el camino o en foco sigue como en el motor (datos.css). */
+.d-arbol.vertical :is(.hoja, .nodo.sin-hijos):not(.en-camino) rect { fill: var(--fondo); stroke: var(--tinta); }
+
+/* Ejemplos con lámina (.ej-par, .ej-ficha, .ej-lista; D19 y D25 del pie): desde el 13 dic están en motor/motor.css (cosecha). */
+
+/* Tarjetas para corregir como formulario (13 dic, ronda 2; D21 y D26 del pie): cada opción con su ○; lo nuevo, resaltado */
+.tarjeta .op { white-space: nowrap; margin-right: .55em; }
+.tarjeta .op::before { content: "○"; margin-right: .3em; color: var(--tinta-2); font-weight: 400; }
+.tarjeta .op.nueva { color: var(--principal); font-weight: 600; }
+.tarjeta .q { display: block; font-weight: 600; margin-bottom: 2px; white-space: normal; }

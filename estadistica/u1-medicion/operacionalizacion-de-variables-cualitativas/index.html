@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="es" data-paleta="naranja crema">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operacionalización de variables cualitativas</title>
+<!-- credito -->
+<meta name="author" content="Mateo Belalcazar">
+<meta name="citation_author" content="Belalcazar, Mateo">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="materiales" content="estadistica">
+<meta name="materiales-tipo" content="clase">
+<meta name="citation_title" content="Operacionalización de variables cualitativas">
+<meta name="citation_publication_date" content="2026">
+<!-- /credito -->
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+<!-- secuencias:css -->
+<link rel="stylesheet" href="secuencias/01-ruta.css">
+<link rel="stylesheet" href="secuencias/02-instrumento.css">
+<link rel="stylesheet" href="secuencias/03-cualicuanti.css">
+<link rel="stylesheet" href="secuencias/04-a-seccion-escalas.css">
+<link rel="stylesheet" href="secuencias/04-nominal.css">
+<link rel="stylesheet" href="secuencias/05-ordinal.css">
+<link rel="stylesheet" href="secuencias/06-cierre.css">
+<!-- /secuencias:css -->
+</head>
+<body>
+<!-- Operacionalización de variables cualitativas. Diapositivas web hechas con el motor (copia fija en motor/; uso en motor/MOTOR.md).
+     El contenido sale del Word base de la clase; cada marca se traduce con la tabla de MOTOR.md.
+     Revisar después de cada cambio: uv run ~/Desktop/Cursos/diapositivas-web/herramientas/clase.py revisar <carpeta de la clase> -->
+<main id="lienzo" data-titulo="Operacionalización de variables cualitativas">
+
+  <!-- Las diapositivas viven en secuencias/NN-*.html (y .js/.css) y `clase.py unir` las arma aquí, entre las marcas.
+       No se edita entre las marcas: se edita el archivo de cada secuencia. Contrato en diapositivas-web/SISTEMA.md. -->
+  <!-- secuencias -->
+<!-- secuencias/00-portada.html -->
+<!-- Portada: el curso (antetítulo), el nombre técnico del tema, «Mateo Belalcazar» y sus títulos abreviados; nunca la universidad (DECISIONES.md).
+     El curso y los títulos los pone clase.py portada (publicacion.json, cursos.json y herramientas/autor.json). -->
+<section class="diapositiva portada">
+  <p class="antetitulo">Estadística</p>
+  <h1 class="largo">Operacionalización de variables cualitativas</h1>
+  <hr class="regla">
+  <p class="pie">Mateo Belalcazar</p>
+  <p class="titulos">Ps., M.Sc. en Estadística</p>
+</section>
+
+
+<!-- secuencias/01-ruta.html -->
+<!-- S1-ruta (D2 a D7 del Word, guion del 11 dic): operacionalizar con el ejemplo del dolor.
+     Escenario (una caja fija, 140 185 1640 815, y cada figura en px):
+       · la Ruta de Corbetta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta), en una franja abajo: entra vacía en
+         la D2, se nombra y se llena con el dolor en la D4 (dos cajas) y en la D7 (tres); se oculta en D3, D5 y D6;
+       · el cuerpo en 3D (GAP-local, 01-ruta.js: Tres.escena y respaldo SVG de dos siluetas), con su casilla «Se registra» (D5);
+       · las tres escalas de intensidad (figure.escala, DATOS.dolor.escalas), con una marca de la persona A (D6).
+     Láminas (figure.lamina data-modo, 12 dic): L1 en franja (D2: a página completa y, con la pregunta de la meta, franja a la izquierda) y L2 en panel (D3).
+     Lo que no es declarativo (lo que baja al 60 % y vuelve, el subrayado de la cita, el toque del cuerpo) está en 01-ruta.js. -->
+<section class="secuencia" id="ruta">
+  <div class="escenario">
+    <figure class="cadena" id="ruta-cad" data-esquema="DATOS.esquemas.ruta" data-nombrar="no" data-en="1.4"
+            data-estados="foco=concepto variable | foco=no; ver=no | ver=si | nombrar=concepto conceptual; foco=concepto conceptual | llenar=concepto:DATOS.esquemas.ruta.dolor.concepto; conceptual:DATOS.esquemas.ruta.dolor.conceptual; foco=no | ver=no | ver=si | nombrar=operacional; llenar=operacional:DATOS.esquemas.ruta.dolor.operacional; foco=operacional | nombrar=variable; llenar=variable:DATOS.esquemas.ruta.dolor.variable; foco=variable | nombrar=categorias; llenar=categorias:DATOS.esquemas.ruta.dolor.categorias; foco=categorias | llenar=variable:DATOS.esquemas.ruta.variablesDolor; foco=no"
+            data-pasos-en="1.5 3.0 4.0 4.4 4.5 5.0 7.0 7.3 7.4 7.5 7.6"
+            aria-label="La ruta de la operacionalización: cinco cajas en fila unidas por flechas, del concepto a las categorías, que se nombran y se llenan con el ejemplo del dolor"></figure>
+    <p class="ruta-nota ruta-n1" data-en="1.5" data-sale-en="3.0" data-sale="ocultar">un concepto</p>
+    <p class="ruta-nota ruta-n4" data-en="1.5" data-sale-en="3.0" data-sale="ocultar">una variable</p>
+
+    <!-- D5: el cuerpo en 3D (pieza del motor desde el 13 dic: figure.cuerpo3d, motor/tres/tres.js) -->
+    <figure class="cuerpo3d ruta-cuerpo" id="ruta-cuerpo" data-zonas="DATOS.dolor.zonas" data-registra="Se registra"
+            data-estados="foco=cabeza,abdomen,brazos,piernas | vuelta=1; foco=espalda | atenuar=resto; registra=espalda; tocar=si"
+            data-en="5.1" data-pasos-en="5.2 5.3 5.4" data-sale-en="6.0" data-sale="ocultar"
+            aria-label="Una figura del cuerpo, que se puede girar, dividida en cinco zonas: cabeza, espalda, abdomen, brazos y piernas. Al tocar una zona, se registra su nombre"></figure>
+
+    <!-- D6: las tres escalas de Bragard y Decruynaere (2010), en el orden del texto -->
+    <figure class="escala ruta-esc" id="ruta-ev" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+            data-en="6.1" data-estados="marca=a; atenuar=resto | atenuar=todo | atenuar=no; arrastrar=a" data-pasos-en="6.2 6.3 6.7"
+            data-sale-en="7.0" data-sale="ocultar" aria-label="Escala verbal simple: no dolor, dolor leve, dolor moderado y dolor intenso"></figure>
+    <figure class="escala ruta-esc" id="ruta-en" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.numerica" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+            data-rotulo-registra="no" data-en="6.3" data-estados="marca=a | atenuar=todo | atenuar=no; arrastrar=a" data-pasos-en="6.4 6.5 6.7"
+            data-sale-en="7.0" data-sale="ocultar" aria-label="Escala numérica de 0, no dolor, a 10, el peor de los dolores"></figure>
+    <figure class="escala ruta-esc" id="ruta-ea" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.analogica" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+            data-rotulo-registra="no" data-en="6.5" data-estados="marca=a; cota=a | arrastrar=a" data-pasos-en="6.6 6.7"
+            data-sale-en="7.0" data-sale="ocultar" aria-label="Escala analógica visual: una línea de 100 milímetros entre no dolor y el peor de los dolores"></figure>
+    <!-- 12 dic: en D6.7 la guía son las tres casillas «Se registra» con el borde en el principal (clase reg-foco, en 01-ruta.css);
+         el recinto de CONTENER medía mal la casilla de la verbal y cortaba «moderado» -->
+  </div>
+
+  <!-- D2 · La pregunta de hoy -->
+  <div class="diapositiva arriba" id="ruta-d2" data-composicion="C2" data-escenario="140 185 1640 815">
+    <!-- 12 dic (tanda A): la lámina abre a página completa y, con la pregunta de la meta, se encoge a una franja a la izquierda y se queda -->
+    <figure class="medio lamina ruta-franja" data-modo="franja" data-franja-en="3">
+      <img src="medios/laminas/L1-felicidad-bus.jpg" width="1920" height="1080"
+           alt="En un bus de Cali, una pasajera sonríe al leer un mensaje en el celular, junto a dos pasajeros con gesto neutro, con luz de media mañana">
+    </figure>
+    <h2>La pregunta de hoy</h2>
+    <div class="grupo ruta-gancho">
+      <p class="pregunta ruta-g">¿Podemos observar un concepto?</p>
+      <p class="pregunta ruta-g" data-paso="1" data-sale="atenuar">¿Qué es la felicidad?</p>
+      <p class="pregunta ruta-g" data-paso="2">¿Cómo podemos saber cuándo alguien está feliz?</p>
+    </div>
+    <p class="pregunta ruta-meta" data-paso="3">¿Cómo se convierte un <span class="subraya principal">concepto psicológico</span> en una <span class="subraya principal">variable</span> que podamos registrar?</p>
+  </div>
+
+  <!-- Título de sección (tanda A, 12 dic): va dentro de la secuencia, con el escenario oculto, para no partir la ruta
+       (los momentos del escenario de la D3 en adelante se corrieron un lugar: k ≥ 2 → k + 1) -->
+  <div class="diapositiva titulo-seccion" id="ruta-seccion" data-composicion="C1" data-escenario="oculto">
+    <h2>Del concepto a la variable</h2>
+  </div>
+
+  <!-- D3 · ¿Qué es el dolor? -->
+  <div class="diapositiva arriba" id="ruta-d3" data-composicion="C10" data-escenario="140 185 1640 815">
+    <!-- 12 dic (tanda A): la lámina como panel a la derecha, junto a la cita -->
+    <figure class="medio lamina ruta-panel" data-modo="panel">
+      <img src="medios/laminas/L2-dolor-consulta.jpg" width="1920" height="1080"
+           alt="En una consulta de fisioterapia, un paciente se toca la espalda baja mientras la fisioterapeuta le muestra una hoja con una silueta simple del cuerpo y una línea sin números, con luz de tarde">
+    </figure>
+    <h2 class="ruta-preg">¿Qué es el dolor?</h2>
+    <blockquote class="ruta-cita" data-paso="1">
+      <p>«De manera muy general, se puede considerar el dolor como una <span class="ruta-pas ruta-p1">percepción</span> que provoca una <span class="ruta-pas ruta-p2">respuesta</span>. La idea de percepción sobreentiende la instauración de <span class="ruta-pas ruta-p1">un proceso cognitivo de interpretación de informaciones sensoriales</span>. La organización de una respuesta implica la integración de otros tipos de informaciones como <span class="ruta-pas ruta-p2">las expectativas y representaciones del individuo, sus experiencias anteriores, sus motivaciones, las interacciones con sus allegados</span>» (Bragard y Decruynaere, 2010).</p>
+    </blockquote>
+  </div>
+
+  <!-- D4 · La definición conceptual -->
+  <div class="diapositiva arriba" id="ruta-d4" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>La definición conceptual</h2>
+    <div class="def-caja ruta-def">
+      <p class="ruta-linea">Lo que acabamos de leer es una <b>definición conceptual</b>.</p>
+      <ul class="lista ancho">
+        <li data-paso="1" data-sale="atenuar">Dice <b>qué es el concepto</b>: sus atributos o propiedades y cómo se comporta.</li>
+        <li data-paso="2" data-sale="atenuar">Sale del <b>marco teórico</b>: de lo que la teoría y la investigación dicen del concepto.</li>
+        <li data-paso="3">Es el <b>primer paso</b>, porque sin ella no se sabe qué observar.</li>
+      </ul>
+    </div>
+    <p class="ruta-caso" data-paso="5"><b>En el dolor.</b> Es una <b class="principal">percepción</b> (interpretar lo que llega de los sentidos) que provoca una <b class="principal">respuesta</b>, en la que entran las expectativas, las experiencias, las motivaciones y las relaciones de la persona.</p>
+  </div>
+
+  <!-- D5 · ¿Dónde le duele? -->
+  <div class="diapositiva arriba" id="ruta-d5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>¿Dónde le duele?</h2>
+    <p class="ruta-sub">Si queremos saber <span class="subraya principal">dónde</span> le duele a una persona, ¿qué le preguntamos y cómo registramos su respuesta?</p>
+    <ul class="lista ruta-lado">
+      <li data-paso="1" data-sale="atenuar">Se le muestra una <b>figura del cuerpo</b>, que se puede girar, y se le pregunta «¿Dónde le duele?».</li>
+      <li data-paso="2" data-sale="atenuar">Las <b>opciones de respuesta</b> son las zonas: cabeza, espalda, abdomen, brazos y piernas.</li>
+      <li data-paso="4">Lo que se registra es el <b>nombre de una zona</b>.</li>
+    </ul>
+  </div>
+
+  <!-- D6 · ¿Cuánto le duele? -->
+  <div class="diapositiva arriba" id="ruta-d6" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>¿Cuánto le duele?</h2>
+    <p class="ruta-sub">¿Y si queremos saber <span class="subraya principal">cuánto</span> le duele?</p>
+    <p class="ruta-fuente">Las escalas de intensidad del dolor preguntan lo mismo de tres formas (Bragard y Decruynaere, 2010).</p>
+    <p class="ruta-v ruta-v1" data-paso="1"><b>Escala verbal simple.</b> La persona elige una palabra: no dolor, dolor leve, dolor moderado o dolor intenso. Se registra <b>la palabra</b>.</p>
+    <p class="ruta-v ruta-v2" data-paso="3"><b>Escala numérica.</b> La persona elige un número de 0 (no dolor) a 10 (el peor de los dolores). Se registra <b>el número</b>.</p>
+    <p class="ruta-v ruta-v3" data-paso="5"><b>Escala analógica visual.</b> La persona marca un punto en una línea de 100 mm entre «no dolor» y «el peor de los dolores». Se registran <b>los milímetros</b> desde el inicio de la línea.</p>
+    <p class="ruta-final" data-paso="7">El mismo dolor, preguntado de tres formas, da <b>tres registros distintos</b>.</p>
+  </div>
+
+  <!-- D7 · Definición operacional e idea de «variable» -->
+  <div class="diapositiva arriba" id="ruta-d7" data-composicion="C9" data-escenario="140 185 1640 815">
+    <h2>Definición operacional e idea de «variable»</h2>
+    <div class="columnas separadas ruta-dos">
+      <div class="ruta-col ruta-izq">
+        <div class="def-caja">
+          <h3>Definición operacional</h3>
+          <ul class="lista">
+            <li data-paso="1">Establece las <b>reglas para observar</b> el concepto: qué se pregunta u observa, a quién y cómo se registra la respuesta (Corbetta, 2003).</li>
+            <li data-paso="2">Es un <b>texto</b>: la pregunta, sus opciones y la regla de registro. Aplicarla a las personas es la <b>operacionalización</b>.</li>
+          </ul>
+        </div>
+        <ul class="lista ruta-ej">
+          <li data-paso="3"><b>En el dolor.</b> «¿Dónde le duele?» con la figura del cuerpo, o «¿Cuánto le duele?» con una de las escalas.</li>
+        </ul>
+      </div>
+      <div class="ruta-col ruta-der">
+        <div class="def-caja">
+        <h3>Variable</h3>
+        <ul class="lista">
+          <li data-paso="4">Es la <b>propiedad del concepto</b> ya operacionalizada (Corbetta, 2003).</li>
+          <li data-paso="5">Sus estados posibles son las <b>categorías</b> (cabeza, espalda…), y el símbolo que se le asigna a cada una es su <b>valor o modalidad</b>.</li>
+          <li data-paso="6">Un concepto puede dar <b>varias variables</b>, según cómo se operacionalice: el dolor dio cuatro, la zona y la intensidad en tres escalas.</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+    <i data-paso="6" data-verbo="contener" data-de="#ruta-cad .caja.c-variable" data-margen="10"></i>
+  </div>
+</section>
+
+
+<!-- secuencias/02-instrumento.html -->
+<!-- 02-instrumento (D8 del Word, guion del 11 dic): suelta, C12. El curso recorre la ruta con su propio concepto.
+     · La Ruta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta): el mismo dibujo de 01-ruta (1640 × 240), arriba, con
+       sus cinco nombres y sin el dolor; cada paso numerado pone su caja en foco (el principal, con lo demás al 60 %); al final baja al 60 %.
+     · La Ficha (figure.tabla-esquema, DATOS.esquemas.ficha), vacía y con «Tipo» y «Escala» en tenue, como vuelve en la D13.
+     · El curso escribe en un documento de Google compartido, no en la diapositiva (sin interacción). -->
+<section class="diapositiva arriba instrumento" id="instrumento-d8" data-composicion="C12">
+  <h2>Operacionalicemos un concepto</h2>
+  <p class="in-linea">Ahora el curso recorre la misma ruta con un concepto que elija.</p>
+
+  <figure class="cadena in-ruta" id="instrumento-ruta" data-esquema="DATOS.esquemas.ruta"
+          data-estados="foco=concepto | foco=conceptual | foco=operacional variable | foco=categorias | foco=no; atenuar=todo"
+          data-pasos-en="1 2 3 4 5"
+          aria-label="La ruta de la operacionalización: cinco cajas en fila unidas por flechas, Concepto, Definición conceptual, Definición operacional, Variable y Categorías, todavía vacías"></figure>
+
+  <ol class="instrucciones in-pasos">
+    <li data-paso="1" data-sale="atenuar">Elegimos un <b>concepto</b>.</li>
+    <li data-paso="2" data-sale="atenuar">Escribimos su <b>definición conceptual</b>: qué es y qué propiedades tiene.</li>
+    <li data-paso="3" data-sale="atenuar">Lo volvemos observable con <b>preguntas</b>: cada pregunta es una variable.</li>
+    <li data-paso="4">Escribimos las <b>opciones de respuesta</b> de cada pregunta.</li>
+  </ol>
+
+
+  <figure class="tabla-esquema in-ficha" id="instrumento-ficha" data-esquema="DATOS.esquemas.ficha" data-paso="5"
+          data-tenue="tipo escala" data-anchos="24 36 20 20"
+          aria-label="La ficha de la variable, vacía: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala; Tipo y Escala en tenue"></figure>
+  <p class="in-doc" data-paso="5">Todo queda en un <b>documento de Google compartido</b>: cada uno escribe desde su celular o su computador, y lo vemos proyectado.</p>
+</section>
+
+
+<!-- secuencias/03-a-seccion-tipos.html -->
+<!-- 03-a-seccion-tipos: título de sección antes de la D9 (tanda A de la puerta 3, 12 dic). Va antes de 03-cualicuanti por el
+     orden de nombre («03-a» < «03-c»).
+     Aquí también se declara, una sola vez, el mapa de la ruta (ol.mapa-pasos, camara.js parte C): arriba a la derecha,
+     de la D9 a la D25, con data-mapa="pasos-ruta 4" (Variable, D9 a D13) y "pasos-ruta 5" (Categorías, D14 a D25). -->
+<ol class="mapa-pasos" id="pasos-ruta" hidden data-rotular>
+  <li>Concepto</li>
+  <li>Definición conceptual</li>
+  <li>Definición operacional</li>
+  <li>Variable</li>
+  <li>Categorías</li>
+</ol>
+
+<section class="diapositiva titulo-seccion" id="seccion-tipos" data-composicion="C1">
+  <h2>Tipos de variables</h2>
+</section>
+
+
+<!-- secuencias/03-cualicuanti.html -->
+<!-- S3-cualicuanti (D9 a D13 del Word, guion del 11 dic): cualitativa o cuantitativa, en orden deductivo (excepción del
+     docente: definición, ejemplos, reglas y actividad).
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas):
+       · el diagrama de los tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos): crece a dos ramas
+         (D9), sube a todo el ancho (D10), recibe sus bandejas (D11), se reduce a la derecha (D12) y a la izquierda (D13).
+         Su caja se mueve en cada diapositiva desde 03-cualicuanti.js (valores absolutos, TRANSFORMAR); no se redibuja;
+       · las escalas verbal y analógica de la D6 (figure.escala, DATOS.dolor.escalas), con las personas A y B (D10);
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d11), que caen en las bandejas del diagrama (D11 y D12);
+       · la ficha de la variable (figure.tabla-esquema, DATOS.esquemas.ficha), con «Tipo» en foco (D13). -->
+<section class="secuencia" id="cualicuanti">
+  <div class="escenario">
+    <!-- 12 dic: sin camino en la D13 (encendía las ramas pero no la caja «Cualitativas», que no es hoja); la guía es «Tipo» en la ficha -->
+    <figure class="arbol" id="cualicuanti-tipos" data-esquema="DATOS.esquemas.tipos" data-ocultos="nominal ordinal"
+            data-estados="entra=cuali; camino=cuali; atenuar=no | entra=cuanti; camino=cuanti | camino=no | bandejas=cuali cuanti | bandejas=cuali | camino=cuanti; atenuar=auto | camino=no; atenuar=no; ver=no | bandejas=no; ver=si"
+            data-pasos-en="1.1 1.2 2.0 3.0 4.0 4.2 4.3 5.0"
+            aria-label="Diagrama de los tipos de variables: Variables arriba, con dos ramas, Cualitativas y Cuantitativas"></figure>
+
+    <!-- D10: la verbal bajo Cualitativas y la analógica bajo Cuantitativas, con las personas A y B -->
+    <figure class="escala" id="cualicuanti-verbal" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas"
+            data-nombre="" data-ancho="790" data-registra="no" data-caja="0 42 48.2 38"
+            data-en="2.1" data-estados="marca=a | marca=b | resta=a b; negar=si" data-pasos-en="2.2 2.3 2.4"
+            data-sale-en="3.0" data-sale="ocultar"
+            aria-label="Escala verbal simple con la respuesta de dos personas: dolor moderado y dolor leve"></figure>
+    <figure class="escala" id="cualicuanti-analogica" data-esquema="DATOS.dolor.escalas.analogica" data-personas="DATOS.dolor.personas"
+            data-nombre="" data-ancho="790" data-registra="no" data-anotacion="si" data-caja="51.8 42 48.2 38"
+            data-en="2.1" data-estados="marca=a | marca=b | comparar=a b; arrastrar=b" data-pasos-en="2.2 2.3 2.5"
+            data-sale-en="3.0" data-sale="ocultar" data-clase-en="2.5:cc-toque 3.0:-cc-toque"
+            aria-label="Escala analógica visual con la respuesta de dos personas: 57 y 32 milímetros"></figure>
+
+    <!-- D11 (pie: D13): las nueve tarjetas, todas a la vista en la mesa (13 dic, ronda 2: data-lugares="mesa"), y el curso las
+         arrastra en cualquier orden a su bandeja: ✓ en verde y cae, o ✕ en rojo y vuelve. El paso hace caer las que falten.
+         En la D12 quedan el estrato y la camiseta, al 60 %, y salen con el árbol en el paso del recuadro -->
+    <div class="tarjetas" id="cualicuanti-ej" data-tarjetas="DATOS.tarjetas.d11" data-arbol="#cualicuanti-tipos" data-caja="0 9 40"
+         data-lugares="mesa" data-arrastrar="si"
+         data-estados="entra=todas | cae=todas; abierta=no | sale=1 2 3 4 5 8 9; abierta=no; atenuar=6 7 | sale=todas"
+         data-pasos-en="3.0 3.1 4.0 5.0"></div>
+
+    <!-- D13: la ficha como quedó en la D8 (vacía; Tipo y Escala en tenue) y la columna Tipo en foco -->
+    <figure class="tabla-esquema" id="cualicuanti-ficha" data-esquema="DATOS.esquemas.ficha" data-tenue="tipo escala"
+            data-caja="50 31 50 69" data-en="5.1" data-estados="DATOS.esquemas.ficha.momentos.tipo" data-pasos-en="5.2"
+            aria-label="La ficha de la variable: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala"></figure>
+  </div>
+
+  <!-- D9 · Tipos de variables: cualitativas y cuantitativas -->
+  <div class="diapositiva arriba" id="cualicuanti-d9" data-composicion="C4" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Tipos de variables: cualitativas y cuantitativas</h2>
+    <p class="cc-linea">Las variables son de dos tipos, según si a sus valores se les puede asignar una <b>cantidad</b> o una <b>magnitud</b>.</p>
+    <div class="def-caja cc-def">
+    <ul class="lista cc-lado cc-d9">
+      <li data-paso="1"><b>Cualitativas.</b> Registran propiedades que se observan, pero a las que no se les asigna una cantidad: sus valores son <b>categorías</b>.</li>
+      <li data-paso="2"><b>Cuantitativas.</b> Registran propiedades que se observan y a las que se les asigna una cantidad, porque se cuentan, o una magnitud, porque se miden con una unidad.</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- D10 · Las escalas del dolor: ¿cualitativa o cuantitativa? -->
+  <div class="diapositiva arriba" id="cualicuanti-d10" data-composicion="C5" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Las escalas del dolor: ¿cualitativa o cuantitativa?</h2>
+    <p class="cc-bajo cc-bajo-izq" data-paso="4">La escala verbal simple registra «moderado», una <b>categoría</b>: la variable es <b>cualitativa</b>.</p>
+    <p class="cc-bajo cc-bajo-der" data-paso="5">La analógica visual registra «57 mm», una <b>magnitud</b>: la variable es <b>cuantitativa</b>.</p>
+    <!-- 13 dic (docente): una línea separa las dos escalas (contraste, motor.css) y cada escala lleva su flecha al tipo -->
+    <i class="separador" data-paso="1" style="--x: 960px; --y: 520px; --alto: 430px"></i>
+    <i data-paso="4" data-verbo="conectar" data-desde="#cualicuanti-verbal" data-hacia="#cualicuanti-tipos g.n-cuali" data-color="principal" data-grueso></i>
+    <i data-paso="5" data-verbo="conectar" data-desde="#cualicuanti-analogica" data-hacia="#cualicuanti-tipos g.h-cuanti" data-color="principal" data-grueso></i>
+  </div>
+
+  <!-- D11 · Ejemplos: cualitativa vs cuantitativa -->
+  <div class="diapositiva arriba" id="cualicuanti-d11" data-composicion="C3" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Ejemplos: cualitativa vs cuantitativa</h2>
+    <p class="cc-linea">¿A cuáles se les asigna una <b>cantidad</b> y a cuáles una <b>característica</b>?</p>
+    <p class="cc-edad" data-paso="1">La edad puede dar una variable cuantitativa o una cualitativa: <b>depende de cómo se operacionalice</b>.</p>
+  </div>
+
+  <!-- D12 · Reglas: ¿cualitativa o cuantitativa? (C8; la línea «En el diseño…» del Word es una instrucción y no va en pantalla) -->
+  <div class="diapositiva arriba" id="cualicuanti-d12" data-composicion="C8" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Reglas: ¿cualitativa o cuantitativa?</h2>
+    <ul class="lista cc-reglas">
+      <li><b>Las dos se observan.</b> Toda variable registra algo que se puede observar.</li>
+      <li data-paso="1"><b>Las dos se miden.</b> Medir es asignar números o símbolos a objetos o eventos según reglas (Stevens, 1946), y eso vale para los dos tipos.</li>
+      <li data-paso="2"><b>Solo a la cuantitativa se le asigna una cantidad o una magnitud.</b> Se cuenta (las sesiones de terapia) o se mide con una unidad (las horas, los milímetros).</li>
+    </ul>
+    <i data-paso="1" data-verbo="contener" data-de="#cualicuanti-tipos g.n-cuali, #cualicuanti-tipos g.h-cuanti" data-margen="16"></i>
+    <p class="recuadro cc-recuadro" data-paso="3"><b>No todo número es una cantidad.</b> El número de la camiseta, el código de una sede (1 = Cali) o el estrato (1 a 6) son números, pero no dicen cuánto: esas variables son <b>cualitativas</b>.</p>
+    <i data-paso="3" data-verbo="señalar" data-de="#cualicuanti-d12 .cc-recuadro" data-entre="#cualicuanti-d12 .cc-reglas > li" data-color="tinta"></i>
+    <!-- 13 dic (docente): con el recuadro, el diagrama sale y se intenta sumar dos cédulas (pieza propia: 03-cualicuanti.css y .js).
+         Los números son inventados; la cédula es un esquema, sin escudo ni nada oficial -->
+    <div class="cc-cedula cc-ced-a" data-paso="3" role="img" aria-label="Una cédula de ciudadanía con el número 1.144.027.385">
+      <span class="cc-ced-foto" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M14 100 C 16 68, 34 60, 50 60 C 66 60, 84 68, 86 100 Z"/></svg></span>
+      <p class="cc-ced-tipo">Cédula de ciudadanía</p>
+      <p class="cc-ced-num">1.144.027.385</p>
+      <span class="cc-ced-barras" aria-hidden="true"><span></span><span></span></span>
+    </div>
+    <div class="cc-cedula cc-ced-b" data-paso="3" role="img" aria-label="Otra cédula de ciudadanía con el número 31.952.604">
+      <span class="cc-ced-foto" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M14 100 C 16 68, 34 60, 50 60 C 66 60, 84 68, 86 100 Z"/></svg></span>
+      <p class="cc-ced-tipo">Cédula de ciudadanía</p>
+      <p class="cc-ced-num">31.952.604</p>
+      <span class="cc-ced-barras" aria-hidden="true"><span></span><span></span></span>
+    </div>
+    <div class="cc-suma" data-paso="4" role="img" aria-label="La suma de los dos números: 1.175.979.989">
+      <p class="cc-sum-l"><span class="cc-op"></span><span class="cc-sa">1.144.027.385</span></p>
+      <p class="cc-sum-l"><span class="cc-op">+</span><span class="cc-sb">31.952.604</span></p>
+      <p class="cc-sum-l cc-sum-tot"><span class="cc-op"></span><span class="cc-tot">1.175.979.989</span></p>
+    </div>
+    <i data-paso="5" data-verbo="negar" data-de="#cualicuanti-d12 .cc-tot"></i>
+    <p class="cc-ced-preg" data-paso="5">¿De quién es esta cédula? El número solo <b>identifica</b> a la persona.</p>
+  </div>
+
+  <!-- D13 · Actividad: Clasificar nuestro instrumento (1) -->
+  <div class="diapositiva arriba" id="cualicuanti-d13" data-composicion="C12" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Actividad: Clasificar nuestro instrumento (1)</h2>
+    <p class="cc-linea">En el documento, junto a cada pregunta del instrumento:</p>
+    <ul class="lista cc-d13">
+      <li>Escriban si la variable es <b>cualitativa</b> o <b>cuantitativa</b>.</li>
+      <li>Digan por qué: ¿se registra una <b>categoría</b>, o una cantidad o una magnitud?</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- secuencias/04-a-seccion-escalas.html -->
+<!-- 04-a-seccion-escalas: título de sección antes de la D14 (tanda A de la puerta 3, 12 dic). Va antes de 04-nominal por el
+     orden de nombre («04-a» < «04-n»).
+     Tanda C: aquí irá la lámina de Stevens (1946) en panel a la derecha (figure.lamina data-modo="panel", unos 700 px).
+     El título queda a la izquierda (seccion-escalas en 04-a-seccion-escalas.css) y ese espacio, libre. -->
+<section class="diapositiva titulo-seccion seccion-escalas" id="seccion-escalas" data-composicion="C1">
+  <h2>Las escalas de medida</h2>
+</section>
+
+
+<!-- secuencias/04-nominal.html -->
+<!-- S4-nominal (D14 a D19 del Word, guion del 11 dic): la variable nominal, en orden deductivo (excepción del docente:
+     definición, ejemplos, reglas y actividad).
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas):
+       · el diagrama de los tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos), el mismo dibujo de
+         03-cualicuanti: la rama Cualitativas crece a Nominal y Ordinal (D14), el foco pasa a Nominal (D15), recibe su
+         bandeja (D16), se oculta (D17 y D18) y vuelve reducido a la izquierda (D19). Su caja se mueve desde 04-nominal.js;
+       · Redes (figure.categorias, DATOS.redes): las diez personas caen, se barajan y se recodifican (D15); vuelve en su
+         orden para la regla de exhaustivas (D17);
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d16), que caen en la bandeja de Nominal (D16);
+       · la ficha de la variable (figure.tabla-esquema, DATOS.esquemas.ficha), con «Escala» en foco (D19).
+     Las dos tarjetas para corregir (DATOS.tarjetas.d18) viven en la capa de la D18. -->
+<section class="secuencia" id="nominal">
+  <div class="escenario">
+    <figure class="arbol" id="nominal-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="900" data-alto-bandeja="420"
+            data-estados="entra=nominal ordinal; camino=nominal+ordinal; atenuar=auto | camino=cuanti; atenuar=auto | camino=no; atenuar=no; foco=nominal | ver=no | ver=si; foco=nominal"
+            data-pasos-en="1.2 1.3 2.0 3.0 6.0"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas y Cuantitativas; Cualitativas se divide en Nominal y Ordinal"></figure>
+
+    <!-- D15 y D17: la red social que más usa, con sus códigos y diez personas -->
+    <figure class="categorias" id="nominal-redes" data-categorias="DATOS.redes.categorias" data-personas="DATOS.redes.personas"
+            data-campo="red" data-botones="barajar codigos" data-codigos-azar="0-6" data-ocultas="todas" data-ancho="800"
+            data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+            data-estados="entra=todas | barajar=DATOS.redes.barajado | codigos=DATOS.redes.codigosNuevos | libres=todos"
+            data-pasos-en="2.1 2.3 2.4 2.5"
+            aria-label="La red social que más usa: seis categorías con su código y una marca por cada una de diez personas"></figure>
+
+
+    <!-- D19: la ficha como quedó en la D13 (Escala en tenue) y la columna Escala en foco; después, Opciones de respuesta -->
+    <figure class="tabla-esquema" id="nominal-ficha" data-esquema="DATOS.esquemas.ficha" data-tenue="escala"
+            data-caja="50 31 50 69" data-en="6.0" data-estados="DATOS.esquemas.ficha.momentos.escalaNominal | foco=opciones" data-pasos-en="6.1 6.2"
+            aria-label="La ficha de la variable: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala"></figure>
+  </div>
+
+  <!-- D14 · Tipos de escalas -->
+  <div class="diapositiva arriba" id="nominal-d14" data-mapa="pasos-ruta 5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Tipos de escalas</h2>
+    <ul class="lista nm-lado nm-d14">
+      <li data-paso="0" data-sale="atenuar">La <b>escala de medida</b> es la forma en que se mide una variable: la regla con que se asignan números o símbolos a sus categorías (Stevens, 1946).</li>
+      <li data-paso="1" data-sale="atenuar">Cada regla permite decir cosas distintas de los casos: solo si son <b>iguales o distintos</b>, o además cuál es <b>mayor o menor</b>.</li>
+      <li data-paso="2" data-sale="atenuar">Las variables cualitativas se miden en dos escalas: <b>nominal</b> y <b>ordinal</b>.</li>
+      <li data-paso="3">Las variables cuantitativas se miden en otras dos escalas: <b>intervalo</b> y <b>razón</b>.</li>
+    </ul>
+  </div>
+
+  <!-- D15 · La variable nominal -->
+  <div class="diapositiva arriba" id="nominal-d15" data-mapa="pasos-ruta 5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La variable nominal</h2>
+    <div class="def-caja nm-def">
+    <ul class="lista nm-d15">
+      <li data-paso="0" data-sale="atenuar">Sus categorías son estados que <b>no se pueden ordenar</b>: ninguna es mayor ni mejor que otra (Corbetta, 2003).</li>
+      <li data-paso="1" data-sale="atenuar">Se obtiene <b>clasificando</b>: cada caso se pone en una categoría.</li>
+      <li data-paso="2" data-sale="atenuar">Entre dos casos solo se puede decir si son <b>iguales o distintos</b> (=, ≠).</li>
+      <li data-paso="4" data-sale="atenuar">Si se usan números, son <b>etiquetas</b>: cualquier otro número o símbolo serviría igual (Stevens, 1946).</li>
+      <li data-paso="5">Si tiene solo dos categorías, se llama <b>dicotómica</b> (sí o no; presencial o virtual).</li>
+    </ul>
+    </div>
+    <i data-paso="2" data-verbo="contener" data-de="#nominal-redes .marca.m-2, #nominal-redes .marca.m-3" data-rotulo="=" data-margen="10"></i>
+    <i data-paso="2" data-verbo="contener" data-de="#nominal-redes .marca.m-11, #nominal-redes .marca.m-7" data-rotulo="≠" data-margen="10"></i>
+    <p class="nm-nota" data-paso="3" data-sale="ocultar">Lo que se sabe de las diez personas no cambia.</p>
+  </div>
+
+  <!-- D16 · Ejemplos de variables nominales (la tabla del Word son las tarjetas) -->
+  <div class="diapositiva arriba" id="nominal-d16" data-mapa="pasos-ruta 5" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables nominales</h2>
+    <!-- 13 dic (ronda 2): sin diagrama; cada ejemplo con su lámina a la izquierda (Gemini, acercamiento suave) y su ficha a la
+         derecha; al final, las siete juntas (para el PDF). Pieza propia .ej-par (clase.css) -->
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L3"><img src="medios/laminas/L3-redes.jpg" width="1920" height="1080" alt="Una persona en un sofá mira su celular, con una cuadrícula de aplicaciones sin nombres en la pantalla"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Redes sociales</p>
+        <p class="ej-variable">Red social que más usa</p>
+        <p class="ej-cats">Instagram, TikTok, WhatsApp, YouTube, otra, no uso</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L4"><img src="medios/laminas/L4-diagnostico.jpg" width="1920" height="1080" alt="Sobre un escritorio, una carpeta clínica abierta con un formulario de casillas, una de ellas marcada"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">Diagnóstico principal</p>
+        <p class="ej-cats">Ansiedad generalizada, episodio depresivo, trastorno adaptativo, otro</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L5"><img src="medios/laminas/L5-modalidad.jpg" width="1920" height="1080" alt="Dos escenas: a la izquierda, una terapeuta y un consultante frente a frente; a la derecha, una consultante en videollamada con su terapeuta"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">Modalidad de la terapia</p>
+        <p class="ej-cats">Presencial, virtual, híbrida</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L6"><img src="medios/laminas/L6-lateralidad.jpg" width="1920" height="1080" alt="Una persona vista desde atrás escribe con la mano izquierda sobre una hoja"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Neuropsicología</p>
+        <p class="ej-variable">Lateralidad</p>
+        <p class="ej-cats">Diestro, zurdo, ambidiestro</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L7"><img src="medios/laminas/L7-cafe.jpg" width="1920" height="1080" alt="Una taza de café humeante sobre una mesa de madera, junto a una ventana en la mañana"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Hábitos</p>
+        <p class="ej-variable">¿Consume café?</p>
+        <p class="ej-cats">Sí, no (dicotómica)</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L8"><img src="medios/laminas/L8-programa.jpg" width="1920" height="1080" alt="Tres estudiantes caminan por un campus: una con un fonendoscopio, uno con libros y otra con un cuaderno con el dibujo de una cabeza"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Educación</p>
+        <p class="ej-variable">Programa académico</p>
+        <p class="ej-cats">Psicología, Medicina, Derecho, otro</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="7" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L9"><img src="medios/laminas/L9-emocion.jpg" width="1920" height="1080" alt="Una persona sostiene una hoja con el dibujo de un rostro sorprendido"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Emociones</p>
+        <p class="ej-variable">Emoción que reconoce en un rostro</p>
+        <p class="ej-cats">Alegría, tristeza, ira, miedo, asco, sorpresa</p>
+        <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+      </div>
+    </div>
+    <ul class="ej-lista" data-paso="8">
+      <li><b>Red social que más usa.</b> Instagram, TikTok, WhatsApp, YouTube, otra, no uso</li>
+      <li><b>Diagnóstico principal.</b> Ansiedad generalizada, episodio depresivo, trastorno adaptativo, otro</li>
+      <li><b>Modalidad de la terapia.</b> Presencial, virtual, híbrida</li>
+      <li><b>Lateralidad.</b> Diestro, zurdo, ambidiestro</li>
+      <li><b>¿Consume café?.</b> Sí, no (dicotómica)</li>
+      <li><b>Programa académico.</b> Psicología, Medicina, Derecho, otro</li>
+      <li><b>Emoción que reconoce en un rostro.</b> Alegría, tristeza, ira, miedo, asco, sorpresa</li>
+    </ul>
+    <p class="pregunta nm-decimas" data-paso="8">¿Qué variables nominales pueden proponerse frente al salón de clase? Quien proponga más en 1 minuto y las escriba con su tipo, escala y motivo, se lleva décimas extra.</p>
+  </div>
+
+  <!-- D17 · Reglas para las categorías en variables nominales (C8: cierre del tema) -->
+  <div class="diapositiva arriba" id="nominal-d17" data-mapa="pasos-ruta 5" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>Reglas para las categorías en variables nominales</h2>
+    <p class="nm-linea nm-linea-d17">Las categorías de una variable nominal cumplen <b>tres reglas</b> (Corbetta, 2003); la ordinal también las cumple.</p>
+    <ul class="lista nm-lado nm-reglas">
+      <li data-paso="1" data-sale="atenuar"><b>Exhaustivas.</b> Cada caso cabe en alguna categoría. Por eso se agregan «Otra» y, si hace falta, «No aplica» o «No uso».</li>
+      <li data-paso="2" data-sale="atenuar"><b>Excluyentes.</b> Cada caso cabe en una sola categoría. Si una persona puede elegir varias, cada opción se vuelve su propia variable de sí o no.</li>
+      <li data-paso="3" data-sale="atenuar"><b>Un solo criterio.</b> Todas las categorías clasifican por lo mismo; si no, se mezclan dos variables.</li>
+    </ul>
+    <!-- 13 dic (ronda 2): el ejemplo es el tipo de mascota, con dos preguntas una sobre otra -->
+    <figure class="categorias nm-masc nm-masc-a" id="nominal-masc-a" data-categorias="DATOS.mascota.a.categorias" data-visibles=""
+            data-personas="DATOS.mascota.a.personas" data-campo="mascota" data-codigos="no" data-tonos-personas="p4a=principal; p4b=principal"
+            data-ancho="900" data-estados="categorias=todas; entra=todas" data-pasos-en="4"
+            aria-label="Pregunta A: perro, gato u otro, con seis personas; quien tiene perro y gato queda en dos opciones"></figure>
+    <i data-paso="4" data-verbo="señalar" data-de="#nominal-masc-a .marca.m-p4a, #nominal-masc-a .marca.m-p4b" data-nota="la misma persona" data-lado="arriba"></i>
+    <i data-paso="5" data-verbo="señalar" data-como="soltar" data-de="#nominal-masc-a .marca.m-p4a, #nominal-masc-a .marca.m-p4b"></i>
+    <p class="nm-ejemplo" data-paso="4"><b>Ejemplo.</b> «¿Qué mascota tiene?»: con perro, gato y otro, quien tiene perro y gato marca dos opciones; las categorías <b>no son excluyentes</b>.</p>
+    <i class="separador horizontal" data-paso="5" style="--x: 860px; --y: 648px; --ancho: 920px"></i>
+    <figure class="categorias nm-masc nm-masc-b" id="nominal-masc-b" data-categorias="DATOS.mascota.b.categorias" data-visibles=""
+            data-personas="DATOS.mascota.b.personas" data-campo="mascota" data-codigos="no" data-tonos-personas="p4=principal"
+            data-ancho="900" data-estados="categorias=todas; entra=todas" data-pasos-en="5"
+            aria-label="Pregunta B: perro, gato, perro y gato u otros; cada persona cabe en una sola opción"></figure>
+    <p class="nm-ejemplo nm-ejemplo2" data-paso="5">Con «perro y gato» como opción, cada persona cabe en <b>una sola</b>.</p>
+  </div>
+
+  <!-- D18 · Categorías para corregir: dos tarjetas con cuatro botones, retro por botón y las corregidas -->
+  <div class="diapositiva arriba" id="nominal-d18" data-mapa="pasos-ruta 5" data-composicion="C6" data-escenario="140 185 1640 815">
+    <h2>Categorías para corregir</h2>
+    <p class="pregunta nm-linea">¿Qué falla en cada pregunta y cómo se arregla?</p>
+    <!-- 13 dic (ronda 2): cada tarjeta entra en el centro, se responde y se aparta a su lado (data-desde="centro"); como formulario -->
+    <div class="tarjetas nm-corregir" id="nominal-corregir" data-tarjetas="DATOS.tarjetas.d18" data-lugares="fila" data-desde="centro"
+         data-ritmo="entra-revela" style="--ancho-tarjeta: 790px"></div>
+    <i class="separador" data-paso="5" style="--x: 960px; --y: 276px; --alto: 640px"></i>   <!-- 13 dic: contraste (motor.css) -->
+  </div>
+
+  <!-- D19 · Actividad: Clasificar nuestro instrumento (2) -->
+  <div class="diapositiva arriba" id="nominal-d19" data-mapa="pasos-ruta 5" data-composicion="C12" data-escenario="140 185 1640 815">
+    <h2>Actividad: Clasificar nuestro instrumento (2)</h2>
+    <ul class="lista nm-d19">
+      <li>Marquen cuáles de las variables cualitativas son <b>nominales</b>.</li>
+      <li data-paso="2">Revisen que sus categorías sean <b>exhaustivas</b>, <b>excluyentes</b> y de <b>un solo criterio</b>, y corríjanlas si hace falta.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- secuencias/05-ordinal.html -->
+<!-- S5-ordinal (D20 a D24 del Word, guion del 11 dic): la variable ordinal, en orden deductivo (excepción del docente:
+     definición, ejemplos, reglas y actividad).
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas):
+       · el diagrama de los tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos), el mismo dibujo de
+         03-cualicuanti y 04-nominal: foco en Ordinal (D20), bandeja de Ordinal (D21), reducido a la derecha (D22), las
+         tres bandejas del quiz (D23) y reducido a la izquierda (D24). Su caja se mueve desde 05-ordinal.js;
+       · Formacion (figure.categorias en recta, DATOS.formacion), con el botón «Barajar» y la perilla «Distancias» (D20);
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d21), que caen en Ordinal (D21) y sirven de ejemplo (D22);
+       · las tarjetas del quiz (.tarjetas con tres botones, DATOS.tarjetas.d23), que caen en su bandeja (D23);
+       · la ficha de la variable (figure.tabla-esquema, DATOS.esquemas.ficha), como quedó en la D19 (D24).
+     La tarjeta del ejercicio (DATOS.tarjetas.d22) vive en la capa de la D22. -->
+<section class="secuencia" id="ordinal">
+  <div class="escenario">
+    <figure class="arbol" id="ordinal-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="400" data-alto-bandeja="510" data-hueco="20"
+            data-estados="foco=ordinal | ver=no | ver=si; bandejas=ordinal | ver=no | ver=si; foco=no; bandejas=nominal ordinal cuanti | bandejas=no; foco=ordinal | foco=no"
+            data-pasos-en="1.0 2.0 4.0 4.4 5.0 6.0 6.2"
+            data-clase-en="4.1:od-origen 4.2:-od-origen 4.2:od-forma 4.3:-od-forma"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas y Cuantitativas; Cualitativas se divide en Nominal y Ordinal"></figure>
+
+    <!-- D20: el nivel de formación sobre una recta con la flecha del orden; dos personas; barajar y distancias -->
+    <figure class="categorias" id="ordinal-formacion" data-forma="recta" data-categorias="DATOS.formacion.categorias"
+            data-personas="DATOS.formacion.personas" data-flecha="Menos formación | Más formación" data-botones="barajar"
+            data-perilla="#ordinal-dist" data-posiciones="perilla" data-posiciones-perilla="DATOS.formacion.codigosOtros"
+            data-ocultas="todas" data-ancho="1640"
+            data-en="1.0" data-sale-en="2.0" data-sale="ocultar"
+            data-estados="entra=todas | barajar=DATOS.formacion.barajado | barajar=no; libres=todos"
+            data-pasos-en="1.1 1.3 1.4"
+            aria-label="El nivel de formación: cinco categorías en orden sobre una recta, de técnico a doctorado, con su código y dos personas"></figure>
+    <!-- D24 del pie (13 dic, ronda 2): el grado de hambre, tipo Likert de 1 a 5; la perilla cambia las distancias (de 1-5 a
+         0, 1, 2, 4, 6) y «Cambiar los códigos» los saca de 0 a 6, de menor a mayor -->
+    <figure class="categorias" id="ordinal-hambre" data-forma="recta" data-categorias="DATOS.hambre.categorias"
+            data-personas="DATOS.hambre.personas" data-campo="hambre" data-flecha="Menos hambre | Más hambre" data-botones="codigos"
+            data-codigos-azar="0-6" data-perilla="#ordinal-dist" data-posiciones="perilla" data-posiciones-perilla="DATOS.hambre.codigosOtros"
+            data-ocultas="todas" data-ancho="1000" data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+            data-estados="entra=todas | codigos=DATOS.hambre.codigosOtros; libres=todos" data-pasos-en="2.0 2.2"
+            aria-label="El grado de hambre en cinco categorías en orden sobre una recta, de nada a mucha, con su código y dos personas"></figure>
+    <div class="perilla" id="ordinal-dist" data-de="0" data-a="1" data-salto="0,01" data-valor="0" data-cifra="no"
+         data-tutorial="1" data-pasos-en="2.1" data-en="2.0" data-sale-en="3.0" data-sale="ocultar">
+      <span class="rotulo-control">Distancias</span>
+    </div>
+
+    <!-- D25 del pie (13 dic, ronda 2): los ejemplos van de a uno, con lámina, en la capa de la D25. Las seis tarjetas entran ya
+         en la bandeja de Ordinal en la D26, al 60 %, y se señalan por pares -->
+    <div class="tarjetas" id="ordinal-ej" data-tarjetas="DATOS.tarjetas.d21" data-arbol="#ordinal-tipos" data-caja="0 0 30"
+         data-abierta="detalle razon"
+         data-estados="cae=todas; abierta=no; atenuar=todas | atenuar=1 2 3 4 | atenuar=1 3 5 6 | atenuar=todas | sale=todas"
+         data-pasos-en="4.0 4.1 4.2 4.3 5.0"></div>
+
+    <!-- D23: el quiz; cada tarjeta entra a la izquierda con tres botones y cae en su bandeja -->
+    <div class="tarjetas" id="ordinal-quiz" data-tarjetas="DATOS.tarjetas.d23" data-arbol="#ordinal-tipos" data-caja="0 27 17.7"
+         data-ritmo="entra-cae" data-estados="sale=todas" data-pasos-en="5.1-16 6.0" style="--ancho-tarjeta: 290px"></div>
+
+    <!-- D24: la ficha como quedó en la D19; recuadro en Escala, después en Opciones de respuesta, y completa -->
+    <figure class="tabla-esquema" id="ordinal-ficha" data-esquema="DATOS.esquemas.ficha"
+            data-caja="50 31 50 69" data-en="6.0"
+            data-estados="foco=escala | foco=opciones | DATOS.esquemas.ficha.momentos.completa" data-pasos-en="6.0 6.1 6.2"
+            aria-label="La ficha de la variable: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala"></figure>
+  </div>
+
+  <!-- D20 · La variable ordinal -->
+  <div class="diapositiva arriba" id="ordinal-d20" data-mapa="pasos-ruta 5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La variable ordinal</h2>
+    <div class="def-caja od-def">
+    <ul class="lista od-d20">
+      <li data-paso="0" data-sale="atenuar">Sus categorías son estados que <b>se pueden ordenar</b>: una está por encima o por debajo de otra (Corbetta, 2003).</li>
+      <li data-paso="1" data-sale="atenuar">Se obtiene <b>ordenando</b>: cada caso se pone en una categoría, y las categorías siguen un orden.</li>
+      <li data-paso="2" data-sale="atenuar">Entre dos casos se dice si son iguales o distintos y, además, cuál es <b>mayor o menor</b> (=, ≠, &gt;, &lt;).</li>
+    </ul>
+    </div>
+    <i data-paso="2" data-verbo="contener" data-de="#ordinal-formacion .marca.m-p1, #ordinal-formacion .marca.m-p2" data-margen="12"></i>
+    <p class="od-nota od-nota-mayor" data-paso="2" data-sale="ocultar">maestría &gt; pregrado</p>
+    <p class="od-nota od-nota-rompe" data-paso="3" data-sale="ocultar">el orden se rompe</p>
+  </div>
+
+  <!-- D21 · La variable ordinal: la distancia (12 dic: la D20 se partió en dos, decisión del docente). El árbol sale;
+       Formacion sube y crece a toda la columna derecha, con la perilla «Distancias» debajo. -->
+  <div class="diapositiva arriba" id="ordinal-d20b" data-mapa="pasos-ruta 5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La variable ordinal</h2>
+    <ul class="lista od-lado od-d20b">
+      <li data-paso="1" data-sale="atenuar"><b>No se conoce la distancia</b> entre una categoría y la siguiente: de «nada» a «poca» hambre no hay necesariamente lo mismo que de «bastante» a «mucha».</li>
+      <li data-paso="2">Si se usan números, solo marcan el <b>orden</b>: 1, 2, 3, 4, 5 dice lo mismo que 0, 1, 2, 4, 6.</li>
+    </ul>
+    <p class="od-likert">«¿Cuánta hambre tiene ahora?» (tipo Likert, de 1 a 5)</p>
+  </div>
+
+  <!-- D21 · Ejemplos de variables ordinales (la tabla del Word son las tarjetas) -->
+  <div class="diapositiva arriba" id="ordinal-d21" data-mapa="pasos-ruta 5" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables ordinales</h2>
+    <!-- 13 dic (ronda 2): sin diagrama; cada ejemplo con su lámina y su ficha (pieza propia .ej-par, clase.css); al final, las seis -->
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L10"><img src="medios/laminas/L10-formacion.jpg" width="1920" height="1080" alt="Un terapeuta mira cuatro diplomas en la pared, cada uno más grande y más alto que el anterior"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">Nivel de formación del terapeuta</p>
+        <p class="ej-cats">Practicante, especialista, magíster, doctor</p>
+        <p class="ej-escala"><b>Ordinal.</b> De menos a más formación.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L11"><img src="medios/laminas/L11-semestre.jpg" width="1920" height="1080" alt="Un estudiante sube una escalera larga de un campus universitario"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Educación</p>
+        <p class="ej-variable">Semestre que cursa</p>
+        <p class="ej-cats">1.º, 2.º, 3.º … 10.º</p>
+        <p class="ej-escala"><b>Ordinal.</b> Un semestre tras otro.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L12"><img src="medios/laminas/L12-celular-noche.jpg" width="1920" height="1080" alt="Una persona acostada en la cama, de noche, mira su celular"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Sueño</p>
+        <p class="ej-variable">Frecuencia con que revisa el celular antes de dormir</p>
+        <p class="ej-cats">Nunca, a veces, casi siempre, siempre</p>
+        <p class="ej-escala"><b>Ordinal.</b> De menos a más frecuente.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L13"><img src="medios/laminas/L13-podio.jpg" width="1920" height="1080" alt="Tres deportistas en un podio con medallas de oro, plata y bronce"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Deporte</p>
+        <p class="ej-variable">Medalla en un torneo</p>
+        <p class="ej-cats">Oro, plata, bronce</p>
+        <p class="ej-escala"><b>Ordinal.</b> Del primer puesto al tercero.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L14"><img src="medios/laminas/L14-desarrollo.jpg" width="1920" height="1080" alt="Cuatro niños de espaldas, de un bebé a un adolescente, cada uno en una actividad propia de su edad"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Desarrollo</p>
+        <p class="ej-variable">Etapa del desarrollo cognitivo</p>
+        <p class="ej-cats">Sensoriomotora, preoperacional, de operaciones concretas, de operaciones formales</p>
+        <p class="ej-escala"><b>Ordinal.</b> En el orden en que aparecen con la edad.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L15"><img src="medios/laminas/L15-riesgo.jpg" width="1920" height="1080" alt="Una profesional de la salud señala el bloque del medio de un indicador de tres bloques en la pared"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Salud</p>
+        <p class="ej-variable">Nivel de riesgo</p>
+        <p class="ej-cats">Bajo, medio, alto</p>
+        <p class="ej-escala"><b>Ordinal.</b> De menos a más riesgo.</p>
+      </div>
+    </div>
+    <ul class="ej-lista" data-paso="7">
+      <li><b>Nivel de formación del terapeuta.</b> Practicante, especialista, magíster, doctor</li>
+      <li><b>Semestre que cursa.</b> 1.º, 2.º, 3.º … 10.º</li>
+      <li><b>Frecuencia con que revisa el celular antes de dormir.</b> Nunca, a veces, casi siempre, siempre</li>
+      <li><b>Medalla en un torneo.</b> Oro, plata, bronce</li>
+      <li><b>Etapa del desarrollo cognitivo.</b> Sensoriomotora, preoperacional, de operaciones concretas, de operaciones formales</li>
+      <li><b>Nivel de riesgo.</b> Bajo, medio, alto</li>
+    </ul>
+  </div>
+
+  <!-- D22 · Reglas del orden (C8: cierre del tema) -->
+  <div class="diapositiva arriba" id="ordinal-d22" data-mapa="pasos-ruta 5" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>Reglas del orden</h2>
+    <ul class="lista od-lado od-reglas">
+      <li data-paso="0" data-sale="atenuar">Además de exhaustivas, excluyentes y de un solo criterio, las categorías <b>van en orden</b> y se presentan en ese orden.</li>
+      <li data-paso="1" data-sale="atenuar"><b>El origen del orden.</b> Es natural cuando está en el fenómeno (las etapas del desarrollo) y artificial cuando lo fija una regla (el estrato, el nivel de riesgo).</li>
+      <li data-paso="2" data-sale="atenuar"><b>La forma del orden.</b> Es una dirección o secuencia (1.º, 2.º, 3.er semestre) o una jerarquía (oro, plata, bronce; técnico, pregrado, posgrado).</li>
+      <li data-paso="3" data-sale="atenuar">Si hay rangos, <b>no se solapan</b>.</li>
+    </ul>
+    <p class="od-nota od-n-natural" data-paso="1" data-sale="ocultar">natural</p>
+    <p class="od-nota od-n-artificial" data-paso="1" data-sale="ocultar">artificial</p>
+    <p class="od-nota od-n-direccion" data-paso="2" data-sale="ocultar">dirección</p>
+    <p class="od-nota od-n-jerarquia" data-paso="2" data-sale="ocultar">jerarquía</p>
+    <p class="pregunta od-falla" data-paso="4">¿Qué falla?</p>
+    <div class="tarjetas od-ejercicio" id="ordinal-ejercicio" data-tarjetas="DATOS.tarjetas.d22" data-ritmo="entra-revela"
+         data-pasos="4 5" style="--ancho-tarjeta: 760px"></div>
+  </div>
+
+  <!-- D23 · Quiz: ¿nominal, ordinal o cuantitativa? -->
+  <div class="diapositiva arriba" id="ordinal-d23" data-mapa="pasos-ruta 5" data-composicion="C2" data-escenario="140 185 1640 815">
+    <h2>Quiz: ¿nominal, ordinal o cuantitativa?</h2>
+    <p class="od-linea od-linea-d23">Para cada variable, el curso elige: <b>nominal</b>, <b>ordinal</b> o <b>cuantitativa</b>.</p>
+  </div>
+
+  <!-- D24 · Actividad: Clasificar nuestro instrumento (3) -->
+  <div class="diapositiva arriba" id="ordinal-d24" data-mapa="pasos-ruta 5" data-composicion="C12" data-escenario="140 185 1640 815">
+    <h2>Actividad: Clasificar nuestro instrumento (3)</h2>
+    <ul class="lista od-d24">
+      <li>Marquen cuáles de las variables cualitativas son <b>ordinales</b>.</li>
+      <li data-paso="1">Revisen que sus categorías estén <b>en orden</b> y que, si hay rangos, <b>no se solapen</b>.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- secuencias/06-cierre.html -->
+<!-- 06-cierre (D26 a D28 del Word, numeración de 28; guion del 11 dic): sueltas.
+     · D26 (C12): el paso a Google Forms; la guía de formularios va sin enlace hasta que exista la herramienta.
+     · D27 (C6): Barras25 (figure.barras vertical, dos paneles con la misma escala, DATOS.resultados, datos simulados) con el
+       selector «En su orden | De mayor a menor» (data-orden="perilla"): el motor lo mueve en los pasos 2 y 4 y después queda libre.
+     · D28 (C8): la tabla de síntesis, la Ruta llena con el dolor (DATOS.esquemas.ruta, el mismo dibujo de 01-ruta) y el diagrama
+       de los tipos completo (DATOS.esquemas.tipos) con las tres variables del dolor en su bandeja (DATOS.tarjetas.d27).
+     · Referencias (fija). -->
+
+<!-- 13 dic (docente): salen «Del documento a Google Forms» y «Cómo se leen los resultados» (D30 y D31 del pie); respaldo en
+     fuente/respaldos/antes-quitar-29-31-13dic/ -->
+
+<!-- D28 · Síntesis (C8, de consulta): la tabla a la izquierda, el diagrama a la derecha y la Ruta en una franja abajo -->
+<section class="diapositiva arriba cr" id="cierre-d28" data-composicion="C8">
+  <h2>Síntesis</h2>
+  <p class="cr-linea">En sentido estricto, la <b>operacionalización</b> es el paso de las propiedades de un concepto a las variables (Corbetta, 2003).</p>
+  <table class="tabla cr-tabla">
+    <thead><tr><th>Paso</th><th>Qué es</th></tr></thead>
+    <tbody>
+      <tr data-paso="1"><td>Definición conceptual</td><td>Qué es el concepto y qué propiedades tiene, según la teoría</td></tr>
+      <tr data-paso="1"><td>Definición operacional</td><td>Las reglas para observarlo: qué se pregunta, a quién y cómo se registra</td></tr>
+      <tr data-paso="1"><td>Variable</td><td>La propiedad ya operacionalizada; sus estados son las categorías</td></tr>
+      <tr data-paso="2"><td>Cualitativa o cuantitativa</td><td>Si se registra en categorías, o con una cantidad o una magnitud</td></tr>
+      <tr data-paso="2"><td>Nominal u ordinal</td><td>Si las categorías de una cualitativa no tienen orden o sí lo tienen</td></tr>
+    </tbody>
+  </table>
+
+  <figure class="arbol cr-tipos" id="cierre-tipos" data-esquema="DATOS.esquemas.tipos" data-bandejas="nominal ordinal cuanti"
+          data-ancho-bandeja="260" data-alto-bandeja="125" data-hueco="20" data-paso="2"
+          aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas y Cuantitativas; Cualitativas se divide en Nominal y Ordinal, cada una con su bandeja"></figure>
+  <div class="tarjetas cr-dolor" id="cierre-dolor" data-tarjetas="DATOS.tarjetas.d27" data-arbol="#cierre-tipos" data-abierta="no"
+       data-estados="cae=todas" data-pasos="3"></div>
+
+  <figure class="cadena cr-ruta" id="cierre-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.dolor" data-paso="1"
+          data-foco="conceptual operacional variable"
+          data-estados="foco=no; atenuar=todo | atenuar=no" data-pasos-en="2 3"
+          aria-label="La ruta de la operacionalización llena con el ejemplo del dolor: el concepto, su definición conceptual, la pregunta, la variable y sus categorías"></figure>
+</section>
+
+<!-- Referencias (fija) -->
+<section class="diapositiva arriba referencias" id="cierre-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias">
+    <li>Bragard, D., &amp; Decruynaere, C. (2010). Evaluación del dolor: aspectos metodológicos y uso clínico. <i>EMC - Kinesiterapia - Medicina Física, 31</i>(4), 1–11. https://doi.org/10.1016/S1293-2965(10)70715-5</li>
+    <li>Corbetta, P. (2003). <i>Social research: Theory, methods and techniques</i>. SAGE.</li>
+    <li>Stevens, S. S. (1946). On the theory of scales of measurement. <i>Science, 103</i>(2684), 677–680. https://doi.org/10.1126/science.103.2684.677</li>
+  </ul>
+</section>
+
+<!-- /secuencias -->
+
+</main>
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="i18n/en.js"></script>
+<script src="motor/apariencia.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/tres/tres.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/datos.js"></script>
+<script src="motor/senderos.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/interaccion.js"></script>
+<script src="datos/esquemas.js"></script>
+<script src="datos/dolor.js"></script>
+<script src="datos/redes.js"></script>
+<script src="datos/formacion.js"></script>
+<script src="datos/mascota.js"></script>
+<script src="datos/hambre.js"></script>
+<script src="datos/resultados.js"></script>
+<script src="datos/tarjetas.js"></script>
+<script src="clase.js"></script>
+<!-- secuencias:js -->
+<script src="secuencias/01-ruta.js"></script>
+<script src="secuencias/03-cualicuanti.js"></script>
+<script src="secuencias/04-nominal.js"></script>
+<script src="secuencias/05-ordinal.js"></script>
+<!-- /secuencias:js -->
+</body>
+</html>

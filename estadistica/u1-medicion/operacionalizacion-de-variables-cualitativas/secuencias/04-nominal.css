@@ -1,0 +1,43 @@
+/* S4-nominal (D14 a D19): una caja fija del escenario (140 185 1640 815); el diagrama y Redes se mueven desde el .js */
+#nominal > .escenario { pointer-events: none; }
+#nominal-redes { pointer-events: auto; }
+#nominal > .escenario > figure.arbol,
+#nominal > .escenario > figure.categorias { position: absolute; inset: auto; margin: 0; }
+/* en la D17 Redes no lleva botones (vuelven solo en la D15) */
+#nominal-redes.nm-sin-botones g.botones { visibility: hidden; }
+
+#nominal > .diapositiva > h2 { margin-bottom: 22px; }
+#nominal .nm-linea { font: 400 36px/1.35 var(--sans); max-width: 1640px; margin: 0; }
+
+/* columna lateral (32 px) a la izquierda del escenario */
+#nominal .nm-lado { position: absolute; left: 140px; top: 330px; width: 690px; margin: 0; }
+#nominal .nm-lado > li { font-size: 32px; line-height: 1.36; }
+#nominal .nm-lado > li + li { margin-top: 22px; }
+#nominal-d15 .nm-def { position: absolute; left: 140px; top: 290px; width: 700px; margin: 0; }
+#nominal-d15 .nm-d15 { margin: 0; }
+#nominal-d15 .nm-d15 > li { font-size: 32px; line-height: 1.32; }
+#nominal-d15 .nm-d15 > li + li { margin-top: 16px; }
+
+/* D15: la nota bajo Redes */
+#nominal-d15 .nm-nota { position: absolute; left: 850px; top: 935px; width: 920px; margin: 0; text-align: center;
+  font: 600 30px/1.3 var(--sans); color: var(--principal); }
+
+/* D16: la razón junto a la bandeja y la pregunta de las décimas abajo */
+#nominal-d16 .nm-decimas { position: absolute; left: 140px; top: 904px; width: 1640px; margin: 0; font-size: 32px; line-height: 1.25; }
+
+/* D17: la línea arriba, las reglas a la izquierda y el ejemplo bajo Redes */
+#nominal-d17 .nm-linea-d17 { position: absolute; left: 140px; top: 185px; width: 690px; font-size: 32px; line-height: 1.36; }
+#nominal-d17 .nm-reglas { top: 370px; width: 690px; }
+#nominal-d17 .nm-ejemplo { position: absolute; left: 860px; top: 470px; width: 920px; margin: 0; font: 400 30px/1.36 var(--sans); }
+/* 13 dic: la mascota, dos preguntas una sobre otra (A arriba, la línea acostada y B abajo) */
+#nominal-d17 .nm-masc { position: absolute; left: 860px; width: 920px; margin: 0; }
+#nominal-d17 .nm-masc-a { top: 300px; }
+#nominal-d17 .nm-masc-b { top: 672px; }
+#nominal-d17 .nm-ejemplo2 { top: 850px; }
+
+/* D18: las dos tarjetas, lado a lado, bajo la pregunta */
+#nominal-d18 .nm-corregir { margin-top: 30px; }
+
+/* D19: las dos viñetas arriba; el diagrama a la izquierda y la ficha a la derecha */
+#nominal-d19 .nm-d19 { margin: 14px 0 0; max-width: 1640px; }
+#nominal-d19 .nm-d19 > li { font-size: 34px; line-height: 1.34; }

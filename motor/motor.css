@@ -207,6 +207,19 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 .columnas.centradas { align-items: center; }
 .columnas > * { min-width: 0; }
 :where(.columnas) > :where(* + *) { margin-top: 0; }
+/* Contraste: una línea separa las opciones (13 dic, decisión del docente; DECISIONES.md). En dos columnas, .columnas.separadas
+   la pone en el medio del hueco, del alto de las columnas (el hueco se cambia con --hueco-col); para lo que va suelto o en el
+   escenario, <i class="separador" style="--x: 960px; --y: 300px; --alto: 600px"></i> en coordenadas de la diapositiva.
+   El tono es de divisor pero se ve en el proyector (--linea sola se pierde), y sigue al fondo en modo oscuro. */
+.columnas.separadas { column-gap: var(--hueco-col, 72px); align-items: stretch; }   /* la línea va del alto de la columna más alta */
+.columnas.separadas > :not(:first-child) { position: relative; }
+.columnas.separadas > :not(:first-child)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--hueco-col, 72px) / -2 - 1.5px);
+  border-left: 3px solid var(--separador, color-mix(in srgb, var(--tinta-2) 45%, var(--fondo))); pointer-events: none; }
+.diapositiva > i.separador { position: absolute; left: calc(var(--x, 960px) - 1.5px); top: var(--y, 185px); height: var(--alto, 815px); width: 0; margin: 0;
+  border-left: 3px solid var(--separador, color-mix(in srgb, var(--tinta-2) 45%, var(--fondo))); pointer-events: none; }
+/* acostada (13 dic): para dos opciones una sobre otra; --x y --y son su comienzo y --ancho su largo */
+.diapositiva > i.separador.horizontal { left: var(--x, 140px); top: calc(var(--y, 540px) - 1.5px); width: var(--ancho, 1640px); height: 0;
+  border-left: 0; border-top: 3px solid var(--separador, color-mix(in srgb, var(--tinta-2) 45%, var(--fondo))); }
 .pila { display: flex; flex-direction: column; gap: 32px; }
 :where(.pila) > :where(* + *) { margin-top: 0; }
 .relevo { display: grid; }
@@ -315,3 +328,39 @@ body:not(.imprimir):not(.desplazar) #lienzo > .diapositiva:not(.on) * { visibili
 /* Lo que todavía no entra (o ya salió con «ocultar») queda con opacidad 0 en línea, y no debe tapar los clics de lo que está
    debajo (el clic de la D7 y el arrastre de fichas del taller fallaban por eso; 27 nov). Lo atenuado (filter) sigue activo. */
 [style*="opacity: 0;"], [style*="opacity: 0;"] * { pointer-events: none !important; }
+
+/* ======================= cuadro de definición (12 dic 2026; cosecha de la Clase 2 de Estadística PUJ 2027-1) =======================
+   <div class="def-caja"><p class="def-nombre">Dato</p><ul class="lista">…</ul></div>: la definición en un cuadro de color,
+   con la línea del principal a la izquierda. .def-nombre es el rótulo opcional, en versalitas del principal. */
+.def-caja { box-sizing: border-box; margin: 0; padding: 24px 30px 26px; background: var(--principal-tinte);
+  border-left: 8px solid var(--principal); border-radius: 0 16px 16px 0; }
+.def-caja > * { margin: 0; }
+.def-caja > * + * { margin-top: 12px; }
+.def-caja .def-nombre { font: 600 26px/1.2 var(--sans); color: var(--principal); letter-spacing: .04em; text-transform: uppercase; }
+
+/* ======================= ejemplo con lámina (13 dic 2026; cosecha de la Clase 3 de Estadística PUJ 2027-1) =======================
+   <div class="ej-par" data-paso="1" data-sale="ocultar">
+     <figure class="ej-lamina"><img src="medios/laminas/…jpg" alt="…"></figure>      (sin imagen: <span class="ej-marcador">…</span>)
+     <div class="ej-ficha"><p class="ej-tema">…</p><p class="ej-variable">…</p><p class="ej-cats">…</p><p class="ej-escala"><b>…</b> …</p></div>
+   </div>
+   Un ejemplo por paso en el mismo lugar: la lámina del objeto a la izquierda (16:9, con un acercamiento suave mientras se
+   ve) y su ficha a la derecha (tema, nombre, detalle y, bajo una línea, la conclusión). Al final, <ul class="ej-lista">
+   con todos, en dos columnas (para el PDF). El lugar y las medidas, con --ej-x, --ej-y, --ej-ancho y --ej-lamina. */
+.diapositiva > .ej-par { position: absolute; left: var(--ej-x, 140px); top: var(--ej-y, 250px); width: var(--ej-ancho, 1640px); margin: 0; display: grid; grid-template-columns: var(--ej-lamina, 860px) minmax(0, 1fr);
+  gap: 48px; align-items: start; }
+.ej-par .ej-lamina { position: relative; width: var(--ej-lamina, 860px); aspect-ratio: 860 / 484; margin: 0; overflow: hidden; border-radius: 14px;
+  background: color-mix(in srgb, var(--tinta-2) 12%, var(--fondo)); display: grid; place-items: center; }
+.ej-par .ej-lamina img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 55%; animation: ej-acercar 16s ease-in-out infinite alternate; }
+@keyframes ej-acercar { from { transform: scale(1); } to { transform: scale(1.08); } }
+:is(body.imprimir, body.desplazar) .ej-par .ej-lamina img { animation: none; }
+.ej-par .ej-marcador { padding: 0 40px; font: italic 400 28px/1.3 var(--sans); color: var(--tinta-2); text-align: center; }
+.ej-par .ej-ficha { box-sizing: border-box; padding: 26px 32px 30px; border: 3px solid var(--principal); border-radius: 16px; background: var(--fondo); }
+.ej-par .ej-ficha p { margin: 0; max-width: none; }
+.ej-par .ej-tema { font: 500 26px/1.2 var(--sans); color: var(--tinta-2); }
+.ej-par .ej-variable { margin-top: 8px !important; font: 600 40px/1.18 var(--sans); color: var(--tinta); }
+.ej-par .ej-cats { margin-top: 16px !important; font: 400 30px/1.32 var(--sans); color: var(--tinta); }
+.ej-par .ej-escala { margin-top: 26px !important; padding-top: 18px; border-top: 2px solid var(--linea); font: 400 32px/1.3 var(--sans); color: var(--tinta); }
+.ej-par .ej-escala b { color: var(--principal); }
+.diapositiva > .ej-lista { position: absolute; left: var(--ej-x, 140px); top: var(--ej-y, 250px); width: var(--ej-ancho, 1640px); margin: 0; padding: 0; list-style: none;
+  columns: 2; column-gap: 64px; }
+.ej-lista > li { break-inside: avoid; margin: 0 0 16px; font: 400 28px/1.3 var(--sans); color: var(--tinta); }

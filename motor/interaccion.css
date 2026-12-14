@@ -157,12 +157,13 @@ svg .ficha.m-arrastrando { cursor: grabbing; }
   cursor: pointer; white-space: nowrap; transition: border-color .25s, background-color .25s, color .25s; }
 .t-boton::before { content: ""; display: inline-block; width: 1em; text-align: left; font-weight: 600; }
 .t-boton:focus-visible { outline: 2px solid var(--tinta-2); outline-offset: 2px; }
-.t-boton.acierto { border-color: var(--principal); background: var(--principal-tinte); color: var(--principal); }
-.t-boton.acierto::before { content: "✓"; }
+/* 13 dic (regla del docente, DECISIONES.md): lo correcto en verde con ✓ y lo incorrecto en rojo con ✕, siempre con su signo */
+.t-boton.acierto { border-color: var(--acierto); background: var(--acierto-tinte); color: var(--tinta); }
+.t-boton.acierto::before { content: "✓"; color: var(--acierto); }
 .t-boton.tambien { border-color: var(--tinta-2); }
 .t-boton.tambien::before { content: "+"; }
-.t-boton.fallo { color: var(--tinta-2); text-decoration: line-through; }
-.t-boton.fallo::before { content: "✕"; text-decoration: none; }
+.t-boton.fallo { border-color: var(--fallo); background: var(--fallo-tinte); color: var(--tinta); }
+.t-boton.fallo::before { content: "✕"; color: var(--fallo); }
 /* la línea de retro: todas ocupan el mismo lugar (el alto es el de la más larga) y se ve una */
 .tarjeta .t-retro { display: grid; margin-top: 4px; }
 .tarjeta .t-retro > span { grid-area: 1 / 1; font: 400 28px/1.3 var(--sans); color: var(--tinta); opacity: 0; transition: opacity .3s; }
@@ -182,6 +183,27 @@ svg .ficha.m-arrastrando { cursor: grabbing; }
 /* lectura (PDF y celular): el estado final, sin transiciones, y los botones no responden */
 :is(body.imprimir, body.desplazar) :is(.tarjeta, .tarjeta *, .tarjeta-chica, .tarjeta-chica *) { transition: none !important; }
 :is(body.imprimir, body.desplazar) .t-boton { pointer-events: none; cursor: default; }
+/* arrastrar a la bandeja (data-arrastrar="si"; 13 dic): la grande se toma con el ratón o el dedo; al soltar, ✓ en verde o ✕ en
+   rojo (paleta.css: --acierto y --fallo, siempre con su signo) y el color se apaga al caer o al volver */
+.m-tarjetas.m-arrastrable .tarjeta { position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: border-color .35s, background-color .35s; }
+.m-tarjetas.m-arrastrable .tarjeta.m-arrastrando { cursor: grabbing; z-index: 5; }
+.tarjeta.suelta-acierto { border-color: var(--acierto); background-color: var(--acierto-tinte); }
+.tarjeta.suelta-fallo { border-color: var(--fallo); background-color: var(--fallo-tinte); }
+.tarjeta:is(.suelta-acierto, .suelta-fallo)::after { position: absolute; top: -24px; right: -24px; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 34px/1 var(--sans); color: var(--fondo); }
+.tarjeta.suelta-acierto::after { content: "✓"; background: var(--acierto); }
+.tarjeta.suelta-fallo::after { content: "✕"; background: var(--fallo); }
+.bandeja-caja.m-encima { outline: 4px dashed var(--principal); outline-offset: -4px; border-radius: 10px; }
+/* la mesa (data-lugares="mesa", 13 dic): todas a la vista en una cuadrícula compacta, solo con su título (el tema y el detalle
+   quedan para la bandeja); cada una guarda su lugar al irse. Las columnas, con --columnas-mesa (2) */
+.m-tarjetas.en-mesa > .tarjetas-centro { display: grid; grid-template-columns: repeat(var(--columnas-mesa, 2), minmax(0, 1fr)); gap: 14px 16px;
+  align-items: stretch; justify-items: stretch; }
+.m-tarjetas.en-mesa > .tarjetas-centro > .t-grupo { display: contents; }
+.m-tarjetas.en-mesa .tarjeta { width: auto; padding: 14px 18px; border-radius: 12px; gap: 4px; justify-content: center; }
+.m-tarjetas.en-mesa .tarjeta .t-titulo { font-size: 28px; }
+.m-tarjetas.en-mesa .tarjeta :is(.t-tema, .t-cuerpo, .t-retro) { display: none; }
+:is(body.imprimir, body.desplazar) .m-tarjetas.m-arrastrable .tarjeta { cursor: default; }
 
 /* burbuja en SVG (29 nov): data-explica en un elemento de un SVG; la arma interaccion.js */
 svg [data-explica] { cursor: help; pointer-events: visible; text-decoration: none; }

@@ -1,0 +1,117 @@
+<!-- S3-cualicuanti (D9 a D13 del Word, guion del 11 dic): cualitativa o cuantitativa, en orden deductivo (excepción del
+     docente: definición, ejemplos, reglas y actividad).
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas):
+       · el diagrama de los tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos): crece a dos ramas
+         (D9), sube a todo el ancho (D10), recibe sus bandejas (D11), se reduce a la derecha (D12) y a la izquierda (D13).
+         Su caja se mueve en cada diapositiva desde 03-cualicuanti.js (valores absolutos, TRANSFORMAR); no se redibuja;
+       · las escalas verbal y analógica de la D6 (figure.escala, DATOS.dolor.escalas), con las personas A y B (D10);
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d11), que caen en las bandejas del diagrama (D11 y D12);
+       · la ficha de la variable (figure.tabla-esquema, DATOS.esquemas.ficha), con «Tipo» en foco (D13). -->
+<section class="secuencia" id="cualicuanti">
+  <div class="escenario">
+    <!-- 12 dic: sin camino en la D13 (encendía las ramas pero no la caja «Cualitativas», que no es hoja); la guía es «Tipo» en la ficha -->
+    <figure class="arbol" id="cualicuanti-tipos" data-esquema="DATOS.esquemas.tipos" data-ocultos="nominal ordinal"
+            data-estados="entra=cuali; camino=cuali; atenuar=no | entra=cuanti; camino=cuanti | camino=no | bandejas=cuali cuanti | bandejas=cuali | camino=cuanti; atenuar=auto | camino=no; atenuar=no; ver=no | bandejas=no; ver=si"
+            data-pasos-en="1.1 1.2 2.0 3.0 4.0 4.2 4.3 5.0"
+            aria-label="Diagrama de los tipos de variables: Variables arriba, con dos ramas, Cualitativas y Cuantitativas"></figure>
+
+    <!-- D10: la verbal bajo Cualitativas y la analógica bajo Cuantitativas, con las personas A y B -->
+    <figure class="escala" id="cualicuanti-verbal" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas"
+            data-nombre="" data-ancho="790" data-registra="no" data-caja="0 42 48.2 38"
+            data-en="2.1" data-estados="marca=a | marca=b | resta=a b; negar=si" data-pasos-en="2.2 2.3 2.4"
+            data-sale-en="3.0" data-sale="ocultar"
+            aria-label="Escala verbal simple con la respuesta de dos personas: dolor moderado y dolor leve"></figure>
+    <figure class="escala" id="cualicuanti-analogica" data-esquema="DATOS.dolor.escalas.analogica" data-personas="DATOS.dolor.personas"
+            data-nombre="" data-ancho="790" data-registra="no" data-anotacion="si" data-caja="51.8 42 48.2 38"
+            data-en="2.1" data-estados="marca=a | marca=b | comparar=a b; arrastrar=b" data-pasos-en="2.2 2.3 2.5"
+            data-sale-en="3.0" data-sale="ocultar" data-clase-en="2.5:cc-toque 3.0:-cc-toque"
+            aria-label="Escala analógica visual con la respuesta de dos personas: 57 y 32 milímetros"></figure>
+
+    <!-- D11 (pie: D13): las nueve tarjetas, todas a la vista en la mesa (13 dic, ronda 2: data-lugares="mesa"), y el curso las
+         arrastra en cualquier orden a su bandeja: ✓ en verde y cae, o ✕ en rojo y vuelve. El paso hace caer las que falten.
+         En la D12 quedan el estrato y la camiseta, al 60 %, y salen con el árbol en el paso del recuadro -->
+    <div class="tarjetas" id="cualicuanti-ej" data-tarjetas="DATOS.tarjetas.d11" data-arbol="#cualicuanti-tipos" data-caja="0 9 40"
+         data-lugares="mesa" data-arrastrar="si"
+         data-estados="entra=todas | cae=todas; abierta=no | sale=1 2 3 4 5 8 9; abierta=no; atenuar=6 7 | sale=todas"
+         data-pasos-en="3.0 3.1 4.0 5.0"></div>
+
+    <!-- D13: la ficha como quedó en la D8 (vacía; Tipo y Escala en tenue) y la columna Tipo en foco -->
+    <figure class="tabla-esquema" id="cualicuanti-ficha" data-esquema="DATOS.esquemas.ficha" data-tenue="tipo escala"
+            data-caja="50 31 50 69" data-en="5.1" data-estados="DATOS.esquemas.ficha.momentos.tipo" data-pasos-en="5.2"
+            aria-label="La ficha de la variable: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala"></figure>
+  </div>
+
+  <!-- D9 · Tipos de variables: cualitativas y cuantitativas -->
+  <div class="diapositiva arriba" id="cualicuanti-d9" data-composicion="C4" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Tipos de variables: cualitativas y cuantitativas</h2>
+    <p class="cc-linea">Las variables son de dos tipos, según si a sus valores se les puede asignar una <b>cantidad</b> o una <b>magnitud</b>.</p>
+    <div class="def-caja cc-def">
+    <ul class="lista cc-lado cc-d9">
+      <li data-paso="1"><b>Cualitativas.</b> Registran propiedades que se observan, pero a las que no se les asigna una cantidad: sus valores son <b>categorías</b>.</li>
+      <li data-paso="2"><b>Cuantitativas.</b> Registran propiedades que se observan y a las que se les asigna una cantidad, porque se cuentan, o una magnitud, porque se miden con una unidad.</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- D10 · Las escalas del dolor: ¿cualitativa o cuantitativa? -->
+  <div class="diapositiva arriba" id="cualicuanti-d10" data-composicion="C5" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Las escalas del dolor: ¿cualitativa o cuantitativa?</h2>
+    <p class="cc-bajo cc-bajo-izq" data-paso="4">La escala verbal simple registra «moderado», una <b>categoría</b>: la variable es <b>cualitativa</b>.</p>
+    <p class="cc-bajo cc-bajo-der" data-paso="5">La analógica visual registra «57 mm», una <b>magnitud</b>: la variable es <b>cuantitativa</b>.</p>
+    <!-- 13 dic (docente): una línea separa las dos escalas (contraste, motor.css) y cada escala lleva su flecha al tipo -->
+    <i class="separador" data-paso="1" style="--x: 960px; --y: 520px; --alto: 430px"></i>
+    <i data-paso="4" data-verbo="conectar" data-desde="#cualicuanti-verbal" data-hacia="#cualicuanti-tipos g.n-cuali" data-color="principal" data-grueso></i>
+    <i data-paso="5" data-verbo="conectar" data-desde="#cualicuanti-analogica" data-hacia="#cualicuanti-tipos g.h-cuanti" data-color="principal" data-grueso></i>
+  </div>
+
+  <!-- D11 · Ejemplos: cualitativa vs cuantitativa -->
+  <div class="diapositiva arriba" id="cualicuanti-d11" data-composicion="C3" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Ejemplos: cualitativa vs cuantitativa</h2>
+    <p class="cc-linea">¿A cuáles se les asigna una <b>cantidad</b> y a cuáles una <b>característica</b>?</p>
+    <p class="cc-edad" data-paso="1">La edad puede dar una variable cuantitativa o una cualitativa: <b>depende de cómo se operacionalice</b>.</p>
+  </div>
+
+  <!-- D12 · Reglas: ¿cualitativa o cuantitativa? (C8; la línea «En el diseño…» del Word es una instrucción y no va en pantalla) -->
+  <div class="diapositiva arriba" id="cualicuanti-d12" data-composicion="C8" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Reglas: ¿cualitativa o cuantitativa?</h2>
+    <ul class="lista cc-reglas">
+      <li><b>Las dos se observan.</b> Toda variable registra algo que se puede observar.</li>
+      <li data-paso="1"><b>Las dos se miden.</b> Medir es asignar números o símbolos a objetos o eventos según reglas (Stevens, 1946), y eso vale para los dos tipos.</li>
+      <li data-paso="2"><b>Solo a la cuantitativa se le asigna una cantidad o una magnitud.</b> Se cuenta (las sesiones de terapia) o se mide con una unidad (las horas, los milímetros).</li>
+    </ul>
+    <i data-paso="1" data-verbo="contener" data-de="#cualicuanti-tipos g.n-cuali, #cualicuanti-tipos g.h-cuanti" data-margen="16"></i>
+    <p class="recuadro cc-recuadro" data-paso="3"><b>No todo número es una cantidad.</b> El número de la camiseta, el código de una sede (1 = Cali) o el estrato (1 a 6) son números, pero no dicen cuánto: esas variables son <b>cualitativas</b>.</p>
+    <i data-paso="3" data-verbo="señalar" data-de="#cualicuanti-d12 .cc-recuadro" data-entre="#cualicuanti-d12 .cc-reglas > li" data-color="tinta"></i>
+    <!-- 13 dic (docente): con el recuadro, el diagrama sale y se intenta sumar dos cédulas (pieza propia: 03-cualicuanti.css y .js).
+         Los números son inventados; la cédula es un esquema, sin escudo ni nada oficial -->
+    <div class="cc-cedula cc-ced-a" data-paso="3" role="img" aria-label="Una cédula de ciudadanía con el número 1.144.027.385">
+      <span class="cc-ced-foto" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M14 100 C 16 68, 34 60, 50 60 C 66 60, 84 68, 86 100 Z"/></svg></span>
+      <p class="cc-ced-tipo">Cédula de ciudadanía</p>
+      <p class="cc-ced-num">1.144.027.385</p>
+      <span class="cc-ced-barras" aria-hidden="true"><span></span><span></span></span>
+    </div>
+    <div class="cc-cedula cc-ced-b" data-paso="3" role="img" aria-label="Otra cédula de ciudadanía con el número 31.952.604">
+      <span class="cc-ced-foto" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M14 100 C 16 68, 34 60, 50 60 C 66 60, 84 68, 86 100 Z"/></svg></span>
+      <p class="cc-ced-tipo">Cédula de ciudadanía</p>
+      <p class="cc-ced-num">31.952.604</p>
+      <span class="cc-ced-barras" aria-hidden="true"><span></span><span></span></span>
+    </div>
+    <div class="cc-suma" data-paso="4" role="img" aria-label="La suma de los dos números: 1.175.979.989">
+      <p class="cc-sum-l"><span class="cc-op"></span><span class="cc-sa">1.144.027.385</span></p>
+      <p class="cc-sum-l"><span class="cc-op">+</span><span class="cc-sb">31.952.604</span></p>
+      <p class="cc-sum-l cc-sum-tot"><span class="cc-op"></span><span class="cc-tot">1.175.979.989</span></p>
+    </div>
+    <i data-paso="5" data-verbo="negar" data-de="#cualicuanti-d12 .cc-tot"></i>
+    <p class="cc-ced-preg" data-paso="5">¿De quién es esta cédula? El número solo <b>identifica</b> a la persona.</p>
+  </div>
+
+  <!-- D13 · Actividad: Clasificar nuestro instrumento (1) -->
+  <div class="diapositiva arriba" id="cualicuanti-d13" data-composicion="C12" data-mapa="pasos-ruta 4" data-escenario="140 185 1640 815">
+    <h2>Actividad: Clasificar nuestro instrumento (1)</h2>
+    <p class="cc-linea">En el documento, junto a cada pregunta del instrumento:</p>
+    <ul class="lista cc-d13">
+      <li>Escriban si la variable es <b>cualitativa</b> o <b>cuantitativa</b>.</li>
+      <li>Digan por qué: ¿se registra una <b>categoría</b>, o una cantidad o una magnitud?</li>
+    </ul>
+  </div>
+</section>

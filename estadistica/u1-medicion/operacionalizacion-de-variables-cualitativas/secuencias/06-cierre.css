@@ -1,0 +1,32 @@
+/* 06-cierre (D26 a D28 y referencias): sueltas con la clase .cr (no .cierre, que el motor reserva para la fija del final).
+   Lo absoluto va con margin: 0 (el motor pone 40 px arriba a «* + *»). */
+
+/* D26: la línea y la guía, solas y centradas */
+#cierre-d26 > h2 { text-align: center; max-width: none; }
+#cierre-d26 .cr-forms-linea { max-width: 1300px; margin-inline: auto; text-align: center; font-size: 44px; line-height: 1.3; }
+#cierre-d26 .cr-forms-guia { max-width: 1300px; margin: 48px auto 0; text-align: center; font-size: 36px; color: var(--tinta-2); }
+#cierre-d26 .cr-forms-guia b { color: var(--tinta); }
+
+/* D27: los dos paneles (dos figuras con la misma escala), el selector debajo y cada viñeta bajo su panel (30 px) */
+#cierre-d27 > h2 { margin-bottom: 0; }
+#cierre-d27 .cr-paneles { position: absolute; left: 140px; top: 262px; width: 1640px; margin: 0;
+  display: flex; justify-content: flex-start; gap: 20px; align-items: flex-start; }
+#cierre-d27 .cr-paneles > figure.cr-barras { margin: 0; flex: none; }
+#cierre-d27 .cr-paneles svg { overflow: visible; }
+#cierre-d27 .cr-orden { position: absolute; left: 140px; top: 784px; width: 1640px; margin: 0; justify-content: center; }
+#cierre-d27 .cr-vinetas { position: absolute; left: 140px; top: 860px; width: 1640px; margin: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; }
+#cierre-d27 .cr-vinetas .lista { margin: 0; max-width: none; }
+#cierre-d27 .cr-vinetas .lista > li { font-size: 30px; line-height: 1.32; }
+
+/* D28: la línea arriba; la tabla a la izquierda y el diagrama a la derecha; la Ruta abajo (el mismo dibujo, 1640 × 240) */
+#cierre-d28 > h2 { margin-bottom: 0; }
+#cierre-d28 .cr-linea { position: absolute; left: 140px; top: 186px; width: 1640px; max-width: none; margin: 0; font-size: 34px; line-height: 1.3; }
+#cierre-d28 .cr-tabla { position: absolute; left: 140px; top: 284px; width: 820px; margin: 0; font-size: 26px; line-height: 1.25; }
+#cierre-d28 .cr-tabla th { padding: 8px 14px; }
+#cierre-d28 .cr-tabla td { padding: 8px 14px; }
+#cierre-d28 .cr-tabla td:first-child { width: 270px; font-weight: 600; }
+#cierre-d28 > figure.cr-tipos { position: absolute; left: 1000px; top: 284px; width: 780px; height: 460px; margin: 0; }
+#cierre-d28 .cr-dolor { position: absolute; left: 0; top: 0; width: 0; height: 0; margin: 0; overflow: hidden; }
+#cierre-d28 > figure.cr-ruta { position: absolute; left: 140px; top: 756px; width: 1640px; height: 240px; margin: 0; }
+#cierre-d27 .cr-setenta { position: absolute; left: 1382px; top: 726px; width: 320px; text-align: center; max-width: none; margin: 0; font: 600 30px/1.2 var(--sans); color: var(--secundario); }

@@ -1,0 +1,186 @@
+<!-- S5-ordinal (D20 a D24 del Word, guion del 11 dic): la variable ordinal, en orden deductivo (excepción del docente:
+     definición, ejemplos, reglas y actividad).
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas):
+       · el diagrama de los tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos), el mismo dibujo de
+         03-cualicuanti y 04-nominal: foco en Ordinal (D20), bandeja de Ordinal (D21), reducido a la derecha (D22), las
+         tres bandejas del quiz (D23) y reducido a la izquierda (D24). Su caja se mueve desde 05-ordinal.js;
+       · Formacion (figure.categorias en recta, DATOS.formacion), con el botón «Barajar» y la perilla «Distancias» (D20);
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d21), que caen en Ordinal (D21) y sirven de ejemplo (D22);
+       · las tarjetas del quiz (.tarjetas con tres botones, DATOS.tarjetas.d23), que caen en su bandeja (D23);
+       · la ficha de la variable (figure.tabla-esquema, DATOS.esquemas.ficha), como quedó en la D19 (D24).
+     La tarjeta del ejercicio (DATOS.tarjetas.d22) vive en la capa de la D22. -->
+<section class="secuencia" id="ordinal">
+  <div class="escenario">
+    <figure class="arbol" id="ordinal-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="400" data-alto-bandeja="510" data-hueco="20"
+            data-estados="foco=ordinal | ver=no | ver=si; bandejas=ordinal | ver=no | ver=si; foco=no; bandejas=nominal ordinal cuanti | bandejas=no; foco=ordinal | foco=no"
+            data-pasos-en="1.0 2.0 4.0 4.4 5.0 6.0 6.2"
+            data-clase-en="4.1:od-origen 4.2:-od-origen 4.2:od-forma 4.3:-od-forma"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas y Cuantitativas; Cualitativas se divide en Nominal y Ordinal"></figure>
+
+    <!-- D20: el nivel de formación sobre una recta con la flecha del orden; dos personas; barajar y distancias -->
+    <figure class="categorias" id="ordinal-formacion" data-forma="recta" data-categorias="DATOS.formacion.categorias"
+            data-personas="DATOS.formacion.personas" data-flecha="Menos formación | Más formación" data-botones="barajar"
+            data-perilla="#ordinal-dist" data-posiciones="perilla" data-posiciones-perilla="DATOS.formacion.codigosOtros"
+            data-ocultas="todas" data-ancho="1640"
+            data-en="1.0" data-sale-en="2.0" data-sale="ocultar"
+            data-estados="entra=todas | barajar=DATOS.formacion.barajado | barajar=no; libres=todos"
+            data-pasos-en="1.1 1.3 1.4"
+            aria-label="El nivel de formación: cinco categorías en orden sobre una recta, de técnico a doctorado, con su código y dos personas"></figure>
+    <!-- D24 del pie (13 dic, ronda 2): el grado de hambre, tipo Likert de 1 a 5; la perilla cambia las distancias (de 1-5 a
+         0, 1, 2, 4, 6) y «Cambiar los códigos» los saca de 0 a 6, de menor a mayor -->
+    <figure class="categorias" id="ordinal-hambre" data-forma="recta" data-categorias="DATOS.hambre.categorias"
+            data-personas="DATOS.hambre.personas" data-campo="hambre" data-flecha="Menos hambre | Más hambre" data-botones="codigos"
+            data-codigos-azar="0-6" data-perilla="#ordinal-dist" data-posiciones="perilla" data-posiciones-perilla="DATOS.hambre.codigosOtros"
+            data-ocultas="todas" data-ancho="1000" data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+            data-estados="entra=todas | codigos=DATOS.hambre.codigosOtros; libres=todos" data-pasos-en="2.0 2.2"
+            aria-label="El grado de hambre en cinco categorías en orden sobre una recta, de nada a mucha, con su código y dos personas"></figure>
+    <div class="perilla" id="ordinal-dist" data-de="0" data-a="1" data-salto="0,01" data-valor="0" data-cifra="no"
+         data-tutorial="1" data-pasos-en="2.1" data-en="2.0" data-sale-en="3.0" data-sale="ocultar">
+      <span class="rotulo-control">Distancias</span>
+    </div>
+
+    <!-- D25 del pie (13 dic, ronda 2): los ejemplos van de a uno, con lámina, en la capa de la D25. Las seis tarjetas entran ya
+         en la bandeja de Ordinal en la D26, al 60 %, y se señalan por pares -->
+    <div class="tarjetas" id="ordinal-ej" data-tarjetas="DATOS.tarjetas.d21" data-arbol="#ordinal-tipos" data-caja="0 0 30"
+         data-abierta="detalle razon"
+         data-estados="cae=todas; abierta=no; atenuar=todas | atenuar=1 2 3 4 | atenuar=1 3 5 6 | atenuar=todas | sale=todas"
+         data-pasos-en="4.0 4.1 4.2 4.3 5.0"></div>
+
+    <!-- D23: el quiz; cada tarjeta entra a la izquierda con tres botones y cae en su bandeja -->
+    <div class="tarjetas" id="ordinal-quiz" data-tarjetas="DATOS.tarjetas.d23" data-arbol="#ordinal-tipos" data-caja="0 27 17.7"
+         data-ritmo="entra-cae" data-estados="sale=todas" data-pasos-en="5.1-16 6.0" style="--ancho-tarjeta: 290px"></div>
+
+    <!-- D24: la ficha como quedó en la D19; recuadro en Escala, después en Opciones de respuesta, y completa -->
+    <figure class="tabla-esquema" id="ordinal-ficha" data-esquema="DATOS.esquemas.ficha"
+            data-caja="50 31 50 69" data-en="6.0"
+            data-estados="foco=escala | foco=opciones | DATOS.esquemas.ficha.momentos.completa" data-pasos-en="6.0 6.1 6.2"
+            aria-label="La ficha de la variable: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala"></figure>
+  </div>
+
+  <!-- D20 · La variable ordinal -->
+  <div class="diapositiva arriba" id="ordinal-d20" data-mapa="pasos-ruta 5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La variable ordinal</h2>
+    <div class="def-caja od-def">
+    <ul class="lista od-d20">
+      <li data-paso="0" data-sale="atenuar">Sus categorías son estados que <b>se pueden ordenar</b>: una está por encima o por debajo de otra (Corbetta, 2003).</li>
+      <li data-paso="1" data-sale="atenuar">Se obtiene <b>ordenando</b>: cada caso se pone en una categoría, y las categorías siguen un orden.</li>
+      <li data-paso="2" data-sale="atenuar">Entre dos casos se dice si son iguales o distintos y, además, cuál es <b>mayor o menor</b> (=, ≠, &gt;, &lt;).</li>
+    </ul>
+    </div>
+    <i data-paso="2" data-verbo="contener" data-de="#ordinal-formacion .marca.m-p1, #ordinal-formacion .marca.m-p2" data-margen="12"></i>
+    <p class="od-nota od-nota-mayor" data-paso="2" data-sale="ocultar">maestría &gt; pregrado</p>
+    <p class="od-nota od-nota-rompe" data-paso="3" data-sale="ocultar">el orden se rompe</p>
+  </div>
+
+  <!-- D21 · La variable ordinal: la distancia (12 dic: la D20 se partió en dos, decisión del docente). El árbol sale;
+       Formacion sube y crece a toda la columna derecha, con la perilla «Distancias» debajo. -->
+  <div class="diapositiva arriba" id="ordinal-d20b" data-mapa="pasos-ruta 5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La variable ordinal</h2>
+    <ul class="lista od-lado od-d20b">
+      <li data-paso="1" data-sale="atenuar"><b>No se conoce la distancia</b> entre una categoría y la siguiente: de «nada» a «poca» hambre no hay necesariamente lo mismo que de «bastante» a «mucha».</li>
+      <li data-paso="2">Si se usan números, solo marcan el <b>orden</b>: 1, 2, 3, 4, 5 dice lo mismo que 0, 1, 2, 4, 6.</li>
+    </ul>
+    <p class="od-likert">«¿Cuánta hambre tiene ahora?» (tipo Likert, de 1 a 5)</p>
+  </div>
+
+  <!-- D21 · Ejemplos de variables ordinales (la tabla del Word son las tarjetas) -->
+  <div class="diapositiva arriba" id="ordinal-d21" data-mapa="pasos-ruta 5" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables ordinales</h2>
+    <!-- 13 dic (ronda 2): sin diagrama; cada ejemplo con su lámina y su ficha (pieza propia .ej-par, clase.css); al final, las seis -->
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L10"><img src="medios/laminas/L10-formacion.jpg" width="1920" height="1080" alt="Un terapeuta mira cuatro diplomas en la pared, cada uno más grande y más alto que el anterior"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">Nivel de formación del terapeuta</p>
+        <p class="ej-cats">Practicante, especialista, magíster, doctor</p>
+        <p class="ej-escala"><b>Ordinal.</b> De menos a más formación.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L11"><img src="medios/laminas/L11-semestre.jpg" width="1920" height="1080" alt="Un estudiante sube una escalera larga de un campus universitario"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Educación</p>
+        <p class="ej-variable">Semestre que cursa</p>
+        <p class="ej-cats">1.º, 2.º, 3.º … 10.º</p>
+        <p class="ej-escala"><b>Ordinal.</b> Un semestre tras otro.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L12"><img src="medios/laminas/L12-celular-noche.jpg" width="1920" height="1080" alt="Una persona acostada en la cama, de noche, mira su celular"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Sueño</p>
+        <p class="ej-variable">Frecuencia con que revisa el celular antes de dormir</p>
+        <p class="ej-cats">Nunca, a veces, casi siempre, siempre</p>
+        <p class="ej-escala"><b>Ordinal.</b> De menos a más frecuente.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L13"><img src="medios/laminas/L13-podio.jpg" width="1920" height="1080" alt="Tres deportistas en un podio con medallas de oro, plata y bronce"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Deporte</p>
+        <p class="ej-variable">Medalla en un torneo</p>
+        <p class="ej-cats">Oro, plata, bronce</p>
+        <p class="ej-escala"><b>Ordinal.</b> Del primer puesto al tercero.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L14"><img src="medios/laminas/L14-desarrollo.jpg" width="1920" height="1080" alt="Cuatro niños de espaldas, de un bebé a un adolescente, cada uno en una actividad propia de su edad"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Desarrollo</p>
+        <p class="ej-variable">Etapa del desarrollo cognitivo</p>
+        <p class="ej-cats">Sensoriomotora, preoperacional, de operaciones concretas, de operaciones formales</p>
+        <p class="ej-escala"><b>Ordinal.</b> En el orden en que aparecen con la edad.</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina" data-lamina="L15"><img src="medios/laminas/L15-riesgo.jpg" width="1920" height="1080" alt="Una profesional de la salud señala el bloque del medio de un indicador de tres bloques en la pared"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Salud</p>
+        <p class="ej-variable">Nivel de riesgo</p>
+        <p class="ej-cats">Bajo, medio, alto</p>
+        <p class="ej-escala"><b>Ordinal.</b> De menos a más riesgo.</p>
+      </div>
+    </div>
+    <ul class="ej-lista" data-paso="7">
+      <li><b>Nivel de formación del terapeuta.</b> Practicante, especialista, magíster, doctor</li>
+      <li><b>Semestre que cursa.</b> 1.º, 2.º, 3.º … 10.º</li>
+      <li><b>Frecuencia con que revisa el celular antes de dormir.</b> Nunca, a veces, casi siempre, siempre</li>
+      <li><b>Medalla en un torneo.</b> Oro, plata, bronce</li>
+      <li><b>Etapa del desarrollo cognitivo.</b> Sensoriomotora, preoperacional, de operaciones concretas, de operaciones formales</li>
+      <li><b>Nivel de riesgo.</b> Bajo, medio, alto</li>
+    </ul>
+  </div>
+
+  <!-- D22 · Reglas del orden (C8: cierre del tema) -->
+  <div class="diapositiva arriba" id="ordinal-d22" data-mapa="pasos-ruta 5" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>Reglas del orden</h2>
+    <ul class="lista od-lado od-reglas">
+      <li data-paso="0" data-sale="atenuar">Además de exhaustivas, excluyentes y de un solo criterio, las categorías <b>van en orden</b> y se presentan en ese orden.</li>
+      <li data-paso="1" data-sale="atenuar"><b>El origen del orden.</b> Es natural cuando está en el fenómeno (las etapas del desarrollo) y artificial cuando lo fija una regla (el estrato, el nivel de riesgo).</li>
+      <li data-paso="2" data-sale="atenuar"><b>La forma del orden.</b> Es una dirección o secuencia (1.º, 2.º, 3.er semestre) o una jerarquía (oro, plata, bronce; técnico, pregrado, posgrado).</li>
+      <li data-paso="3" data-sale="atenuar">Si hay rangos, <b>no se solapan</b>.</li>
+    </ul>
+    <p class="od-nota od-n-natural" data-paso="1" data-sale="ocultar">natural</p>
+    <p class="od-nota od-n-artificial" data-paso="1" data-sale="ocultar">artificial</p>
+    <p class="od-nota od-n-direccion" data-paso="2" data-sale="ocultar">dirección</p>
+    <p class="od-nota od-n-jerarquia" data-paso="2" data-sale="ocultar">jerarquía</p>
+    <p class="pregunta od-falla" data-paso="4">¿Qué falla?</p>
+    <div class="tarjetas od-ejercicio" id="ordinal-ejercicio" data-tarjetas="DATOS.tarjetas.d22" data-ritmo="entra-revela"
+         data-pasos="4 5" style="--ancho-tarjeta: 760px"></div>
+  </div>
+
+  <!-- D23 · Quiz: ¿nominal, ordinal o cuantitativa? -->
+  <div class="diapositiva arriba" id="ordinal-d23" data-mapa="pasos-ruta 5" data-composicion="C2" data-escenario="140 185 1640 815">
+    <h2>Quiz: ¿nominal, ordinal o cuantitativa?</h2>
+    <p class="od-linea od-linea-d23">Para cada variable, el curso elige: <b>nominal</b>, <b>ordinal</b> o <b>cuantitativa</b>.</p>
+  </div>
+
+  <!-- D24 · Actividad: Clasificar nuestro instrumento (3) -->
+  <div class="diapositiva arriba" id="ordinal-d24" data-mapa="pasos-ruta 5" data-composicion="C12" data-escenario="140 185 1640 815">
+    <h2>Actividad: Clasificar nuestro instrumento (3)</h2>
+    <ul class="lista od-d24">
+      <li>Marquen cuáles de las variables cualitativas son <b>ordinales</b>.</li>
+      <li data-paso="1">Revisen que sus categorías estén <b>en orden</b> y que, si hay rangos, <b>no se solapen</b>.</li>
+    </ul>
+  </div>
+</section>

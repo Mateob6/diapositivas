@@ -477,3 +477,15 @@ figure.d-tabla-esquema { width: 100%; }
 .d-escalera tspan.sim { font: italic 400 1.1em var(--serif); }
 .d-escalera tspan.sub { font-size: .78em; baseline-shift: sub; }
 .d-escalera tspan.neg { font-weight: 600; }
+
+/* ======================= fila de datos (12 dic 2026; cosecha de la Clase 2 de Estadística PUJ) ======================= */
+.d-fila { overflow: visible; }
+.d-fila rect.marco-casilla { fill: var(--fondo); stroke: var(--tinta); stroke-width: 2.5; transition: stroke .4s; }
+.d-fila text.valor-casilla { font: 500 30px var(--mono); fill: var(--tinta); text-anchor: middle; dominant-baseline: central; transition: fill .4s; }
+.d-fila text.rotulo-grupo { font: 400 28px var(--sans); fill: var(--tinta-2); dominant-baseline: central; transition: fill .4s; }
+.d-fila text.rotulo-grupo.fin { text-anchor: end; }
+.d-fila text.rotulo-grupo.inicio { text-anchor: start; }
+.d-fila .grupo.en-foco rect.marco-casilla { stroke: var(--principal); }
+.d-fila .grupo.en-foco text { fill: var(--principal); }
+.d-fila text.rotulo-ejemplo { font: 400 26px var(--sans); fill: var(--tinta-2); text-anchor: end; dominant-baseline: central; }
+.d-fila rect.recuadro-fila { fill: none; stroke: var(--principal); stroke-width: 3; stroke-dasharray: 1; opacity: 0; }

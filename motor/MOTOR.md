@@ -164,6 +164,7 @@ El `index.html` de una clase enlaza, en este orden:
 - **Portada.** `<section class="diapositiva portada">` con `p.antetitulo` (**el curso**, obligatorio), `h1`, `hr.regla`, `p.sub`, `p.pie` (el nombre) y `p.titulos` (**los títulos abreviados**, obligatorio); `h1.largo` para títulos largos y `.motivo` para una figura a la derecha. El curso y los títulos los pone `clase.py portada` desde `publicacion.json`, `cursos.json` y `herramientas/autor.json`; `revisar` avisa si faltan o no coinciden.
 - **Pregunta grande.** `<p class="pregunta">`, que entra palabra por palabra. Las variables van en `<span class="subraya x">` o `y`, y el subrayado se dibuja.
 - **Composición.** `.columnas` reparte en columnas iguales (`style="--n:3"`) o con medidas propias (`style="--plantilla: 620px 1fr"`). `.pila` apila con separación y `.abajo` empuja un elemento al fondo.
+- **La línea que separa las opciones de un contraste (13 dic, regla del docente en `DECISIONES.md`).** `.columnas.separadas` pone una línea vertical en el medio del hueco, del alto de la columna más alta (el hueco va en `--hueco-col`, 72 px; si la clase cambia el hueco, que lo cambie ahí). Para lo suelto o lo del escenario, `<i class="separador" style="--x: 960px; --y: 520px; --alto: 430px"></i>` (acostada, para dos opciones una sobre otra: `class="separador horizontal"` con `--x`, `--y` y `--ancho`), hijo directo de la diapositiva y en sus coordenadas; con `data-paso` entra con lo que separa. Es de 3 px, en un tono de divisor que se ve en el proyector (`--separador` lo cambia) y sigue al modo oscuro. Si algo comparte el medio (un selector común), se parte en dos tramos o va solo donde no cruza. Prueba: `muestrario-figuras`, D92.
 
 ## De la marca del Word al HTML
 
@@ -456,6 +457,8 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
     - `posiciones=<juego>|iguales|perilla` (solo la recta): las distancias según un valor por categoría, de menor a mayor, así el orden no cambia. Con `perilla`, un deslizador va de iguales (su mínimo) a `data-posiciones-perilla` (su máximo). `data-dominio="0 100"` fija los valores de los extremos (para mostrar el cero).
     - `entra=<personas>|todas` (caen en cascada; se nombran por su clave o por su categoría; lo que entra en un estado empieza oculto, y `data-ocultas` suma), `sale=`, `libres=` y `ver=`.
     - Estado inicial: `data-barajar`, `data-codigos` («no», sin códigos), `data-posiciones`, `data-reubicar` y `data-libres`.
+  - **Códigos al azar en un rango (`data-codigos-azar="0-6"`, 13 dic).** «Cambiar los códigos» (y `codigos=azar`) los saca de ese rango, sin repetir; el 0 sale con menos probabilidad (peso 0,3). En la recta van de menor a mayor. Sin el atributo, siguen de dos cifras. Prueba: `muestrario-figuras`, D95.
+  - **Una figura que entra en un paso de la diapositiva** no lleva `data-paso` (sus estados no se aplicarían): empieza sin cajas (`data-visibles=""`) y entra con `categorias=todas; entra=todas` en su `data-pasos-en`.
   - **Botones** (`data-botones="barajar codigos"`), bajo la figura: «Barajar» y «Cambiar los códigos». Tienen tutorial tácito: van guiados mientras queden estados con `barajar=` o `codigos=`, y después quedan libres y laten una vez (`libres=todos`, `libres=no` o `data-libres` lo fijan a mano). Al tocarlos barajan y recodifican al azar (en la recta, los códigos al azar van de menor a mayor). Lo hecho a mano dura hasta el próximo cambio de paso. En el PDF y el celular no se ven.
   - **Renglones de la recta.** Una caja que no cabe junto a las de su renglón sube al siguiente con sus personas, unida a su marca por una guía. Con distancias muy desiguales es inevitable: en la Clase 3, con `data-ancho="1000"`, «Especialización» sube sobre «Pregrado». La figura guarda arriba los renglones que pidan sus estados.
   - **Partes para los verbos.** La caja, `g.categoria.c-<clave>` (con `rect.caja` y `text.nombre-categoria`); el código, `text.codigo.k-<clave>`; la marca, `circle.marca.m-<persona>.de-<categoria>`. Por ejemplo, el recinto sobre dos personas: `data-de="#redes .marca.m-2, #redes .marca.m-3"`.
@@ -466,7 +469,7 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   cadena: { cajas: 'Hecho | Datos | Información | Evidencia', claves: 'hecho datos informacion evidencia',
             flechas: 'medir | analizar | interpretar', rotulos: ' | la estadística | ', ancho: 1640, lineas: 3 }
   ```
-  - **Esquema.** `cajas` (o «clave=Nombre»), `claves`, `flechas` (los verbos), `rotulos` (la segunda línea de cada flecha cuando se nombra), `ancho` (todo el dibujo), `hueco` (el largo de las flechas) y `lineas` (los renglones que guarda cada caja para su rótulo) o `alto`. **Para que vuelva igual en cada recorrido, fije `ancho` y `lineas` en el esquema**: si no, cada aparición mide las cajas con sus propios rótulos. Con 4 cajas y «la estadística» bajo «analizar», `ancho` 1640 da cajas de 264 × 177 px con 3 renglones (los rótulos de la cadena de la Clase 2 caben) y flechas de 190; por debajo de unos 1410, «Información» no cabe y `?prueba` da error.
+  - **Esquema.** `cajas` (o «clave=Nombre»), `claves`, `flechas` (los verbos), `rotulos` (la segunda línea de cada flecha cuando se nombra), `ancho` (todo el dibujo), `hueco` (el largo de las flechas) y `lineas` (los renglones que guarda cada caja para su rótulo) o `alto`. **Para que vuelva igual en cada recorrido, fije `ancho` y `lineas` en el esquema**: si no, cada aparición mide las cajas con sus propios rótulos. Con 4 cajas y «la estadística» bajo «analizar», `ancho` 1640 da cajas de 264 × 177 px con 3 renglones (los rótulos de la cadena de la Clase 2 caben) y flechas de 190; por debajo de unos 1410, «Información» no cabe y `?prueba` da error. **Desde el 12 dic, un nombre que no cabe en un renglón se parte en los que pida** (todas las cajas con el mismo alto, 38 px por renglón de más), y el error solo sale si una palabra sola no cabe. Con 5 cajas en 1640 px (cajas de 261), «Definición conceptual» y «Definición operacional» van en dos renglones y la cadena con 3 líneas de rótulo mide unos 238 px de alto (Clase 3 de Estadística PUJ 2027-1).
   - **Estado inicial.** `data-nombrar="no"` (las cajas y las flechas vacías, en tenue) o la lista de lo que ya tiene nombre (por defecto, todo); `data-llenar`, `data-columna` y `data-rotulo` («caja:texto; caja:texto», o una ruta a un objeto `{ caja: texto }`), `data-foco` y `data-atenuar`.
   - **Estados.** `nombrar=hecho` (suma: la caja recibe su nombre, la flecha su verbo y su rótulo); `llenar=hecho:texto` (un rótulo corto en la caja, de 26 px; el texto puede ser una ruta, `llenar=hecho:DATOS.esquemas.cadena.experimento.hecho`); `columna=hecho:texto` (el texto del caso en una columna bajo la caja, con `<br>` entre párrafos: la tabla «Paso · En el estudio» de los ejemplos); `rotulo=analizar:texto` (la segunda línea bajo el verbo, partida al largo de la flecha); `foco=` (al principal, lo demás al 60 %), `atenuar=` y `ver=`. Con `no`, el texto se quita. Se nombra una caja por su clave, su nombre o `c2`; una flecha por `f1`, su verbo («medir») o «hecho-datos»; también `cajas`, `flechas` y `todo`. Un texto con «|» va como ruta.
   - **Partes para los verbos.** `g.caja.c-<clave>` (`.nombrada`, `.en-foco`) con `rect.marco-caja`, `text.nombre-caja` y `g.rotulo-caja`; `g.columna.col-<clave>`; `g.flecha.f-<k>` (desde 1) con `path.linea-flecha`, `path.punta`, `text.verbo` y `g.rotulo-flecha`. Por ejemplo, el recinto sobre «medir»: `data-de="#cad .flecha.f-1"`.
@@ -484,7 +487,7 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
     ```
     `calculo()` trae además `orden` y `puestos` (las claves de cada panel en el orden en que se ven). Sin `orden`, las barras se comportan como antes. Prueba: `muestrario-figuras`, D76 (dos paneles con el selector) y D77 (horizontal, por estados).
   - **La media sobre el eje de las categorías (11 dic; GAP C de la Clase 4 de Estadística PUJ 2027-1).** El estado `media=<paneles>|todas|no` (solo con `data-orientacion="vertical"`) pone una línea corta y un triángulo bajo el eje, en el promedio de las categorías ponderado por sus frecuencias, con «promedio = 3,0» bajo los nombres. Entra desde la primera categoría y se desliza (ESCALAR) cuando crecen o cambian las barras; un panel sin barras a la vista no la muestra. `data-media` es el inicial, `data-media-rotulo` cambia la palabra, `data-media-cifra="no"` quita la cifra y `data-media-decimales` (1) la ajusta. El valor de cada categoría es su nombre si es un número («1» a «5»), o su puesto. Parte: `g.media.m-<panel>`; `calculo().medias`. Sin `media=`, la figura queda igual que antes. Prueba: `muestrario-figuras`, D82.
-  - **Datos en vivo.** `Motor.controlador(fig).valores([…])` sin línea de tiempo cambia los datos al instante; duran al volver o al saltar, y las barras que todavía no entraron no se muestran. Con línea de tiempo, es un paso animado.
+  - **Datos en vivo.** `Motor.controlador(fig).valores([…])` sin línea de tiempo cambia los datos al instante; duran al volver o al saltar, y las barras que todavía no entraron no se muestran. Con línea de tiempo, es un paso animado. **Con `data-crecer` (12 dic; cosecha de la Clase 2)**, las barras que se ven crecen animadas (0,8 s) desde lo que se ve, también si llega otro valor a mitad de camino; al reconstruir, en la lectura y con `M.instantaneo` siguen al instante. Es lo que se usa con un registro que alimenta las barras. Prueba: `muestrario-figuras`, `19-cosecha-clase2` (D1).
   - **Partes para los verbos.** `g.panel.p-<panel>` con `text.titulo-panel`; `g.barra.b-<clave>` con `rect.barra`, `text.nombre-barra`, `text.detalle-barra` y `text.cifra-barra`; `g.referencia` con `line.linea-referencia`. Por ejemplo, el recuadro sobre los sectores: `data-de="#b .p-a2006 .detalle-barra"`. Evento `barras:cambio`. Prueba: `muestrario`, D31 y D32, y `muestrario-figuras`, D59 y D60.
   - **Para alinear con un registro** (una barra encima de cada columna): las dos en un `div.pila` con `align-items: flex-start` (en la capa o en el escenario), la figura con `style="width: fit-content"`, `data-margen` igual a `data-ancho-rotulos` del registro y `data-ancho` igual a las columnas por `data-ancho-columna`. Así la figura queda a escala 1, sin estirarse a su caja.
 - **`.titulo-seccion` y `.paso-titulo` con `.paso-n` (6 dic; GAP D de la Clase 15, nacen en la Clase 14).** En `motor.css`. Una `section.diapositiva.titulo-seccion` con solo su `h2` es el título grande que abre un bloque (C1), con una raya del principal encima. `<p class="paso-titulo"><span class="paso-n">Paso 1.</span> Hipótesis</p>` es el paso de un recorrido de la meta, con «Paso N.» resaltado. Prueba: `muestrario`, D27 y D28.
@@ -542,7 +545,7 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
           data-ejemplo="DATOS.puntos.ejemplo.manos" data-calculadas="ok=Acertaron"></figure>
   ```
   - **Los valores son datos, no estado.** Duran entre pasos y diapositivas, no vuelven atrás al retroceder y, al presentar, se guardan en el navegador por clase (localStorage, con la llave `data-guardar` o el `id`). «Borrar» los quita con dos clics. `?prueba`, `?estatico`, el PDF y el celular no leen lo guardado: muestran el ejemplo, la regla «lo hecho a mano» no aplica.
-  - **El ejemplo.** `data-ejemplo` es un objeto por fila (`{ izq: [24, 8, …] }`), una matriz o «24 8 …; 6 22 …». Una casilla vacía lo muestra en tenue y, mientras haya alguna, se ve «Datos de ejemplo» (`data-rotulo-ejemplo` lo cambia). En el PDF va escrito en tenue, sin el botón.
+  - **El ejemplo.** `data-ejemplo` es un objeto por fila (`{ izq: [24, 8, …] }`), una matriz o «24 8 …; 6 22 …». Una casilla vacía lo muestra en tenue y, mientras haya alguna, se ve «Datos de ejemplo» (`data-rotulo-ejemplo` lo cambia). En el PDF va escrito en tenue, sin el botón. **`data-ejemplo-en="lectura"` (12 dic)**: en vivo el registro arranca vacío y el ejemplo solo va en la lectura (PDF, `?imprimir` y celular), para que el PDF no salga vacío. Prueba: `muestrario-figuras`, `19-cosecha-clase2` (D1).
   - **Teclado.** Enter o ↓ pasan a la casilla siguiente (por columna), ↑ a la anterior y Esc suelta la casilla. El control remoto (PageDown, PageUp) sigue pasando diapositivas, y al cambiar de paso la casilla suelta el foco para que las flechas vuelvan a mandar. Un clic en el registro no avanza.
   - **Atributos.** `data-columnas` y `data-filas` («clave=Nombre | …»; sin clave, las columnas son 1, 2, … y las filas, el nombre sin tildes), `data-rotulo-filas` (la esquina), `data-calculadas` (filas de solo lectura, debajo), `data-decimales` (los de esas filas) y `data-ancho-rotulos` con `data-ancho-columna` (px, para alinear con una figura). En el escenario, `data-caja="x y ancho"` (en %) lo ubica si va suelto.
   - **Estados** (`data-estados` y `data-pasos-en`, como las figuras de datos): `entra=` filas o columnas (lo que entra en un estado empieza oculto, sin mover la tabla), `sale=`, `atenuar=`, `recuadro=` una fila o una columna (un marco en el principal que viaja de una a otra, y el encabezado de la columna toma el principal) y `ver=`.
@@ -561,8 +564,12 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   - **Los datos.** Una lista de tarjetas, o `{ lista: […], botones: [{ clave, texto }], va }` con lo común. Cada tarjeta: `tema`, el título (`titulo`, `variable` o `pregunta`), el detalle (`detalle`, `registro`, `categorias` u `opciones`), `va` (la caja del árbol donde cae y, con botones, la respuesta correcta), `razon`, `par` (las del mismo par van juntas) y `clave`. Para corregir: `correctas: […]`, `tambien: […]`, `retro: { clave: texto }` y `correccion: […]` (un texto reemplaza el detalle; dos lo separan en dos partes).
   - **Dos formas.** La grande vive en la caja del `.tarjetas`, que ubica la clase (`data-caja="x y ancho"` en el escenario; el ancho de la tarjeta va en `--ancho-tarjeta`, 620 px). La chica vive en `[data-bandeja="<va>"]` del árbol de `data-arbol` (necesita `bandejas=…` con esa caja), así que se mueve y se encoge con él. **La chica que acaba de llegar va abierta**, en el principal y con lo que diga `data-abierta` (`razon` por defecto, `detalle razon`, `detalle` o `no`), y se cierra cuando llega otra.
   - **Estados.** `entra=` (al centro), `cae=` (queda resuelta y va a su bandeja: desde el centro vuela y se encoge; si no estaba, entra ya en su bandeja), `resuelve=` (marca su respuesta y muestra su razón), `revela=` (además, la corrección), `sale=`, `abierta=<tarjetas>|no` y `atenuar=<tarjetas>|no`. Se nombra una tarjeta por su número, su clave, su par o `todas`. `data-inicio="cae=todas"` deja un estado ya puesto.
-  - **`data-ritmo`** arma los estados de siempre, un grupo por paso: `entra-cae`, `cae`, `entra-revela` (las anteriores bajan al 60 %) y `entra`. Los de `data-estados` van después. **En un escenario, `data-pasos-en="3.1-16"` vale por «3.1 3.2 … 3.16»** (sirve para cualquier pieza).
+  - **`data-ritmo`** arma los estados de siempre, un grupo por paso: `entra-cae`, `cae`, `entra-revela` (las anteriores bajan al 60 %), `entra` y **`entra-arrastra`** (13 dic: cada paso hace caer la del centro y entra la siguiente, y un último paso hace caer la última; con nueve tarjetas y un par, 9 pasos en vez de 16; lo que entra espera a que lo que cae se vaya). Los de `data-estados` van después. **En un escenario, `data-pasos-en="3.1-16"` vale por «3.1 3.2 … 3.16»** (sirve para cualquier pieza).
   - **Botones.** Al tocar uno queda marcado (✓ acierto, ✕ fallo tachado, + también) y sale su línea de retro: la de `retro` o, si no hay, «Sí.» con la razón o «No.» (`data-acierto` y `data-fallo` las cambian). Otro toque lo desmarca. Con todas las correctas marcadas, la revelación sale sin esperar el paso. No guarda votos. **Lo tocado dura hasta el próximo cambio de paso** y el paso deja el estado resuelto; si la revelación ya salió a mano, el paso solo la confirma.
+  - **Arrastrar a la bandeja (`data-arrastrar="si"`, 13 dic; D13 de la Clase 3 de Estadística PUJ 2027-1).** La tarjeta grande que está en el centro, sin resolver, se arrastra con el ratón o el dedo. Al soltarla sobre la bandeja o la caja del árbol de su respuesta (`va` o `correctas`, con un imán de 24 px), se pone verde con ✓, cae en su bandeja con su razón y el verde se apaga; sobre otra, se pone roja con ✕, tiembla y vuelve al centro; fuera de las dos, vuelve. Los colores son `--acierto` y `--fallo` de `paleta.css` (claro y oscuro), siempre con su signo. **Soltar no avanza, y lo que cae queda en el estado:** el clic siguiente no la vuelve a lanzar (no hay clic muerto) y, si no la arrastraron, la hace caer sola. Un toque sin mover es un clic y avanza. Al retroceder se reconstruye. Va con `entra-arrastra`. Evento `motor:tarjeta` con `{ tarjeta, suelta, acierto }`. Prueba: `muestrario-figuras`, D91.
+  - **La mesa (`data-lugares="mesa"`, 13 dic, ronda 2 de la Clase 3).** Todas las tarjetas a la vista en una cuadrícula compacta (`--columnas-mesa`, 2), solo con su título; cada una guarda su lugar al irse. Con `data-arrastrar="si"`, el curso las lleva en cualquier orden a su bandeja. Estados típicos: `entra=todas | cae=todas; abierta=no` (el paso hace caer las que falten). Prueba: `muestrario-figuras`, D93.
+  - **La fila desde el centro (`data-lugares="fila" data-desde="centro"`, 13 dic).** La tarjeta que entra se ve en el medio de la fila; el estado `aparta=<tarjetas>` la lleva a su lugar. Mientras otra ocupa el medio, la apartada se achica a la mitad hacia su borde, para que no se monten, y al final todas quedan enteras, lado a lado. Con `entra-revela`, el ritmo queda: entra 1 · revela 1 · aparta 1 y entra 2 · revela 2 · aparta 2. Prueba: `muestrario-figuras`, D94.
+  - **Botones en verde y rojo (13 dic, regla en `DECISIONES.md`).** Lo correcto en verde con ✓ (`--acierto`) y lo incorrecto en rojo con ✕ (`--fallo`), sin tachar, en todo quiz y toda tarjeta para corregir.
   - **Lectura.** En el PDF y el celular va el estado final de cada diapositiva y los botones no responden. `?prueba` avisa si lo que cayó no cabe en su bandeja.
   - **Partes.** `article.tarjeta.t-<clave>` (`.resuelta`, `.revelada`) con `p.t-tema`, `p.t-titulo`, `p.t-detalle`, `div.t-correccion > p.t-parte`, `button.t-boton` (`.marcado` con `.acierto`, `.fallo` o `.tambien`) y `div.t-retro`; en la bandeja, `div.tarjeta-chica.t-<clave>` (`.abierta`). Sirven de actores: un recuadro sobre una chica es `data-de="#tipos .tarjeta-chica.t-5"`. Evento `motor:tarjeta` al tocar un botón; `Motor.tarjetas.de('#ej')` da `estado()` y `aplicar('cae=3')`. Prueba: `muestrario-figuras`, D64, D65, D67 y D68.
 
@@ -578,6 +585,55 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
 - **Arrastre sobre senderos sin paso de propuesta.** En el PDF no muestra la propuesta; hay que escribirla como estado.
 - **`motor:mostrado`.** No sale en el PDF ni en el celular.
 - **La cámara.** Agranda también trazos y rótulos.
+
+- **`figure.fila`: la fila de datos de una persona (12 dic; cosecha de la Clase 2 de Estadística PUJ 2027-1, D16).** Grupos de casillas, cada uno con su rótulo: las horas de sueño y un 1 o un 0 por secuencia, o las respuestas a los ítems de cada subescala. Sirve para enseñar la matriz de datos (una fila por persona).
+  ```html
+  <figure class="fila" id="f" data-valores="DATOS.experimento.filas[0]" data-rotulo="Datos de ejemplo"
+          data-grupos="horas=horas de sueño | s=secuencias de dígitos | t=intentos con la tira" data-decimales="horas=1" data-anchos="horas=110"
+          data-estados="entra=horas; foco=horas | entra=s; foco=s | entra=t; foco=t | foco=no; recuadro=todos" data-pasos-en="1 2 3 4"></figure>
+  ```
+  - **Datos.** `data-grupos` («clave=Rótulo | …», el rótulo se traduce) y `data-valores` (ruta o JSON a `{ clave: valor o lista }`, o «horas=5,0; s=1 1 0»). `data-decimales` (un número, o por grupo «horas=1»). `data-rotulo` escribe abajo a la derecha (por ejemplo «Datos de ejemplo»; va como texto, no como ruta, para que `traducir` lo encuentre) y aparece con el primer grupo.
+  - **Disposición.** Por defecto, un grupo por renglón, con el rótulo a la izquierda (`data-ancho-rotulos`, 280; `data-paso-renglon`, 80). `data-disposicion="fila"`: los grupos lado a lado, con el rótulo encima (`data-hueco-grupos`, 36). Medidas: `data-ancho-casilla` (44, crece si el valor no cabe), `data-anchos="clave=110"`, `data-alto-casilla` (62), `data-hueco` (4) y `data-ancho` (el mínimo del dibujo).
+  - **Estados.** `entra=<grupos>|todos` (APARECER: el rótulo y las casillas en cascada; lo que entra en un estado empieza oculto, y `data-ocultos` también), `sale=`, `foco=<grupos>|no` (el borde y la cifra en el principal y lo demás al 60 %, como SEÑALAR), `atenuar=`, `recuadro=<grupos>|todos|no` (un marco en el principal que se dibuja, como CONTENER; `data-margen-recuadro`, 10) y `ver=`.
+  - **Partes.** `g.grupo.g-<clave>` con `text.rotulo-grupo` y `g.casilla.c-<n>` (`rect.marco-casilla`, `text.valor-casilla`), `text.rotulo-ejemplo` y `rect.recuadro-fila`. `Motor.controlador(fig)` da `aplicar`, `estado()` y `medidas()`; evento `fila:cambio`.
+  - **Prueba.** `muestrario-figuras`, `19-cosecha-clase2` (D2, una escala con dos subescalas, y D3, en un renglón).
+
+## Láminas: página, franja y panel (12 dic; cosecha de la Clase 2 de Estadística PUJ 2027-1)
+
+`figure.lamina` con `data-modo` (en `objetos.js` y `objetos.css`). Sin `data-modo`, una lámina sigue como antes (su CSS es de la clase).
+```html
+<figure class="medio lamina" data-modo="franja"><img src="medios/laminas/L3-….jpg" width="1920" height="1080" alt="…"></figure>
+```
+- **`pagina`**: a página completa, con un velo arriba en oscuro para el título. Con `data-paso="0" data-sale="ocultar"` se retira al primer clic (receta `lamina-pagina`).
+- **`franja`**: abre a página completa y en el paso `data-franja-en` (1) se encoge (TRANSFORMAR, 0,9 s) a una franja al costado, donde se queda; el PDF la muestra en la franja. `data-lado="derecha"` la pone a la derecha. Medidas en CSS: `--lamina-x` (140px, desde el borde de su lado), `--lamina-y` (270px), `--lamina-ancho` (240px) y `--lamina-alto` (710px). El contenido va a su lado (en la Clase 2, desde x = 410).
+- **`panel`**: panel lateral a sangre (derecha; `data-lado="izquierda"`), de arriba hasta el pie, alineado abajo, con el borde de adentro difuminado (máscara con `var(--tinta)`). `--lamina-ancho` (700px), `--lamina-alto` (1010px) y `--lamina-fundido` (14%). El texto se angosta en la clase (en la Clase 2, 1000 px).
+- Lo que va en el flujo de la diapositiva queda encima de la lámina (`position: relative; z-index: 1` con especificidad 0).
+- **Prueba.** `muestrario`, las cuatro diapositivas antes de las referencias.
+
+## Cuadro de definición (12 dic; cosecha de la Clase 2)
+
+`<div class="def-caja"><p class="def-nombre">Dato</p><ul class="lista">…</ul></div>` (en `motor.css`): la definición en un cuadro del tinte del principal, con su línea a la izquierda; `.def-nombre` es un rótulo opcional en versalitas. El ancho lo pone la composición. Prueba: `muestrario`, las dos últimas diapositivas de las láminas.
+
+## Ejemplo con lámina (13 dic; cosecha de la Clase 3 de Estadística PUJ 2027-1)
+
+```html
+<div class="ej-par" data-paso="1" data-sale="ocultar">
+  <figure class="ej-lamina"><img src="medios/laminas/L3-redes.jpg" alt="…"></figure>
+  <div class="ej-ficha">
+    <p class="ej-tema">Redes sociales</p>
+    <p class="ej-variable">Red social que más usa</p>
+    <p class="ej-cats">Instagram, TikTok, WhatsApp, YouTube, otra, no uso</p>
+    <p class="ej-escala"><b>Nominal.</b> Sus categorías no tienen orden.</p>
+  </div>
+</div>
+<ul class="ej-lista" data-paso="8"><li><b>Red social que más usa.</b> Instagram, TikTok…</li></ul>
+```
+
+Está en `motor.css`. Va un ejemplo por paso en el mismo lugar, hijo directo de la diapositiva: la lámina del objeto a la izquierda (16:9, con un acercamiento suave que se apaga en la lectura) y su ficha a la derecha, con el tema, el nombre, el detalle y, bajo una línea, la conclusión.
+- **Sin imagen todavía:** `<span class="ej-marcador">…</span>` dentro de `.ej-lamina`.
+- **Al final,** `ul.ej-lista` con todos los ejemplos en dos columnas, para el PDF.
+- **Lugar y medidas:** `--ej-x` (140 px), `--ej-y` (250 px), `--ej-ancho` (1640 px) y `--ej-lamina` (860 px).
+- **Prueba:** `muestrario-figuras`, `22-cuerpo-ejemplo`.
 
 ## Diagramas geométricos
 
@@ -656,6 +712,42 @@ Las figuras 3D usan three.js (r187) y viven en `motor/tres/`, aparte del resto d
 - **Deslizador.** Si lo hay, el campo de clavos se inclina, cada cuenta salta a su nueva casilla y la curva binomial cambia. La figura lo vuelve a 0,50 al entrar.
 - **Interacción.** Al arrastrar, la máquina gira hasta ±25° y vuelve sola. Un clic corto avanza.
 - **`?plano`** muestra el respaldo SVG para comparar, y **`?sinfoto`**, la luz de código sin la foto de estudio.
+
+### El cuerpo tocable (`figure.cuerpo3d`; 13 dic, cosecha de la Clase 3 de Estadística PUJ 2027-1)
+
+```html
+<figure class="cuerpo3d" data-zonas="DATOS.dolor.zonas" data-registra="Se registra"
+        data-estados="foco=cabeza,abdomen,brazos,piernas | vuelta=1; foco=espalda | atenuar=resto; registra=espalda; tocar=si"
+        data-pasos-en="5.2 5.3 5.4" aria-label="…"></figure>
+```
+
+Un maniquí geométrico dividido en zonas con nombre. Gira al arrastrarlo, sin tope, y desde el paso con `tocar=si` cada zona se puede tocar: toma el principal, las demás bajan al 60 % y la casilla escribe su nombre. Lo hecho a mano dura hasta el próximo paso. Antes de `tocar=si`, o fuera del cuerpo, el clic avanza.
+
+| Atributo | Qué | Por defecto |
+|---|---|---|
+| `data-zonas` | una ruta a los datos o un JSON: `[{ clave, nombre, partes, lado, rotulo, registro }]` | cabeza, espalda, abdomen, brazos y piernas |
+| `data-estados` | un estado por paso, separados con «\|»; cada uno cambia solo lo que nombra | sin pasos |
+| `data-inicial` | un estado antes del primer paso | nada en foco |
+| `data-registra` | el rótulo de la casilla; sin el atributo no hay casilla. Su lugar, con `--registra-x` y `--registra-y` | sin casilla |
+| tamaño | `width` y `height` en el CSS de la clase | 640 × 665 px |
+
+- **Zonas.**
+  - `clave` y `nombre` son obligatorios. Con una de las cinco claves de base, lo demás se hereda.
+  - `partes` dice de qué está hecha: `cabeza`, `cuello`, `pecho`, `vientre`, `espalda-alta`, `espalda-baja`, `hombros`, `brazos`, `antebrazos`, `manos`, `muslos`, `piernas` y `pies`. Las pares aceptan `-izq` y `-der` (de la persona). Atajos: `tronco`, `tronco-frente`, `tronco-atras`, `brazo-entero` y `pierna-entera`.
+  - `lado` (`izq` o `der`) es el lado del rótulo, y `rotulo: [x, y]` fija su ancla.
+  - `registro` es lo que escribe la casilla (por defecto, el nombre en minúscula).
+  - Lo que no es de ninguna zona queda neutro y no se toca.
+- **Estados.**
+  - `foco=a,b` o `foco=no`: las zonas que toman el principal, una tras otra, con su nombre.
+  - `nombres=a,b`: los nombres a la vista, si no son los del foco.
+  - `vuelta=1`: medias vueltas (`0,5` es de perfil).
+  - `atenuar=resto` o `no`.
+  - `registra=zona` o `no`.
+  - `tocar=si` o `no`.
+- **Respaldo SVG** (sin WebGL, `?plano`): dos siluetas, de frente y de espaldas, con las mismas zonas, los mismos pasos y el mismo toque. No dibuja el cuello, los hombros, las manos ni los pies.
+- **Los clics** solo llegan si la figura recibe el puntero. En un escenario con `pointer-events: none`, la clase lo activa en su diapositiva (como `01-ruta.css` de la Clase 3).
+- **`Tres.maniqui({ material })`** da el mismo maniquí para una escena propia: `{ grupo, mallas }`, con `userData.parte` y `userData.lado` en cada malla. `material` es uno solo o una función `(parte, lado) → material`.
+- **Prueba:** `muestrario-figuras`, `22-cuerpo-ejemplo` (zonas propias con casilla, y las de base). **Fuente:** `herramientas/tres/cuerpo.js`.
 
 ### El campo de marcas (`figure.campo` con `data-3d`)
 

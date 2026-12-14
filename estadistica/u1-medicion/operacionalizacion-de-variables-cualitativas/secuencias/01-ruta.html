@@ -1,0 +1,138 @@
+<!-- S1-ruta (D2 a D7 del Word, guion del 11 dic): operacionalizar con el ejemplo del dolor.
+     Escenario (una caja fija, 140 185 1640 815, y cada figura en px):
+       · la Ruta de Corbetta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta), en una franja abajo: entra vacía en
+         la D2, se nombra y se llena con el dolor en la D4 (dos cajas) y en la D7 (tres); se oculta en D3, D5 y D6;
+       · el cuerpo en 3D (GAP-local, 01-ruta.js: Tres.escena y respaldo SVG de dos siluetas), con su casilla «Se registra» (D5);
+       · las tres escalas de intensidad (figure.escala, DATOS.dolor.escalas), con una marca de la persona A (D6).
+     Láminas (figure.lamina data-modo, 12 dic): L1 en franja (D2: a página completa y, con la pregunta de la meta, franja a la izquierda) y L2 en panel (D3).
+     Lo que no es declarativo (lo que baja al 60 % y vuelve, el subrayado de la cita, el toque del cuerpo) está en 01-ruta.js. -->
+<section class="secuencia" id="ruta">
+  <div class="escenario">
+    <figure class="cadena" id="ruta-cad" data-esquema="DATOS.esquemas.ruta" data-nombrar="no" data-en="1.4"
+            data-estados="foco=concepto variable | foco=no; ver=no | ver=si | nombrar=concepto conceptual; foco=concepto conceptual | llenar=concepto:DATOS.esquemas.ruta.dolor.concepto; conceptual:DATOS.esquemas.ruta.dolor.conceptual; foco=no | ver=no | ver=si | nombrar=operacional; llenar=operacional:DATOS.esquemas.ruta.dolor.operacional; foco=operacional | nombrar=variable; llenar=variable:DATOS.esquemas.ruta.dolor.variable; foco=variable | nombrar=categorias; llenar=categorias:DATOS.esquemas.ruta.dolor.categorias; foco=categorias | llenar=variable:DATOS.esquemas.ruta.variablesDolor; foco=no"
+            data-pasos-en="1.5 3.0 4.0 4.4 4.5 5.0 7.0 7.3 7.4 7.5 7.6"
+            aria-label="La ruta de la operacionalización: cinco cajas en fila unidas por flechas, del concepto a las categorías, que se nombran y se llenan con el ejemplo del dolor"></figure>
+    <p class="ruta-nota ruta-n1" data-en="1.5" data-sale-en="3.0" data-sale="ocultar">un concepto</p>
+    <p class="ruta-nota ruta-n4" data-en="1.5" data-sale-en="3.0" data-sale="ocultar">una variable</p>
+
+    <!-- D5: el cuerpo en 3D (pieza del motor desde el 13 dic: figure.cuerpo3d, motor/tres/tres.js) -->
+    <figure class="cuerpo3d ruta-cuerpo" id="ruta-cuerpo" data-zonas="DATOS.dolor.zonas" data-registra="Se registra"
+            data-estados="foco=cabeza,abdomen,brazos,piernas | vuelta=1; foco=espalda | atenuar=resto; registra=espalda; tocar=si"
+            data-en="5.1" data-pasos-en="5.2 5.3 5.4" data-sale-en="6.0" data-sale="ocultar"
+            aria-label="Una figura del cuerpo, que se puede girar, dividida en cinco zonas: cabeza, espalda, abdomen, brazos y piernas. Al tocar una zona, se registra su nombre"></figure>
+
+    <!-- D6: las tres escalas de Bragard y Decruynaere (2010), en el orden del texto -->
+    <figure class="escala ruta-esc" id="ruta-ev" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+            data-en="6.1" data-estados="marca=a; atenuar=resto | atenuar=todo | atenuar=no; arrastrar=a" data-pasos-en="6.2 6.3 6.7"
+            data-sale-en="7.0" data-sale="ocultar" aria-label="Escala verbal simple: no dolor, dolor leve, dolor moderado y dolor intenso"></figure>
+    <figure class="escala ruta-esc" id="ruta-en" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.numerica" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+            data-rotulo-registra="no" data-en="6.3" data-estados="marca=a | atenuar=todo | atenuar=no; arrastrar=a" data-pasos-en="6.4 6.5 6.7"
+            data-sale-en="7.0" data-sale="ocultar" aria-label="Escala numérica de 0, no dolor, a 10, el peor de los dolores"></figure>
+    <figure class="escala ruta-esc" id="ruta-ea" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.analogica" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+            data-rotulo-registra="no" data-en="6.5" data-estados="marca=a; cota=a | arrastrar=a" data-pasos-en="6.6 6.7"
+            data-sale-en="7.0" data-sale="ocultar" aria-label="Escala analógica visual: una línea de 100 milímetros entre no dolor y el peor de los dolores"></figure>
+    <!-- 12 dic: en D6.7 la guía son las tres casillas «Se registra» con el borde en el principal (clase reg-foco, en 01-ruta.css);
+         el recinto de CONTENER medía mal la casilla de la verbal y cortaba «moderado» -->
+  </div>
+
+  <!-- D2 · La pregunta de hoy -->
+  <div class="diapositiva arriba" id="ruta-d2" data-composicion="C2" data-escenario="140 185 1640 815">
+    <!-- 12 dic (tanda A): la lámina abre a página completa y, con la pregunta de la meta, se encoge a una franja a la izquierda y se queda -->
+    <figure class="medio lamina ruta-franja" data-modo="franja" data-franja-en="3">
+      <img src="medios/laminas/L1-felicidad-bus.jpg" width="1920" height="1080"
+           alt="En un bus de Cali, una pasajera sonríe al leer un mensaje en el celular, junto a dos pasajeros con gesto neutro, con luz de media mañana">
+    </figure>
+    <h2>La pregunta de hoy</h2>
+    <div class="grupo ruta-gancho">
+      <p class="pregunta ruta-g">¿Podemos observar un concepto?</p>
+      <p class="pregunta ruta-g" data-paso="1" data-sale="atenuar">¿Qué es la felicidad?</p>
+      <p class="pregunta ruta-g" data-paso="2">¿Cómo podemos saber cuándo alguien está feliz?</p>
+    </div>
+    <p class="pregunta ruta-meta" data-paso="3">¿Cómo se convierte un <span class="subraya principal">concepto psicológico</span> en una <span class="subraya principal">variable</span> que podamos registrar?</p>
+  </div>
+
+  <!-- Título de sección (tanda A, 12 dic): va dentro de la secuencia, con el escenario oculto, para no partir la ruta
+       (los momentos del escenario de la D3 en adelante se corrieron un lugar: k ≥ 2 → k + 1) -->
+  <div class="diapositiva titulo-seccion" id="ruta-seccion" data-composicion="C1" data-escenario="oculto">
+    <h2>Del concepto a la variable</h2>
+  </div>
+
+  <!-- D3 · ¿Qué es el dolor? -->
+  <div class="diapositiva arriba" id="ruta-d3" data-composicion="C10" data-escenario="140 185 1640 815">
+    <!-- 12 dic (tanda A): la lámina como panel a la derecha, junto a la cita -->
+    <figure class="medio lamina ruta-panel" data-modo="panel">
+      <img src="medios/laminas/L2-dolor-consulta.jpg" width="1920" height="1080"
+           alt="En una consulta de fisioterapia, un paciente se toca la espalda baja mientras la fisioterapeuta le muestra una hoja con una silueta simple del cuerpo y una línea sin números, con luz de tarde">
+    </figure>
+    <h2 class="ruta-preg">¿Qué es el dolor?</h2>
+    <blockquote class="ruta-cita" data-paso="1">
+      <p>«De manera muy general, se puede considerar el dolor como una <span class="ruta-pas ruta-p1">percepción</span> que provoca una <span class="ruta-pas ruta-p2">respuesta</span>. La idea de percepción sobreentiende la instauración de <span class="ruta-pas ruta-p1">un proceso cognitivo de interpretación de informaciones sensoriales</span>. La organización de una respuesta implica la integración de otros tipos de informaciones como <span class="ruta-pas ruta-p2">las expectativas y representaciones del individuo, sus experiencias anteriores, sus motivaciones, las interacciones con sus allegados</span>» (Bragard y Decruynaere, 2010).</p>
+    </blockquote>
+  </div>
+
+  <!-- D4 · La definición conceptual -->
+  <div class="diapositiva arriba" id="ruta-d4" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>La definición conceptual</h2>
+    <div class="def-caja ruta-def">
+      <p class="ruta-linea">Lo que acabamos de leer es una <b>definición conceptual</b>.</p>
+      <ul class="lista ancho">
+        <li data-paso="1" data-sale="atenuar">Dice <b>qué es el concepto</b>: sus atributos o propiedades y cómo se comporta.</li>
+        <li data-paso="2" data-sale="atenuar">Sale del <b>marco teórico</b>: de lo que la teoría y la investigación dicen del concepto.</li>
+        <li data-paso="3">Es el <b>primer paso</b>, porque sin ella no se sabe qué observar.</li>
+      </ul>
+    </div>
+    <p class="ruta-caso" data-paso="5"><b>En el dolor.</b> Es una <b class="principal">percepción</b> (interpretar lo que llega de los sentidos) que provoca una <b class="principal">respuesta</b>, en la que entran las expectativas, las experiencias, las motivaciones y las relaciones de la persona.</p>
+  </div>
+
+  <!-- D5 · ¿Dónde le duele? -->
+  <div class="diapositiva arriba" id="ruta-d5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>¿Dónde le duele?</h2>
+    <p class="ruta-sub">Si queremos saber <span class="subraya principal">dónde</span> le duele a una persona, ¿qué le preguntamos y cómo registramos su respuesta?</p>
+    <ul class="lista ruta-lado">
+      <li data-paso="1" data-sale="atenuar">Se le muestra una <b>figura del cuerpo</b>, que se puede girar, y se le pregunta «¿Dónde le duele?».</li>
+      <li data-paso="2" data-sale="atenuar">Las <b>opciones de respuesta</b> son las zonas: cabeza, espalda, abdomen, brazos y piernas.</li>
+      <li data-paso="4">Lo que se registra es el <b>nombre de una zona</b>.</li>
+    </ul>
+  </div>
+
+  <!-- D6 · ¿Cuánto le duele? -->
+  <div class="diapositiva arriba" id="ruta-d6" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>¿Cuánto le duele?</h2>
+    <p class="ruta-sub">¿Y si queremos saber <span class="subraya principal">cuánto</span> le duele?</p>
+    <p class="ruta-fuente">Las escalas de intensidad del dolor preguntan lo mismo de tres formas (Bragard y Decruynaere, 2010).</p>
+    <p class="ruta-v ruta-v1" data-paso="1"><b>Escala verbal simple.</b> La persona elige una palabra: no dolor, dolor leve, dolor moderado o dolor intenso. Se registra <b>la palabra</b>.</p>
+    <p class="ruta-v ruta-v2" data-paso="3"><b>Escala numérica.</b> La persona elige un número de 0 (no dolor) a 10 (el peor de los dolores). Se registra <b>el número</b>.</p>
+    <p class="ruta-v ruta-v3" data-paso="5"><b>Escala analógica visual.</b> La persona marca un punto en una línea de 100 mm entre «no dolor» y «el peor de los dolores». Se registran <b>los milímetros</b> desde el inicio de la línea.</p>
+    <p class="ruta-final" data-paso="7">El mismo dolor, preguntado de tres formas, da <b>tres registros distintos</b>.</p>
+  </div>
+
+  <!-- D7 · Definición operacional e idea de «variable» -->
+  <div class="diapositiva arriba" id="ruta-d7" data-composicion="C9" data-escenario="140 185 1640 815">
+    <h2>Definición operacional e idea de «variable»</h2>
+    <div class="columnas separadas ruta-dos">
+      <div class="ruta-col ruta-izq">
+        <div class="def-caja">
+          <h3>Definición operacional</h3>
+          <ul class="lista">
+            <li data-paso="1">Establece las <b>reglas para observar</b> el concepto: qué se pregunta u observa, a quién y cómo se registra la respuesta (Corbetta, 2003).</li>
+            <li data-paso="2">Es un <b>texto</b>: la pregunta, sus opciones y la regla de registro. Aplicarla a las personas es la <b>operacionalización</b>.</li>
+          </ul>
+        </div>
+        <ul class="lista ruta-ej">
+          <li data-paso="3"><b>En el dolor.</b> «¿Dónde le duele?» con la figura del cuerpo, o «¿Cuánto le duele?» con una de las escalas.</li>
+        </ul>
+      </div>
+      <div class="ruta-col ruta-der">
+        <div class="def-caja">
+        <h3>Variable</h3>
+        <ul class="lista">
+          <li data-paso="4">Es la <b>propiedad del concepto</b> ya operacionalizada (Corbetta, 2003).</li>
+          <li data-paso="5">Sus estados posibles son las <b>categorías</b> (cabeza, espalda…), y el símbolo que se le asigna a cada una es su <b>valor o modalidad</b>.</li>
+          <li data-paso="6">Un concepto puede dar <b>varias variables</b>, según cómo se operacionalice: el dolor dio cuatro, la zona y la intensidad en tres escalas.</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+    <i data-paso="6" data-verbo="contener" data-de="#ruta-cad .caja.c-variable" data-margen="10"></i>
+  </div>
+</section>

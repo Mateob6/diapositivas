@@ -1,0 +1,47 @@
+<!-- 06-cierre (D26 a D28 del Word, numeración de 28; guion del 11 dic): sueltas.
+     · D26 (C12): el paso a Google Forms; la guía de formularios va sin enlace hasta que exista la herramienta.
+     · D27 (C6): Barras25 (figure.barras vertical, dos paneles con la misma escala, DATOS.resultados, datos simulados) con el
+       selector «En su orden | De mayor a menor» (data-orden="perilla"): el motor lo mueve en los pasos 2 y 4 y después queda libre.
+     · D28 (C8): la tabla de síntesis, la Ruta llena con el dolor (DATOS.esquemas.ruta, el mismo dibujo de 01-ruta) y el diagrama
+       de los tipos completo (DATOS.esquemas.tipos) con las tres variables del dolor en su bandeja (DATOS.tarjetas.d27).
+     · Referencias (fija). -->
+
+<!-- 13 dic (docente): salen «Del documento a Google Forms» y «Cómo se leen los resultados» (D30 y D31 del pie); respaldo en
+     fuente/respaldos/antes-quitar-29-31-13dic/ -->
+
+<!-- D28 · Síntesis (C8, de consulta): la tabla a la izquierda, el diagrama a la derecha y la Ruta en una franja abajo -->
+<section class="diapositiva arriba cr" id="cierre-d28" data-composicion="C8">
+  <h2>Síntesis</h2>
+  <p class="cr-linea">En sentido estricto, la <b>operacionalización</b> es el paso de las propiedades de un concepto a las variables (Corbetta, 2003).</p>
+  <table class="tabla cr-tabla">
+    <thead><tr><th>Paso</th><th>Qué es</th></tr></thead>
+    <tbody>
+      <tr data-paso="1"><td>Definición conceptual</td><td>Qué es el concepto y qué propiedades tiene, según la teoría</td></tr>
+      <tr data-paso="1"><td>Definición operacional</td><td>Las reglas para observarlo: qué se pregunta, a quién y cómo se registra</td></tr>
+      <tr data-paso="1"><td>Variable</td><td>La propiedad ya operacionalizada; sus estados son las categorías</td></tr>
+      <tr data-paso="2"><td>Cualitativa o cuantitativa</td><td>Si se registra en categorías, o con una cantidad o una magnitud</td></tr>
+      <tr data-paso="2"><td>Nominal u ordinal</td><td>Si las categorías de una cualitativa no tienen orden o sí lo tienen</td></tr>
+    </tbody>
+  </table>
+
+  <figure class="arbol cr-tipos" id="cierre-tipos" data-esquema="DATOS.esquemas.tipos" data-bandejas="nominal ordinal cuanti"
+          data-ancho-bandeja="260" data-alto-bandeja="125" data-hueco="20" data-paso="2"
+          aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas y Cuantitativas; Cualitativas se divide en Nominal y Ordinal, cada una con su bandeja"></figure>
+  <div class="tarjetas cr-dolor" id="cierre-dolor" data-tarjetas="DATOS.tarjetas.d27" data-arbol="#cierre-tipos" data-abierta="no"
+       data-estados="cae=todas" data-pasos="3"></div>
+
+  <figure class="cadena cr-ruta" id="cierre-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.dolor" data-paso="1"
+          data-foco="conceptual operacional variable"
+          data-estados="foco=no; atenuar=todo | atenuar=no" data-pasos-en="2 3"
+          aria-label="La ruta de la operacionalización llena con el ejemplo del dolor: el concepto, su definición conceptual, la pregunta, la variable y sus categorías"></figure>
+</section>
+
+<!-- Referencias (fija) -->
+<section class="diapositiva arriba referencias" id="cierre-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias">
+    <li>Bragard, D., &amp; Decruynaere, C. (2010). Evaluación del dolor: aspectos metodológicos y uso clínico. <i>EMC - Kinesiterapia - Medicina Física, 31</i>(4), 1–11. https://doi.org/10.1016/S1293-2965(10)70715-5</li>
+    <li>Corbetta, P. (2003). <i>Social research: Theory, methods and techniques</i>. SAGE.</li>
+    <li>Stevens, S. S. (1946). On the theory of scales of measurement. <i>Science, 103</i>(2684), 677–680. https://doi.org/10.1126/science.103.2684.677</li>
+  </ul>
+</section>
