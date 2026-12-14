@@ -1,0 +1,137 @@
+<!-- S4-razon (D16 a D19 del Word, guion del 11 dic): la escala de razón, el tiempo de reacción, los ejemplos y las reglas.
+     14 dic (puerta 3): la vieja D19, las reglas, pasó a 04-reglas.* (D20 y D21 de la web, sin el diagrama); la D18 de la web
+     va con láminas y fichas (sin tarjetas ni diagrama) y la recta de la D17 solo con los intentos de la prueba.
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas; cada figura en px):
+       · Tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos): pequeño arriba a la derecha con el foco en
+         Razón (D16), se oculta (D17) y vuelve a la derecha con la bandeja de Razón (D18) y la de Intervalo (D19.2).
+         Su caja se mueve desde 04-razon.js;
+       · la recta con su cero, con el cero fijo (figure.medida, esquema de la meta): el dinero (D16) y los milisegundos (D17);
+       · Ruta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta), llena con el tiempo de reacción, en la franja de la D17;
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d18), que caen en la bandeja de Razón (D18) y siguen en la D19;
+       · el par de los aciertos (.tarjetas, DATOS.tarjetas.d19), que cae en Razón y en Intervalo (D19.2);
+       · la flecha con codos de «se agrupa en rangos» (D19.3; propia, se mide en 04-razon.js).
+     GAP-local (aprobado en la puerta 2): la prueba de tiempo de reacción de la D17 (botón .rz-probar, en 04-razon.js). -->
+<section class="secuencia" id="razon">
+  <div class="escenario">
+    <!-- D16, D18 y D19: el diagrama de los tipos -->
+    <figure class="arbol" id="razon-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="310" data-alto-bandeja="490" data-en="1.0"
+            data-estados="foco=razon | ver=no"
+            data-pasos-en="1.0 2.0"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas, que se divide en Intervalo y Razón"></figure>
+
+    <!-- D16: la recta con su cero, con el cero fijo: el dinero para recreación, en miles de pesos -->
+    <figure class="medida rz-dinero" id="razon-dinero" data-esquema="DATOS.medidas.dinero" data-ancho="780" data-en="1.0" data-sale-en="2.0" data-sale="ocultar"
+            data-estados="marca=a b; veces=a b | cero=intenta; arrastrar=b cero" data-pasos-en="1.4 1.5"
+            data-clase-en="1.5:rz-viva 2.0:-rz-viva"
+            aria-label="Recta del dinero para recreación, en miles de pesos, con el cero fijo: las marcas de 100 y de 300 mil pesos y tres copias del tramo de 100 mil desde el cero"></figure>
+    <!-- D16.1: el recuadro del cero con su nota (CONTENER y no SEÑALAR, que rellena el tirador y tapa el 0); se apaga en 1.2 -->
+    <i data-en="1.1" data-verbo="contener" data-de="#razon-dinero .tirador" data-margen="14" data-rotulo="sin dinero"></i>
+
+    <!-- D17: la ruta, llena con el tiempo de reacción, y la recta en milisegundos (a, b y c son DATOS.medidas.reaccion.casos;
+         d es la marca de la prueba en vivo) -->
+    <figure class="cadena rz-ruta" id="razon-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.reaccion"
+            data-en="2.0" data-sale-en="3.0" data-sale="ocultar" data-estados="atenuar=todo" data-pasos-en="2.1"
+            aria-label="La ruta: Concepto, la velocidad de respuesta; Definición conceptual, cuánto tarda una persona en responder a un estímulo; Definición operacional, presionar un botón al ver una luz; Variable, el tiempo de reacción; Valores, en milisegundos"></figure>
+    <!-- 14 dic (puerta 3): la recta solo con los intentos de la prueba (cada uno deja su punto; «Reiniciar» los borra) -->
+    <figure class="medida rz-ms" id="razon-ms" data-esquema="DATOS.medidas.reaccion" data-casos="d=principal" data-ancho="1300" data-inicial="cifras=no"
+            data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+            aria-label="Recta del tiempo de reacción, en milisegundos, con el cero fijo; cada intento de la prueba deja su punto"></figure>
+    <i data-en="2.1" data-verbo="contener" data-de="#razon-ms .tirador" data-margen="14"></i>
+  </div>
+
+  <!-- D16 · La escala de razón -->
+  <div class="diapositiva arriba" id="razon-d16" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La escala de razón</h2>
+    <div class="rz-col">
+      <p class="rz-def">Es la escala de una variable cuantitativa en la que el <b>cero</b> significa <b>ausencia</b> de la propiedad (Stevens, 1946).</p>
+      <ul class="lista">
+        <li data-paso="1" data-sale="atenuar"><b>Cero absoluto.</b> El 0 indica que no hay nada de la propiedad medida.</li>
+        <li data-paso="2" data-sale="atenuar"><b>Intervalos iguales.</b> Como en el intervalo, de 10 a 20 hay lo mismo que de 30 a 40.</li>
+        <li data-paso="3" data-sale="atenuar"><b>Proporciones.</b> Además de las diferencias, se puede decir que un valor es el doble, el triple o la mitad de otro. Todas las operaciones tienen sentido.</li>
+      </ul>
+    </div>
+    <p class="rz-ejemplo" data-paso="4"><b>Ejemplo.</b> El dinero que una persona tiene para recreación en la semana. Quien no tiene dinero para recreación registra 0, y quien tiene 300 mil pesos tiene <b>tres veces</b> lo de quien tiene 100 mil.</p>
+  </div>
+
+  <!-- D17 · Un ejemplo: el tiempo de reacción -->
+  <div class="diapositiva arriba" id="razon-d17" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Un ejemplo: el tiempo de reacción</h2>
+    <div class="rz-reaccion">
+      <p data-paso="0" data-sale="atenuar">En un experimento de laboratorio se mide cuánto tarda una persona en presionar un botón después de ver una luz, en <b>milisegundos</b>.</p>
+      <p data-paso="1" data-sale="atenuar"><b>El cero es ausencia.</b> 0 ms sería responder sin que pase ningún tiempo.</p>
+      <p data-paso="2"><b>Proporciones.</b> Quien tarda 600 ms tarda tres veces lo de quien tarda 200 ms, y el doble de quien tarda 300 ms.</p>
+      <p data-paso="3">Con esta escala los tiempos se comparan como <b>proporciones</b>, algo que la escala de intervalo no permite.</p>
+    </div>
+    <!-- GAP-local: la prueba de tiempo de reacción (un toque no avanza: es un botón); 14 dic: «Reiniciar» borra los intentos -->
+    <button type="button" class="rz-probar" data-paso="3" data-fase="listo" aria-label="Probar el tiempo de reacción"><span>Probar</span></button>
+    <button type="button" class="rz-reiniciar" data-paso="3" aria-label="Borrar los intentos"><span>Reiniciar</span></button>
+    <p class="rz-vivo" aria-live="polite"></p>
+  </div>
+
+  <!-- D18 · Ejemplos de variables de razón (14 dic, puerta 3: como la D6, la D8 y la D16). Un ejemplo por paso (la lámina y la
+       ficha: tema, variable y si se mide o se cuenta); en el 7, la tabla del Word; en el 8 y el 9, la pregunta y la respuesta -->
+  <div class="diapositiva arriba" id="razon-d18" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables de razón</h2>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d19-edad.jpg" width="1920" height="1080" alt="Tres generaciones caminan juntas en un parque, vistas de espaldas"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Desarrollo</p>
+        <p class="ej-variable">Edad en años</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-peso.jpg" width="1920" height="1080" alt="Dos pies descalzos sobre una báscula de baño con aguja y sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Salud</p>
+        <p class="ej-variable">Peso en kilogramos</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-sueno.jpg" width="1920" height="1080" alt="Una cama deshecha al amanecer y un reloj de agujas sin números en la mesa de noche"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Sueño</p>
+        <p class="ej-variable">Horas que durmió</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-terapia.jpg" width="1920" height="1080" alt="Un consultorio con dos sillones y un calendario con cuatro días marcados"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">Sesiones de terapia</p>
+        <p class="ej-escala"><b>Se cuentan.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-memoria.jpg" width="1920" height="1080" alt="Una persona juega a las parejas con tarjetas sobre una mesa"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Cognición</p>
+        <p class="ej-variable">Errores en una tarea</p>
+        <p class="ej-escala"><b>Se cuentan.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-notificaciones.jpg" width="1920" height="1080" alt="Un celular sobre una mesa con notificaciones en la pantalla"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Redes sociales</p>
+        <p class="ej-variable">Minutos en redes sociales</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <table class="tabla rz-tabla19" data-paso="7">
+      <thead><tr><th>Tema</th><th>Variable</th><th>Cómo se obtiene</th></tr></thead>
+      <tbody>
+        <tr><td>Desarrollo</td><td>Edad en años</td><td>Se mide</td></tr>
+        <tr><td>Salud</td><td>Peso en kilogramos</td><td>Se mide</td></tr>
+        <tr><td>Sueño</td><td>Horas que durmió</td><td>Se mide</td></tr>
+        <tr><td>Clínica</td><td>Sesiones de terapia</td><td>Se cuentan</td></tr>
+        <tr><td>Cognición</td><td>Errores en una tarea</td><td>Se cuentan</td></tr>
+        <tr><td>Redes sociales</td><td>Minutos en redes sociales</td><td>Se mide</td></tr>
+      </tbody>
+    </table>
+    <p class="rz-q" data-paso="8">¿Por qué es difícil encontrar escalas de razón en psicología?</p>
+    <p class="rz-r" data-paso="9">Porque es muy difícil mostrar que un fenómeno psicológico, como la ansiedad o la memoria, está <b>totalmente ausente</b>.</p>
+  </div>
+</section>

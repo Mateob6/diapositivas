@@ -1,0 +1,66 @@
+/* S3-intervalo (D10 a D15): una caja fija del escenario (140 185 1640 815) y cada figura en px.
+   La caja del diagrama de los tipos y el lugar de la recta del año los pone 03-intervalo.js. */
+#intervalo > .escenario { pointer-events: none; }
+#intervalo > .escenario > figure.iv-viva { pointer-events: auto; }
+#intervalo > .diapositiva > h2 { margin-bottom: 22px; }
+
+/* las rectas de medida: el dibujo a su tamaño (letra de 26 px o más); cambian de lugar o crecen, nunca se reducen */
+#intervalo > .escenario > figure.medida,
+#intervalo > .escenario > figure.escalera,
+#intervalo > .escenario > figure.cadena { position: absolute; right: auto; bottom: auto; height: auto; margin: 0; }
+#intervalo > .escenario > :is(figure.medida, figure.escalera, figure.cadena) > svg.d-svg { height: auto; }
+#intervalo > .escenario > figure.arbol { position: absolute; inset: auto; margin: 0; }
+#intervalo > .escenario > figure.iv-calif { left: 0; top: 0; width: 1640px; }
+#intervalo > .escenario > figure.iv-recta { left: 860px; top: 345px; width: 780px; }
+#intervalo > .escenario > figure.iv-ci { left: 760px; top: 150px; width: 880px; }   /* 14 dic: en el lugar del año (ANIO[4] del .js) */
+#intervalo > .escenario > figure.iv-bien { left: 0; top: 532px; width: 1640px; }
+#intervalo > .escenario > figure.iv-escalera { left: 60px; top: 512px; width: 480px; }
+#intervalo > .escenario > figure.iv-ruta { left: 0; top: 0; width: 1640px; }
+
+/* D10: la pregunta del colegio (grande y sola; después, arriba y pequeña: su lugar lo pone el .js), la nota del piso,
+   la pregunta de los tres estudiantes y la línea final */
+#intervalo-d10 .iv-colegio { position: absolute; left: 140px; top: 185px; width: 1640px; max-width: none; margin: 0; transform-origin: 0 0; }
+/* 14 dic: las seis escalas ocupan de 185 a unos 840 px; debajo, una sola franja que usan por turnos las dos preguntas nuevas,
+   la nota del piso, la pregunta de los tres estudiantes y la línea final (cada una se va cuando entra la siguiente; el .js) */
+#intervalo-d10 :is(.iv-bajo, .iv-nota, .iv-final) { position: absolute; left: 140px; top: 862px; width: 1640px; max-width: none; margin: 0; }
+#intervalo-d10 .iv-bajo { font-size: 36px; line-height: 1.2; }
+#intervalo-d10 .iv-nota { font: 600 32px/1.2 var(--sans); color: var(--principal); }
+#intervalo-d10 .iv-final { font: 400 36px/1.3 var(--sans); }
+
+/* D11: las tres viñetas a la izquierda (columna lateral: 32 px), con la escalera debajo; el diagrama a la derecha */
+#intervalo .iv-lado { position: absolute; left: 140px; top: 185px; width: 600px; margin: 0; }
+#intervalo .iv-lado > li { font-size: 32px; line-height: 1.34; }
+#intervalo .iv-lado > li + li { margin-top: 16px; }
+
+/* D12: la definición arriba a la izquierda y sus tres viñetas debajo; el diagrama y la recta, a la derecha */
+#intervalo-d12 .iv-def { position: absolute; left: 140px; top: 185px; width: 600px; max-width: none; margin: 0; font: 400 36px/1.34 var(--sans); }
+/* 12 dic (verificación con Gemini): la primera viñeta rozaba la caja «Nominal» del árbol; baja 30 px */
+#intervalo-d12 .iv-d12 { position: absolute; left: 140px; top: 520px; width: 810px; margin: 0; }
+#intervalo-d12 .iv-d12 > li { font-size: 34px; line-height: 1.34; }
+#intervalo-d12 .iv-d12 > li + li { margin-top: 16px; }
+
+/* D13 (la D14 de la web; 14 dic): la lámina de cada ejemplo abre a página completa y se achica a la franja de la izquierda
+   (140 a 380 px); las dos viñetas al lado (32 px, desde 410 px) y las rectas a la derecha, a 880 px */
+#intervalo-d13 .iv-ejemplos { position: absolute; left: 410px; top: 270px; width: 470px; margin: 0; }
+#intervalo-d13 .iv-ejemplos > li { font-size: 32px; line-height: 1.34; }
+#intervalo-d13 .iv-ejemplos > li + li { margin-top: 26px; }
+
+/* D14: el texto entre la franja de la ruta y la recta (119 palabras del Word: 30 px) */
+/* 12 dic: la ruta creció 38 px al partir el motor el nombre de las cajas; el texto baja 22 px y el interlineado pasa de 1,27 a 1,18 (la recta no se mueve: vive en el escenario de toda la secuencia y ya llega a 997 px) */
+/* 14 dic: el texto pasa a viñetas (la misma letra de 30 px: no hay más alto entre la ruta y la recta) */
+#intervalo-d14 .iv-bienestar { position: absolute; left: 140px; top: 452px; width: 1640px; max-width: none; margin: 0; }
+#intervalo-d14 .iv-bienestar > li { font-size: 30px; line-height: 1.18; max-width: none; }
+#intervalo-d14 .iv-bienestar > li + li { margin-top: 4px; }
+#intervalo-d14 .iv-bienestar > li.iv-pregunta { font-family: var(--serif); }
+
+/* D15 (la D16 de la web; 14 dic): un ejemplo por paso, más grande que en la D8 porque no hay regla; la tabla y el pie */
+#intervalo-d15 { --ej-y: 250px; --ej-lamina: 1000px; }
+#intervalo-d15 .ej-ficha { padding: 26px 32px 28px; }
+#intervalo-d15 .ej-variable { font-size: 38px; }
+#intervalo-d15 .iv-tabla16 { position: absolute; left: 160px; top: 250px; width: 1600px; max-width: none; margin: 0; }
+#intervalo-d15 .iv-tabla16 :is(th, td) { font-size: 30px; padding: 10px 22px; }
+#intervalo .iv-pie { position: absolute; left: 140px; top: 820px; width: 1640px; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+
+/* D14.3: el recinto de la propiedad bajo el piso (sin rótulo) */
+#intervalo .iv-recinto { position: absolute; left: 22px; top: 607px; width: 410px; height: 84px; margin: 0; box-sizing: border-box;
+  border: 4px solid var(--principal); border-radius: 18px; pointer-events: none; }

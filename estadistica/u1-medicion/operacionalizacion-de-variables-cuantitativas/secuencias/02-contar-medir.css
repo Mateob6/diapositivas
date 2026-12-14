@@ -1,0 +1,84 @@
+/* S2-contar-medir (D4 a D9): una caja fija del escenario (140 185 1640 815) y cada figura en px.
+   El lugar de las dos rectas en cada diapositiva lo pone 02-contar-medir.js (POS). */
+#contar-medir > .escenario { pointer-events: none; }
+#contar-medir[data-activa="contar-medir-d4"] .cm-mano,
+#contar-medir:is([data-activa="contar-medir-d5"], [data-activa="contar-medir-d7"], [data-activa="contar-medir-d9"]) figure.cm-recta { pointer-events: auto; }
+#contar-medir > .diapositiva > h2 { margin-bottom: 22px; }
+
+/* las rectas: el mismo dibujo de 780 px en toda la secuencia (letra de 26 px o más); solo cambian de lugar */
+#contar-medir > .escenario > figure.cm-recta { position: absolute; left: 860px; top: 230px; right: auto; bottom: auto; width: 780px; height: auto; margin: 0; }
+/* (13 dic) en la D5 y la D6 el mismo dibujo crece con su ancho (880 y 1300 px, en POS); en las demás sigue de 780 px */
+#contar-medir figure.cm-recta > svg.d-svg { height: auto; }
+#contar-medir figure.cm-recta.cm-sin-marca g.marca { visibility: hidden; }
+
+/* la línea bajo el título (D4, D6 y D8) y la línea del pie (D6 y D8) */
+#contar-medir .cm-linea { font: 400 36px/1.35 var(--sans); max-width: 1640px; margin: 0; }
+#contar-medir .cm-pie { position: absolute; left: 140px; top: 825px; width: 1640px; max-width: none; margin: 0; font: 400 34px/1.35 var(--sans); }
+
+/* D4: la escena 3D a todo el ancho y cada forma (título y viñetas) bajo su mitad, con la línea en medio */
+#contar-medir > .escenario > figure.cm-mano { position: absolute; left: 0; top: 95px; right: auto; bottom: auto; width: 1640px; height: 430px; margin: 0; display: block; }
+#contar-medir .cm-mano canvas { display: block; width: 100%; height: 100%; }
+#contar-medir .cm-mano svg.cm-plano { display: block; width: 100%; height: 100%; overflow: visible; }
+#contar-medir .cm-mano svg.cm-plano .cm-z { fill: color-mix(in srgb, var(--principal) calc(var(--lit, 0) * 100%), var(--tinta-2)); stroke: var(--fondo); stroke-width: 3; }
+#contar-medir .cm-mano svg.cm-plano .cm-regla { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 3; }
+#contar-medir .cm-mano svg.cm-plano .cm-tic { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+#contar-medir .cm-mano svg.cm-plano .cm-escuadra { fill: var(--principal); }
+#contar-medir-d4 .cm-v { position: absolute; top: 712px; width: 780px; max-width: none; margin: 0; }
+#contar-medir-d4 .cm-v .cm-tit { margin: 0 0 8px; font: 600 32px/1.3 var(--sans); color: var(--tinta); }
+#contar-medir-d4 .cm-v .lista { margin: 0; max-width: none; }
+#contar-medir-d4 .cm-v .lista > li { font-size: 32px; line-height: 1.32; }
+#contar-medir-d4 .cm-v .lista > li + li { margin-top: 8px; }
+#contar-medir-d4 .cm-v-izq { left: 140px; }
+#contar-medir-d4 .cm-v-der { left: 1000px; }
+
+/* D5 y D7: la definición, las viñetas y el ejemplo a la izquierda (columna lateral: 32 px); la recta a la derecha */
+#contar-medir .cm-col { position: absolute; left: 140px; top: 190px; width: 790px; margin: 0; }
+#contar-medir .cm-col > * { max-width: none; }
+#contar-medir .cm-def { font: 400 34px/1.34 var(--sans); margin: 0; }
+#contar-medir .cm-lado { margin: 24px 0 0; }
+#contar-medir .cm-lado > li { font-size: 32px; line-height: 1.34; }
+#contar-medir .cm-lado > li + li { margin-top: 16px; }
+
+/* D5 y D7 (13 dic): la definición y sus viñetas en un cuadro (.def-caja, 32 px), a la izquierda; la recta, más grande, a la
+   derecha (en la D5, con la fila de los hermanos encima: pieza propia div.cm-fila, que dibuja el .js; en la D7, la discreta
+   al 60 % encima de la continua, las dos de 880 px) */
+:is(#contar-medir-d5, #contar-medir-d7) .cm-col { width: 720px; top: 195px; }
+:is(#contar-medir-d5, #contar-medir-d7) .cm-def { font-size: 32px; }
+:is(#contar-medir-d5, #contar-medir-d7) .cm-lado { margin-top: 18px; }
+#contar-medir > .escenario > .cm-fila { position: absolute; left: 760px; top: 160px; right: auto; bottom: auto; width: 880px; height: 215px; margin: 0; pointer-events: none; }
+#contar-medir .cm-fila svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#contar-medir .cm-fila .cm-pz { fill: var(--principal); stroke: var(--fondo); stroke-width: 3; }
+#contar-medir .cm-fila .cm-media .cm-pz { fill: var(--tinta-2); }
+#contar-medir .cm-fila .cm-tacha { fill: none; stroke: var(--principal); stroke-width: 7; stroke-linecap: round; }
+
+/* D6 y D8 (13 dic): un ejemplo por paso (.ej-par del motor: la lámina y su ficha) entre la línea y la recta, que va abajo
+   (en la D8, la regla de cada ejemplo, con su unidad) */
+:is(#contar-medir-d6, #contar-medir-d8) { --ej-y: 258px; --ej-lamina: 680px; }
+:is(#contar-medir-d6, #contar-medir-d8) .ej-ficha { padding: 22px 32px 24px; }
+:is(#contar-medir-d6, #contar-medir-d8) .ej-variable { font-size: 38px; }
+:is(#contar-medir-d6, #contar-medir-d8) .ej-cats { margin-top: 12px !important; }
+#contar-medir-d6 .ej-cats { font-family: var(--mono); }
+:is(#contar-medir-d6, #contar-medir-d8) .cm-cantidad { margin-top: 14px; display: flex; align-items: flex-end; gap: 12px; font: 400 32px/1.2 var(--sans); color: var(--tinta); }
+:is(#contar-medir-d6, #contar-medir-d8) .cm-cantidad .cm-blanco { display: inline-block; width: 170px; height: 1.1em; border-bottom: 3px solid var(--tinta); }
+:is(#contar-medir-d6, #contar-medir-d8) .ej-escala { margin-top: 18px !important; padding-top: 14px; }
+#contar-medir-d6 .cm-pie { top: 950px; }
+/* D8, pasos 7 y 8 (14 dic): la tabla de los seis ejemplos, centrada bajo la línea, y la línea de las unidades debajo */
+#contar-medir-d8 .cm-tabla8 { position: absolute; left: 260px; top: 262px; width: 1400px; max-width: none; margin: 0; }
+#contar-medir-d8 .cm-tabla8 :is(th, td) { font-size: 30px; padding: 10px 26px; }
+#contar-medir-d8 .cm-pie { top: 790px; }
+
+/* D8: la regla de cada ejemplo, abajo y casi a todo el ancho (el dibujo de 1000 px crece a 1300: letra de unos 34 px) */
+#contar-medir > .escenario > figure.cm-r8 { position: absolute; left: 170px; top: 460px; right: auto; bottom: auto; width: 1300px; height: auto; margin: 0; }
+#contar-medir figure.cm-r8 > svg.d-svg { height: auto; }
+
+/* los recintos propios (CONTENER sin rótulo): la recta con sus seis puntos (D6.8) y las dos rectas (D9.3) */
+#contar-medir .cm-recinto { position: absolute; margin: 0; box-sizing: border-box; border: 4px solid var(--principal); border-radius: 18px; pointer-events: none; }
+#contar-medir .cm-recinto-d6 { left: 150px; top: 474px; width: 1340px; height: 282px; }
+#contar-medir .cm-recinto-d9 { left: 850px; top: 140px; width: 790px; height: 410px; }
+
+/* D9: el recuadro destacado (decisión del docente, borde de 6 px) y las cuatro viñetas, a la izquierda; las rectas, a la derecha */
+#contar-medir-d9 .cm-recuadro { position: absolute; left: 140px; top: 190px; width: 800px; max-width: none; margin: 0; box-sizing: border-box;
+  border: 6px solid var(--principal); border-radius: 10px; font-size: 32px; line-height: 1.34; }
+#contar-medir-d9 .cm-reglas { position: absolute; left: 140px; top: 400px; width: 800px; margin: 0; }
+#contar-medir-d9 .cm-reglas > li { font-size: 32px; line-height: 1.34; }
+#contar-medir-d9 .cm-reglas > li + li { margin-top: 16px; }

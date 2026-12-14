@@ -1,0 +1,93 @@
+<!-- 05-likert (D20 a D23 del Word, guion del 11 dic y puerta 2): sueltas.
+     · D20: el mismo promedio (figure.barras vertical, dos paneles con la misma escala, DATOS.likert) con la marca del
+       promedio bajo el eje (media=, GAP C del motor); las barras son la tabla del Word.
+     · D21: el debate en dos columnas. D22: las dos columnas reducidas a la derecha y la regla del curso en un recuadro
+       (la nota «Para el docente» del Word no va en pantalla).
+     · D23: la actividad con la tabla APA vacía y los artículos con su DOI (enlaces a otra pestaña; un clic en el enlace
+       no avanza). El recuadro ACTIVIDAD del Word es para el docente. -->
+
+<!-- D20 · ¿Y el puntaje de una escala Likert? (C6) -->
+<section class="diapositiva arriba likert" id="likert-d20" data-composicion="C6">
+  <h2>¿Y el puntaje de una escala Likert?</h2>
+  <p class="lk-def">Un <b>ítem Likert</b> es una afirmación con <b>opciones ordenadas</b> de acuerdo, de «totalmente en desacuerdo» a «totalmente de acuerdo».</p>
+  <p class="lk-item" data-paso="1">Ítem: «El estrés académico afecta mi sueño». Si a las opciones se les asignan los números 1 a 5 y se promedian, estos dos grupos de 100 personas dan <b>3,0</b>.</p>
+  <figure class="barras lk-barras" id="likert-barras" data-esquema="DATOS.likert" data-orientacion="vertical" data-paso="1"
+          data-barras="a=DATOS.likert.a; b=DATOS.likert.b" data-ancho="560" data-alto="190"
+          data-media-rotulo="promedio" data-media-cifra="no"
+          data-estados="entra=a; media=a | entra=b; media=a b | atenuar=a" data-pasos-en="2 3 5"
+          aria-label="Dos gráficas de barras con la misma escala, de 0 a 50 personas: el grupo A con 20 personas en cada opción de 1 a 5 y el grupo B con 50 en la opción 1 y 50 en la 5; los dos tienen promedio 3"></figure>
+  <p class="lk-opciones" data-paso="1">1. Totalmente en desacuerdo · 2. En desacuerdo · 3. Ni de acuerdo ni en desacuerdo · 4. De acuerdo · 5. Totalmente de acuerdo</p>
+  <div class="lk-bajo">
+    <p class="lk-pregunta" data-paso="4">¿Piensan lo mismo los dos grupos?</p>
+    <p class="lk-respuesta" data-paso="5">En el grupo A las opiniones se reparten; en el B, la mitad está totalmente en desacuerdo y la otra mitad, totalmente de acuerdo. <b>El promedio es el mismo y lo que piensan es opuesto.</b></p>
+  </div>
+  <i data-paso="5" data-verbo="contener" data-de="#likert-barras .p-b .b-o3, #likert-barras .m-b" data-rotulo="nadie eligió 3" data-margen="12"></i>
+</section>
+
+<!-- D21 · El debate: ¿ordinal o de intervalo? (C9) -->
+<section class="diapositiva arriba likert" id="likert-d21" data-composicion="C9">
+  <h2>El debate: ¿ordinal o de intervalo?</h2>
+  <p class="lk-linea">La pregunta lleva décadas en discusión, y hay evidencia de los dos lados.</p>
+  <div class="columnas lk-debate">
+    <div class="lk-col lk-ordinal">
+      <p class="lk-enc" data-paso="1"><b>Ordinal</b> (Bishop y Herron, 2015).</p>
+      <ul class="lista">
+        <li data-paso="1">La distancia entre «en desacuerdo» y «totalmente en desacuerdo» no tiene por qué ser la misma que entre «de acuerdo» y «totalmente de acuerdo».</li>
+        <li data-paso="2">Promediar un ítem trata como iguales unas distancias que no se conocen.</li>
+      </ul>
+    </div>
+    <div class="lk-col lk-intervalo">
+      <p class="lk-enc" data-paso="3"><b>Intervalo</b> (Carifio y Perla, 2008; Norman, 2010; Sijtsma et al., 2024).</p>
+      <ul class="lista">
+        <li data-paso="3">La suma de varios ítems se acerca a una escala de intervalo.</li>
+        <li data-paso="4">La correlación de Pearson y la regresión dan resultados muy parecidos a los de sus versiones para ordinales, y la suma tiene respaldo psicométrico.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D22 · La regla del curso (C8; la D24 de la web desde el 14 dic): las dos viñetas de la investigación y la regla en su recuadro -->
+<section class="diapositiva arriba likert" id="likert-d22" data-composicion="C8">
+  <h2>La regla del curso</h2>
+  <!-- 14 dic (puerta 3): sin el debate de la derecha (repetía la D22) y en viñetas literales, partidas por oración; la regla,
+       grande y centrada, en su recuadro -->
+  <div class="lk-regla">
+    <ul class="lista lk-investigacion">
+      <li>En la investigación, unos tratan el ítem suelto como ordinal y el puntaje de varios ítems como de intervalo.</li>
+      <li>Por eso, en un estudio se dice qué decisión se tomó y por qué.</li>
+    </ul>
+    <div class="lk-caja" data-paso="1">
+      <ul class="lista">
+        <li>En este curso tratamos los ítems Likert y los puntajes de las escalas <b>como de intervalo</b> cuando las opciones son una escala de acuerdo o de intensidad <b>numerada con la misma distancia</b> (1 a 5, 1 a 7).</li>
+        <li>Las categorías con nombre propio (bajo, medio, alto; el nivel de formación) son <b>ordinales</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D23 · Actividad: las variables de un artículo (C12) -->
+<section class="diapositiva arriba likert" id="likert-d23" data-composicion="C12">
+  <h2>Actividad: las variables de un artículo</h2>
+  <p class="lk-instruccion">En grupos, elijan uno de estos artículos, descárguenlo con su DOI y clasifiquen en una tabla todas sus variables.</p>
+  <table class="tabla lk-tabla">
+    <thead><tr><th>Variable</th><th>Cómo se midió (definición operacional)</th><th>Cualitativa o cuantitativa</th><th>Escala (nominal, ordinal, intervalo o razón)</th><th>Discreta o continua (si es cuantitativa)</th><th>Por qué</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="columnas lk-articulos">
+    <div data-paso="1">
+      <p class="lk-grupo"><b>Artículos míos (los dos primeros):</b></p>
+      <ul class="lista">
+        <li>González Cano et al. (2026), Revista CES Psicología, en español: <a href="https://doi.org/10.21615/cesp.7772" target="_blank" rel="noopener">https://doi.org/10.21615/cesp.7772</a></li>
+        <li>Cuervo Cuesta et al. (2026), Frontiers in Psychology: <a href="https://doi.org/10.3389/fpsyg.2026.1741171" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2026.1741171</a></li>
+      </ul>
+    </div>
+    <div data-paso="2">
+      <p class="lk-grupo"><b>Otros artículos:</b></p>
+      <ul class="lista">
+        <li>Benítez-Agudelo et al. (2025), BMC Psychology: <a href="https://doi.org/10.1186/s40359-025-03041-z" target="_blank" rel="noopener">https://doi.org/10.1186/s40359-025-03041-z</a></li>
+        <li>Castro-Camacho et al. (2012), Revista Colombiana de Psiquiatría, en español: <a href="https://doi.org/10.1016/S0034-7450(14)60069-X" target="_blank" rel="noopener">https://doi.org/10.1016/S0034-7450(14)60069-X</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="lk-pie" data-paso="3">Señalen también las decisiones de medición que les parezcan discutibles, por ejemplo, tratar un puntaje Likert como de intervalo.</p>
+</section>

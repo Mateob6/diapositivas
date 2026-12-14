@@ -1,0 +1,75 @@
+<!-- S5-reglas (D20 y D21 del Word; 14 dic, puerta 3): la vieja D19 partida en dos, sin el diagrama, con una animación por regla.
+     Escenario (una caja fija, 140 185 1640 815, en las dos diapositivas; cada figura en px, a la derecha de las viñetas):
+       · D20: la recta del año (figure.medida, DATOS.medidas.anio: el cero se corre) sobre la del dinero (DATOS.medidas.dinero:
+         el cero tiene candado); después, la de las sesiones (discreta, DATOS.medidas.sesiones) con las copias «× 2»;
+       · D21: la recta de aciertos (discreta, DATOS.medidas.aciertos; como conteo, con candado; como medida de la memoria, la
+         propiedad sigue a la izquierda del 0) y la de la edad (DATOS.medidas.edad), con ocho personas como puntos que bajan
+         a tres rangos (rangos=si, el motor del 14 dic);
+       · crea local: la flecha de vuelta de los rangos a la recta, tachada (svg.rg-vuelta y NEGAR).
+     La primera viñeta de cada diapositiva baja al 60 % cuando entra la segunda (04-reglas.js). -->
+<section class="secuencia" id="reglas">
+  <div class="escenario">
+    <!-- D20: el año (intervalo: el cero se corre) y el dinero (razón: el cero tiene candado) -->
+    <p class="rg-nota rg-nota-anio" id="reglas-nota-anio" data-en="1.1" data-sale-en="1.3" data-sale="ocultar"
+       data-clase-en="1.2:rg-baja 1.3:-rg-baja">El cero se corre: <b>intervalo</b></p>
+    <figure class="medida rg-arriba" id="reglas-anio" data-esquema="DATOS.medidas.anio" data-ancho="880" data-inicial="marca=a b"
+            data-en="1.0" data-sale-en="1.3" data-sale="ocultar"
+            data-estados="cero=300>0; arrastrar=cero | atenuar=todo; arrastrar=no" data-pasos-en="1.1 1.2"
+            data-clase-en="1.1:rg-viva 1.2:-rg-viva"
+            aria-label="Recta de los años con un cero que se puede correr: las marcas del año 1000 y del 2000 se quedan y sus lecturas cambian"></figure>
+    <p class="rg-nota rg-nota-dinero" id="reglas-nota-dinero" data-en="1.2" data-sale-en="1.3" data-sale="ocultar">El cero tiene candado: <b>razón</b></p>
+    <figure class="medida rg-abajo" id="reglas-dinero" data-esquema="DATOS.medidas.dinero" data-ancho="880" data-inicial="marca=a b"
+            data-en="1.0" data-sale-en="1.3" data-sale="ocultar"
+            data-estados="atenuar=todo | atenuar=no; cero=intenta; arrastrar=cero" data-pasos-en="1.1 1.2"
+            data-clase-en="1.2:rg-viva 1.3:-rg-viva"
+            aria-label="Recta del dinero para recreación, en miles de pesos, con el cero fijo con candado: si se intenta correr, tiembla y vuelve"></figure>
+    <i data-en="1.2" data-verbo="contener" data-de="#reglas-dinero .tirador" data-margen="14"></i>
+
+    <!-- D20.3: las sesiones de terapia, un conteo (cero fijo); en el 4, las marcas 2 y 4 y las dos copias del tramo de 2 -->
+    <figure class="medida rg-medio" id="reglas-sesiones" data-esquema="DATOS.medidas.sesiones" data-ancho="880"
+            data-en="1.3" data-sale-en="2.0" data-sale="ocultar"
+            data-estados="marca=a b; veces=a b" data-pasos-en="1.4"
+            aria-label="Recta de las sesiones de terapia, de 0 a 6, con el cero fijo: las marcas de 2 y de 4 sesiones y dos copias del tramo de 2 desde el cero, por 2"></figure>
+
+    <!-- D21: los aciertos en una prueba de memoria (datos de ejemplo) -->
+    <p class="rg-nota rg-nota-conteo" id="reglas-nota-conteo" data-en="2.0" data-sale-en="2.2" data-sale="ocultar"
+       data-clase-en="2.1:rg-baja 2.2:-rg-baja">Como conteo de aciertos: <b>razón</b></p>
+    <figure class="medida rg-aciertos" id="reglas-aciertos" data-esquema="DATOS.medidas.aciertos" data-ancho="880" data-inicial="marca=x"
+            data-en="2.0" data-sale-en="2.2" data-sale="ocultar"
+            data-estados="bajo-piso=si" data-pasos-en="2.1" data-clase-en="2.1:rg-sin-candado 2.2:-rg-sin-candado"
+            aria-label="Recta de los aciertos en una prueba de memoria, de 0 a 10, con una marca en 6: como conteo tiene el cero fijo; como medida de la memoria, la propiedad sigue a la izquierda del 0"></figure>
+    <p class="rg-nota rg-nota-memoria" id="reglas-nota-memoria" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">Como medida de la memoria: <b>intervalo</b></p>
+
+    <!-- D21.2: la edad en años de ocho personas (datos de ejemplo); en el 3, los tres rangos con su cuenta -->
+    <figure class="medida rg-edad" id="reglas-edad" data-esquema="DATOS.medidas.edad" data-casos="p" data-ancho="880"
+            data-inicial="puntos=DATOS.medidas.edad.personas" data-en="2.2"
+            data-estados="rangos=si" data-pasos-en="2.3"
+            aria-label="Recta de la edad en años, de 0 a 80, con ocho personas como puntos, que bajan a tres rangos: de 18 a 29, con 3 personas; de 30 a 49, con 3, y de 50 o más, con 2"></figure>
+    <!-- (14 dic, la sesión: la flecha, más amplia y con la cruz mayor; la recta de la edad, más grande, a 980 px)
+         D21.4 (crea local): la flecha de vuelta de los rangos a la recta, tachada. Las mismas unidades que la recta de la edad, con 100 px más a la derecha: va del último rango a la unidad «años».
+         NEGAR cruza un cuadro sin trazo en la mitad de la flecha (sobre la flecha entera, la cruz toca el «80» de la regla) -->
+    <svg class="diagrama rg-vuelta" id="reglas-vuelta" viewBox="0 0 980 300" aria-label="Una flecha de los rangos de vuelta a los años, tachada">
+      <g data-en="2.4"><path class="flecha" d="M796 214 C985 240 990 70 905 96"/><rect class="rg-cruce" x="912" y="128" width="56" height="56"/></g>
+    </svg>
+    <i data-en="2.4" data-verbo="negar" data-de="#reglas-vuelta rect.rg-cruce" data-atenuar="no"></i>
+    <p class="rg-ejemplo" id="reglas-ejemplo" data-en="2.0">Datos de ejemplo</p>
+  </div>
+
+  <!-- D20 · Reglas: ¿intervalo o razón? -->
+  <div class="diapositiva arriba" id="reglas-d20" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Reglas: ¿intervalo o razón?</h2>
+    <ul class="lista rg-lado">
+      <li class="rg-primera"><b>¿El cero es ausencia?</b> Si el 0 significa que no hay nada de la propiedad, la escala es de <b>razón</b>. Si lo fija una regla o es el límite del instrumento, es de <b>intervalo</b>.</li>
+      <li data-paso="3"><b>Todo conteo es de razón.</b> 0 sesiones es no haber ido a ninguna, y 4 sesiones son el doble de 2.</li>
+    </ul>
+  </div>
+
+  <!-- D21 · Más reglas: ¿intervalo o razón? -->
+  <div class="diapositiva arriba" id="reglas-d21" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Más reglas: ¿intervalo o razón?</h2>
+    <ul class="lista rg-lado">
+      <li class="rg-primera"><b>Depende de qué represente el número.</b> Los aciertos en una prueba de memoria son de razón como conteo de aciertos; como medida de la memoria son de intervalo, porque 0 aciertos no es ausencia de memoria.</li>
+      <li data-paso="2"><b>Se puede bajar de nivel.</b> Las escalas son acumulativas: la edad en años (razón) se agrupa en rangos (ordinal), pero de los rangos no se vuelve a los años (Corbetta, 2003).</li>
+    </ul>
+  </div>
+</section>

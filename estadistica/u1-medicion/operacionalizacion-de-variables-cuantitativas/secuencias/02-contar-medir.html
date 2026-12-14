@@ -1,0 +1,295 @@
+<!-- S2-contar-medir (D4 a D9 del Word, guion del 11 dic): contar o medir, la variable discreta y la continua.
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas; cada figura en px):
+       · la mano que cuenta y la regla que mide en 3D (GAP-local, 02-contar-medir.js: Tres.escena y respaldo SVG), solo en la D4;
+       · la recta discreta (figure.medida, DATOS.medidas.hermanos), de la D5 a la D9, y la continua (DATOS.medidas.nota),
+         de la D7 a la D9. Se dibujan una vez; su lugar en cada diapositiva lo pone el .js (valores absolutos);
+       · la fila de los hermanos (pieza propia, div.cm-fila: una persona en plano sobre cada entero y media persona tachada
+         sobre el 2,5; la arma el .js con el maniquí en plano de la D4), solo en la D5;
+       · las seis reglas de la D8 (figure.medida continua, DATOS.medidas.d8: una por ejemplo, con su unidad y su recorrido,
+         porque la regla no cambia de unidad por estado), abajo, cada una con su ejemplo;
+       · dos recintos propios (D6.8 y D9.3).
+     Puerta 3, ronda 1, tanda 2 (13 dic): la D5 con la definición en .def-caja y la fila de los hermanos; la D6 con un .ej-par
+     por ejemplo (lámina y ficha) y la recta abajo, de 0 a 6 (dominio=0 6), donde cada ejemplo deja su punto (puntos=+v).
+     Tanda 3 (13 dic): la D7 como la D5 (.def-caja, el ejemplo como viñeta, las dos rectas de 880 px); la D8 como la D6 (un
+     .ej-par por ejemplo y su regla abajo; las dos rectas de la D7 se van y vuelven en la D9, en el .js); la D9 con la guía de
+     mirada (las viñetas anteriores al 60 %). -->
+<section class="secuencia" id="contar-medir">
+  <div class="escenario">
+    <!-- D4: contar con los dedos y medir con una regla (GAP-local en 3D) -->
+    <figure class="cm-mano" id="contar-medir-mano" data-pasos-en="1.1 1.2 1.3 1.4" data-sale-en="2.0" data-sale="ocultar"
+            aria-label="A la izquierda, una mano levanta un dedo por cada una de cuatro personas. A la derecha, la escuadra de una regla vertical baja hasta la cabeza de una persona y queda entre dos marcas"></figure>
+
+    <!-- la recta discreta: los hermanos (D5), encabezado de su bandeja (D6), contraste al 60 % (D7 y D8) y regla (D9).
+         Puerta 3, ronda 1 (13 dic): en la D5 los saltos van con el ejemplo (paso 3) y el 2,5 tachado en el 4; en la D6 la recta
+         va abajo, de 0 a 6, y la marca salta desde 0 hasta lo que se cuenta en cada lámina (4, 4, 6, 3, 5 y 3) y deja su punto -->
+    <figure class="medida cm-recta" id="contar-medir-disc" data-esquema="DATOS.medidas.hermanos" data-ancho="780" data-en="2.0"
+            data-estados="foco=valores | foco=no; marca=h:0>1>2>3 | negar=2,5; marca=h:3; arrastrar=h | negar=no; arrastrar=no; cifras=no; dominio=0 6; marca=h:0 | marca=h:0>1>2>3>4; puntos=+4 | marca=h:0>1>2>3>4; puntos=+4 | marca=h:0>1>2>3>4>5>6; puntos=+6 | marca=h:0>1>2>3; puntos=+3 | marca=h:0>1>2>3>4>5; puntos=+5 | marca=h:0>1>2>3; puntos=+3 | atenuar=todo; puntos=no; dominio=no; cifras=si; marca=h:3 | resaltar=2 3 | resaltar=no | atenuar=no | foco=regla | foco=no; atenuar=todo | atenuar=no"
+            data-pasos-en="2.1 2.3 2.4 3.0 3.1 3.2 3.3 3.4 3.5 3.6 4.0 4.2 4.3 6.0 6.1 6.2 6.3"
+            data-clase-en="4.0:cm-sin-marca 6.0:-cm-sin-marca"
+            aria-label="Recta de 0 a 5 con marcas solo en los enteros y una marca que salta de un entero al siguiente"></figure>
+
+    <!-- la recta continua: la nota de estadística (D7), encabezado de su bandeja (D8) y regla (D9) -->
+    <figure class="medida cm-recta" id="contar-medir-cont" data-esquema="DATOS.medidas.nota" data-ancho="780" data-en="4.0"
+            data-estados="resaltar=2 3 | resaltar=no | marca=n:4,0>4,5>3,8>4,25 | dominio=4 5; marca=n:4,15 | dominio=4,1 4,2; marca=n:4,152 | dominio=no; arrastrar=n | atenuar=todo | atenuar=no; foco=regla | foco=no"
+            data-pasos-en="4.2 4.3 4.4 4.5 4.6 4.7 6.1 6.2 6.3"
+            data-clase-en="5.0:cm-sin-marca 6.0:-cm-sin-marca"
+            aria-label="Recta de 0 a 5 con décimas y una marca que se desliza sin saltos y muestra su valor con decimales"></figure>
+
+    <!-- D5: la fila de los hermanos, sobre la recta (pieza propia; el .js la dibuja y la mueve en los momentos 2.3 y 2.4) -->
+    <div class="cm-fila" id="contar-medir-fila" data-en="2.0" data-sale-en="3.0" data-sale="ocultar" aria-hidden="true"></div>
+
+    <!-- D6: el recinto de la recta con sus seis puntos -->
+    <div class="cm-recinto cm-recinto-d6" data-en="3.8" data-sale-en="4.0" data-sale="ocultar"></div>
+
+    <!-- D8 (13 dic, tanda 3): la regla de cada ejemplo, abajo; entra con su ejemplo y la marca se desliza de 0 al valor.
+         El recorrido va en data-inicial: la entrada de figure.medida aplica su estado inicial al final y pisaría un estado del mismo momento -->
+    <figure class="medida cm-r8" id="contar-medir-r8-sueno" data-esquema="DATOS.medidas.d8.sueno" data-ancho="1000"
+            data-en="5.1" data-sale-en="5.2" data-sale="ocultar" data-inicial="marca=v:0>6,5"
+            aria-label="Regla de 0 a 12 horas; la marca se desliza hasta 6,5 horas"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-reaccion" data-esquema="DATOS.medidas.d8.reaccion" data-ancho="1000"
+            data-en="5.2" data-sale-en="5.3" data-sale="ocultar" data-inicial="marca=v:0>315"
+            aria-label="Regla de 0 a 600 milisegundos; la marca se desliza hasta 315 milisegundos"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-cortisol" data-esquema="DATOS.medidas.d8.cortisol" data-ancho="1000"
+            data-en="5.3" data-sale-en="5.4" data-sale="ocultar" data-inicial="marca=v:0>12,4"
+            aria-label="Regla de 0 a 30 nanomoles por litro; la marca se desliza hasta 12,4"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-dolor" data-esquema="DATOS.medidas.d8.dolor" data-ancho="1000"
+            data-en="5.4" data-sale-en="5.5" data-sale="ocultar" data-inicial="marca=v:0>57"
+            aria-label="Regla de 0 a 100 milímetros; la marca se desliza hasta 57 milímetros"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-peso" data-esquema="DATOS.medidas.d8.peso" data-ancho="1000"
+            data-en="5.5" data-sale-en="5.6" data-sale="ocultar" data-inicial="marca=v:0>68,5"
+            aria-label="Regla de 0 a 120 kilogramos; la marca se desliza hasta 68,5 kilogramos"></figure>
+    <!-- (13 dic) el CI reemplaza a la estatura (decisión del docente); su regla va de 40 a 160, porque su 0 no existe -->
+    <figure class="medida cm-r8" id="contar-medir-r8-ci" data-esquema="DATOS.medidas.d8.ci" data-ancho="1000"
+            data-en="5.6" data-sale-en="5.7" data-sale="ocultar" data-inicial="marca=v:40>108"
+            aria-label="Regla de 40 a 160 puntos de CI; la marca se desliza hasta 108 puntos"></figure>
+
+    <!-- D9: el recinto de las dos rectas (la misma propiedad da las dos) -->
+    <div class="cm-recinto cm-recinto-d9" data-en="6.3" data-sale-en="6.4" data-sale="ocultar"></div>
+  </div>
+
+  <!-- D4 · Formas de asignar un valor numérico a un hecho -->
+  <div class="diapositiva arriba" id="contar-medir-d4" data-composicion="C9" data-escenario="140 185 1640 815">
+    <h2>Formas de asignar un valor numérico a un hecho</h2>
+    <p class="cm-linea">Una variable es <b>cuantitativa</b> cuando, como investigadores, podemos asociarle una <b>cantidad numérica</b>. Hay dos formas de hacer esa asignación.</p>
+    <!-- puerta 3, ronda 1 (13 dic): cada forma en viñetas, una línea las separa (regla del contraste) y sin el celular -->
+    <div class="cm-v cm-v-izq" data-paso="1">
+      <p class="cm-tit">Conteo</p>
+      <ul class="lista">
+        <li>Se enumeran <b>unidades discretas</b>, completas e indivisibles.</li>
+        <li>Al contar las personas de un salón se obtienen <b>números enteros</b> (1, 2, 3, 4…).</li>
+        <li>No hay 2,5 personas.</li>
+      </ul>
+    </div>
+    <i class="separador" data-paso="3" style="--x: 960px; --y: 290px; --alto: 700px"></i>
+    <div class="cm-v cm-v-der" data-paso="3">
+      <p class="cm-tit">Magnitud</p>
+      <ul class="lista">
+        <li>Se usa una <b>unidad de medida</b> establecida (el metro, el kilogramo, el minuto).</li>
+        <li>Expresa <b>cuánto hay</b> de una característica.</li>
+        <li>Aquí sí hay fracciones: 1,75 metros, 68,5 kilogramos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D5 · Cuantificación por conteo: la variable discreta -->
+  <div class="diapositiva arriba" id="contar-medir-d5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Cuantificación por conteo: la variable discreta</h2>
+    <div class="cm-col def-caja">
+      <p class="def-nombre">Variable discreta</p>
+      <p class="cm-def">Una variable cuantitativa es <b>discreta</b> cuando se obtiene <b>contando</b>.</p>
+      <ul class="lista cm-lado">
+        <!-- puerta 3, ronda 1 (13 dic): «Valores separados» y «Sin estados intermedios» decían lo mismo y van en una; el ejemplo es viñeta -->
+        <li data-paso="1"><b>Valores separados.</b> Van uno después de otro, sin estados intermedios: en el registro no hay lugar a fracciones ni decimales.</li>
+        <li data-paso="2"><b>Números enteros.</b> Se registra con 0, 1, 2, 3…, porque cada unidad está completa.</li>
+        <li data-paso="3"><b>Ejemplo.</b> «¿Cuántos hermanos tiene?»: 0, 1, 2, 3… Nadie tiene 2,5 hermanos: los valores <b>saltan</b> de un entero al siguiente.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D6 · Ejemplos de variables discretas: un ejemplo por paso (la lámina y su ficha: tema, pregunta literal, cómo se registra,
+       el espacio para la cantidad y lo que se cuenta en la lámina); en el 7, la lista de las seis preguntas (para el PDF) -->
+  <div class="diapositiva arriba" id="contar-medir-d6" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables discretas</h2>
+    <p class="cm-linea">Variables de temas distintos. ¿Hay <b>estados intermedios</b>?</p>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-terapia.jpg" width="1920" height="1080" alt="Un consultorio con dos sillones y, en la pared, un calendario con cuatro días marcados"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">¿A cuántas sesiones de terapia asistió este mes?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> sesiones</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 4 sesiones</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-memoria.jpg" width="1920" height="1080" alt="Una persona juega a las parejas con tarjetas sobre una mesa; cuatro tarjetas están destapadas"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Cognición</p>
+        <p class="ej-variable">¿Cuántos errores tuvo en la tarea de memoria?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> errores</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 4 errores</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-notificaciones.jpg" width="1920" height="1080" alt="Un celular sobre una mesa con seis notificaciones en la pantalla"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Redes sociales</p>
+        <p class="ej-variable">¿Cuántas notificaciones recibió en la última hora?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> notificaciones</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 6 notificaciones</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-empleos.jpg" width="1920" height="1080" alt="Una persona con un maletín frente a tres locales de una calle"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Trabajo</p>
+        <p class="ej-variable">¿Cuántos empleos tuvo en el último año?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> empleos</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 3 empleos</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-materias.jpg" width="1920" height="1080" alt="Cinco cuadernos apilados en un escritorio, con una lámpara y un morral"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Educación</p>
+        <p class="ej-variable">¿Cuántas materias cursa este semestre?</p>
+        <p class="ej-cats">1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> materias</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 5 materias</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-frutas.jpg" width="1920" height="1080" alt="Un plato con tres frutas: una manzana, un banano y una naranja"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Hábitos</p>
+        <p class="ej-variable">¿Cuántas frutas comió ayer?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> frutas</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 3 frutas</p>
+      </div>
+    </div>
+    <ul class="ej-lista" data-paso="7">
+      <li><b>Clínica.</b> ¿A cuántas sesiones de terapia asistió este mes?</li>
+      <li><b>Cognición.</b> ¿Cuántos errores tuvo en la tarea de memoria?</li>
+      <li><b>Redes sociales.</b> ¿Cuántas notificaciones recibió en la última hora?</li>
+      <li><b>Trabajo.</b> ¿Cuántos empleos tuvo en el último año?</li>
+      <li><b>Educación.</b> ¿Cuántas materias cursa este semestre?</li>
+      <li><b>Hábitos.</b> ¿Cuántas frutas comió ayer?</li>
+    </ul>
+    <p class="cm-pie" data-paso="8"><b>No.</b> En todos se cuentan <b>unidades completas</b>, que no se dividen.</p>
+  </div>
+
+  <!-- D7 · Cuantificación por magnitud: la variable continua -->
+  <div class="diapositiva arriba" id="contar-medir-d7" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Cuantificación por magnitud: la variable continua</h2>
+    <div class="cm-col def-caja">
+      <p class="def-nombre">Variable continua</p>
+      <p class="cm-def">Una variable cuantitativa es <b>continua</b> cuando se le asigna una <b>magnitud</b> con una unidad de medida.</p>
+      <!-- puerta 3, ronda 1, tanda 3 (13 dic): la definición en su cuadro y el ejemplo como viñeta; al entrar cada viñeta, la anterior baja al 60 % (.js) -->
+      <ul class="lista cm-lado">
+        <li data-paso="1"><b>Unidad de medida.</b> Se compara el objeto con una unidad establecida (el metro, el segundo, el grado).</li>
+        <li data-paso="2"><b>Estados intermedios.</b> Entre dos valores cualesquiera caben infinitos valores.</li>
+        <li data-paso="3"><b>Fracciones y decimales.</b> Se registran con la precisión que permita el instrumento: una balanza de cocina llega al gramo y una de laboratorio, al miligramo.</li>
+        <li data-paso="4"><b>Ejemplo.</b> La nota de estadística, de 0 a 5: 4,0; 4,5; 3,8; 4,25. Entre 4 y 5 caben 4,1, 4,15 y 4,152.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D8 · Ejemplos de variables continuas (13 dic, tanda 3: como la D6). Un ejemplo por paso (la lámina y su ficha: tema, pregunta
+       o instrucción literal, unidad, el espacio para la cantidad y el ejemplo) y su regla abajo (escenario); en el 7, la tabla de las
+       seis variables con su unidad (14 dic); en el 8, la línea de las unidades y un recuadro en el tiempo de reacción -->
+  <div class="diapositiva arriba" id="contar-medir-d8" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables continuas</h2>
+    <p class="cm-linea">Cada una con su <b>unidad de medida</b>.</p>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-sueno.jpg" width="1920" height="1080" alt="Una cama deshecha al amanecer y, en la mesa de noche, un reloj de agujas sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Sueño</p>
+        <p class="ej-variable">¿Cuántas horas durmió anoche?</p>
+        <p class="ej-cats"><b>Unidad:</b> horas (h)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> h</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 6,5 h</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-reaccion.jpg" width="1920" height="1080" alt="Una mano a punto de oprimir un botón redondo junto a una luz que se acaba de encender"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Cognición</p>
+        <p class="ej-variable">Oprima el botón apenas se encienda la luz</p>
+        <p class="ej-cats"><b>Unidad:</b> milisegundos (ms)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> ms</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 315 ms</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-cortisol.jpg" width="1920" height="1080" alt="Un tubo con una muestra de saliva en una gradilla de laboratorio, junto a una pipeta"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Estrés</p>
+        <p class="ej-variable">Cortisol en una muestra de saliva, medido en el laboratorio</p>
+        <p class="ej-cats"><b>Unidad:</b> nanomoles por litro (nmol/L)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> nmol/L</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 12,4 nmol/L</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-dolor.jpg" width="1920" height="1080" alt="Una hoja con una línea horizontal y una marca a mano en un punto de la línea, y un bolígrafo"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Dolor</p>
+        <p class="ej-variable">Marque en la línea cuánto dolor siente ahora</p>
+        <p class="ej-cats"><b>Unidad:</b> milímetros (mm)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> mm</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 57 mm</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-peso.jpg" width="1920" height="1080" alt="Dos pies descalzos sobre una báscula de baño con aguja y sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Salud</p>
+        <p class="ej-variable">Súbase a la báscula</p>
+        <p class="ej-cats"><b>Unidad:</b> kilogramos (kg)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> kg</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 68,5 kg</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-ci.jpg" width="1920" height="1080" alt="Una persona, de espaldas, arma con cubos rojos y blancos el diseño de una tarjeta; al otro lado de la mesa, las manos de la examinadora con un tablero"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Inteligencia</p>
+        <p class="ej-variable">Resuelva las tareas de la prueba de inteligencia</p>
+        <p class="ej-cats"><b>Unidad:</b> puntos de cociente intelectual (CI)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> puntos</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 108 puntos</p>
+      </div>
+    </div>
+    <!-- (14 dic) la lista pasó a tabla, pedido del docente: Tema, Variable, Unidad de medida y Ejemplo (la tabla del Word, sin la pregunta) -->
+    <table class="tabla cm-tabla8" data-paso="7">
+      <thead><tr><th>Tema</th><th>Variable</th><th>Unidad de medida</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Sueño</td><td>Horas que durmió anoche</td><td>Horas (h)</td><td>6,5 h</td></tr>
+        <tr><td>Cognición</td><td>Tiempo de reacción</td><td>Milisegundos (ms)</td><td>315 ms</td></tr>
+        <tr><td>Estrés</td><td>Cortisol en saliva</td><td>Nanomoles por litro (nmol/L)</td><td>12,4 nmol/L</td></tr>
+        <tr><td>Dolor</td><td>Escala analógica visual</td><td>Milímetros (mm)</td><td>57 mm</td></tr>
+        <tr><td>Salud</td><td>Peso corporal</td><td>Kilogramos (kg)</td><td>68,5 kg</td></tr>
+        <tr><td>Inteligencia</td><td>Cociente intelectual (CI)</td><td>Puntos de CI</td><td>108 puntos</td></tr>
+      </tbody>
+    </table>
+    <div class="guia-recuadro" data-paso="8" data-guia=".cm-tabla8 | tbody tr:nth-child(2)" data-margen="8"></div>
+    <p class="cm-pie" data-paso="8">Una misma variable puede expresarse en distintas unidades (el tiempo de reacción en milisegundos o en segundos), pero dentro de un estudio se usa <b>una sola</b>.</p>
+  </div>
+
+  <!-- D9 · Reglas: ¿discreta o continua? (C8; la línea «En el diseño…» del Word es una instrucción y no va en pantalla) -->
+  <div class="diapositiva arriba" id="contar-medir-d9" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>Reglas: ¿discreta o continua?</h2>
+    <p class="recuadro cm-recuadro"><b>Depende de cómo se decida medir.</b> Una misma propiedad puede dar una variable discreta o una continua.</p>
+    <ul class="lista cm-reglas">
+      <li data-paso="1"><b>Contar.</b> Si la regla de registro cuenta unidades completas, la variable es <b>discreta</b>.</li>
+      <li data-paso="2"><b>Medir.</b> Si la regla compara con una unidad de medida, la variable es <b>continua</b>.</li>
+      <li data-paso="3"><b>El sueño.</b> Las horas que durmió anoche dan una continua; las noches de la semana en que durmió menos de 6 horas, una discreta.</li>
+      <li data-paso="4"><b>El uso del celular.</b> El tiempo de pantalla da una continua; los desbloqueos, una discreta.</li>
+    </ul>
+    <i data-paso="5" data-verbo="señalar" data-de="#contar-medir-d9 .cm-recuadro" data-entre="#contar-medir-d9 .cm-reglas > li" data-color="tinta"></i>
+  </div>
+</section>

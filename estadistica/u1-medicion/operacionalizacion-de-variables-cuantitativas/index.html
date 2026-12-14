@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="es" data-paleta="naranja crema">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operacionalización de variables cuantitativas</title>
+<!-- credito -->
+<meta name="author" content="Mateo Belalcazar">
+<meta name="citation_author" content="Belalcazar, Mateo">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="materiales" content="estadistica">
+<meta name="materiales-tipo" content="clase">
+<meta name="citation_title" content="Operacionalización de variables cuantitativas">
+<meta name="citation_publication_date" content="2026">
+<!-- /credito -->
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+<!-- secuencias:css -->
+<link rel="stylesheet" href="secuencias/01-apertura.css">
+<link rel="stylesheet" href="secuencias/02-contar-medir.css">
+<link rel="stylesheet" href="secuencias/03-intervalo.css">
+<link rel="stylesheet" href="secuencias/04-razon.css">
+<link rel="stylesheet" href="secuencias/04-reglas.css">
+<link rel="stylesheet" href="secuencias/05-likert.css">
+<link rel="stylesheet" href="secuencias/06-cierre.css">
+<!-- /secuencias:css -->
+</head>
+<body>
+<!-- Operacionalización de variables cuantitativas. Diapositivas web hechas con el motor (copia fija en motor/; uso en motor/MOTOR.md).
+     El contenido sale del Word base de la clase; cada marca se traduce con la tabla de MOTOR.md.
+     Revisar después de cada cambio: uv run ~/Desktop/Cursos/diapositivas-web/herramientas/clase.py revisar <carpeta de la clase> -->
+<main id="lienzo" data-titulo="Operacionalización de variables cuantitativas">
+
+  <!-- Las diapositivas viven en secuencias/NN-*.html (y .js/.css) y `clase.py unir` las arma aquí, entre las marcas.
+       No se edita entre las marcas: se edita el archivo de cada secuencia. Contrato en diapositivas-web/SISTEMA.md. -->
+  <!-- secuencias -->
+<!-- secuencias/00-portada.html -->
+<!-- Portada: el curso (antetítulo), el nombre técnico del tema, «Mateo Belalcazar» y sus títulos abreviados; nunca la universidad (DECISIONES.md).
+     El curso y los títulos los pone clase.py portada (publicacion.json, cursos.json y herramientas/autor.json). -->
+<section class="diapositiva portada">
+  <p class="antetitulo">Estadística</p>
+  <h1 class="largo">Operacionalización de variables cuantitativas</h1>
+  <hr class="regla">
+  <p class="pie">Mateo Belalcazar</p>
+  <p class="titulos">Ps., M.Sc. en Estadística</p>
+</section>
+
+
+<!-- secuencias/01-apertura.html -->
+<!-- 01-apertura (D2 y D3 del Word, guion del 11 dic): sueltas.
+     · D2: la pregunta de la meta y el árbol de los tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos),
+       con la rama Cuantitativas vacía (data-ocultos="intervalo razon") y el momento «apertura».
+     · D3: la ruta de Corbetta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta) llena con el celular; las viñetas
+       del Word son las columnas de sus cajas (columna=, desde DATOS.esquemas.ruta.celular). Desde la puerta 3 (13 dic), un
+       solo ejemplo, la frecuencia (los desbloqueos), y sin el recuadro «un concepto, dos variables»: 5 pasos.
+     · D2: las dos preguntas, centradas (13 dic). -->
+
+<!-- D2 · La pregunta de hoy (C2) -->
+<section class="diapositiva arriba apertura" id="apertura-d2" data-composicion="C2">
+  <h2>La pregunta de hoy</h2>
+  <p class="pregunta ap-q1" data-paso="0" data-sale="atenuar">¿Cómo se convierte un concepto psicológico en una cantidad? ¿Qué podemos decir con esos números?</p>
+  <p class="ap-q2" data-paso="1">¿Cómo podemos medir con números a las personas?</p>
+  <figure class="arbol ap-tipos" id="apertura-tipos" data-esquema="DATOS.esquemas.tipos" data-ocultos="intervalo razon" data-paso="2"
+          data-estados="DATOS.esquemas.tipos.momentos.apertura" data-pasos-en="3"
+          aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas, que todavía no tiene ramas"></figure>
+  <i data-paso="3" data-verbo="contener" data-de="#apertura-tipos .n-cuanti, #apertura-tipos .h-intervalo, #apertura-tipos .h-razon" data-margen="14"></i>
+</section>
+
+<!-- D3 · Del concepto a una cantidad (C3): la ruta con sus columnas -->
+<section class="diapositiva arriba apertura" id="apertura-d3" data-composicion="C3">
+  <h2>Del concepto a una cantidad</h2>
+  <p class="ap-linea">Un concepto da una variable cuantitativa cuando la regla de registro le asigna una cantidad.</p>
+  <figure class="cadena ap-ruta" id="apertura-ruta" data-esquema="DATOS.esquemas.ruta" data-atenuar="todo"
+          data-estados="columna=concepto:DATOS.esquemas.ruta.celular.concepto; foco=concepto | columna=conceptual:DATOS.esquemas.ruta.celular.conceptual; foco=conceptual | columna=operacional:DATOS.esquemas.ruta.celular.operacional; foco=operacional | columna=variable:DATOS.esquemas.ruta.celular.variable; foco=variable | columna=valores:Ya no es una categoría sino una cantidad: &lt;b&gt;63 desbloqueos&lt;/b&gt;.; foco=valores"
+          data-pasos-en="1 2 3 4 5"
+          aria-label="La ruta de Corbetta llena con el uso del celular: Concepto, el uso del celular; Definición conceptual, la frecuencia con que una persona interactúa con su teléfono en un periodo; Definición operacional, una pregunta respondida con el registro de uso del celular; Variable, los desbloqueos de ayer; Valores, una cantidad como 63 desbloqueos"></figure>
+</section>
+
+
+<!-- secuencias/02-contar-medir.html -->
+<!-- S2-contar-medir (D4 a D9 del Word, guion del 11 dic): contar o medir, la variable discreta y la continua.
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas; cada figura en px):
+       · la mano que cuenta y la regla que mide en 3D (GAP-local, 02-contar-medir.js: Tres.escena y respaldo SVG), solo en la D4;
+       · la recta discreta (figure.medida, DATOS.medidas.hermanos), de la D5 a la D9, y la continua (DATOS.medidas.nota),
+         de la D7 a la D9. Se dibujan una vez; su lugar en cada diapositiva lo pone el .js (valores absolutos);
+       · la fila de los hermanos (pieza propia, div.cm-fila: una persona en plano sobre cada entero y media persona tachada
+         sobre el 2,5; la arma el .js con el maniquí en plano de la D4), solo en la D5;
+       · las seis reglas de la D8 (figure.medida continua, DATOS.medidas.d8: una por ejemplo, con su unidad y su recorrido,
+         porque la regla no cambia de unidad por estado), abajo, cada una con su ejemplo;
+       · dos recintos propios (D6.8 y D9.3).
+     Puerta 3, ronda 1, tanda 2 (13 dic): la D5 con la definición en .def-caja y la fila de los hermanos; la D6 con un .ej-par
+     por ejemplo (lámina y ficha) y la recta abajo, de 0 a 6 (dominio=0 6), donde cada ejemplo deja su punto (puntos=+v).
+     Tanda 3 (13 dic): la D7 como la D5 (.def-caja, el ejemplo como viñeta, las dos rectas de 880 px); la D8 como la D6 (un
+     .ej-par por ejemplo y su regla abajo; las dos rectas de la D7 se van y vuelven en la D9, en el .js); la D9 con la guía de
+     mirada (las viñetas anteriores al 60 %). -->
+<section class="secuencia" id="contar-medir">
+  <div class="escenario">
+    <!-- D4: contar con los dedos y medir con una regla (GAP-local en 3D) -->
+    <figure class="cm-mano" id="contar-medir-mano" data-pasos-en="1.1 1.2 1.3 1.4" data-sale-en="2.0" data-sale="ocultar"
+            aria-label="A la izquierda, una mano levanta un dedo por cada una de cuatro personas. A la derecha, la escuadra de una regla vertical baja hasta la cabeza de una persona y queda entre dos marcas"></figure>
+
+    <!-- la recta discreta: los hermanos (D5), encabezado de su bandeja (D6), contraste al 60 % (D7 y D8) y regla (D9).
+         Puerta 3, ronda 1 (13 dic): en la D5 los saltos van con el ejemplo (paso 3) y el 2,5 tachado en el 4; en la D6 la recta
+         va abajo, de 0 a 6, y la marca salta desde 0 hasta lo que se cuenta en cada lámina (4, 4, 6, 3, 5 y 3) y deja su punto -->
+    <figure class="medida cm-recta" id="contar-medir-disc" data-esquema="DATOS.medidas.hermanos" data-ancho="780" data-en="2.0"
+            data-estados="foco=valores | foco=no; marca=h:0>1>2>3 | negar=2,5; marca=h:3; arrastrar=h | negar=no; arrastrar=no; cifras=no; dominio=0 6; marca=h:0 | marca=h:0>1>2>3>4; puntos=+4 | marca=h:0>1>2>3>4; puntos=+4 | marca=h:0>1>2>3>4>5>6; puntos=+6 | marca=h:0>1>2>3; puntos=+3 | marca=h:0>1>2>3>4>5; puntos=+5 | marca=h:0>1>2>3; puntos=+3 | atenuar=todo; puntos=no; dominio=no; cifras=si; marca=h:3 | resaltar=2 3 | resaltar=no | atenuar=no | foco=regla | foco=no; atenuar=todo | atenuar=no"
+            data-pasos-en="2.1 2.3 2.4 3.0 3.1 3.2 3.3 3.4 3.5 3.6 4.0 4.2 4.3 6.0 6.1 6.2 6.3"
+            data-clase-en="4.0:cm-sin-marca 6.0:-cm-sin-marca"
+            aria-label="Recta de 0 a 5 con marcas solo en los enteros y una marca que salta de un entero al siguiente"></figure>
+
+    <!-- la recta continua: la nota de estadística (D7), encabezado de su bandeja (D8) y regla (D9) -->
+    <figure class="medida cm-recta" id="contar-medir-cont" data-esquema="DATOS.medidas.nota" data-ancho="780" data-en="4.0"
+            data-estados="resaltar=2 3 | resaltar=no | marca=n:4,0>4,5>3,8>4,25 | dominio=4 5; marca=n:4,15 | dominio=4,1 4,2; marca=n:4,152 | dominio=no; arrastrar=n | atenuar=todo | atenuar=no; foco=regla | foco=no"
+            data-pasos-en="4.2 4.3 4.4 4.5 4.6 4.7 6.1 6.2 6.3"
+            data-clase-en="5.0:cm-sin-marca 6.0:-cm-sin-marca"
+            aria-label="Recta de 0 a 5 con décimas y una marca que se desliza sin saltos y muestra su valor con decimales"></figure>
+
+    <!-- D5: la fila de los hermanos, sobre la recta (pieza propia; el .js la dibuja y la mueve en los momentos 2.3 y 2.4) -->
+    <div class="cm-fila" id="contar-medir-fila" data-en="2.0" data-sale-en="3.0" data-sale="ocultar" aria-hidden="true"></div>
+
+    <!-- D6: el recinto de la recta con sus seis puntos -->
+    <div class="cm-recinto cm-recinto-d6" data-en="3.8" data-sale-en="4.0" data-sale="ocultar"></div>
+
+    <!-- D8 (13 dic, tanda 3): la regla de cada ejemplo, abajo; entra con su ejemplo y la marca se desliza de 0 al valor.
+         El recorrido va en data-inicial: la entrada de figure.medida aplica su estado inicial al final y pisaría un estado del mismo momento -->
+    <figure class="medida cm-r8" id="contar-medir-r8-sueno" data-esquema="DATOS.medidas.d8.sueno" data-ancho="1000"
+            data-en="5.1" data-sale-en="5.2" data-sale="ocultar" data-inicial="marca=v:0>6,5"
+            aria-label="Regla de 0 a 12 horas; la marca se desliza hasta 6,5 horas"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-reaccion" data-esquema="DATOS.medidas.d8.reaccion" data-ancho="1000"
+            data-en="5.2" data-sale-en="5.3" data-sale="ocultar" data-inicial="marca=v:0>315"
+            aria-label="Regla de 0 a 600 milisegundos; la marca se desliza hasta 315 milisegundos"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-cortisol" data-esquema="DATOS.medidas.d8.cortisol" data-ancho="1000"
+            data-en="5.3" data-sale-en="5.4" data-sale="ocultar" data-inicial="marca=v:0>12,4"
+            aria-label="Regla de 0 a 30 nanomoles por litro; la marca se desliza hasta 12,4"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-dolor" data-esquema="DATOS.medidas.d8.dolor" data-ancho="1000"
+            data-en="5.4" data-sale-en="5.5" data-sale="ocultar" data-inicial="marca=v:0>57"
+            aria-label="Regla de 0 a 100 milímetros; la marca se desliza hasta 57 milímetros"></figure>
+    <figure class="medida cm-r8" id="contar-medir-r8-peso" data-esquema="DATOS.medidas.d8.peso" data-ancho="1000"
+            data-en="5.5" data-sale-en="5.6" data-sale="ocultar" data-inicial="marca=v:0>68,5"
+            aria-label="Regla de 0 a 120 kilogramos; la marca se desliza hasta 68,5 kilogramos"></figure>
+    <!-- (13 dic) el CI reemplaza a la estatura (decisión del docente); su regla va de 40 a 160, porque su 0 no existe -->
+    <figure class="medida cm-r8" id="contar-medir-r8-ci" data-esquema="DATOS.medidas.d8.ci" data-ancho="1000"
+            data-en="5.6" data-sale-en="5.7" data-sale="ocultar" data-inicial="marca=v:40>108"
+            aria-label="Regla de 40 a 160 puntos de CI; la marca se desliza hasta 108 puntos"></figure>
+
+    <!-- D9: el recinto de las dos rectas (la misma propiedad da las dos) -->
+    <div class="cm-recinto cm-recinto-d9" data-en="6.3" data-sale-en="6.4" data-sale="ocultar"></div>
+  </div>
+
+  <!-- D4 · Formas de asignar un valor numérico a un hecho -->
+  <div class="diapositiva arriba" id="contar-medir-d4" data-composicion="C9" data-escenario="140 185 1640 815">
+    <h2>Formas de asignar un valor numérico a un hecho</h2>
+    <p class="cm-linea">Una variable es <b>cuantitativa</b> cuando, como investigadores, podemos asociarle una <b>cantidad numérica</b>. Hay dos formas de hacer esa asignación.</p>
+    <!-- puerta 3, ronda 1 (13 dic): cada forma en viñetas, una línea las separa (regla del contraste) y sin el celular -->
+    <div class="cm-v cm-v-izq" data-paso="1">
+      <p class="cm-tit">Conteo</p>
+      <ul class="lista">
+        <li>Se enumeran <b>unidades discretas</b>, completas e indivisibles.</li>
+        <li>Al contar las personas de un salón se obtienen <b>números enteros</b> (1, 2, 3, 4…).</li>
+        <li>No hay 2,5 personas.</li>
+      </ul>
+    </div>
+    <i class="separador" data-paso="3" style="--x: 960px; --y: 290px; --alto: 700px"></i>
+    <div class="cm-v cm-v-der" data-paso="3">
+      <p class="cm-tit">Magnitud</p>
+      <ul class="lista">
+        <li>Se usa una <b>unidad de medida</b> establecida (el metro, el kilogramo, el minuto).</li>
+        <li>Expresa <b>cuánto hay</b> de una característica.</li>
+        <li>Aquí sí hay fracciones: 1,75 metros, 68,5 kilogramos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D5 · Cuantificación por conteo: la variable discreta -->
+  <div class="diapositiva arriba" id="contar-medir-d5" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Cuantificación por conteo: la variable discreta</h2>
+    <div class="cm-col def-caja">
+      <p class="def-nombre">Variable discreta</p>
+      <p class="cm-def">Una variable cuantitativa es <b>discreta</b> cuando se obtiene <b>contando</b>.</p>
+      <ul class="lista cm-lado">
+        <!-- puerta 3, ronda 1 (13 dic): «Valores separados» y «Sin estados intermedios» decían lo mismo y van en una; el ejemplo es viñeta -->
+        <li data-paso="1"><b>Valores separados.</b> Van uno después de otro, sin estados intermedios: en el registro no hay lugar a fracciones ni decimales.</li>
+        <li data-paso="2"><b>Números enteros.</b> Se registra con 0, 1, 2, 3…, porque cada unidad está completa.</li>
+        <li data-paso="3"><b>Ejemplo.</b> «¿Cuántos hermanos tiene?»: 0, 1, 2, 3… Nadie tiene 2,5 hermanos: los valores <b>saltan</b> de un entero al siguiente.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D6 · Ejemplos de variables discretas: un ejemplo por paso (la lámina y su ficha: tema, pregunta literal, cómo se registra,
+       el espacio para la cantidad y lo que se cuenta en la lámina); en el 7, la lista de las seis preguntas (para el PDF) -->
+  <div class="diapositiva arriba" id="contar-medir-d6" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables discretas</h2>
+    <p class="cm-linea">Variables de temas distintos. ¿Hay <b>estados intermedios</b>?</p>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-terapia.jpg" width="1920" height="1080" alt="Un consultorio con dos sillones y, en la pared, un calendario con cuatro días marcados"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">¿A cuántas sesiones de terapia asistió este mes?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> sesiones</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 4 sesiones</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-memoria.jpg" width="1920" height="1080" alt="Una persona juega a las parejas con tarjetas sobre una mesa; cuatro tarjetas están destapadas"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Cognición</p>
+        <p class="ej-variable">¿Cuántos errores tuvo en la tarea de memoria?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> errores</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 4 errores</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-notificaciones.jpg" width="1920" height="1080" alt="Un celular sobre una mesa con seis notificaciones en la pantalla"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Redes sociales</p>
+        <p class="ej-variable">¿Cuántas notificaciones recibió en la última hora?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> notificaciones</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 6 notificaciones</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-empleos.jpg" width="1920" height="1080" alt="Una persona con un maletín frente a tres locales de una calle"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Trabajo</p>
+        <p class="ej-variable">¿Cuántos empleos tuvo en el último año?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> empleos</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 3 empleos</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-materias.jpg" width="1920" height="1080" alt="Cinco cuadernos apilados en un escritorio, con una lámpara y un morral"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Educación</p>
+        <p class="ej-variable">¿Cuántas materias cursa este semestre?</p>
+        <p class="ej-cats">1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> materias</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 5 materias</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-frutas.jpg" width="1920" height="1080" alt="Un plato con tres frutas: una manzana, un banano y una naranja"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Hábitos</p>
+        <p class="ej-variable">¿Cuántas frutas comió ayer?</p>
+        <p class="ej-cats">0, 1, 2, 3…</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> frutas</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 3 frutas</p>
+      </div>
+    </div>
+    <ul class="ej-lista" data-paso="7">
+      <li><b>Clínica.</b> ¿A cuántas sesiones de terapia asistió este mes?</li>
+      <li><b>Cognición.</b> ¿Cuántos errores tuvo en la tarea de memoria?</li>
+      <li><b>Redes sociales.</b> ¿Cuántas notificaciones recibió en la última hora?</li>
+      <li><b>Trabajo.</b> ¿Cuántos empleos tuvo en el último año?</li>
+      <li><b>Educación.</b> ¿Cuántas materias cursa este semestre?</li>
+      <li><b>Hábitos.</b> ¿Cuántas frutas comió ayer?</li>
+    </ul>
+    <p class="cm-pie" data-paso="8"><b>No.</b> En todos se cuentan <b>unidades completas</b>, que no se dividen.</p>
+  </div>
+
+  <!-- D7 · Cuantificación por magnitud: la variable continua -->
+  <div class="diapositiva arriba" id="contar-medir-d7" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Cuantificación por magnitud: la variable continua</h2>
+    <div class="cm-col def-caja">
+      <p class="def-nombre">Variable continua</p>
+      <p class="cm-def">Una variable cuantitativa es <b>continua</b> cuando se le asigna una <b>magnitud</b> con una unidad de medida.</p>
+      <!-- puerta 3, ronda 1, tanda 3 (13 dic): la definición en su cuadro y el ejemplo como viñeta; al entrar cada viñeta, la anterior baja al 60 % (.js) -->
+      <ul class="lista cm-lado">
+        <li data-paso="1"><b>Unidad de medida.</b> Se compara el objeto con una unidad establecida (el metro, el segundo, el grado).</li>
+        <li data-paso="2"><b>Estados intermedios.</b> Entre dos valores cualesquiera caben infinitos valores.</li>
+        <li data-paso="3"><b>Fracciones y decimales.</b> Se registran con la precisión que permita el instrumento: una balanza de cocina llega al gramo y una de laboratorio, al miligramo.</li>
+        <li data-paso="4"><b>Ejemplo.</b> La nota de estadística, de 0 a 5: 4,0; 4,5; 3,8; 4,25. Entre 4 y 5 caben 4,1, 4,15 y 4,152.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- D8 · Ejemplos de variables continuas (13 dic, tanda 3: como la D6). Un ejemplo por paso (la lámina y su ficha: tema, pregunta
+       o instrucción literal, unidad, el espacio para la cantidad y el ejemplo) y su regla abajo (escenario); en el 7, la tabla de las
+       seis variables con su unidad (14 dic); en el 8, la línea de las unidades y un recuadro en el tiempo de reacción -->
+  <div class="diapositiva arriba" id="contar-medir-d8" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables continuas</h2>
+    <p class="cm-linea">Cada una con su <b>unidad de medida</b>.</p>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-sueno.jpg" width="1920" height="1080" alt="Una cama deshecha al amanecer y, en la mesa de noche, un reloj de agujas sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Sueño</p>
+        <p class="ej-variable">¿Cuántas horas durmió anoche?</p>
+        <p class="ej-cats"><b>Unidad:</b> horas (h)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> h</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 6,5 h</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-reaccion.jpg" width="1920" height="1080" alt="Una mano a punto de oprimir un botón redondo junto a una luz que se acaba de encender"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Cognición</p>
+        <p class="ej-variable">Oprima el botón apenas se encienda la luz</p>
+        <p class="ej-cats"><b>Unidad:</b> milisegundos (ms)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> ms</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 315 ms</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-cortisol.jpg" width="1920" height="1080" alt="Un tubo con una muestra de saliva en una gradilla de laboratorio, junto a una pipeta"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Estrés</p>
+        <p class="ej-variable">Cortisol en una muestra de saliva, medido en el laboratorio</p>
+        <p class="ej-cats"><b>Unidad:</b> nanomoles por litro (nmol/L)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> nmol/L</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 12,4 nmol/L</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-dolor.jpg" width="1920" height="1080" alt="Una hoja con una línea horizontal y una marca a mano en un punto de la línea, y un bolígrafo"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Dolor</p>
+        <p class="ej-variable">Marque en la línea cuánto dolor siente ahora</p>
+        <p class="ej-cats"><b>Unidad:</b> milímetros (mm)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> mm</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 57 mm</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-peso.jpg" width="1920" height="1080" alt="Dos pies descalzos sobre una báscula de baño con aguja y sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Salud</p>
+        <p class="ej-variable">Súbase a la báscula</p>
+        <p class="ej-cats"><b>Unidad:</b> kilogramos (kg)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> kg</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 68,5 kg</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-ci.jpg" width="1920" height="1080" alt="Una persona, de espaldas, arma con cubos rojos y blancos el diseño de una tarjeta; al otro lado de la mesa, las manos de la examinadora con un tablero"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Inteligencia</p>
+        <p class="ej-variable">Resuelva las tareas de la prueba de inteligencia</p>
+        <p class="ej-cats"><b>Unidad:</b> puntos de cociente intelectual (CI)</p>
+        <p class="cm-cantidad"><span class="cm-blanco"></span> puntos</p>
+        <p class="ej-escala"><b>Ejemplo:</b> 108 puntos</p>
+      </div>
+    </div>
+    <!-- (14 dic) la lista pasó a tabla, pedido del docente: Tema, Variable, Unidad de medida y Ejemplo (la tabla del Word, sin la pregunta) -->
+    <table class="tabla cm-tabla8" data-paso="7">
+      <thead><tr><th>Tema</th><th>Variable</th><th>Unidad de medida</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Sueño</td><td>Horas que durmió anoche</td><td>Horas (h)</td><td>6,5 h</td></tr>
+        <tr><td>Cognición</td><td>Tiempo de reacción</td><td>Milisegundos (ms)</td><td>315 ms</td></tr>
+        <tr><td>Estrés</td><td>Cortisol en saliva</td><td>Nanomoles por litro (nmol/L)</td><td>12,4 nmol/L</td></tr>
+        <tr><td>Dolor</td><td>Escala analógica visual</td><td>Milímetros (mm)</td><td>57 mm</td></tr>
+        <tr><td>Salud</td><td>Peso corporal</td><td>Kilogramos (kg)</td><td>68,5 kg</td></tr>
+        <tr><td>Inteligencia</td><td>Cociente intelectual (CI)</td><td>Puntos de CI</td><td>108 puntos</td></tr>
+      </tbody>
+    </table>
+    <div class="guia-recuadro" data-paso="8" data-guia=".cm-tabla8 | tbody tr:nth-child(2)" data-margen="8"></div>
+    <p class="cm-pie" data-paso="8">Una misma variable puede expresarse en distintas unidades (el tiempo de reacción en milisegundos o en segundos), pero dentro de un estudio se usa <b>una sola</b>.</p>
+  </div>
+
+  <!-- D9 · Reglas: ¿discreta o continua? (C8; la línea «En el diseño…» del Word es una instrucción y no va en pantalla) -->
+  <div class="diapositiva arriba" id="contar-medir-d9" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>Reglas: ¿discreta o continua?</h2>
+    <p class="recuadro cm-recuadro"><b>Depende de cómo se decida medir.</b> Una misma propiedad puede dar una variable discreta o una continua.</p>
+    <ul class="lista cm-reglas">
+      <li data-paso="1"><b>Contar.</b> Si la regla de registro cuenta unidades completas, la variable es <b>discreta</b>.</li>
+      <li data-paso="2"><b>Medir.</b> Si la regla compara con una unidad de medida, la variable es <b>continua</b>.</li>
+      <li data-paso="3"><b>El sueño.</b> Las horas que durmió anoche dan una continua; las noches de la semana en que durmió menos de 6 horas, una discreta.</li>
+      <li data-paso="4"><b>El uso del celular.</b> El tiempo de pantalla da una continua; los desbloqueos, una discreta.</li>
+    </ul>
+    <i data-paso="5" data-verbo="señalar" data-de="#contar-medir-d9 .cm-recuadro" data-entre="#contar-medir-d9 .cm-reglas > li" data-color="tinta"></i>
+  </div>
+</section>
+
+
+<!-- secuencias/03-intervalo.html -->
+<!-- S3-intervalo (D10 a D15 del Word, guion del 11 dic): el cero de una escala, las escalas cuantitativas y la de intervalo.
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas; cada figura en px):
+       · Calificaciones (figure.medida con seis reglas en paralelo, DATOS.medidas.calificaciones; 14 dic: entran en su rango
+         con alinear=valores y después se alinean), solo en la D10;
+       · Tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos, con las medidas del motor): entra en la D11,
+         crece a Intervalo y Razón, sigue arriba a la derecha con el foco en Intervalo (D12 y D13), se oculta (D14) y vuelve
+         a pantalla completa con la bandeja de Intervalo (D15). Su caja se mueve desde 03-intervalo.js;
+       · Escalera (figure.escalera, esquema de la meta, DATOS.esquemas.escalera), en la D11;
+       · la recta con su cero (figure.medida, esquema de la meta): el año (D12 y D13; crece hacia la izquierda desde el .js),
+         el CI (D13, en el mismo lugar) y el bienestar (D14);
+       · Ruta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta), llena con el bienestar, en la franja de la D14;
+       · (14 dic) el diagrama se oculta en la D13 (la D14 de la web) y la D15 (la D16) va con láminas y fichas, sin tarjetas;
+       · un recinto propio (D14.3). -->
+<!-- Sección (14 dic, puerta 3, pedido del docente): abre el bloque de intervalo y razón. Diapositiva suelta, fuera de la
+     secuencia, así sus momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15, 3 y 3b). -->
+<section class="diapositiva titulo-seccion" id="seccion-intervalo-razon" data-composicion="C1">
+  <h2>Escalas de medición cuantitativas: intervalo y razón</h2>
+</section>
+
+<section class="secuencia" id="intervalo">
+  <div class="escenario">
+    <!-- D10 (14 dic, puerta 3): seis escalas de calificación. Entran cada una en su rango sobre un eje de valores común (0 a 12;
+         las de 0 a 100 y de 10 a 100 siguen con una flecha); «¿qué significa sacar 1?» (una marca en el 1 de cada una);
+         «¿quien sacó 0 en la de 0 a 5 sacó menos que quien sacó 1 en la de 1 a 5?»; se alinean piso con piso y techo con techo
+         (alinear=no, el motor del 14 dic); después, el desempeño que las cruza y los tres estudiantes, como antes -->
+    <figure class="medida iv-calif" id="intervalo-calif" data-esquema="DATOS.medidas.calificaciones" data-casos="DATOS.medidas.calificaciones.casos"
+            data-ancho="1640" data-fila="96" data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-inicial="alinear=valores 0 12"
+            data-estados="cifras=no; marca=u05 u15 u110 u0100 | marca=u05:0 u110:no u0100:no | alinear=no | marca=u05:no u15:no; cifras=si; desempeno=0,5>0,8 | desempeno=0; piso=si; arrastrar=desempeno | desempeno=no; piso=no; arrastrar=no; marca=e1 e2 e3; atenuar=r110 r0100 r10100 rletras | diferencia=e1 e2 | bajo-piso=si"
+            data-pasos-en="1.2 1.3 1.4 1.5 1.6 1.7 1.9 1.10" data-clase-en="1.6:iv-viva 1.7:-iv-viva"
+            aria-label="Seis escalas de calificación: de 0 a 5, de 1 a 5, de 1 a 10, de 0 a 100, de 10 a 100 y con letras. Primero cada una en su rango sobre un mismo eje de valores; después alineadas en el piso y en el techo, con una marca de desempeño que las cruza y lee su valor en cada una"></figure>
+    <i data-en="1.10" data-verbo="contener" data-de="#intervalo-calif .marca.m-e3" data-margen="26"></i>
+
+    <!-- D11 a D13 y D15: el diagrama de los tipos -->
+    <figure class="arbol" id="intervalo-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="860" data-alto-bandeja="380" data-en="2.0"
+            data-estados="entra=intervalo razon; camino=intervalo+razon; atenuar=auto | camino=no; atenuar=no; foco=intervalo | ver=no"
+            data-pasos-en="2.2 3.0 4.0"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas, que se divide en Intervalo y Razón"></figure>
+
+    <!-- D11: la escalera de operaciones -->
+    <figure class="escalera iv-escalera" id="intervalo-escalera" data-esquema="DATOS.esquemas.escalera" data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+            data-estados="DATOS.esquemas.escalera.momentos.debut | atenuar=todo" data-pasos-en="2.1 2.2"
+            aria-label="Escalera de cuatro peldaños, de abajo arriba: Nominal (iguales o distintos), Ordinal (mayor o menor), Intervalo (sumar y restar) y Razón (multiplicar y dividir); cada peldaño conserva las operaciones de los de abajo"></figure>
+
+    <!-- D12 y D13: la recta con su cero, con el año del calendario -->
+    <figure class="medida iv-recta" id="intervalo-anio" data-esquema="DATOS.medidas.anio" data-ancho="780" data-en="3.0" data-sale-en="4.4" data-sale="ocultar"
+            data-estados="cero=300>0 | marca=a b; diferencia=a b; veces=a b | cero=500; arrastrar=cero"
+            data-pasos-en="3.2 3.3 4.2" data-clase-en="4.2:iv-viva 4.4:-iv-viva"
+            aria-label="Recta de los años con un cero que se puede correr: las marcas del año 1000 y del 2000, el tramo de 1000 años entre ellas y las copias desde el cero"></figure>
+
+    <!-- D13: la misma recta, numerada en puntos de CI -->
+    <figure class="medida iv-recta iv-ci" id="intervalo-ci" data-esquema="DATOS.medidas.ci" data-ancho="780" data-inicial="marca=a b; diferencia=a b; veces=a b"
+            data-en="4.4" data-sale-en="5.0" data-sale="ocultar" data-estados="cero=20; arrastrar=cero" data-pasos-en="4.5"
+            data-clase-en="4.5:iv-viva 5.0:-iv-viva"
+            aria-label="Recta de puntos de CI con un cero que se puede correr: las marcas de 60 y de 120, el tramo de 60 puntos entre ellas y las copias desde el cero"></figure>
+
+    <!-- D14: la ruta, llena con el bienestar, y la recta de 0 a 100 con su piso y su techo -->
+    <figure class="cadena iv-ruta" id="intervalo-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.bienestar"
+            data-en="5.0" data-sale-en="6.0" data-sale="ocultar" data-estados="atenuar=todo" data-pasos-en="5.1"
+            aria-label="La ruta: Concepto, el bienestar psicológico; Definición conceptual, autonomía, propósito en la vida y relaciones positivas; Definición operacional, un cuestionario; Variable, el puntaje de bienestar; Valores, de 0 a 100"></figure>
+    <figure class="medida iv-bien" id="intervalo-bien" data-esquema="DATOS.medidas.bienestar" data-ancho="1640" data-menores="no" data-en="5.1" data-sale-en="6.0" data-sale="ocultar"
+            data-estados="marca=p15 | bajo-piso=si | marca=p40 p80; tono=p15:tinta p40:principal p80:secundario | veces=p40 p80; negar=veces"
+            data-pasos-en="5.2 5.3 5.4 5.5"
+            aria-label="Recta del puntaje de bienestar, de 0 a 100, con su piso y su techo; la propiedad sigue a la izquierda del piso; tres personas con 15, 40 y 80 puntos"></figure>
+    <!-- D14.3: el recinto de lo que el instrumento no alcanza (propio: CONTENER mide el tramo antes de que se dibuje) -->
+    <div class="iv-recinto" data-en="5.3" data-sale-en="5.4" data-sale="ocultar"></div>
+
+  </div>
+
+  <!-- D10 · El cero de una escala (las tres marcas de los estudiantes son la tabla del Word) -->
+  <div class="diapositiva arriba" id="intervalo-d10" data-composicion="C2" data-escenario="140 185 1640 815">
+    <!-- 14 dic (puerta 3): el título pasa a «Ejemplo»; antes de la reflexión de siempre, las escalas en su rango y dos preguntas.
+         Las preguntas, la nota del piso, la de los tres estudiantes y la línea final usan la misma franja, bajo las escalas -->
+    <h2>Ejemplo</h2>
+    <p class="pregunta iv-colegio">¿Cómo los calificaban en el colegio?</p>
+    <p class="pregunta iv-bajo iv-q1" data-paso="2" data-sale="ocultar">¿Qué significa sacar 1?</p>
+    <p class="pregunta iv-bajo iv-q2" data-paso="3">¿Quien sacó 0 en la escala de 0 a 5 sacó menos que quien sacó 1 en la de 1 a 5?</p>
+    <p class="iv-nota" data-paso="6" data-sale="ocultar">El piso cambia de una escala a otra</p>
+    <p class="pregunta iv-bajo iv-tres" data-paso="8">¿Estos tres estudiantes tienen el mismo nivel de conocimiento? ¿Podemos afirmar que el estudiante 3 «no sabe nada»?</p>
+    <p class="iv-final" data-paso="11"><b>El número solo no basta</b>: hay que saber en qué <b>escala</b> está y qué significa su <b>cero</b>.</p>
+  </div>
+
+  <!-- D11 · Tipos de escalas cuantitativas -->
+  <div class="diapositiva arriba" id="intervalo-d11" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Tipos de escalas cuantitativas</h2>
+    <ul class="lista iv-lado iv-d11">
+      <li data-paso="0" data-sale="atenuar">La <b>escala de medida</b> es la forma en que se mide una variable: la regla con que se asignan números a sus valores (Stevens, 1946).</li>
+      <li data-paso="1" data-sale="atenuar">Cada regla permite decir cosas distintas de los casos: además de si son iguales o distintos y cuál es mayor o menor, <b>cuánto más</b> y <b>cuántas veces más</b>.</li>
+      <li data-paso="2">Las variables cuantitativas se miden en dos escalas: <b>intervalo</b> y <b>razón</b>.</li>
+    </ul>
+  </div>
+
+  <!-- D12 · La escala de intervalo (C8: la definición completa) -->
+  <div class="diapositiva arriba" id="intervalo-d12" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>La escala de intervalo</h2>
+    <p class="iv-def">Es la escala de una variable cuantitativa en la que el <b>cero es convencional</b>: lo fija una regla y <b>no significa ausencia</b> de la propiedad (Stevens, 1946).</p>
+    <ul class="lista iv-d12">
+      <li data-paso="1" data-sale="atenuar"><b>Intervalos iguales.</b> La distancia entre valores consecutivos es la misma en toda la escala: de 10 a 20 hay lo mismo que de 30 a 40.</li>
+      <li data-paso="2" data-sale="atenuar"><b>El cero es relativo.</b> Se fija por convención o por conveniencia.</li>
+      <li data-paso="3"><b>Diferencias sí, proporciones no.</b> Se puede decir cuánto más tiene uno que otro, pero no que tiene el doble o la mitad.</li>
+    </ul>
+  </div>
+
+  <!-- D13 · La escala de intervalo: el año y el CI -->
+  <div class="diapositiva arriba" id="intervalo-d13" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La escala de intervalo: el año y el CI</h2>
+    <!-- 14 dic (puerta 3): sin el diagrama; cada ejemplo abre con su lámina a página completa, que se achica a la franja de la
+         izquierda (figure.lamina[data-modo="franja"] del motor); los dos párrafos pasan a viñetas -->
+    <figure class="medio lamina iv-lam-anio" data-modo="franja"><img src="medios/laminas/L-d14-anio.jpg" width="1920" height="1080" alt="Una mesa de estudio con un almanaque antiguo abierto, un astrolabio de bronce y, detrás, un calendario de pared sin números"></figure>
+    <figure class="medio lamina iv-lam-ci" data-modo="franja" data-paso="3" data-franja-en="4"><img src="medios/laminas/L-d8-ci.jpg" width="1920" height="1080" alt="Una persona, de espaldas, arma con cubos rojos y blancos el diseño de una tarjeta; al otro lado de la mesa, las manos de la examinadora con un tablero"></figure>
+    <ul class="lista iv-ejemplos">
+      <li class="iv-ej-anio" data-paso="1"><b>El año del calendario.</b> El año 0 lo fijó una convención: el año 2000 no es «el doble» del año 1000, pero entre 1990 y 2000 pasaron los mismos años que entre 2010 y 2020.</li>
+      <li data-paso="4"><b>El cociente intelectual (CI).</b> Un CI de 0 no significa ausencia de inteligencia, y una persona con 120 no es «el doble de inteligente» que una con 60.</li>
+    </ul>
+  </div>
+
+  <!-- D14 · Un ejemplo: el bienestar psicológico -->
+  <div class="diapositiva arriba" id="intervalo-d14" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Un ejemplo: el bienestar psicológico</h2>
+    <!-- 14 dic (puerta 3): el texto pasa a viñetas, literal; al entrar cada una, la anterior baja al 60 % -->
+    <ul class="lista iv-bienestar">
+      <li data-paso="0" data-sale="atenuar">Para medir el <b>bienestar psicológico</b> se construye un cuestionario sobre la autonomía, el propósito en la vida y las relaciones positivas. Ya operacionalizado, da un puntaje <b>entre 0 y 100</b>.</li>
+      <li data-paso="1" data-sale="atenuar">100 es el máximo bienestar que el instrumento puede capturar, y 0, el mínimo.</li>
+      <li class="iv-pregunta" data-paso="2" data-sale="atenuar">Si una persona obtiene 15, ¿podemos decir que no tiene bienestar psicológico?</li>
+      <li class="iv-respuesta" data-paso="3" data-sale="atenuar"><b>No.</b> Tiene algún bienestar, aunque sea bajo: el 0 es el <b>límite inferior</b> de lo que el instrumento puede medir, no la ausencia de bienestar.</li>
+      <li data-paso="4">Quien obtiene 80 no tiene necesariamente «el doble de bienestar» que quien obtiene 40: los puntajes indican <b>posiciones en la escala</b>, no proporciones de bienestar.</li>
+    </ul>
+  </div>
+
+  <!-- D15 · Ejemplos de variables de intervalo (14 dic, puerta 3: como la D6 y la D8, sin regla). Un ejemplo por paso (la lámina
+       y su ficha: tema, variable y por qué el cero no es ausencia); en el 7, la tabla del Word; en el 8, el pie y un recuadro en
+       los dos puntajes de pruebas -->
+  <div class="diapositiva arriba" id="intervalo-d15" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables de intervalo</h2>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d16-ansiedad.jpg" width="1920" height="1080" alt="Una persona, de lado, llena un cuestionario de papel con filas de círculos"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Ansiedad</p>
+        <p class="ej-variable">Puntaje en una escala de ansiedad</p>
+        <p class="ej-escala"><b>El cero:</b> El mínimo de la escala no es ausencia de ansiedad</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d16-depresion.jpg" width="1920" height="1080" alt="Una persona encorvada frente a un escritorio, y las manos de la clínica con un cuadernillo"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Depresión</p>
+        <p class="ej-variable">Puntaje en el Inventario de Depresión de Beck (BDI-II, 0 a 63)</p>
+        <p class="ej-escala"><b>El cero:</b> El 0 de la prueba es el mínimo que registra, no la ausencia de depresión</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-ci.jpg" width="1920" height="1080" alt="Una persona, de espaldas, arma con cubos rojos y blancos el diseño de una tarjeta"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Inteligencia</p>
+        <p class="ej-variable">CI</p>
+        <p class="ej-escala"><b>El cero:</b> El 0 no es ausencia de inteligencia</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d16-nota.jpg" width="1920" height="1080" alt="Un examen sobre un pupitre, con un círculo rojo vacío en la esquina, y la mano de un estudiante"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Educación</p>
+        <p class="ej-variable">Nota de 1 a 5</p>
+        <p class="ej-escala"><b>El cero:</b> La escala empieza donde la institución decide</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d16-temperatura.jpg" width="1920" height="1080" alt="Un termómetro de vidrio sin números junto a un vaso con hielo, en una ventana fría"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clima</p>
+        <p class="ej-variable">Temperatura en °C</p>
+        <p class="ej-escala"><b>El cero:</b> El 0 es donde se congela el agua, no la ausencia de temperatura</p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d14-anio.jpg" width="1920" height="1080" alt="Una mesa de estudio con un almanaque antiguo, un astrolabio y un calendario de pared sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Historia</p>
+        <p class="ej-variable">Año del calendario</p>
+        <p class="ej-escala"><b>El cero:</b> El año 0 lo fijó una convención</p>
+      </div>
+    </div>
+    <table class="tabla iv-tabla16" data-paso="7">
+      <thead><tr><th>Tema</th><th>Variable</th><th>Por qué es de intervalo</th></tr></thead>
+      <tbody>
+        <tr><td>Ansiedad</td><td>Puntaje en una escala de ansiedad</td><td>El mínimo de la escala no es ausencia de ansiedad</td></tr>
+        <tr><td>Depresión</td><td>Puntaje en el Inventario de Depresión de Beck (BDI-II, 0 a 63)</td><td>El 0 de la prueba es el mínimo que registra, no la ausencia de depresión</td></tr>
+        <tr><td>Inteligencia</td><td>CI</td><td>El 0 no es ausencia de inteligencia</td></tr>
+        <tr><td>Educación</td><td>Nota de 1 a 5</td><td>La escala empieza donde la institución decide</td></tr>
+        <tr><td>Clima</td><td>Temperatura en °C</td><td>El 0 es donde se congela el agua, no la ausencia de temperatura</td></tr>
+        <tr><td>Historia</td><td>Año del calendario</td><td>El año 0 lo fijó una convención</td></tr>
+      </tbody>
+    </table>
+    <div class="guia-recuadro" data-paso="8" data-guia=".iv-tabla16 | tbody tr:nth-child(-n+2)" data-margen="8"></div>
+    <p class="iv-pie" data-paso="8">La mayor parte de los <b>puntajes de las pruebas psicológicas</b> se tratan como de <b>intervalo</b>.</p>
+  </div>
+</section>
+
+
+<!-- secuencias/04-razon.html -->
+<!-- S4-razon (D16 a D19 del Word, guion del 11 dic): la escala de razón, el tiempo de reacción, los ejemplos y las reglas.
+     14 dic (puerta 3): la vieja D19, las reglas, pasó a 04-reglas.* (D20 y D21 de la web, sin el diagrama); la D18 de la web
+     va con láminas y fichas (sin tarjetas ni diagrama) y la recta de la D17 solo con los intentos de la prueba.
+     Escenario (una caja fija, 140 185 1640 815, en todas las diapositivas; cada figura en px):
+       · Tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos): pequeño arriba a la derecha con el foco en
+         Razón (D16), se oculta (D17) y vuelve a la derecha con la bandeja de Razón (D18) y la de Intervalo (D19.2).
+         Su caja se mueve desde 04-razon.js;
+       · la recta con su cero, con el cero fijo (figure.medida, esquema de la meta): el dinero (D16) y los milisegundos (D17);
+       · Ruta (figure.cadena, esquema de la meta, DATOS.esquemas.ruta), llena con el tiempo de reacción, en la franja de la D17;
+       · las tarjetas de ejemplos (.tarjetas, DATOS.tarjetas.d18), que caen en la bandeja de Razón (D18) y siguen en la D19;
+       · el par de los aciertos (.tarjetas, DATOS.tarjetas.d19), que cae en Razón y en Intervalo (D19.2);
+       · la flecha con codos de «se agrupa en rangos» (D19.3; propia, se mide en 04-razon.js).
+     GAP-local (aprobado en la puerta 2): la prueba de tiempo de reacción de la D17 (botón .rz-probar, en 04-razon.js). -->
+<section class="secuencia" id="razon">
+  <div class="escenario">
+    <!-- D16, D18 y D19: el diagrama de los tipos -->
+    <figure class="arbol" id="razon-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="310" data-alto-bandeja="490" data-en="1.0"
+            data-estados="foco=razon | ver=no"
+            data-pasos-en="1.0 2.0"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas, que se divide en Intervalo y Razón"></figure>
+
+    <!-- D16: la recta con su cero, con el cero fijo: el dinero para recreación, en miles de pesos -->
+    <figure class="medida rz-dinero" id="razon-dinero" data-esquema="DATOS.medidas.dinero" data-ancho="780" data-en="1.0" data-sale-en="2.0" data-sale="ocultar"
+            data-estados="marca=a b; veces=a b | cero=intenta; arrastrar=b cero" data-pasos-en="1.4 1.5"
+            data-clase-en="1.5:rz-viva 2.0:-rz-viva"
+            aria-label="Recta del dinero para recreación, en miles de pesos, con el cero fijo: las marcas de 100 y de 300 mil pesos y tres copias del tramo de 100 mil desde el cero"></figure>
+    <!-- D16.1: el recuadro del cero con su nota (CONTENER y no SEÑALAR, que rellena el tirador y tapa el 0); se apaga en 1.2 -->
+    <i data-en="1.1" data-verbo="contener" data-de="#razon-dinero .tirador" data-margen="14" data-rotulo="sin dinero"></i>
+
+    <!-- D17: la ruta, llena con el tiempo de reacción, y la recta en milisegundos (a, b y c son DATOS.medidas.reaccion.casos;
+         d es la marca de la prueba en vivo) -->
+    <figure class="cadena rz-ruta" id="razon-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.reaccion"
+            data-en="2.0" data-sale-en="3.0" data-sale="ocultar" data-estados="atenuar=todo" data-pasos-en="2.1"
+            aria-label="La ruta: Concepto, la velocidad de respuesta; Definición conceptual, cuánto tarda una persona en responder a un estímulo; Definición operacional, presionar un botón al ver una luz; Variable, el tiempo de reacción; Valores, en milisegundos"></figure>
+    <!-- 14 dic (puerta 3): la recta solo con los intentos de la prueba (cada uno deja su punto; «Reiniciar» los borra) -->
+    <figure class="medida rz-ms" id="razon-ms" data-esquema="DATOS.medidas.reaccion" data-casos="d=principal" data-ancho="1300" data-inicial="cifras=no"
+            data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+            aria-label="Recta del tiempo de reacción, en milisegundos, con el cero fijo; cada intento de la prueba deja su punto"></figure>
+    <i data-en="2.1" data-verbo="contener" data-de="#razon-ms .tirador" data-margen="14"></i>
+  </div>
+
+  <!-- D16 · La escala de razón -->
+  <div class="diapositiva arriba" id="razon-d16" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>La escala de razón</h2>
+    <div class="rz-col">
+      <p class="rz-def">Es la escala de una variable cuantitativa en la que el <b>cero</b> significa <b>ausencia</b> de la propiedad (Stevens, 1946).</p>
+      <ul class="lista">
+        <li data-paso="1" data-sale="atenuar"><b>Cero absoluto.</b> El 0 indica que no hay nada de la propiedad medida.</li>
+        <li data-paso="2" data-sale="atenuar"><b>Intervalos iguales.</b> Como en el intervalo, de 10 a 20 hay lo mismo que de 30 a 40.</li>
+        <li data-paso="3" data-sale="atenuar"><b>Proporciones.</b> Además de las diferencias, se puede decir que un valor es el doble, el triple o la mitad de otro. Todas las operaciones tienen sentido.</li>
+      </ul>
+    </div>
+    <p class="rz-ejemplo" data-paso="4"><b>Ejemplo.</b> El dinero que una persona tiene para recreación en la semana. Quien no tiene dinero para recreación registra 0, y quien tiene 300 mil pesos tiene <b>tres veces</b> lo de quien tiene 100 mil.</p>
+  </div>
+
+  <!-- D17 · Un ejemplo: el tiempo de reacción -->
+  <div class="diapositiva arriba" id="razon-d17" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Un ejemplo: el tiempo de reacción</h2>
+    <div class="rz-reaccion">
+      <p data-paso="0" data-sale="atenuar">En un experimento de laboratorio se mide cuánto tarda una persona en presionar un botón después de ver una luz, en <b>milisegundos</b>.</p>
+      <p data-paso="1" data-sale="atenuar"><b>El cero es ausencia.</b> 0 ms sería responder sin que pase ningún tiempo.</p>
+      <p data-paso="2"><b>Proporciones.</b> Quien tarda 600 ms tarda tres veces lo de quien tarda 200 ms, y el doble de quien tarda 300 ms.</p>
+      <p data-paso="3">Con esta escala los tiempos se comparan como <b>proporciones</b>, algo que la escala de intervalo no permite.</p>
+    </div>
+    <!-- GAP-local: la prueba de tiempo de reacción (un toque no avanza: es un botón); 14 dic: «Reiniciar» borra los intentos -->
+    <button type="button" class="rz-probar" data-paso="3" data-fase="listo" aria-label="Probar el tiempo de reacción"><span>Probar</span></button>
+    <button type="button" class="rz-reiniciar" data-paso="3" aria-label="Borrar los intentos"><span>Reiniciar</span></button>
+    <p class="rz-vivo" aria-live="polite"></p>
+  </div>
+
+  <!-- D18 · Ejemplos de variables de razón (14 dic, puerta 3: como la D6, la D8 y la D16). Un ejemplo por paso (la lámina y la
+       ficha: tema, variable y si se mide o se cuenta); en el 7, la tabla del Word; en el 8 y el 9, la pregunta y la respuesta -->
+  <div class="diapositiva arriba" id="razon-d18" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Ejemplos de variables de razón</h2>
+    <div class="ej-par" data-paso="1" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d19-edad.jpg" width="1920" height="1080" alt="Tres generaciones caminan juntas en un parque, vistas de espaldas"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Desarrollo</p>
+        <p class="ej-variable">Edad en años</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="2" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-peso.jpg" width="1920" height="1080" alt="Dos pies descalzos sobre una báscula de baño con aguja y sin números"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Salud</p>
+        <p class="ej-variable">Peso en kilogramos</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="3" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d8-sueno.jpg" width="1920" height="1080" alt="Una cama deshecha al amanecer y un reloj de agujas sin números en la mesa de noche"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Sueño</p>
+        <p class="ej-variable">Horas que durmió</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="4" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-terapia.jpg" width="1920" height="1080" alt="Un consultorio con dos sillones y un calendario con cuatro días marcados"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Clínica</p>
+        <p class="ej-variable">Sesiones de terapia</p>
+        <p class="ej-escala"><b>Se cuentan.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="5" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-memoria.jpg" width="1920" height="1080" alt="Una persona juega a las parejas con tarjetas sobre una mesa"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Cognición</p>
+        <p class="ej-variable">Errores en una tarea</p>
+        <p class="ej-escala"><b>Se cuentan.</b></p>
+      </div>
+    </div>
+    <div class="ej-par" data-paso="6" data-sale="ocultar">
+      <figure class="ej-lamina"><img src="medios/laminas/L-d6-notificaciones.jpg" width="1920" height="1080" alt="Un celular sobre una mesa con notificaciones en la pantalla"></figure>
+      <div class="ej-ficha">
+        <p class="ej-tema">Redes sociales</p>
+        <p class="ej-variable">Minutos en redes sociales</p>
+        <p class="ej-escala"><b>Se mide.</b></p>
+      </div>
+    </div>
+    <table class="tabla rz-tabla19" data-paso="7">
+      <thead><tr><th>Tema</th><th>Variable</th><th>Cómo se obtiene</th></tr></thead>
+      <tbody>
+        <tr><td>Desarrollo</td><td>Edad en años</td><td>Se mide</td></tr>
+        <tr><td>Salud</td><td>Peso en kilogramos</td><td>Se mide</td></tr>
+        <tr><td>Sueño</td><td>Horas que durmió</td><td>Se mide</td></tr>
+        <tr><td>Clínica</td><td>Sesiones de terapia</td><td>Se cuentan</td></tr>
+        <tr><td>Cognición</td><td>Errores en una tarea</td><td>Se cuentan</td></tr>
+        <tr><td>Redes sociales</td><td>Minutos en redes sociales</td><td>Se mide</td></tr>
+      </tbody>
+    </table>
+    <p class="rz-q" data-paso="8">¿Por qué es difícil encontrar escalas de razón en psicología?</p>
+    <p class="rz-r" data-paso="9">Porque es muy difícil mostrar que un fenómeno psicológico, como la ansiedad o la memoria, está <b>totalmente ausente</b>.</p>
+  </div>
+</section>
+
+
+<!-- secuencias/04-reglas.html -->
+<!-- S5-reglas (D20 y D21 del Word; 14 dic, puerta 3): la vieja D19 partida en dos, sin el diagrama, con una animación por regla.
+     Escenario (una caja fija, 140 185 1640 815, en las dos diapositivas; cada figura en px, a la derecha de las viñetas):
+       · D20: la recta del año (figure.medida, DATOS.medidas.anio: el cero se corre) sobre la del dinero (DATOS.medidas.dinero:
+         el cero tiene candado); después, la de las sesiones (discreta, DATOS.medidas.sesiones) con las copias «× 2»;
+       · D21: la recta de aciertos (discreta, DATOS.medidas.aciertos; como conteo, con candado; como medida de la memoria, la
+         propiedad sigue a la izquierda del 0) y la de la edad (DATOS.medidas.edad), con ocho personas como puntos que bajan
+         a tres rangos (rangos=si, el motor del 14 dic);
+       · crea local: la flecha de vuelta de los rangos a la recta, tachada (svg.rg-vuelta y NEGAR).
+     La primera viñeta de cada diapositiva baja al 60 % cuando entra la segunda (04-reglas.js). -->
+<section class="secuencia" id="reglas">
+  <div class="escenario">
+    <!-- D20: el año (intervalo: el cero se corre) y el dinero (razón: el cero tiene candado) -->
+    <p class="rg-nota rg-nota-anio" id="reglas-nota-anio" data-en="1.1" data-sale-en="1.3" data-sale="ocultar"
+       data-clase-en="1.2:rg-baja 1.3:-rg-baja">El cero se corre: <b>intervalo</b></p>
+    <figure class="medida rg-arriba" id="reglas-anio" data-esquema="DATOS.medidas.anio" data-ancho="880" data-inicial="marca=a b"
+            data-en="1.0" data-sale-en="1.3" data-sale="ocultar"
+            data-estados="cero=300>0; arrastrar=cero | atenuar=todo; arrastrar=no" data-pasos-en="1.1 1.2"
+            data-clase-en="1.1:rg-viva 1.2:-rg-viva"
+            aria-label="Recta de los años con un cero que se puede correr: las marcas del año 1000 y del 2000 se quedan y sus lecturas cambian"></figure>
+    <p class="rg-nota rg-nota-dinero" id="reglas-nota-dinero" data-en="1.2" data-sale-en="1.3" data-sale="ocultar">El cero tiene candado: <b>razón</b></p>
+    <figure class="medida rg-abajo" id="reglas-dinero" data-esquema="DATOS.medidas.dinero" data-ancho="880" data-inicial="marca=a b"
+            data-en="1.0" data-sale-en="1.3" data-sale="ocultar"
+            data-estados="atenuar=todo | atenuar=no; cero=intenta; arrastrar=cero" data-pasos-en="1.1 1.2"
+            data-clase-en="1.2:rg-viva 1.3:-rg-viva"
+            aria-label="Recta del dinero para recreación, en miles de pesos, con el cero fijo con candado: si se intenta correr, tiembla y vuelve"></figure>
+    <i data-en="1.2" data-verbo="contener" data-de="#reglas-dinero .tirador" data-margen="14"></i>
+
+    <!-- D20.3: las sesiones de terapia, un conteo (cero fijo); en el 4, las marcas 2 y 4 y las dos copias del tramo de 2 -->
+    <figure class="medida rg-medio" id="reglas-sesiones" data-esquema="DATOS.medidas.sesiones" data-ancho="880"
+            data-en="1.3" data-sale-en="2.0" data-sale="ocultar"
+            data-estados="marca=a b; veces=a b" data-pasos-en="1.4"
+            aria-label="Recta de las sesiones de terapia, de 0 a 6, con el cero fijo: las marcas de 2 y de 4 sesiones y dos copias del tramo de 2 desde el cero, por 2"></figure>
+
+    <!-- D21: los aciertos en una prueba de memoria (datos de ejemplo) -->
+    <p class="rg-nota rg-nota-conteo" id="reglas-nota-conteo" data-en="2.0" data-sale-en="2.2" data-sale="ocultar"
+       data-clase-en="2.1:rg-baja 2.2:-rg-baja">Como conteo de aciertos: <b>razón</b></p>
+    <figure class="medida rg-aciertos" id="reglas-aciertos" data-esquema="DATOS.medidas.aciertos" data-ancho="880" data-inicial="marca=x"
+            data-en="2.0" data-sale-en="2.2" data-sale="ocultar"
+            data-estados="bajo-piso=si" data-pasos-en="2.1" data-clase-en="2.1:rg-sin-candado 2.2:-rg-sin-candado"
+            aria-label="Recta de los aciertos en una prueba de memoria, de 0 a 10, con una marca en 6: como conteo tiene el cero fijo; como medida de la memoria, la propiedad sigue a la izquierda del 0"></figure>
+    <p class="rg-nota rg-nota-memoria" id="reglas-nota-memoria" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">Como medida de la memoria: <b>intervalo</b></p>
+
+    <!-- D21.2: la edad en años de ocho personas (datos de ejemplo); en el 3, los tres rangos con su cuenta -->
+    <figure class="medida rg-edad" id="reglas-edad" data-esquema="DATOS.medidas.edad" data-casos="p" data-ancho="880"
+            data-inicial="puntos=DATOS.medidas.edad.personas" data-en="2.2"
+            data-estados="rangos=si" data-pasos-en="2.3"
+            aria-label="Recta de la edad en años, de 0 a 80, con ocho personas como puntos, que bajan a tres rangos: de 18 a 29, con 3 personas; de 30 a 49, con 3, y de 50 o más, con 2"></figure>
+    <!-- (14 dic, la sesión: la flecha, más amplia y con la cruz mayor; la recta de la edad, más grande, a 980 px)
+         D21.4 (crea local): la flecha de vuelta de los rangos a la recta, tachada. Las mismas unidades que la recta de la edad, con 100 px más a la derecha: va del último rango a la unidad «años».
+         NEGAR cruza un cuadro sin trazo en la mitad de la flecha (sobre la flecha entera, la cruz toca el «80» de la regla) -->
+    <svg class="diagrama rg-vuelta" id="reglas-vuelta" viewBox="0 0 980 300" aria-label="Una flecha de los rangos de vuelta a los años, tachada">
+      <g data-en="2.4"><path class="flecha" d="M796 214 C985 240 990 70 905 96"/><rect class="rg-cruce" x="912" y="128" width="56" height="56"/></g>
+    </svg>
+    <i data-en="2.4" data-verbo="negar" data-de="#reglas-vuelta rect.rg-cruce" data-atenuar="no"></i>
+    <p class="rg-ejemplo" id="reglas-ejemplo" data-en="2.0">Datos de ejemplo</p>
+  </div>
+
+  <!-- D20 · Reglas: ¿intervalo o razón? -->
+  <div class="diapositiva arriba" id="reglas-d20" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Reglas: ¿intervalo o razón?</h2>
+    <ul class="lista rg-lado">
+      <li class="rg-primera"><b>¿El cero es ausencia?</b> Si el 0 significa que no hay nada de la propiedad, la escala es de <b>razón</b>. Si lo fija una regla o es el límite del instrumento, es de <b>intervalo</b>.</li>
+      <li data-paso="3"><b>Todo conteo es de razón.</b> 0 sesiones es no haber ido a ninguna, y 4 sesiones son el doble de 2.</li>
+    </ul>
+  </div>
+
+  <!-- D21 · Más reglas: ¿intervalo o razón? -->
+  <div class="diapositiva arriba" id="reglas-d21" data-composicion="C4" data-escenario="140 185 1640 815">
+    <h2>Más reglas: ¿intervalo o razón?</h2>
+    <ul class="lista rg-lado">
+      <li class="rg-primera"><b>Depende de qué represente el número.</b> Los aciertos en una prueba de memoria son de razón como conteo de aciertos; como medida de la memoria son de intervalo, porque 0 aciertos no es ausencia de memoria.</li>
+      <li data-paso="2"><b>Se puede bajar de nivel.</b> Las escalas son acumulativas: la edad en años (razón) se agrupa en rangos (ordinal), pero de los rangos no se vuelve a los años (Corbetta, 2003).</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- secuencias/05-likert.html -->
+<!-- 05-likert (D20 a D23 del Word, guion del 11 dic y puerta 2): sueltas.
+     · D20: el mismo promedio (figure.barras vertical, dos paneles con la misma escala, DATOS.likert) con la marca del
+       promedio bajo el eje (media=, GAP C del motor); las barras son la tabla del Word.
+     · D21: el debate en dos columnas. D22: las dos columnas reducidas a la derecha y la regla del curso en un recuadro
+       (la nota «Para el docente» del Word no va en pantalla).
+     · D23: la actividad con la tabla APA vacía y los artículos con su DOI (enlaces a otra pestaña; un clic en el enlace
+       no avanza). El recuadro ACTIVIDAD del Word es para el docente. -->
+
+<!-- D20 · ¿Y el puntaje de una escala Likert? (C6) -->
+<section class="diapositiva arriba likert" id="likert-d20" data-composicion="C6">
+  <h2>¿Y el puntaje de una escala Likert?</h2>
+  <p class="lk-def">Un <b>ítem Likert</b> es una afirmación con <b>opciones ordenadas</b> de acuerdo, de «totalmente en desacuerdo» a «totalmente de acuerdo».</p>
+  <p class="lk-item" data-paso="1">Ítem: «El estrés académico afecta mi sueño». Si a las opciones se les asignan los números 1 a 5 y se promedian, estos dos grupos de 100 personas dan <b>3,0</b>.</p>
+  <figure class="barras lk-barras" id="likert-barras" data-esquema="DATOS.likert" data-orientacion="vertical" data-paso="1"
+          data-barras="a=DATOS.likert.a; b=DATOS.likert.b" data-ancho="560" data-alto="190"
+          data-media-rotulo="promedio" data-media-cifra="no"
+          data-estados="entra=a; media=a | entra=b; media=a b | atenuar=a" data-pasos-en="2 3 5"
+          aria-label="Dos gráficas de barras con la misma escala, de 0 a 50 personas: el grupo A con 20 personas en cada opción de 1 a 5 y el grupo B con 50 en la opción 1 y 50 en la 5; los dos tienen promedio 3"></figure>
+  <p class="lk-opciones" data-paso="1">1. Totalmente en desacuerdo · 2. En desacuerdo · 3. Ni de acuerdo ni en desacuerdo · 4. De acuerdo · 5. Totalmente de acuerdo</p>
+  <div class="lk-bajo">
+    <p class="lk-pregunta" data-paso="4">¿Piensan lo mismo los dos grupos?</p>
+    <p class="lk-respuesta" data-paso="5">En el grupo A las opiniones se reparten; en el B, la mitad está totalmente en desacuerdo y la otra mitad, totalmente de acuerdo. <b>El promedio es el mismo y lo que piensan es opuesto.</b></p>
+  </div>
+  <i data-paso="5" data-verbo="contener" data-de="#likert-barras .p-b .b-o3, #likert-barras .m-b" data-rotulo="nadie eligió 3" data-margen="12"></i>
+</section>
+
+<!-- D21 · El debate: ¿ordinal o de intervalo? (C9) -->
+<section class="diapositiva arriba likert" id="likert-d21" data-composicion="C9">
+  <h2>El debate: ¿ordinal o de intervalo?</h2>
+  <p class="lk-linea">La pregunta lleva décadas en discusión, y hay evidencia de los dos lados.</p>
+  <div class="columnas lk-debate">
+    <div class="lk-col lk-ordinal">
+      <p class="lk-enc" data-paso="1"><b>Ordinal</b> (Bishop y Herron, 2015).</p>
+      <ul class="lista">
+        <li data-paso="1">La distancia entre «en desacuerdo» y «totalmente en desacuerdo» no tiene por qué ser la misma que entre «de acuerdo» y «totalmente de acuerdo».</li>
+        <li data-paso="2">Promediar un ítem trata como iguales unas distancias que no se conocen.</li>
+      </ul>
+    </div>
+    <div class="lk-col lk-intervalo">
+      <p class="lk-enc" data-paso="3"><b>Intervalo</b> (Carifio y Perla, 2008; Norman, 2010; Sijtsma et al., 2024).</p>
+      <ul class="lista">
+        <li data-paso="3">La suma de varios ítems se acerca a una escala de intervalo.</li>
+        <li data-paso="4">La correlación de Pearson y la regresión dan resultados muy parecidos a los de sus versiones para ordinales, y la suma tiene respaldo psicométrico.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D22 · La regla del curso (C8; la D24 de la web desde el 14 dic): las dos viñetas de la investigación y la regla en su recuadro -->
+<section class="diapositiva arriba likert" id="likert-d22" data-composicion="C8">
+  <h2>La regla del curso</h2>
+  <!-- 14 dic (puerta 3): sin el debate de la derecha (repetía la D22) y en viñetas literales, partidas por oración; la regla,
+       grande y centrada, en su recuadro -->
+  <div class="lk-regla">
+    <ul class="lista lk-investigacion">
+      <li>En la investigación, unos tratan el ítem suelto como ordinal y el puntaje de varios ítems como de intervalo.</li>
+      <li>Por eso, en un estudio se dice qué decisión se tomó y por qué.</li>
+    </ul>
+    <div class="lk-caja" data-paso="1">
+      <ul class="lista">
+        <li>En este curso tratamos los ítems Likert y los puntajes de las escalas <b>como de intervalo</b> cuando las opciones son una escala de acuerdo o de intensidad <b>numerada con la misma distancia</b> (1 a 5, 1 a 7).</li>
+        <li>Las categorías con nombre propio (bajo, medio, alto; el nivel de formación) son <b>ordinales</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D23 · Actividad: las variables de un artículo (C12) -->
+<section class="diapositiva arriba likert" id="likert-d23" data-composicion="C12">
+  <h2>Actividad: las variables de un artículo</h2>
+  <p class="lk-instruccion">En grupos, elijan uno de estos artículos, descárguenlo con su DOI y clasifiquen en una tabla todas sus variables.</p>
+  <table class="tabla lk-tabla">
+    <thead><tr><th>Variable</th><th>Cómo se midió (definición operacional)</th><th>Cualitativa o cuantitativa</th><th>Escala (nominal, ordinal, intervalo o razón)</th><th>Discreta o continua (si es cuantitativa)</th><th>Por qué</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="columnas lk-articulos">
+    <div data-paso="1">
+      <p class="lk-grupo"><b>Artículos míos (los dos primeros):</b></p>
+      <ul class="lista">
+        <li>González Cano et al. (2026), Revista CES Psicología, en español: <a href="https://doi.org/10.21615/cesp.7772" target="_blank" rel="noopener">https://doi.org/10.21615/cesp.7772</a></li>
+        <li>Cuervo Cuesta et al. (2026), Frontiers in Psychology: <a href="https://doi.org/10.3389/fpsyg.2026.1741171" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2026.1741171</a></li>
+      </ul>
+    </div>
+    <div data-paso="2">
+      <p class="lk-grupo"><b>Otros artículos:</b></p>
+      <ul class="lista">
+        <li>Benítez-Agudelo et al. (2025), BMC Psychology: <a href="https://doi.org/10.1186/s40359-025-03041-z" target="_blank" rel="noopener">https://doi.org/10.1186/s40359-025-03041-z</a></li>
+        <li>Castro-Camacho et al. (2012), Revista Colombiana de Psiquiatría, en español: <a href="https://doi.org/10.1016/S0034-7450(14)60069-X" target="_blank" rel="noopener">https://doi.org/10.1016/S0034-7450(14)60069-X</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="lk-pie" data-paso="3">Señalen también las decisiones de medición que les parezcan discutibles, por ejemplo, tratar un puntaje Likert como de intervalo.</p>
+</section>
+
+
+<!-- secuencias/06-cierre.html -->
+<!-- S6-cierre (D24 a D27 del Word, guion del 11 dic, y las referencias).
+     Escenario (una caja fija, 140 185 1640 815, en D24, D25 y D27; en la D26 se oculta):
+       · Escalera (figure.escalera, esquema de la meta, DATOS.esquemas.escalera): vuelve en la D24 sin columnas y cada peldaño
+         gana sus dos columnas (columnas.d24); se va en la D25 y vuelve en la D27, en el mismo lugar, con las columnas de la
+         síntesis (columnas.d27) y el foco en Intervalo y Razón;
+       · Tipos (figure.arbol vertical, esquema de la meta, DATOS.esquemas.tipos): a la derecha con sus cuatro bandejas (D25,
+         momento quiz) y, reducido abajo a la derecha y sin bandejas, en la D27 (momento completo). Su caja la mueve 06-cierre.js;
+       · las tarjetas del quiz (.tarjetas con los cuatro botones de DATOS.tarjetas.d25), a la izquierda del árbol.
+     D26 (C4): la captura de jamovi (figure.pantalla con data-recorte), un recorte por paso en el mismo lugar. -->
+<section class="secuencia" id="cierre">
+  <div class="escenario">
+    <!-- D24 y D27: la escalera de operaciones, con el mismo dibujo y en el mismo lugar -->
+    <figure class="escalera cr-escalera" id="cierre-escalera" data-esquema="DATOS.esquemas.escalera" data-ancho="1640" data-letra="26"
+            data-en="1.0" data-inicial="foco=no"
+            data-estados="columnas=d24; celdas=nominal; foco=nominal; atenuar=resto | celdas=+ordinal; foco=ordinal; atenuar=intervalo razon | celdas=+intervalo; foco=intervalo; atenuar=razon | celdas=+razon; foco=razon; atenuar=no | ver=no | ver=si; columnas=d27; celdas=todas; foco=no; atenuar=no | foco=intervalo razon"
+            data-pasos-en="1.1 1.2 1.3 1.4 2.0 4.0 4.1"
+            aria-label="Escalera de cuatro peldaños, de abajo arriba: Nominal (= ≠), Ordinal (> <), Intervalo (+ −) y Razón (× ÷); cada peldaño conserva las operaciones de los de abajo y lleva a su derecha qué se puede decir y un ejemplo"></figure>
+
+    <!-- D25 y D27: el diagrama de los tipos -->
+    <figure class="arbol cr-tipos" id="cierre-tipos" data-esquema="DATOS.esquemas.tipos" data-en="2.0"
+            data-bandejas="nominal ordinal intervalo razon" data-ancho-bandeja="240" data-alto-bandeja="570" data-hueco="16" data-fila="28"
+            data-estados="ver=no | ver=si; bandejas=no" data-pasos-en="3.0 4.1" data-clase-en="4.1:cr-dos"
+            aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas (Intervalo y Razón)"></figure>
+
+    <!-- D25 (la D27 de la web; 14 dic, puerta 3): el quiz como los de la Clase 3. Las diez tarjetas a la vista en una mesa, a la
+         izquierda del árbol; el curso las arrastra en cualquier orden a su bandeja: ✓ en verde y cae, o ✕ en rojo y vuelve. El paso
+         hace caer las que falten. Sin botones (la lista sola de DATOS.tarjetas.d25) -->
+    <div class="tarjetas cr-quiz" id="cierre-quiz" data-tarjetas="DATOS.tarjetas.d25.lista" data-arbol="#cierre-tipos" data-caja="0 9 35"
+         data-lugares="mesa" data-arrastrar="si" data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+         data-estados="entra=todas | cae=todas; abierta=no"
+         data-pasos-en="2.0 2.1"></div>
+  </div>
+
+  <!-- D24 · Qué permite decir cada escala (C3: la tabla del Word es la escalera con sus columnas) -->
+  <div class="diapositiva arriba" id="cierre-d24" data-composicion="C3" data-escenario="140 185 1640 815">
+    <h2>Qué permite decir cada escala</h2>
+    <p class="cr-linea">Las escalas son <b>acumulativas</b>: cada una permite decir lo de la anterior y algo más (Stevens, 1946; Corbetta, 2003).</p>
+  </div>
+
+  <!-- D25 · Quiz (C2) -->
+  <div class="diapositiva arriba" id="cierre-d25" data-composicion="C2" data-escenario="140 185 1640 815">
+    <h2>Quiz: ¿nominal, ordinal, intervalo o razón?</h2>
+    <p class="cr-linea">Para cada variable, el curso elige la escala.</p>
+  </div>
+
+  <!-- D26 · En jamovi (C4): las viñetas a la izquierda y la captura a la derecha -->
+  <div class="diapositiva arriba" id="cierre-d26" data-composicion="C4" data-escenario="oculto">
+    <h2>En jamovi</h2>
+    <div class="cr-jamovi">
+      <ul class="lista">
+        <li data-paso="0" data-sale="atenuar">En jamovi, cada variable tiene un <b>tipo de medida</b>: nominal, ordinal o continua.</li>
+        <li data-paso="1" data-sale="atenuar">Intervalo y razón se registran igual, como <b>continua</b>: lo que cambia es lo que se puede decir de los números, no cómo los guarda el programa.</li>
+        <li data-paso="2">El <b>tipo de dato</b> (entero o decimal) dice cómo se guarda el número, no cómo se midió: no es lo mismo que discreta o continua.</li>
+      </ul>
+      <figure class="pantalla cr-jam" id="cierre-jam" data-recorte="700 510 720 262" data-velo
+              data-recuadro-en="0:medida 1:continua 2:datos"
+              aria-label="jamovi: la configuración de la variable tiempo de reacción, con el tipo de medida (nominal, ordinal o continua) y el tipo de datos (entero, decimal o texto)">
+        <img src="medios/jamovi/tipo-de-medida.png" width="2560" height="1600"
+             data-regiones="medida 722 544 392 58; continua 945 710 441 50"
+             alt="jamovi: el menú Tipo de medida abierto, con Nominal, Ordinal y Continua; la variable está en Continua">
+        <img src="medios/jamovi/tipo-de-datos.png" data-desde="2"
+             data-regiones="datos 905 552 172 160"
+             alt="jamovi: el menú Tipo de datos abierto, con Entero, Decimal y Texto; la variable está en Decimal">
+      </figure>
+    </div>
+  </div>
+
+  <!-- D27 · Síntesis (C8, de consulta): la frase arriba, la escalera con las columnas de la síntesis y el árbol reducido -->
+  <div class="diapositiva arriba" id="cierre-d27" data-composicion="C8" data-escenario="140 185 1640 815">
+    <h2>Síntesis</h2>
+    <p class="cr-linea cr-frase">Una variable cuantitativa se obtiene <b>contando</b> (discreta) o <b>midiendo</b> con una unidad (continua), y se mide en <b>intervalo</b> (el cero lo fija una regla) o en <b>razón</b> (el cero es ausencia).</p>
+    <p class="cr-regla" data-paso="2"><b>Regla del curso.</b> Los ítems Likert y los puntajes de las escalas se tratan como de intervalo.</p>
+  </div>
+</section>
+
+<!-- Referencias (fija) -->
+<section class="diapositiva arriba referencias" id="cierre-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias cr-refs">
+    <li>Benítez-Agudelo, J. C., Restrepo, D., Navarro-Jimenez, E., &amp; Clemente-Suárez, V. J. (2025). Longitudinal effects of stress in an academic context on psychological well-being, physiological markers, health behaviors, and academic performance in university students. <i>BMC Psychology, 13</i>(1), 753. https://doi.org/10.1186/s40359-025-03041-z</li>
+    <li>Bishop, P. A., &amp; Herron, R. L. (2015). Use and misuse of the Likert item responses and other ordinal measures. <i>International Journal of Exercise Science, 8</i>(3), 297–302. https://doi.org/10.70252/LANZ1453</li>
+    <li>Carifio, J., &amp; Perla, R. (2008). Resolving the 50-year debate around using and misusing Likert scales. <i>Medical Education, 42</i>(12), 1150–1152. https://doi.org/10.1111/j.1365-2923.2008.03172.x</li>
+    <li>Castro-Camacho, L., Escobar, J. M., Sáenz-Moncaleano, C., Delgado-Barrera, L., Aparicio-Turbay, S., Molano, J. C., &amp; Noguera, E. (2012). Salud mental en el hospital general: resultados del Cuestionario de Salud del Paciente (PHQ) en cuatro servicios de atención. <i>Revista Colombiana de Psiquiatría, 41</i>(1), 61–85. https://doi.org/10.1016/S0034-7450(14)60069-X</li>
+    <li>Corbetta, P. (2003). <i>Social research: Theory, methods and techniques</i>. SAGE.</li>
+    <li>Cuervo Cuesta, M. T., Chagüendo-Quintero, M. A., Cadavid-Ruiz, N., Dorado-Ramírez, C. A., Herrera Murcia, E., Belalcazar Correa, M., &amp; Jodar Vicente, M. (2026). Rewriting the crime divide: How executive functions and social cognition processes challenge violence classifications in the Colombian prison population. <i>Frontiers in Psychology, 17</i>, 1741171. https://doi.org/10.3389/fpsyg.2026.1741171</li>
+    <li>González Cano, L. J., Uribe Guscas, I. J., Belalcazar Correa, M., &amp; Valencia Serrano, M. (2026). Perfiles de motivación y compromiso en matemática, desempeño académico y perfiles de apoyo a la autonomía e instruccional. <i>Revista CES Psicología, 19</i>(1), 7772. https://doi.org/10.21615/cesp.7772</li>
+    <li>Norman, G. (2010). Likert scales, levels of measurement and the "laws" of statistics. <i>Advances in Health Sciences Education, 15</i>(5), 625–632. https://doi.org/10.1007/s10459-010-9222-y</li>
+    <li>Sijtsma, K., Ellis, J. L., &amp; Borsboom, D. (2024). Recognize the value of the sum score, psychometrics' greatest accomplishment. <i>Psychometrika, 89</i>(1), 84–117. https://doi.org/10.1007/s11336-024-09964-7</li>
+    <li>Stevens, S. S. (1946). On the theory of scales of measurement. <i>Science, 103</i>(2684), 677–680. https://doi.org/10.1126/science.103.2684.677</li>
+  </ul>
+</section>
+
+<!-- /secuencias -->
+
+</main>
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="i18n/en.js"></script>
+<script src="motor/apariencia.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/tres/tres.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/datos.js"></script>
+<script src="motor/senderos.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/interaccion.js"></script>
+<script src="datos/esquemas.js"></script>
+<script src="datos/medidas.js"></script>
+<script src="datos/tarjetas.js"></script>
+<script src="datos/likert.js"></script>
+<script src="clase.js"></script>
+<!-- secuencias:js -->
+<script src="secuencias/01-apertura.js"></script>
+<script src="secuencias/02-contar-medir.js"></script>
+<script src="secuencias/03-intervalo.js"></script>
+<script src="secuencias/04-razon.js"></script>
+<script src="secuencias/04-reglas.js"></script>
+<script src="secuencias/05-likert.js"></script>
+<script src="secuencias/06-cierre.js"></script>
+<!-- /secuencias:js -->
+</body>
+</html>

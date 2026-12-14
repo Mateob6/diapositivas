@@ -1,0 +1,51 @@
+/* S4-razon (D16 a D19): una caja fija del escenario (140 185 1640 815) y cada figura en px.
+   La caja del diagrama de los tipos la pone 04-razon.js. */
+#razon > .escenario { pointer-events: none; }
+#razon > .escenario > figure.rz-viva { pointer-events: auto; }
+#razon > .diapositiva > h2 { margin-bottom: 22px; }
+
+/* las rectas y la ruta: el dibujo a su tamaño (letra de 26 px o más) */
+#razon > .escenario > figure.medida,
+#razon > .escenario > figure.cadena { position: absolute; right: auto; bottom: auto; height: auto; margin: 0; }
+#razon > .escenario > :is(figure.medida, figure.cadena) > svg.d-svg { height: auto; }
+#razon > .escenario > figure.arbol { position: absolute; inset: auto; margin: 0; }
+#razon > .escenario > figure.rz-dinero { left: 860px; top: 535px; width: 780px; }
+#razon > .escenario > figure.rz-ms { left: 0; top: 493px; width: 1300px; }
+#razon > .escenario > figure.rz-ruta { left: 0; top: 0; width: 1640px; }
+
+/* D16: la definición y sus tres viñetas a la izquierda; el ejemplo, a la derecha, sobre la recta que lo muestra */
+#razon-d16 .rz-col { position: absolute; left: 140px; top: 185px; width: 600px; margin: 0; }
+#razon-d16 .rz-def { font: 400 36px/1.34 var(--sans); max-width: none; margin: 0; }
+#razon-d16 .rz-col > .lista { margin: 26px 0 0; }
+#razon-d16 .rz-col > .lista > li { font-size: 32px; line-height: 1.34; }
+#razon-d16 .rz-col > .lista > li + li { margin-top: 14px; }
+#razon-d16 .rz-ejemplo { position: absolute; left: 1000px; top: 533px; width: 780px; max-width: none; margin: 0; font: 400 30px/1.3 var(--sans); }
+
+/* D17: el texto entre la franja de la ruta y la recta (30 px, como la D14) */
+/* 12 dic: la ruta creció 38 px al partir el motor el nombre de las cajas; el texto baja 26 px */
+#razon-d17 .rz-reaccion { position: absolute; left: 140px; top: 454px; width: 1640px; margin: 0; }
+#razon-d17 .rz-reaccion > p { font: 400 30px/1.27 var(--sans); max-width: none; margin: 0; }
+#razon-d17 .rz-reaccion > p + p { margin-top: 5px; }
+/* GAP-local: la prueba de tiempo de reacción. Un círculo que se apaga y se enciende, y la frase viva debajo */
+#razon-d17 .rz-probar { position: absolute; left: 1545px; top: 712px; width: 170px; height: 170px; margin: 0; padding: 0 14px; box-sizing: border-box;
+  border-radius: 50%; border: 5px solid var(--principal); background: var(--fondo); color: var(--principal);
+  font: 600 28px/1.15 var(--sans); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#razon-d17 .rz-probar[data-fase="espera"] { border-color: var(--linea); background: var(--fondo); color: var(--tinta-2); }
+#razon-d17 .rz-probar[data-fase="luz"] { border-color: var(--principal); background: var(--principal); color: var(--sobre-principal); }
+#razon-d17 .rz-vivo { position: absolute; left: 1480px; top: 892px; width: 300px; max-width: none; margin: 0; text-align: center;
+  font: 400 26px/1.22 var(--sans); color: var(--tinta); }
+/* 14 dic: «Reiniciar», bajo la frase viva (que ocupa un renglón), borra los intentos */
+#razon-d17 .rz-reiniciar { position: absolute; left: 1560px; top: 938px; width: 140px; height: 48px; margin: 0; padding: 0;
+  border-radius: 26px; border: 3px solid var(--linea); background: var(--fondo); color: var(--tinta-2);
+  font: 600 24px/1 var(--sans); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#razon-d17 .rz-reiniciar:hover { border-color: var(--tinta-2); color: var(--tinta); }
+:is(body.imprimir, body.desplazar) #razon-d17 .rz-probar { cursor: default; }
+
+/* D18 (la D19 de la web; 14 dic): un ejemplo por paso, como la D16 (sin regla); la tabla y, debajo, la pregunta y su respuesta */
+#razon-d18 { --ej-y: 250px; --ej-lamina: 1000px; }
+#razon-d18 .ej-ficha { padding: 26px 32px 28px; }
+#razon-d18 .ej-variable { font-size: 40px; }
+#razon-d18 .rz-tabla19 { position: absolute; left: 360px; top: 250px; width: 1200px; max-width: none; margin: 0; }
+#razon-d18 .rz-tabla19 :is(th, td) { font-size: 30px; padding: 10px 26px; }
+#razon-d18 .rz-q { position: absolute; left: 140px; top: 726px; width: 1640px; max-width: none; margin: 0; font: 400 38px/1.2 var(--serif); letter-spacing: -.01em; }
+#razon-d18 .rz-r { position: absolute; left: 140px; top: 806px; width: 1640px; max-width: none; margin: 0; font: 400 34px/1.32 var(--sans); }

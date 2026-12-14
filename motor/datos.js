@@ -430,13 +430,17 @@
               bajo-piso=si|no · piso=si|no · techo=si|no (un recuadro en los pisos o en los techos) ·
               desempeno=0,5>0,8|no (en paralelo: la marca que cruza las reglas, de 0 en el piso a 1 en el techo) ·
               atenuar=<marcas, reglas, desempeno>|todo|no · foco=valores|regla|no · cifras=si|no ·
-              arrastrar=<marcas> cero desempeno|todas|no · ver=si|no.
+              arrastrar=<marcas> cero desempeno|todas|no · ver=si|no ·
+              puntos=4 4 6|+6|DATOS.…|no (el diagrama de puntos) · rangos=18 30 50 80|si|no (14 dic: bandas bajo la
+              regla entre esos límites, cada una con su rótulo y su cuenta; los puntos bajan a su banda, TRANSFORMAR;
+              «si» toma los de «rangos» = [{ de, a, rotulo }] de sus datos, que también dan el rótulo de cada banda).
      Arrastre (tutorial tácito): un asa nombrada en «arrastrar» va guiada mientras queden estados que la muevan; desde el
               último queda libre (un aro, late una vez). Ratón, dedo o flechas; lo hecho a mano dura hasta el próximo paso.
      Partes:  g.regla.r-<clave> > path.linea-regla, g.ticks (line.tic, circle.punto, text.numero), text.unidad, g.piso, g.techo,
               g.tirador (.candado) · g.marca.m-<caso>.tono-… > line.trazo, circle.cabeza, text.cifra-marca · g.tramo >
               line.cuerpo, text.rotulo-tramo · g.copias > g.fila.f-<n> > line.copia, text.rotulo-veces · line.tachado ·
-              path.negado · g.resaltar · g.bajo-piso · rect.recuadro-piso, rect.recuadro-techo · g.desempeno > text.lectura.
+              path.negado · g.resaltar · g.bajo-piso · rect.recuadro-piso, rect.recuadro-techo · g.desempeno > text.lectura ·
+              g.apilados > circle.dato · g.rangos > g.rango.b-<n> > rect.caja-rango, text.rotulo-rango, text.cuenta-rango.
      JS:      aplicar('cero=500', tl, at) · estado() · poner('b' | 'cero' | 'desempeno', v) · escuchar((valor, d) => …)
               (d.quien, d.texto, d.cero, d.valores, d.diferencia, d.veces, d.lecturas, d.origen) y «motor:perilla» ·
               calculo() → { cero, valores, posiciones, diferencia, veces, desempeno, lecturas } · medidas() · «medida:cambio».
@@ -6960,7 +6964,15 @@ function asasDe(fig, x_, o) {
    estira: dominio=). El cero es un tirador que corre la numeración mientras las marcas se quedan (cero=<valor>), o está
    fijo, con candado (data-cero="fijo"). Sobre la regla se comparan diferencias (el tramo entre dos marcas, que no cambia al
    correr el cero) y proporciones (copias del tramo desde el cero, «× 2», que sí cambian). Todo lo que se ve es una función
-   de los valores en vivo (pintar): el estado se reconstruye igual al ir que al volver y el arrastre lo recalcula. */
+   de los valores en vivo (pintar): el estado se reconstruye igual al ir que al volver y el arrastre lo recalcula.
+   13 dic 2026 (puerta 3 de la Clase 4 de Estadística PUJ 2027-1): el diagrama de puntos, puntos= (un punto pequeño por
+   valor, por encima de la marca, que se apila cuando el valor se repite: «puntos=4 4 6» los pone, «puntos=+6» suma uno,
+   que queda en el principal, y «puntos=no» los quita; en la continua, cada punto en su decimal), y dominio= más allá de
+   «de» y «a» (la discreta de 0 a 5 se estira a «dominio=0 6» y sus marcas llegan hasta ahí).
+   14 dic 2026 (puerta 3 de la Clase 4 de Estadística PUJ 2027-1, la D21): los rangos, rangos= (bandas bajo la regla, entre
+   los límites que se den, cada una con su rótulo y la cuenta de los puntos que caen en ella; los puntos del diagrama bajan
+   a su banda y se alinean en el centro: pierden su lugar exacto, TRANSFORMAR; «rangos=no» los devuelve). Sirve para agrupar
+   una variable en clases: histogramas y tablas de frecuencias. Y «puntos=DATOS.…» toma la lista de los datos. */
 M.componente('figure.medida', fig => {
   const op = base(fig, 'medida');
   if (!op) return null;
@@ -6975,12 +6987,15 @@ M.componente('figure.medida', fig => {
   /* el paso de las marcas numeradas: una potencia de 10 con diez tramos o menos (la mitad si quedan menos de cuatro) */
   const pasoDe = (de, a) => { let p = Math.pow(10, Math.ceil(Math.log10((a - de) / 10) - 1e-9)); if ((a - de) / p < 4) p /= 2; return p; };
   const reglas = (rOp || [{ clave: 'regla', de: op('de'), a: op('a'), decimales: op('decimales'), marcasCada: op('marcasCada') }]).map((o, i) => {
-    const de = num(o.de, 0), a = num(o.a, 10), k = String(o.clave ?? i + 1);
-    const paso = a > de ? Math.abs(num(o.marcasCada, 0)) || (discreta ? salto : pasoDe(de, a)) : 1;
-    const dec = Math.max(0, Math.round(num(o.decimales, discreta ? M.decimales(String(op('salto') ?? '1')) : 0)));
-    return { i, k, cls: nombreClase(k), rotulo: String(o.rotulo ?? ''), de, a, paso, dec, decPaso: M.decimales(String(+paso.toFixed(8))) };
+    /* (14 dic) una regla de letras en paralelo: «letras: "D I A S E"», de abajo arriba; va de 1 a n de a 1 y se lee con su letra */
+    const L = !paralelo || o.letras == null ? null : Array.isArray(o.letras) ? o.letras.map(String) : String(o.letras).trim().split(/\s+/).filter(Boolean);
+    const de = num(o.de, L ? 1 : 0), a = num(o.a, L ? de + L.length - 1 : 10), k = String(o.clave ?? i + 1);
+    const paso = L ? 1 : a > de ? Math.abs(num(o.marcasCada, 0)) || (discreta ? salto : pasoDe(de, a)) : 1;
+    const dec = L ? 0 : Math.max(0, Math.round(num(o.decimales, discreta ? M.decimales(String(op('salto') ?? '1')) : 0)));
+    return { i, k, cls: nombreClase(k), rotulo: String(o.rotulo ?? ''), de, a, paso, dec, decPaso: M.decimales(String(+paso.toFixed(8))), letras: L && L.length ? L : null };
   });
   if (reglas.some(r => !(r.a > r.de))) { avisar(`${quien}: cada regla va de «de» a «a», con «a» mayor (data-de, data-a o data-reglas)`); return null; }
+  reglas.forEach(r => { if (r.letras && r.letras.length !== r.a - r.de + 1) avisar(`${quien}: la regla «${r.k}» tiene ${r.letras.length} letras y va de ${r.de} a ${r.a}`); });
   const R0 = reglas[0];
   if (discreta && (R0.a - R0.de) / salto > 40) { avisar(`${quien}: ${Math.round((R0.a - R0.de) / salto) + 1} valores no caben en una regla discreta; agrande data-salto`); return null; }
   const reglaDe = t => reglas.find(r => r.k === String(t).trim() || r.cls === nombreClase(t));
@@ -6989,7 +7004,8 @@ M.componente('figure.medida', fig => {
   const menores = !discreta && si(op('menores'), true);
   /* un número con los decimales que necesita, entre min y dec («4,0», «4,15», «4,152») */
   const corto = (v, dec, min) => { v = +(+v).toFixed(dec); let d = Math.min(min, dec); while (d < dec && +v.toFixed(d) !== v) d++; return M.fmt(v, d); };
-  const lectura = (v, R) => paralelo ? M.fmt(v, R.dec) : corto(v, R.dec, decMin);
+  const leeR = (v, R) => R.letras ? (R.letras[Math.round(v - R.de)] ?? '') : M.fmt(v, R.dec);
+  const lectura = (v, R) => paralelo ? leeR(v, R) : corto(v, R.dec, decMin);
 
   /* ---------- el cero: tirador (data-cero="<valor>") o candado (data-cero="fijo") ---------- */
   const ceroOp = paralelo ? null : op('cero'), fijo = /^fijo$/i.test(String(ceroOp ?? '').trim());
@@ -7021,7 +7037,19 @@ M.componente('figure.medida', fig => {
   const C = Object.fromEntries(casos.map(c => [c.k.toLowerCase(), c]));
   const caso = (t, callar) => { const c = C[String(t).toLowerCase().trim()]; if (!c && !callar) avisar(`${quien}: «${t}» no es una de sus marcas (${casos.map(q => q.k).join(', ')})`); return c || null; };
   const grano = R => discreta ? salto : Math.pow(10, -R.dec);
-  const red = (v, R) => { const g = grano(R); return Math.max(R.de, Math.min(R.a, +(R.de + Math.round((v - R.de) / g) * g).toFixed(8))); };
+  /* hasta dónde llega una marca: la regla y, en una sola regla, lo que sus dominios estiren más allá (13 dic) */
+  const ext = { de: R0.de, a: R0.a };
+  if (!paralelo) [...estadosDe(op), cambios(String(op('inicial') ?? ''))].forEach(e => {
+    for (const k in e) if (k.trim() === 'dominio' && !/^no$/i.test(String(e[k] ?? '').trim())) { const l = numeros(String(e[k] ?? '')); if (l.length === 2 && l[1] > l[0]) { ext.de = Math.min(ext.de, l[0]); ext.a = Math.max(ext.a, l[1]); } }
+  });
+  const red = (v, R) => { const g = grano(R), L = R === R0 ? ext : R; return Math.max(L.de, Math.min(L.a, +(R.de + Math.round((v - R.de) / g) * g).toFixed(8))); };
+  /* (14 dic) las bandas de rangos de los datos: «rangos» = [{ de, a, rotulo }]; un estado «rangos=si» las pone todas */
+  const rgDatos = (() => {
+    const v = paralelo || op('rangos') == null ? null : leer(op('rangos'));
+    return Array.isArray(v) ? v.filter(o => o && typeof o === 'object' && num(o.a, NaN) > num(o.de, NaN)).map(o => ({ de: num(o.de, 0), a: num(o.a, 0), rotulo: String(o.rotulo ?? '') })) : [];
+  })();
+  /* un valor cae en la banda i si está entre sus límites (el de arriba queda fuera, salvo en la última) */
+  const enBanda = (p, l, i) => p >= l[i][0] - 1e-9 && (p < l[i][1] - 1e-9 || (i === l.length - 1 && p <= l[i][1] + 1e-9));
   const desOp = op('desempeno'), tonoDes = desOp && typeof desOp === 'object' && TONOS.includes(desOp.tono) ? desOp.tono : 'principal';
 
   /* ---------- estados ---------- */
@@ -7032,7 +7060,7 @@ M.componente('figure.medida', fig => {
     if (l.length !== 2 || l[0] === l[1]) { avisar(`${quien}: ${que}=«${v}» pide dos marcas (${que}=a b)`); return null; }
     return l;
   };
-  const CLAVES_E = ['marca', 'tono', 'cero', 'dominio', 'diferencia', 'veces', 'negar', 'resaltar', 'bajo-piso', 'piso', 'techo', 'desempeno', 'atenuar', 'foco', 'cifras', 'arrastrar', 'ver'];
+  const CLAVES_E = ['marca', 'tono', 'cero', 'dominio', 'diferencia', 'veces', 'negar', 'resaltar', 'bajo-piso', 'piso', 'techo', 'desempeno', 'atenuar', 'foco', 'cifras', 'arrastrar', 'ver', 'puntos', 'alinear', 'rangos'];
   const soloUna = k => { if (paralelo) avisar(`${quien}: ${k}= es de una sola regla (sin data-reglas)`); return !paralelo; };
   const normal = e => {
     const o = {};
@@ -7069,6 +7097,24 @@ M.componente('figure.medida', fig => {
         v.split(/\s+/).forEach(t => { if (/^veces$/i.test(t)) o.negV = true; else if (Number.isFinite(num(t, NaN)) && soloUna(k)) o.negP = num(t, 0); else avisar(`${quien}: negar=«${t}» (un valor de la regla, veces o no)`); });
       }
       else if (k === 'resaltar') { if (!soloUna(k)) continue; const l = no ? [] : numeros(v); if (no) o.resal = null; else if (l.length === 2 && l[1] > l[0]) o.resal = l; else avisar(`${quien}: resaltar=«${v}» (resaltar=2 3, o no)`); }
+      else if (k === 'puntos') {                          /* el diagrama de puntos: la lista entera, «+v» (suma) o no */
+        if (!soloUna(k)) continue;
+        if (no) { o.pts = []; o.ptsU = false; continue; }
+        /* (14 dic) «puntos=DATOS.medidas.edad.personas»: la lista sale de los datos */
+        const mas = v[0] === '+', deRuta = RUTA.test(v.replace(/^\+/, '').trim());
+        const l = deRuta ? numeros(v.replace(/^\+/, '').trim()) : v.replace(/\+/g, ' ').trim().split(/\s+/).filter(Boolean).map(t => num(t, NaN));
+        if (!l.length || !l.every(Number.isFinite)) { avisar(`${quien}: puntos=«${v}» (puntos=4 4 6, puntos=+6 o no)`); continue; }
+        if (mas) o.ptsMas = l.map(x => red(x, R0)); else { o.pts = l.map(x => red(x, R0)); o.ptsU = false; }
+      }
+      /* (14 dic) los rangos: los límites en orden («18 30 50 80» da tres bandas), «si» (los de sus datos) o no */
+      else if (k === 'rangos') {
+        if (!soloUna(k)) continue;
+        if (no) { o.rg = null; continue; }
+        if (/^(s[ií]|tod[oa]s)$/i.test(v)) { if (rgDatos.length) o.rg = rgDatos.map(b => [b.de, b.a]); else avisar(`${quien}: rangos=si pide «rangos» en sus datos ([{ de, a, rotulo }])`); continue; }
+        const l = numeros(v);
+        if (l.length >= 2 && l.every((x, i) => Number.isFinite(x) && (!i || x > l[i - 1]))) o.rg = l.slice(1).map((x, i) => [l[i], x]);
+        else avisar(`${quien}: rangos=«${v}» (los límites en orden: rangos=18 30 50 80; si, con «rangos» en sus datos; o no)`);
+      }
       else if (k === 'bajo-piso' || k === 'piso' || k === 'techo') o[k === 'bajo-piso' ? 'bajo' : k] = si(v, true);
       else if (k === 'desempeno') {
         if (!paralelo) { avisar(`${quien}: desempeno= es de las reglas en paralelo (data-reglas)`); continue; }
@@ -7082,6 +7128,13 @@ M.componente('figure.medida', fig => {
       }
       else if (k === 'foco') { const t = v.toLowerCase(); if (no) o.foco = 'no'; else if (t === 'valores' || t === 'regla') o.foco = t; else avisar(`${quien}: foco=«${v}» (valores, regla o no)`); }
       else if (k === 'cifras') o.cifras = si(v, true);
+      /* (14 dic) en paralelo: «alinear=valores 0 12» pone cada regla en su rango sobre un eje de valores común (las que se
+         pasan del eje siguen con una flecha); «alinear=no» vuelve a piso con piso y techo con techo (TRANSFORMAR) */
+      else if (k === 'alinear') {
+        if (!paralelo) { avisar(`${quien}: alinear= es de varias reglas en paralelo (data-reglas)`); continue; }
+        const l = v.split(/\s+/).filter(t => !/^valores?$/i.test(t)).map(M.numero);
+        if (no || /^(recorrido|piso)/i.test(v)) o.alin = null; else if (l.length === 2 && l[1] > l[0]) o.alin = l; else avisar(`${quien}: alinear=«${v}» (alinear=valores 0 12, o no)`);
+      }
       else if (k === 'arrastrar') {
         o.arr = no ? [] : /^tod[oa]s?$/i.test(v) ? [...casos.map(c => c.id), 'cero', 'des'] : v.split(/[\s,]+/).filter(Boolean).map(t => { if (/^cero$/i.test(t)) return 'cero'; if (/^desempe/i.test(t)) return 'des'; const c = caso(t); return c && c.id; }).filter(Boolean);
       }
@@ -7093,14 +7146,15 @@ M.componente('figure.medida', fig => {
   const ultimo = { cero: -1, des: -1 };
   estados.forEach((e, i) => { if (e.m) for (const k in e.m) C[k.toLowerCase()].ultimo = i; if (e.cero != null) ultimo.cero = i; if (e.des !== undefined) ultimo.des = i; });
   const clon = s => JSON.parse(JSON.stringify(s));
-  const CAMPOS = ['cero', 'dom', 'dif', 'veces', 'negP', 'negV', 'resal', 'bajo', 'piso', 'techo', 'des', 'aten', 'foco', 'cifras', 'arr', 'ver', 'n'];
+  const CAMPOS = ['cero', 'dom', 'dif', 'veces', 'negP', 'negV', 'resal', 'bajo', 'piso', 'techo', 'des', 'aten', 'foco', 'cifras', 'arr', 'ver', 'n', 'pts', 'ptsU', 'alin', 'rg'];
   const llanoS = { ver: true, n: 0, m: Object.fromEntries(casos.map(c => [c.k, null])), tono: Object.fromEntries(casos.map(c => [c.k, c.tono])), cero: c0, dom: null, dif: null, veces: [],
-    negP: null, negV: false, resal: null, bajo: false, piso: false, techo: false, des: null, aten: [], foco: 'no', cifras: si(op('cifras'), true), arr: [] };
+    negP: null, negV: false, resal: null, bajo: false, piso: false, techo: false, des: null, aten: [], foco: 'no', cifras: si(op('cifras'), true), arr: [], pts: [], ptsU: false, alin: null, rg: null };
   const siguiente = (s0, e) => {
     const s = clon(s0);
     if (e.m) Object.assign(s.m, e.m);
     if (e.tono) Object.assign(s.tono, e.tono);
     CAMPOS.forEach(q => { if (e[q] !== undefined) s[q] = e[q]; });
+    if (e.ptsMas) { s.pts = s.pts.concat(e.ptsMas); s.ptsU = true; }
     return s;
   };
   /* el estado inicial va en data-inicial, con la gramática de un estado («marca=a b; diferencia=a b») */
@@ -7111,9 +7165,13 @@ M.componente('figure.medida', fig => {
   const usaVeces = Math.max(anot && !paralelo ? 1 : 0, ...todosS.map(e => (e.veces || []).length));
   const usaDif = anot || todosS.some(e => e.dif);
   const bajoOp = op('bajoPiso'), usaBajo = (bajoOp != null && si(bajoOp, true)) || todosS.some(e => e.bajo);
+  /* la pila más alta del diagrama de puntos en esta aparición (para guardarle su alto) */
+  const maxPila = (() => { let s = inicial, m = 0; const mira = () => { const n = {}; s.pts.forEach(p => { const k = String(p); n[k] = (n[k] || 0) + 1; m = Math.max(m, n[k]); }); }; mira(); estados.forEach(e => { s = siguiente(s, e); mira(); }); return m; })();
 
   /* ---------- geometría: fija para la figura (el mismo dibujo en cada recorrido) ---------- */
   const W = num(op('ancho'), 1400), MG = 8;
+  /* (14 dic) la distancia entre reglas en paralelo (data-fila; 106 por defecto, 80 como mínimo) */
+  const FILA = paralelo ? Math.max(80, num(op('fila'), 106)) : 106;
   const nombre = String(op('nombre') ?? '').trim();
   const FR = SANS(28), FN = MONO(26), FU = SANS(26);
   const wRot = paralelo ? Math.ceil(Math.max(0, ...reglas.map(r => r.rotulo ? ancho(sinTags(M.t(r.rotulo)), FR) : 0))) : 0;
@@ -7123,18 +7181,31 @@ M.componente('figure.medida', fig => {
   const wBajo = !usaBajo ? 0 : paralelo ? 110 : bajoU > 0 ? (x1 - xIzq) * bajoU / (R0.a - R0.de + bajoU) : (x1 - xIzq) * .2;
   const x0 = xIzq + wBajo;
   if (x1 - x0 < 300) avisar(`${quien}: la regla queda de ${Math.round(x1 - x0)} px; agrande data-ancho (${W})`);
+  /* (14 dic) los rangos: los puntos de cada banda van en renglones, centrados; cuántos renglones pide la banda más llena */
+  const PASO_RG = 24;
+  const porRenglon = b => Math.max(1, Math.floor(((b[1] - b[0]) / (R0.a - R0.de) * (x1 - x0) - 22) / PASO_RG));
+  const filasRg = (() => {
+    if (paralelo) return 0;
+    let s = inicial, m = 0;
+    const mira = () => { if (s.rg) s.rg.forEach((b, i) => { m = Math.max(m, 1, Math.ceil(s.pts.filter(p => enBanda(p, s.rg, i)).length / porRenglon(b))); }); };
+    mira(); estados.forEach(e => { s = siguiente(s, e); mira(); });
+    return m;
+  })();
   let y = 4, yNom = 0;
   if (nombre) { yNom = y + 18; y += 50; }
   const G = {};
   if (!paralelo) {
     const dosFilas = casos.length > 1;
+    /* los puntos van por encima de la cabeza de la marca (60 px sobre la línea, 19 px por punto): si no caben, la regla baja */
+    if (maxPila) y += Math.max(0, 70 + (maxPila - 1) * 19 - 86 - (dosFilas ? 30 : 0) - (nombre ? 0 : 4));
     G.yT = y + (dosFilas ? 30 : 0) + 18 + 68; G.yL = G.yT + 46; y = G.yT + 64;
     if (hayTir || fijo || pisoV != null || techoV != null) { G.yK = y + 20; y += 48; }
     G.yV = Array.from({ length: usaVeces }, (_, i) => y + 18 + i * 42); y += usaVeces * 42;
     if (usaDif) { G.yD = y + 16; G.yDR = y + 50; y += 70; }
+    if (filasRg) { G.yR = y + 12; G.hR = 44 + (filasRg - 1) * 22; G.yRR = G.yR + G.hR + 26; G.yRC = G.yRR + 38; y = G.yRC + 20; }
   } else {
-    G.yTop = y + 14; y += 34; G.yFin = y + 40 + (reglas.length - 1) * 106;
-    reglas.forEach((r, i) => { r.y = y + 40 + i * 106; });
+    G.yTop = y + 14; y += 34; G.yFin = y + 40 + (reglas.length - 1) * FILA;
+    reglas.forEach((r, i) => { r.y = y + 40 + i * FILA; });
     y = reglas[reglas.length - 1].y + 60;
     if (usaDif) { G.yD = y + 12; y += 30; }
   }
@@ -7162,7 +7233,7 @@ M.componente('figure.medida', fig => {
     M.svg('circle', { class: 'aro', cy: r1(G.yTop), r: 17 }, gDes);
     M.svg('line', { class: 'trazo', x1: 0, x2: 0, y1: r1(G.yTop + 4), y2: r1(yb) }, gDes);
     M.svg('circle', { class: 'cabeza', cy: r1(G.yTop), r: 10 }, gDes);
-    desT = reglas.map((R, i) => texto(gDes, 0, G.yTop + 20 + 40 + i * 106 - 26, '', 'lectura'));
+    desT = reglas.map((R, i) => texto(gDes, 0, G.yTop + 20 + 40 + i * FILA - 26, '', 'lectura'));
     M.svg('rect', { class: 'toque', x: -34, y: r1(G.yTop - 20), width: 68, height: r1(yb - G.yTop + 24) }, gDes);
   }
   /* las reglas */
@@ -7174,12 +7245,7 @@ M.componente('figure.medida', fig => {
     R.gT = M.svg('g', { class: 'ticks' }, R.g);
     if (paralelo) {
       if (R.rotulo) escribirSVG(R.g, MG, yy, renglonesSVG(R.rotulo, Infinity, FR)[0], 'rotulo-regla inicio');
-      const n = Math.round((R.a - R.de) / R.paso), px = (x1 - x0) / Math.max(1, n);
-      for (let k = 0; k <= n; k++) {
-        const v = Math.min(R.a, R.de + k * R.paso), xx = x0 + (v - R.de) / (R.a - R.de) * (x1 - x0), ext = k === 0 || k === n;
-        M.svg('line', { class: 'tic' + (ext ? ' tope' : ''), x1: r1(xx), x2: r1(xx), y1: r1(yy - (ext ? 16 : 0)), y2: r1(yy + (ext ? 16 : 12)) }, R.gT);
-        if (ext || px >= 60) texto(R.gT, xx, yy + 40, M.fmt(v, R.decPaso), 'numero' + (ext ? ' extremo' : ''));
-      }
+      /* sus marcas y números los dibuja pintarParalelo (14 dic: siguen a alinear=) */
       R.piso = M.svg('g', { class: 'piso' }, R.g); R.techo = M.svg('g', { class: 'techo' }, R.g);
     }
   });
@@ -7226,6 +7292,9 @@ M.componente('figure.medida', fig => {
   }
   const gNeg = M.svg('path', { class: 'negado' }, raiz);
   const gCop = M.svg('g', { class: 'copias' }, raiz);
+  /* el diagrama de puntos (13 dic): un punto por valor, apilado sobre la regla */
+  const gRg = M.svg('g', { class: 'rangos' }, raiz);   /* (14 dic) las bandas de los rangos, debajo de los puntos */
+  const gPts = M.svg('g', { class: 'apilados' }, raiz);
   /* las marcas, una por caso */
   const gM = M.svg('g', { class: 'marcas' }, raiz);
   casos.forEach(c => {
@@ -7241,10 +7310,41 @@ M.componente('figure.medida', fig => {
 
   /* ---------- pintar: todo lo que depende de los valores en vivo ---------- */
   const nuevoVivo = () => ({ v: Object.fromEntries(casos.map(c => [c.k, null])), tono: Object.fromEntries(casos.map(c => [c.k, c.tono])), c: c0 ?? origen0, lo: R0.de, hi: R0.a, des: null,
-    dif: null, difF: 1, veces: [], vF: 1, negV: 0, negP: null, resal: null, bajo: 0, cifras: true, int: 1 });
+    dif: null, difF: 1, veces: [], vF: 1, negV: 0, negP: null, resal: null, bajo: 0, cifras: true, int: 1, pts: [], ptsN: 0, ptsF: 1, ptsG: 1, ptsU: false, al: 0, vlo: 0, vhi: 1, rg: null, rgF: 0 });
   let vivo = nuevoVivo(), st = null, llave = '';
   /* la posición de un valor: en una sola regla, sobre el dominio en vivo (se estira); en paralelo, entre el piso y el techo */
-  const X = (p, R) => paralelo ? x0 + (p - R.de) / (R.a - R.de) * (x1 - x0) : x0 + (p - vivo.lo) / (vivo.hi - vivo.lo) * (x1 - x0);
+  /* (14 dic) en paralelo, con alinear=valores, cada regla va hacia su rango en el eje común (vivo.al de 0 a 1); las de letras no */
+  const X = (p, R) => {
+    if (!paralelo) return x0 + (p - vivo.lo) / (vivo.hi - vivo.lo) * (x1 - x0);
+    const xr = x0 + (p - R.de) / (R.a - R.de) * (x1 - x0);
+    return !vivo.al || R.letras ? xr : xr + (x0 + (p - vivo.vlo) / (vivo.vhi - vivo.vlo) * (x1 - x0) - xr) * vivo.al;
+  };
+  /* las marcas y los números de cada regla en paralelo; lo que pasa del eje se corta con una flecha y su último valor */
+  let llaveP = '';
+  const pintarParalelo = () => {
+    const k = [vivo.al, vivo.vlo, vivo.vhi].join('|');
+    if (k === llaveP) return;
+    llaveP = k;
+    reglas.forEach(R => {
+      const yy = R.y, g = R.gT, xa = X(R.de, R), xr = X(R.a, R), corta = xr > x1 + .5, xb = Math.min(xr, x1), esc = (xb - xa) / (x1 - x0);
+      g.textContent = '';
+      /* la línea es el mismo trazo (se dibuja al entrar), llevado a su tramo */
+      if (Math.abs(esc - 1) < 1e-6 && Math.abs(xa - x0) < .05) R.linea.removeAttribute('transform');
+      else R.linea.setAttribute('transform', `translate(${r1(xa)} 0) scale(${esc.toFixed(5)} 1) translate(${r1(-x0)} 0)`);
+      const n = Math.round((R.a - R.de) / R.paso);
+      let ult = -Infinity;
+      for (let i = 0; i <= n; i++) {
+        const v = Math.min(R.a, R.de + i * R.paso), xx = X(v, R), ext = i === 0 || (i === n && !corta);
+        if (xx > x1 + .5) break;
+        M.svg('line', { class: 'tic' + (ext ? ' tope' : ''), x1: r1(xx), x2: r1(xx), y1: r1(yy - (ext ? 16 : 0)), y2: r1(yy + (ext ? 16 : 12)) }, g);
+        if ((ext || xx - ult >= 60) && !(corta && xx > x1 - 96)) { texto(g, xx, yy + 40, R.letras ? R.letras[i] : M.fmt(v, R.decPaso), 'numero' + (ext ? ' extremo' : '')); ult = xx; }
+      }
+      if (corta) {
+        M.svg('path', { class: 'punta-regla', d: `M${r1(x1 - 10)} ${r1(yy - 10)}l12 10l-12 10` }, g);
+        texto(g, W - MG, yy + 40, '… ' + M.fmt(R.a, R.decPaso), 'numero extremo fin');
+      }
+    });
+  };
   const origen = () => hayTir ? vivo.c : origen0;
   const lee = (p, R) => +(p - (hayTir && R === R0 ? vivo.c : 0)).toFixed(8);
   const dentro = p => p >= vivo.lo - 1e-9 && p <= vivo.hi + 1e-9;
@@ -7274,7 +7374,7 @@ M.componente('figure.medida', fig => {
   const FC = MONO(26), FT = SANS(28, 600);
   const pintar = () => {
     const n = ATEN_D();
-    if (!paralelo) pintarRegla();
+    if (!paralelo) pintarRegla(); else pintarParalelo();
     /* el tirador: tiembla cuando se intenta correr un cero fijo (vivo.int va de 0 a 1 y vuelve al reposo) */
     if (gTir) {
       const f = vivo.int, dx = f < 1 ? Math.sin(f * Math.PI * 6) * 11 * (1 - f) : 0, p = origen();
@@ -7316,7 +7416,7 @@ M.componente('figure.medida', fig => {
       const u = vivo.des ?? 0, xx = x0 + u * (x1 - x0);
       gDes.setAttribute('transform', `translate(${r1(xx)} 0)`);
       reglas.forEach((R, i) => {
-        const t = vivo.des == null ? '' : M.fmt(R.de + u * (R.a - R.de), R.dec), der = xx + 16 + ancho(t, FC) <= W - MG;
+        const t = vivo.des == null ? '' : leeR(R.de + u * (R.a - R.de), R), der = xx + 16 + ancho(t, FC) <= W - MG;
         desT[i].textContent = t; desT[i].setAttribute('x', der ? 16 : -16); desT[i].setAttribute('class', 'lectura ' + (der ? 'inicio' : 'fin'));
       });
       if (vivo.des != null) gDes.setAttribute('aria-valuenow', String(r3(u))); else gDes.removeAttribute('aria-valuenow');
@@ -7368,6 +7468,48 @@ M.componente('figure.medida', fig => {
         if (vivo.negV >= 1) M.svg('line', { class: 'tachado', x1: r1(xt - 5), y1: r1(yy), x2: r1(xt + w + 5), y2: r1(yy) }, g);
       }
     });
+    /* el diagrama de puntos: cada valor en su lugar y, si se repite, uno sobre otro; los que llegan (los ptsN últimos)
+       aparecen uno tras otro (ptsF) y el último que se sumó queda en el principal */
+    /* (14 dic) los rangos: cada punto que cae en una banda baja a ella y se alinea en su centro, uno tras otro (rgF de
+       0 a 1); la cuenta de la banda sube con cada punto que llega */
+    const hayRg = !!vivo.rg && G.yR != null, bajan = {}, cuentas = hayRg ? vivo.rg.map(() => 0) : [];
+    const xBanda = b => [X(Math.max(b[0], vivo.lo), R0), X(Math.min(b[1], vivo.hi), R0)];
+    if (hayRg) {
+      const grupos = vivo.rg.map(() => []);
+      vivo.pts.forEach((p, i) => { const b = vivo.rg.findIndex((q, j) => enBanda(p, vivo.rg, j)); if (b >= 0 && dentro(p)) grupos[b].push(i); });
+      const N = grupos.reduce((n, g) => n + g.length, 0);
+      let orden = 0;
+      grupos.forEach((g, b) => {
+        const [xa, xb] = xBanda(vivo.rg[b]), por = porRenglon(vivo.rg[b]);
+        g.forEach((i, q) => {
+          const ren = Math.floor(q / por), enRen = Math.min(por, g.length - ren * por), u = Math.max(0, Math.min(1, vivo.rgF * 1.6 - .6 * (N > 1 ? orden / (N - 1) : 0)));
+          bajan[i] = { b, x: (xa + xb) / 2 + (q - ren * por - (enRen - 1) / 2) * PASO_RG, y: G.yR + 22 + ren * 22, f: u * u * (3 - 2 * u) };
+          orden++;
+        });
+      });
+    }
+    gPts.textContent = '';
+    if (vivo.pts.length && vivo.ptsG > 0) {
+      const pila = {}, nP = vivo.pts.length, i0 = nP - vivo.ptsN;
+      vivo.pts.forEach((p, i) => {
+        const k = String(p), j = pila[k] = (pila[k] || 0) + 1;
+        if (!dentro(p)) return;
+        const d = bajan[i], xp = X(p, R0), yp = G.yT - 60 - (j - 1) * 19;
+        const c = M.svg('circle', { class: 'dato' + (vivo.ptsU && i === nP - 1 ? ' ultimo' : ''), cx: r1(d ? lerp(xp, d.x, d.f) : xp), cy: r1(d ? lerp(yp, d.y, d.f) : yp), r: 8 }, gPts);
+        const a = vivo.ptsG * (i >= i0 ? Math.max(0, Math.min(1, vivo.ptsF * vivo.ptsN - (i - i0))) : 1);
+        if (a < 1) opac(c, a);
+        if (d && d.f > .995 && a > .5) cuentas[d.b]++;
+      });
+    }
+    gRg.textContent = '';
+    if (hayRg) vivo.rg.forEach((b, j) => {
+      const [xa, xb] = xBanda(b);
+      if (xb - xa < 12) return;
+      const g = M.svg('g', { class: `rango b-${j + 1}` }, gRg), dato = rgDatos.find(q => q.de === b[0] && q.a === b[1]);
+      M.svg('rect', { class: 'caja-rango', x: r1(xa + 3), y: r1(G.yR), width: r1(xb - xa - 6), height: G.hR, rx: 10 }, g);
+      texto(g, (xa + xb) / 2, G.yRR, dato && dato.rotulo ? sinTags(M.t(dato.rotulo)) : corto(b[0], R0.dec, 0) + '–' + corto(b[1], R0.dec, 0), 'rotulo-rango');
+      texto(g, (xa + xb) / 2, G.yRC, M.fmt(cuentas[j], 0), 'cuenta-rango');
+    });
     /* un punto que no es un valor de la regla, tachado */
     gNeg.setAttribute('d', vivo.negP != null ? `M${r1(X(vivo.negP, R0) - 13)} ${r1(G.yT - 13)}l26 26m0 -26l-26 26` : '');
     /* un tramo de la regla, en un recuadro (en la continua, lleno) */
@@ -7397,6 +7539,7 @@ M.componente('figure.medida', fig => {
       posiciones: Object.fromEntries(casos.map(q => [q.k, s.m[q.k]])),
       diferencia: s.dif && s.dif.every(k => s.m[k] != null) ? +Math.abs(s.m[s.dif[0]] - s.m[s.dif[1]]).toFixed(8) : null,
       veces: vecesDe(s), desempeno: s.des,
+      rangos: s.rg ? s.rg.map((b, i) => ({ de: b[0], a: b[1], cuenta: s.pts.filter(p => enBanda(p, s.rg, i)).length })) : null,
       lecturas: paralelo && s.des != null ? Object.fromEntries(reglas.map(R => [R.k, +(R.de + s.des * (R.a - R.de)).toFixed(R.dec)])) : null };
   };
   const asaDe = id => id === 'cero' ? aTir : id === 'des' ? aDes : (C[id.slice(2).toLowerCase()] || {}).asa;
@@ -7493,7 +7636,7 @@ M.componente('figure.medida', fig => {
     if (hayMano()) { s0 = efectivo(); soltarArr(); arr.mano = {}; }
     st = s1;
     const n = ATEN_D(), N0 = niveles(s0, n), N1 = niveles(s1, n);
-    let fin = at + .85;
+    let fin = at + .85, finM = at;
     for (const k in N1) { const el = elDe(k); if (el) fundir(el, N0[k], N1[k], tl, at, N1[k] === 0 ? .3 : .4); }
     if (!igual(s0.tono, s1.tono) || s0.cifras !== s1.cifras) tl.call(() => { vivo.tono = clon(s1.tono); vivo.cifras = s1.cifras; pintar(); }, null, at);
     if (s0.foco !== s1.foco) tl.call(() => { svg.classList.toggle('foco-valores', s1.foco === 'valores'); svg.classList.toggle('foco-regla', s1.foco === 'regla'); }, null, at);
@@ -7503,8 +7646,24 @@ M.componente('figure.medida', fig => {
       if (b == null) { if (a != null) tl.call(() => { vivo.v[c.k] = null; pintar(); }, null, at + .3); return; }
       let t = at, desde = a;
       if (a == null) { desde = ruta[0]; tl.call(() => { vivo.v[c.k] = ruta[0]; pintar(); }, null, at); t = at + .5; }
-      fin = Math.max(fin, viajar(tl, t, desde, ruta, v => { vivo.v[c.k] = v; }, discreta));
+      const fv = viajar(tl, t, desde, ruta, v => { vivo.v[c.k] = v; }, discreta);
+      finM = Math.max(finM, fv); fin = Math.max(fin, fv);
     });
+    /* el diagrama de puntos (APARECER): los que se suman llegan cuando la marca termina su camino («deja su punto»);
+       si la lista cambia, salen los de antes y entran los nuevos */
+    if (!igual(s0.pts, s1.pts) || s0.ptsU !== s1.ptsU) {
+      const suma = s1.pts.length >= s0.pts.length && igual(s0.pts, s1.pts.slice(0, s0.pts.length));
+      let t = finM > at + .01 ? Math.max(at, finM - .3) : at;
+      if (!suma && s0.pts.length) {
+        const q = { f: 1 };
+        tl.fromTo(q, { f: 1 }, { f: 0, duration: .3, immediateRender: false, onUpdate: () => { vivo.ptsG = q.f; pintar(); } }, at);
+        t = Math.max(t, at + .3);
+      }
+      const nN = suma ? s1.pts.length - s0.pts.length : s1.pts.length, o = { f: 0 }, dur = Math.min(1.2, .45 + .12 * Math.max(0, nN - 1));
+      const pon = f => { vivo.pts = s1.pts.slice(); vivo.ptsU = s1.ptsU; vivo.ptsN = nN; vivo.ptsG = 1; vivo.ptsF = f; pintar(); };
+      if (nN) { tl.fromTo(o, { f: 0 }, { f: 1, duration: dur, ease: 'none', immediateRender: false, onStart: () => pon(0), onUpdate: () => pon(o.f) }, t); fin = Math.max(fin, t + dur + .05); }
+      else tl.call(() => pon(1), null, t);
+    }
     /* el cero: corre la numeración y las marcas se quedan (TRANSFORMAR) */
     if (hayTir && (s0.cero !== s1.cero || e.ceroRuta)) fin = Math.max(fin, viajar(tl, at, s0.cero, e.ceroRuta || [s1.cero], v => { vivo.c = v; }, false));
     if (e.intenta) { temblar(tl, at); fin = Math.max(fin, at + .95); }
@@ -7526,6 +7685,29 @@ M.componente('figure.medida', fig => {
       };
       tl.fromTo(o, { f: 0 }, { f: 1, duration: 1, ease: MOV.cambio, immediateRender: false, onUpdate: pinta }, at);
       fin = Math.max(fin, at + 1.05);
+    }
+    /* (14 dic) las reglas en paralelo pasan de su rango en el eje común a piso con piso y techo con techo, o al revés */
+    if (paralelo && !igual(s0.alin, s1.alin)) {
+      const A0 = s0.alin || s1.alin, B0 = s1.alin || s0.alin, a0 = s0.alin ? 1 : 0, a1 = s1.alin ? 1 : 0, o = { f: 0 };
+      tl.fromTo(o, { f: 0 }, { f: 1, duration: 1.2, ease: MOV.cambio, immediateRender: false, onUpdate: () => {
+        vivo.al = a0 + (a1 - a0) * o.f; vivo.vlo = A0[0] + (B0[0] - A0[0]) * o.f; vivo.vhi = A0[1] + (B0[1] - A0[1]) * o.f; pintar();
+      } }, at);
+      fin = Math.max(fin, at + 1.25);
+    }
+    /* (14 dic) los rangos (TRANSFORMAR): entran las bandas y los puntos bajan a la suya, uno tras otro; al quitarlos, los
+       puntos vuelven a su lugar sobre la regla y las bandas se van; si cambian los límites, vuelven y bajan de nuevo */
+    if (!igual(s0.rg, s1.rg)) {
+      if (G.yR == null) avisar(`${quien}: rangos= necesita estar en sus estados o en data-inicial (ahí se guarda su espacio)`);
+      const o = { f: 0 }, baja = (t, a, b, dur) => tl.fromTo(o, { f: a }, { f: b, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => { vivo.rgF = o.f; pintar(); } }, t);
+      let t = at;
+      if (s0.rg) { baja(at, 1, 0, s1.rg ? .5 : .9); t = at + (s1.rg ? .5 : .9); fundir(gRg, 1, 0, tl, t - .3, .3); }
+      tl.call(() => { vivo.rg = s1.rg ? clon(s1.rg) : null; vivo.rgF = 0; pintar(); }, null, t);
+      if (s1.rg) {
+        tl.fromTo(gRg, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, t);
+        const q = { f: 0 }, dur = Math.max(.9, Math.min(1.8, .5 + .12 * s1.pts.length));
+        tl.fromTo(q, { f: 0 }, { f: 1, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => { vivo.rgF = q.f; pintar(); } }, t + .4);
+        fin = Math.max(fin, t + .4 + dur + .05);
+      } else fin = Math.max(fin, t + .05);
     }
     /* una pieza que cambia: se va la anterior y entra la nueva */
     const pieza = (g, a, b, poner, entrar) => {
@@ -7586,13 +7768,13 @@ M.componente('figure.medida', fig => {
       pararLibre(x_);
       soltarArr(); arr.mano = {};
       st = clon(llanoS);
-      vivo = nuevoVivo(); llave = '';
+      vivo = nuevoVivo(); llave = ''; llaveP = '';
       svg.classList.remove('foco-valores', 'foco-regla');
       casos.forEach(c => { c.g.classList.remove('arrastrando', 'recien'); asas.libre(c.asa, false, false); gsap.set(c.g, { opacity: 0 }); });
       [aTir, aDes].forEach(a => { if (a) { a.g.classList.remove('arrastrando', 'recien'); asas.libre(a, false, false); } });
       gsap.set([raiz, ...gReglas], { opacity: 1 });
       gsap.set([...fijos, ...reglas.flatMap(R => [...R.g.children].filter(c => c !== R.linea))], { opacity: 0 });
-      gsap.set([gDif, gResal, gNeg, gBajo, gRecP, gRecT, gCop, gDes].filter(Boolean), { opacity: 0 });
+      gsap.set([gDif, gResal, gNeg, gBajo, gRecP, gRecT, gCop, gDes, gRg].filter(Boolean), { opacity: 0 });
       reglas.forEach(R => { gsap.set(R.linea, { opacity: 1 }); A.ocultarTrazo(R.linea); });
       pintar();
     },
@@ -7603,6 +7785,11 @@ M.componente('figure.medida', fig => {
         tl.fromTo([...R.g.children].filter(c => c !== R.linea), { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, at + .25 + i * .12);
       });
       if (fijos.length) tl.fromTo(fijos, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, at);
+      /* (14 dic) con alinear= en data-inicial, las reglas entran ya en su rango (sin transformarse al entrar) */
+      if (paralelo && inicial.alin) {
+        st = Object.assign(clon(st), { alin: inicial.alin });
+        tl.call(() => { vivo.al = 1; vivo.vlo = inicial.alin[0]; vivo.vhi = inicial.alin[1]; pintar(); }, null, at);
+      }
       _ir(clon(inicial), tl, at + .5 + (reglas.length - 1) * .12, eIni);
     },
     pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at, e)),

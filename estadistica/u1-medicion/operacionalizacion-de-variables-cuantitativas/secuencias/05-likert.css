@@ -1,0 +1,42 @@
+/* 05-likert (D20 a D23): sueltas; cada regla bajo .likert o el id de su diapositiva */
+.likert > h2 { margin-bottom: 32px; }
+.likert a { color: var(--principal); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+/* D20: la definición y el ítem arriba, los dos paneles, la línea de las opciones y, abajo, la pregunta con su respuesta */
+#likert-d20 .lk-def, #likert-d20 .lk-item { margin: 0; max-width: 1640px; font: 400 32px/1.3 var(--sans); color: var(--tinta); }
+#likert-d20 .lk-item { margin-top: 10px; }
+#likert-d20 figure.barras.lk-barras { width: fit-content; max-width: 1640px; margin: 10px auto 0; }
+#likert-d20 .lk-opciones { margin: 4px 0 0; max-width: 1640px; text-align: center; font: 400 26px/1.25 var(--sans); color: var(--tinta-2); }
+#likert-d20 .lk-bajo { display: grid; grid-template-columns: 600px 1fr; gap: 0 40px; align-items: start; width: 1640px; margin-top: 14px; }
+#likert-d20 .lk-bajo > * { margin: 0; }
+#likert-d20 .lk-pregunta { font: 400 36px/1.2 var(--serif); color: var(--tinta); }
+#likert-d20 .lk-respuesta { font: 400 30px/1.3 var(--sans); color: var(--tinta); max-width: none; }
+
+/* D21: la línea y las dos columnas */
+#likert-d21 .lk-linea { margin: 0 0 40px; max-width: 1640px; font: 400 36px/1.3 var(--sans); color: var(--tinta); }
+#likert-d21 .lk-debate { width: 1640px; gap: 0 80px; }
+.likert .lk-enc { margin: 0 0 18px; font: 400 34px/1.25 var(--sans); color: var(--tinta); padding-bottom: 12px; border-bottom: 3px solid var(--linea); }
+.likert .lk-enc b { color: var(--principal); }
+#likert-d21 .lk-col .lista > li { font-size: 34px; line-height: 1.32; }
+#likert-d21 .lk-col .lista > li + li { margin-top: 18px; }
+
+/* D22: la regla a la izquierda (el recuadro con borde de 6 px) y el debate reducido a la derecha */
+/* 14 dic: una sola columna centrada, de 1300 px, con la letra de la definición (36 px) */
+#likert-d22 .lk-regla { width: 1300px; margin: 30px auto 0; }
+#likert-d22 .lk-investigacion { margin: 0; max-width: none; }
+#likert-d22 .lk-regla .lista > li { font-size: 36px; line-height: 1.34; max-width: none; }
+#likert-d22 .lk-regla .lista > li + li { margin-top: 14px; }
+#likert-d22 .lk-caja { margin: 44px 0 0; padding: 30px 40px; border: 6px solid var(--principal); border-radius: 14px; background: var(--principal-tinte); }
+#likert-d22 .lk-caja .lista { margin: 0; }
+
+/* D23: la instrucción, la tabla APA vacía a todo el ancho, los artículos en dos columnas y la línea del pie */
+#likert-d23 .lk-instruccion { margin: 0; max-width: 1640px; font: 400 34px/1.3 var(--sans); color: var(--tinta); }
+#likert-d23 .lk-tabla { width: 1640px; margin: 28px 0 0; font-size: 26px; line-height: 1.25; table-layout: fixed; }
+#likert-d23 .lk-tabla th { padding: 14px 16px; }
+#likert-d23 .lk-tabla td { height: 64px; padding: 0; }
+#likert-d23 .lk-articulos { width: 1640px; margin-top: 34px; gap: 0 60px; }
+#likert-d23 .lk-grupo { margin: 0 0 10px; font: 400 30px/1.3 var(--sans); }
+#likert-d23 .lk-grupo b { color: var(--principal); }
+#likert-d23 .lk-articulos .lista > li { font-size: 28px; line-height: 1.3; }
+#likert-d23 .lk-articulos .lista > li + li { margin-top: 10px; }
+#likert-d23 .lk-pie { margin: 30px 0 0; max-width: 1640px; font: 400 30px/1.3 var(--sans); color: var(--tinta); }

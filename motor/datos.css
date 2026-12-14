@@ -457,6 +457,13 @@ figure.d-tabla-esquema { width: 100%; }
 .d-medida .copias line.tic { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
 .d-medida .copias text.rotulo-veces { font: 600 28px var(--sans); fill: var(--tinta); }
 .d-medida line.tachado { stroke: var(--principal); stroke-width: 5; stroke-linecap: round; }
+/* el diagrama de puntos (puntos=, 13 dic): en tinta, y el último que se sumó, en el principal */
+.d-medida .apilados circle.dato { fill: var(--tinta); stroke: var(--fondo); stroke-width: 2; }
+.d-medida .apilados circle.dato.ultimo { fill: var(--principal); }
+/* (14 dic) los rangos: bandas bajo la regla, con su rótulo y su cuenta; los puntos bajan a su banda */
+.d-medida .rangos rect.caja-rango { fill: var(--principal-tinte); stroke: var(--principal); stroke-width: 3; }
+.d-medida .rangos text.rotulo-rango { font: 400 26px var(--sans); fill: var(--tinta); }
+.d-medida .rangos text.cuenta-rango { font: 600 30px var(--mono); fill: var(--tinta); }
 .d-medida rect.recuadro { fill: none; stroke: var(--principal); stroke-width: 4; }
 .d-medida .resaltar line.lleno { stroke: var(--principal); stroke-width: 9; stroke-linecap: round; }
 .d-medida .bajo-piso line.linea-bajo { stroke: var(--tinta-2); stroke-width: 4; stroke-dasharray: 3 11; stroke-linecap: round; }
@@ -491,3 +498,5 @@ figure.d-tabla-esquema { width: 100%; }
 .d-fila .grupo.en-foco text { fill: var(--principal); }
 .d-fila text.rotulo-ejemplo { font: 400 26px var(--sans); fill: var(--tinta-2); text-anchor: end; dominant-baseline: central; }
 .d-fila rect.recuadro-fila { fill: none; stroke: var(--principal); stroke-width: 3; stroke-dasharray: 1; opacity: 0; }
+/* (14 dic) la flecha de una regla en paralelo que se pasa del eje común (alinear=valores) */
+.d-medida path.punta-regla { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
