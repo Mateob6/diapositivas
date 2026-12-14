@@ -1,0 +1,72 @@
+/* verbos.css: lo que necesitan los verbos (verbos.js). Va después de objetos.css.
+   Todo con la paleta (paleta.css), así que sirve igual en modo oscuro. Las reglas llevan #lienzo para mandar sobre las
+   de los objetos (.diagrama .principal, .diagrama text…) sin !important. */
+
+/* lo que entra con un verbo empieza oculto (en JavaScript; con data-verbo lo oculta Motor.verbos.reiniciar) */
+.entra { visibility: hidden; }
+/* el molde de TRANSFORMAR (o la guía de ORDENAR) da la forma o el lugar y no se ve */
+.molde { visibility: hidden; pointer-events: none; }
+
+/* capa para dibujar sobre objetos HTML: de 1 px en el centro de su contenedor (con 0 px el SVG no se pinta; en el centro
+   no cuenta como fuera del área útil), lo dibujado se desborda, va encima y no recibe clics. verbos.js mide su origen */
+#lienzo svg.v-capa { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; margin: 0; overflow: visible; pointer-events: none; z-index: 5; display: block; }
+/* la capa entra como último hijo de la diapositiva: lo que era el último conserva sus márgenes (motor.css: centrado) */
+:where(.diapositiva:not(.arriba):not(.portada)) > :where(:has(+ svg.v-capa:last-child)) { margin-bottom: auto; }
+:where(.diapositiva) > :where(:is(h2, .bajada):has(+ svg.v-capa:last-child)) { margin-bottom: 64px; }
+
+/* nivel: atenuar (60 %) y desaparecer van por filter: opacity(), como el foco del escenario; la opacidad queda para
+   las entradas del motor. En la lectura (PDF y celular) nada queda atenuado. */
+#lienzo .v-atenuado { filter: opacity(var(--atenuado)); }
+#lienzo .v-fuera { filter: opacity(0); }
+:is(body.imprimir, body.desplazar) #lienzo .v-atenuado { filter: none; }
+
+/* transición del nivel, como la del escenario (la apaga .sin-transicion del motor al reconstruir). El color no lleva
+   transición CSS: lo anima una tween de GSAP y al final queda la clase */
+#lienzo svg .v-n { transition: filter .45s; }
+#lienzo .v-n:not(svg *) { transition: filter .45s, background-color .35s, border-color .35s; }
+
+/* papel: el color de un objeto que ya está (SEÑALAR, TRANSFORMAR). v-st: la hoja tiene trazo; v-fi: relleno o texto;
+   v-tx: HTML */
+#lienzo .v-principal.v-st { stroke: var(--principal); }
+#lienzo .v-principal.v-fi { fill: var(--principal); }
+#lienzo .v-principal.v-fi.relleno { fill: var(--principal-relleno); }
+#lienzo .v-principal.v-tx { color: var(--principal); }
+#lienzo .v-secundario.v-st { stroke: var(--secundario); }
+#lienzo .v-secundario.v-fi { fill: var(--secundario); }
+#lienzo .v-secundario.v-fi.relleno { fill: var(--secundario-relleno); }
+#lienzo .v-secundario.v-tx { color: var(--secundario); }
+#lienzo .v-tinta.v-st { stroke: var(--tinta); }
+#lienzo .v-tinta.v-fi { fill: var(--tinta); }
+#lienzo .v-tinta.v-fi.relleno { fill: var(--linea); }
+#lienzo .v-tinta.v-tx { color: var(--tinta); }
+#lienzo .v-tenue.v-st { stroke: var(--tinta-2); }
+#lienzo .v-tenue.v-fi { fill: var(--tinta-2); }
+#lienzo .v-tenue.v-fi.relleno { fill: var(--linea); }
+#lienzo .v-tenue.v-tx { color: var(--tinta-2); }
+
+/* lo que dibujan los verbos: trazos de 3 px (6 px los gruesos), flechas con punta llena, guías punteadas y rótulos */
+#lienzo .v-dib { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#lienzo .v-dib.v-grueso { stroke-width: 6; }
+#lienzo .v-dib.v-flecha { stroke-linecap: butt; }
+#lienzo .v-dib.v-guia { stroke: var(--tinta-2); stroke-dasharray: 8 10; stroke-linecap: butt; }
+#lienzo .v-dib.v-c-principal { stroke: var(--principal); }
+#lienzo .v-dib.v-c-secundario { stroke: var(--secundario); }
+#lienzo .v-dib.v-c-tenue { stroke: var(--tinta-2); }
+#lienzo .v-dib.v-relleno { fill: var(--principal-tinte); }
+#lienzo .v-dib.v-relleno.v-c-secundario { fill: var(--secundario-tinte); }
+#lienzo .v-dib.v-relleno:is(.v-c-tinta, .v-c-tenue) { fill: var(--linea); }
+#lienzo path.v-dib.punta { fill: var(--tinta); stroke: none; }
+#lienzo path.v-dib.punta.v-c-principal { fill: var(--principal); }
+#lienzo path.v-dib.punta.v-c-secundario { fill: var(--secundario); }
+#lienzo path.v-dib.punta.v-c-tenue { fill: var(--tinta-2); }
+#lienzo text.v-txt { fill: var(--tinta); font-family: var(--sans); font-weight: 400; font-style: normal;
+  letter-spacing: 0; text-anchor: middle; dominant-baseline: central;
+  /* 6 dic (Clase 15, aviso de Gemini): un borde del color del fondo, así una línea de la figura que pasa por detrás
+     (la media de figure.grupos) no cruza las letras del rótulo */
+  stroke: var(--fondo); stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+#lienzo text.v-txt.v-fuerte { font-weight: 600; }
+#lienzo text.v-txt.inicio { text-anchor: start; }
+#lienzo text.v-txt.fin { text-anchor: end; }
+#lienzo text.v-txt.v-c-principal { fill: var(--principal); }
+#lienzo text.v-txt.v-c-secundario { fill: var(--secundario); }
+#lienzo text.v-txt.v-c-tenue { fill: var(--tinta-2); }

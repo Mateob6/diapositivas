@@ -755,6 +755,8 @@ function entrada(el) {
     momentos(S, d, 0, tl, at);
   }
   p.def.entrada?.(el, tl);
+  /* las guías de mirada medidas (data-guia, interaccion.js, 13 dic): se ubican sobre su figura en cada entrada */
+  M.guias?.(el);
   return tl;
 }
 

@@ -335,6 +335,7 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   - **En un escenario** el dibujo va arriba y centrado en su caja y **no crece más allá de su tamaño natural** (la letra queda en 28 px si cabe); `data-escala="libre"` lo deja llenar la caja. Con tres bandejas de 420 mide unos 1350 px de ancho.
   - **Un estado puede ser una ruta a su texto** (vale para todas las figuras de `datos.js`): `data-estados="DATOS.esquemas.tipos.momentos.dosRamas | …"`.
   - **Partes para los verbos.** Las del árbol, más `g.bandeja.b-<id>` con `rect.marco-bandeja` y, en HTML, `div.bandeja-caja.b-<id>` (con `data-bandeja="<id>"`), dentro de `div.arbol-capa`, que va encima del dibujo y a su escala. `Motor.controlador(fig).bandeja(id)` da esa caja y `.medidas()`, el ancho, el alto y las bandejas.
+  - **El recuadro sobre una bandeja (`recuadro=<cajas>|no`; 13 dic, cosecha de la Clase 3b de Estadística PUJ 2027-1).** Un recuadro de 4 px en el principal encierra la bandeja de esas cajas con lo que cayó en ella, a 6 px de su borde. Entra y sale con un fundido, pasa de una bandeja a otra y se reconstruye al ir y al volver. Sirve donde CONTENER no mide (sobre las tarjetas chicas). Parte: `div.recuadro-bandeja.b-<id>` en la capa HTML; se crea solo para las cajas que lo usan. Ejemplo: `data-estados="recuadro=ninguno" data-pasos-en="8"`. Ojo: en una diapositiva, si el árbol fija su paso con `data-pasos-en` y va antes que las tarjetas en el HTML, las tarjetas también fijan los suyos (`data-pasos-en="1 2 … 7"`), porque las piezas sin paso fijo siguen al último número visto. Prueba: `muestrario-figuras`, D101 (`23-cosecha-clase3b`).
   - **Límites.** Las bandejas son solo del árbol vertical y de un `<figure>` (no de un `svg` anidado). En vertical, una hoja con dos padres cuelga del más profundo y su otra rama puede cruzar cajas. Prueba: `muestrario-figuras`, D63 a D67 (`11-arbol-tarjetas`), con otro tema (aprendizaje asociativo).
 - **`figure.escala`: las escalas de respuesta (11 dic; GAP A y F de la Clase 3 de Estadística PUJ 2027-1).** La escala de respuesta de un instrumento, con su rótulo y sus extremos, una marca por persona y la casilla «Se registra» que la sigue: la intensidad del dolor, una escala de satisfacción, la Likert, el diferencial semántico o el formato de respuesta de un ítem. Los datos de cada escala se escriben una vez y vuelven con `data-esquema`:
   ```html
@@ -562,6 +563,12 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   <div class="tarjetas" data-tarjetas="DATOS.tarjetas.d17" data-lugares="fila" data-ritmo="entra-revela"></div>
   ```
   - **Los datos.** Una lista de tarjetas, o `{ lista: […], botones: [{ clave, texto }], va }` con lo común. Cada tarjeta: `tema`, el título (`titulo`, `variable` o `pregunta`), el detalle (`detalle`, `registro`, `categorias` u `opciones`), `va` (la caja del árbol donde cae y, con botones, la respuesta correcta), `razon`, `par` (las del mismo par van juntas) y `clave`. Para corregir: `correctas: […]`, `tambien: […]`, `retro: { clave: texto }` y `correccion: […]` (un texto reemplaza el detalle; dos lo separan en dos partes).
+  - **El ítem literal (`item`; 13 dic, cosecha de la Clase 3b de Estadística PUJ 2027-1).** Un campo de los datos de la tarjeta que dibuja el ítem como sale en un cuestionario, en el cuerpo de la grande (`div.t-item.ti-<tipo>`, debajo del detalle), con el dibujo de `figure.escala`: casillas redondeadas, trazo de 2 px en `--tinta-2` sobre `--fondo` y letra de 26 px. Cada texto pasa por `Motor.t` por separado. La chica de la bandeja sigue con solo su título, y sin `item` la tarjeta no cambia.
+    - `{ tipo: 'likert', opciones: ['Totalmente en desacuerdo', …], desde: 1 }`: las opciones en columnas, cada una con su casilla, su número (desde `desde`) y su nombre.
+    - `{ tipo: 'pares', pares: [['Inseguro', 'Seguro'], …], casillas: 7 }`: un renglón por par, con N casillas sin número (un par también vale como `'Inseguro | Seguro'`).
+    - `{ tipo: 'linea', anclas: ['Sin dolor', 'El peor dolor imaginable'] }`: una línea continua con topes y sus dos anclas.
+    - `{ tipo: 'cantidad', unidad: 'horas' }`: un espacio para escribir y su unidad.
+    - Prueba: `muestrario-figuras`, D100.
   - **Dos formas.** La grande vive en la caja del `.tarjetas`, que ubica la clase (`data-caja="x y ancho"` en el escenario; el ancho de la tarjeta va en `--ancho-tarjeta`, 620 px). La chica vive en `[data-bandeja="<va>"]` del árbol de `data-arbol` (necesita `bandejas=…` con esa caja), así que se mueve y se encoge con él. **La chica que acaba de llegar va abierta**, en el principal y con lo que diga `data-abierta` (`razon` por defecto, `detalle razon`, `detalle` o `no`), y se cierra cuando llega otra.
   - **Estados.** `entra=` (al centro), `cae=` (queda resuelta y va a su bandeja: desde el centro vuela y se encoge; si no estaba, entra ya en su bandeja), `resuelve=` (marca su respuesta y muestra su razón), `revela=` (además, la corrección), `sale=`, `abierta=<tarjetas>|no` y `atenuar=<tarjetas>|no`. Se nombra una tarjeta por su número, su clave, su par o `todas`. `data-inicio="cae=todas"` deja un estado ya puesto.
   - **`data-ritmo`** arma los estados de siempre, un grupo por paso: `entra-cae`, `cae`, `entra-revela` (las anteriores bajan al 60 %), `entra` y **`entra-arrastra`** (13 dic: cada paso hace caer la del centro y entra la siguiente, y un último paso hace caer la última; con nueve tarjetas y un par, 9 pasos en vez de 16; lo que entra espera a que lo que cae se vaya). Los de `data-estados` van después. **En un escenario, `data-pasos-en="3.1-16"` vale por «3.1 3.2 … 3.16»** (sirve para cualquier pieza).
@@ -597,6 +604,24 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   - **Estados.** `entra=<grupos>|todos` (APARECER: el rótulo y las casillas en cascada; lo que entra en un estado empieza oculto, y `data-ocultos` también), `sale=`, `foco=<grupos>|no` (el borde y la cifra en el principal y lo demás al 60 %, como SEÑALAR), `atenuar=`, `recuadro=<grupos>|todos|no` (un marco en el principal que se dibuja, como CONTENER; `data-margen-recuadro`, 10) y `ver=`.
   - **Partes.** `g.grupo.g-<clave>` con `text.rotulo-grupo` y `g.casilla.c-<n>` (`rect.marco-casilla`, `text.valor-casilla`), `text.rotulo-ejemplo` y `rect.recuadro-fila`. `Motor.controlador(fig)` da `aplicar`, `estado()` y `medidas()`; evento `fila:cambio`.
   - **Prueba.** `muestrario-figuras`, `19-cosecha-clase2` (D2, una escala con dos subescalas, y D3, en un renglón).
+
+## Guías de mirada medidas (`data-guia`; 13 dic, cosecha de la Clase 3b de Estadística PUJ 2027-1)
+
+Un recuadro o una nota en HTML que el motor ubica sobre las partes de una figura al entrar la diapositiva, en px de la diapositiva, así la guía sigue al dibujo también en inglés. Vive en `interaccion.js`.
+
+```html
+<div class="guia-recuadro" data-paso="1" data-sale="ocultar" data-guia="#agot | .casillas" data-margen="8"></div>
+<p class="guia-nota" data-paso="1" data-guia="#agot | .casillas" data-lado="abajo">un número por opción</p>
+<p class="guia-nota" data-guia="#md | extremos-der" data-lado="derecha" data-separa="22">el otro extremo</p>
+```
+
+- **`data-guia="<figura> | <partes>"`.** La figura es un selector, buscado en la diapositiva y, si no, en su secuencia. Las partes son un selector dentro de ella (sin partes, la figura entera), o `extremos-izq` y `extremos-der`, los rótulos `text.extremo` a cada lado de las `.casillas` de `figure.escala`.
+- **La medida.** Lo que está en un SVG se mide con `getBBox` y la matriz de su `<svg>`, sin los desplazamientos que el motor anima en los grupos al entrar: la guía queda donde la parte termina. Si la figura ubica sus partes con el `transform` de un grupo (las cajas de `figure.arbol`), `data-medir="pantalla"` las mide como se ven.
+- **Recuadro o nota.** Sin `data-lado` es un recuadro que rodea las partes, con `data-margen` (10). Con `data-lado="derecha|izquierda|arriba|abajo"` es una nota al lado, con `data-separa` (12); arriba o abajo, `data-alinear="inicio|fin"` la alinea a un borde (por defecto va centrada).
+- **El estilo.** `.guia-recuadro` (borde de 4 px en el principal, radio 10) y `.guia-nota` (600, 29 px, sans, en el principal, sin saltos). El elemento va con `position: absolute` en su diapositiva o en un contenedor sin desplazamiento; una clase puede usar su propio estilo.
+- **Cuándo corre.** En cada entrada (también al reconstruir al ir y al volver, y en la lectura: PDF y celular) y al cambiar el tamaño de la ventana. `Motor.guias(el)` las vuelve a ubicar a mano. Los pasos y salidas son los de siempre (`data-paso`, `data-sale`).
+- **Límites.** Las guías van en una diapositiva o en una capa, no en el escenario. La medida es la del momento de la entrada: si la parte se mueve en un paso, la guía no la sigue.
+- **Prueba.** `muestrario-figuras`, D99 (`23-cosecha-clase3b`), con otro tema (los sistemas de memoria).
 
 ## Láminas: página, franja y panel (12 dic; cosecha de la Clase 2 de Estadística PUJ 2027-1)
 

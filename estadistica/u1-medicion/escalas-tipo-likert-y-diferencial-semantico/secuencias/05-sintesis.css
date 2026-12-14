@@ -1,0 +1,14 @@
+/* 05-sintesis (D10 y referencias). D10: los dos esquemas arriba (el ítem Likert a la izquierda y el perfil de la
+   gaseosa a la derecha), la ficha debajo y la frase al pie. */
+#sintesis-d10 .sn-dibujo { position: absolute; top: 200px; margin: 0; }
+#sintesis-d10 .sn-lk { left: 140px; width: 860px; }
+#sintesis-d10 .sn-df { left: 1040px; width: 740px; }
+#sintesis-d10 .sn-dibujo > figure { width: 100%; margin: 0; }
+#sintesis-d10 #sintesis-ficha { position: absolute; left: 140px; top: 590px; width: 1440px; margin: 0; }
+#sintesis-d10 .sn-nota { position: absolute; margin: 0; white-space: nowrap; font: 600 29px/1.2 var(--sans); color: var(--principal); }
+#sintesis-d10 .sn-frase { position: absolute; left: 140px; top: 930px; width: 1640px; margin: 0; max-width: none; font: 400 36px/1.35 var(--sans); }
+/* guía de mirada: en el paso 3 los dibujos bajan al 60 % (el foco está en la ficha); en el 4, todo menos la frase */
+/* con filter y no con opacity, porque el motor deja opacity en línea en lo que entra por pasos (como su v-atenuado) */
+#sintesis-d10 :is(.sn-dibujo, .separador, #sintesis-ficha) { transition: filter .45s; }
+#sintesis-d10.sn-v3 :is(.sn-dibujo, .separador), #sintesis-d10.sn-v4 :is(.sn-dibujo, .separador, #sintesis-ficha) { filter: opacity(var(--atenuado, .6)); }
+#sintesis-refs .sn-refs { margin-top: 40px; }

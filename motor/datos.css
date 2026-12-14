@@ -294,6 +294,8 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .escenario figure.arbol.arbol-tope > svg.d-svg { max-width: var(--arbol-w); max-height: var(--arbol-h); }
 figure.arbol > .arbol-capa { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 .arbol-capa > .bandeja-caja { position: absolute; box-sizing: border-box; margin: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; opacity: 0; }
+/* recuadro=<cajas> (13 dic; cosecha de la Clase 3b de Estadística PUJ 2027-1): encierra la bandeja con lo que cayó en ella */
+.arbol-capa > .recuadro-bandeja { position: absolute; box-sizing: border-box; margin: 0; border: 4px solid var(--principal); border-radius: 14px; pointer-events: none; }
 
 /* figure.escala (11 dic; GAP A de la Clase 3 de Estadística PUJ 2027-1): escalas de respuesta con una marca por persona */
 :is(.d-escala, .d-medida) .tono-principal { --d-t: var(--principal); }

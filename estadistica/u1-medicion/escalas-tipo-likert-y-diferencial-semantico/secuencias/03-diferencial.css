@@ -1,0 +1,42 @@
+/* S3-diferencial (D6 y D7). El escenario es un lienzo de 1040 × 498: la figura lo llena y las notas van encima. */
+#diferencial > .escenario > svg.df-guias { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#diferencial .df-guias .df-nota { font: 600 29px var(--sans); fill: var(--principal); dominant-baseline: central; text-anchor: start; }
+#diferencial .df-guias .df-nota.df-medio { text-anchor: middle; }
+#diferencial .df-guias .df-raya { fill: none; stroke: var(--principal); stroke-width: 4; stroke-linecap: round; }
+#diferencial .df-guias .df-b .df-nota { fill: var(--secundario); }
+#diferencial .df-guias .df-b .df-raya { stroke: var(--secundario); }
+/* en la D7 el escenario se reduce a 0,912: el rótulo «Se registra» (26 px) sube para no bajar de 26 px */
+#diferencial-fig text.rotulo-registra { font-size: 29px; }
+/* al entrar solo está el concepto: el rótulo «Se registra» espera a los pares */
+#diferencial-fig.df-ini text.rotulo-registra { visibility: hidden; }
+/* D7 (ronda 2, 13 dic): sin respuestas y sin la columna «Se registra» */
+#diferencial-fig :is(.registra, text.rotulo-registra) { transition: opacity .45s; }
+#diferencial-fig.df-d7 :is(.registra, text.rotulo-registra) { opacity: 0 !important; }
+
+/* D6, paso 6: entra la nota del mercadeo y la figura baja al 60 % */
+#diferencial-fig .d-raiz { transition: filter .45s; }
+#diferencial-fig.df-v-todo .d-raiz { filter: opacity(var(--atenuado)); }
+:is(body.imprimir, body.desplazar) #diferencial-fig .d-raiz { filter: none !important; }
+
+/* D7: la lámina es del motor (data-modo="franja"): se encoge a una franja bajo la figura y se queda */
+#diferencial .df-lamina { --lamina-x: 140px; --lamina-y: 659px; --lamina-ancho: 800px; --lamina-alto: 341px; }
+#diferencial .df-lamina img { object-position: 50% 64%; }
+#diferencial > .diapositiva > h2 { position: relative; z-index: 1; margin: 0; }
+
+/* D6: la pregunta arriba, la línea bajo la figura y la nota pequeña al pie */
+#diferencial-d6 .df-preg { position: absolute; left: 140px; top: 182px; width: 1640px; max-width: none; margin: 0; font: 400 40px/1.2 var(--serif); color: var(--tinta); }
+#diferencial-d6 .df-linea { position: absolute; left: 140px; top: 806px; width: 1640px; max-width: none; margin: 0; font: 400 36px/1.35 var(--sans); }
+#diferencial-d6 .df-pie { position: absolute; left: 140px; top: 920px; width: 1640px; max-width: none; margin: 0; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+
+/* D7: la definición en su cuadro, a la derecha de la figura. Sin la columna «Se registra» (ronda 2, 13 dic) el cuadro
+   toma ese ancho y la letra sube de 26 a 28 px (con sus cinco viñetas, 32 px no cabe) */
+#diferencial-d7 .df-def { position: absolute; left: 960px; top: 185px; width: 820px; padding: 20px 26px 22px; }
+#diferencial-d7 .df-def .lista { max-width: none; }
+#diferencial-d7 .df-def .lista > li { font-size: 28px; line-height: 1.28; padding-left: 34px; }
+#diferencial-d7 .df-def .lista > li + li { margin-top: 10px; }
+/* la cita: su pasaje se subraya al entrar (receta cita-subrayado) */
+#diferencial-d7 .df-pas { background-image: linear-gradient(var(--principal), var(--principal)); background-repeat: no-repeat;
+  background-position: 0 100%; background-size: 0 4px; transition: background-size .8s ease; padding-bottom: 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#diferencial-d7 .df-cita.df-sub .df-pas { background-size: 100% 4px; }
+:is(body.imprimir, body.desplazar) #diferencial-d7 .df-pas { transition: none !important; background-size: 100% 4px; }

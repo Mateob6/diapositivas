@@ -1,0 +1,22 @@
+/* 04-practica (D8 y D9). Notas y recuadros con el estilo de 02-likert y 03-diferencial (4 px y 29 px en el principal). */
+#practica-d8 .pr-rec { position: absolute; margin: 0; box-sizing: border-box; border: 4px solid var(--principal); border-radius: 10px; pointer-events: none; }
+:is(#practica-d8, #practica-d9) .pr-nota { position: absolute; margin: 0; white-space: nowrap; font: 600 29px/1.2 var(--sans); color: var(--principal); }
+
+/* D8: las instrucciones numeradas a la izquierda y los dos moldes a la derecha */
+#practica-d8 .pr-instr { position: absolute; left: 140px; top: 220px; width: 640px; margin: 0; max-width: none; counter-reset: instr; }
+#practica-d8 .pr-instr > li { counter-increment: instr; padding-left: 56px; }
+#practica-d8 .pr-instr > li + li { margin-top: 28px; }
+#practica-d8 .pr-instr > li::before { content: counter(instr); width: 40px; height: 40px; top: .7em; left: 0; display: grid; place-items: center;
+  font: 600 26px/1 var(--sans); color: var(--sobre-principal); background: var(--principal); }
+#practica-d8 .pr-molde { position: absolute; left: 840px; width: 940px; margin: 0; }
+#practica-d8 .pr-molde > figure { width: 940px; margin: 0; }
+#practica-d8 .pr-m1 { top: 240px; }
+#practica-d8 .pr-m2 { top: 620px; }
+
+/* D9: la línea de arriba, las tarjetas a la izquierda, el árbol a la derecha y la línea de abajo */
+#practica-d9 .pr-linea { position: absolute; left: 140px; width: 1640px; margin: 0; max-width: none; font: 400 36px/1.3 var(--sans); }
+#practica-d9 .pr-arriba { top: 190px; }
+/* la línea de abajo, en la columna de la tarjeta (ronda 2, 13 dic: el árbol es más pequeño y la tarjeta más ancha) */
+#practica-d9 .pr-abajo { top: 900px; width: 770px; font-size: 32px; color: var(--tinta-2); }
+#practica-d9 #practica-arbol { position: absolute; left: 940px; top: 250px; width: 840px; margin: 0; }
+#practica-d9 #practica-tarjetas { position: absolute; left: 140px; top: 270px; width: 770px; --ancho-tarjeta: 770px; }

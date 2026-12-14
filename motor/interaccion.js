@@ -133,6 +133,8 @@
      vertical con bandejas=…, datos.js) o, sin data-arbol, de su secuencia o diapositiva. La chica que acaba de llegar va
      abierta (en el principal, con lo que diga data-abierta: «razon» por defecto, «detalle razon», «detalle» o «no») y se
      cierra cuando llega la siguiente. Las tarjetas con el mismo «par» van juntas, lado a lado.
+   - item (13 dic; cosecha de la Clase 3b de Estadística PUJ 2027-1): { tipo: likert|pares|linea|cantidad, … } dibuja el
+     ítem literal en el cuerpo de la grande (div.t-item.ti-<tipo>), con el dibujo de figure.escala (ver itemLiteral, abajo).
    - Estados (data-estados y data-pasos-en, como las figuras de datos; se nombra una tarjeta por su número, su clave, su
      par o «todas»): entra=<tarjetas> (al centro) · cae=<tarjetas> (queda resuelta y va a su bandeja: si estaba en el
      centro, vuela y se encoge; si no, entra ya en su bandeja) · resuelve= (marca su respuesta y muestra su razón, sin
@@ -1391,6 +1393,45 @@ function tarjetas(el) {
     const q = String(el.dataset.caja).trim().split(/[\s,]+/).map(Number);
     if (q.length >= 2 && q.every(Number.isFinite)) Object.assign(el.style, { left: q[0] + '%', top: q[1] + '%' }, q[2] ? { width: q[2] + '%' } : {});
   }
+  /* el ítem literal (13 dic 2026; cosecha de la Clase 3b de Estadística PUJ 2027-1): «item» en los datos de una tarjeta dibuja,
+     en el cuerpo de la grande (div.t-item, debajo del detalle), el ítem como sale en un cuestionario, con el dibujo de
+     figure.escala (casillas redondeadas, trazo de 2 px en --tinta-2 sobre --fondo, letra de 26 px). Cada texto pasa por
+     Motor.t por separado. La chica de la bandeja sigue con solo su título.
+       { tipo: 'likert', opciones: ['Totalmente en desacuerdo', …], desde: 1 } · las opciones en columnas, con su número
+       { tipo: 'pares', pares: [['Inseguro', 'Seguro'], …] (o 'Inseguro | Seguro'), casillas: 7 } · un renglón por par
+       { tipo: 'linea', anclas: ['Sin dolor', 'El peor dolor imaginable'] } · la línea continua con topes y sus anclas
+       { tipo: 'cantidad', unidad: 'horas' } · un espacio para escribir y su unidad */
+  function itemLiteral(it, k, cartaEl) {
+    if (!it || typeof it !== 'object') { avisar(`${quien}: la tarjeta ${k}: «item» va como { tipo, … } (likert, pares, linea o cantidad)`); return; }
+    const tipo = String(it.tipo || '').toLowerCase();
+    const caja = cartaEl.querySelector(':scope > .t-cuerpo') || (() => { const cu = nuevo('div', 't-cuerpo'); cartaEl.querySelector(':scope > .t-titulo').after(cu); return cu; })();
+    const span = (cls, padre, txt) => { const e = nuevo('span', cls, padre); if (txt != null) e.textContent = txt; return e; };
+    const item = nuevo('div', `t-item ti-${tipo}`, caja);
+    if (tipo === 'likert') {
+      const ops = Array.isArray(it.opciones) ? it.opciones : [];
+      item.style.setProperty('--ti-n', ops.length || 5);
+      ops.forEach((o, i) => {
+        const op = span('ti-op', item); span('ti-cas', op);
+        const et = span('ti-et', op); span('ti-n', et, String((+it.desde || 1) + i)); et.append(' ' + T(o));
+      });
+    } else if (tipo === 'pares') {
+      const n = Math.max(2, +it.casillas || 7);
+      (Array.isArray(it.pares) ? it.pares : []).forEach(p => {
+        const [a, b] = (Array.isArray(p) ? p : String(p).split('|')).map(x => String(x).trim());
+        const fila = span('ti-par', item);
+        span('ti-ext ti-izq', fila, T(a));
+        const cas = span('ti-casillas', fila); for (let i = 0; i < n; i++) span('ti-cas', cas);
+        span('ti-ext', fila, T(b));
+      });
+    } else if (tipo === 'linea') {
+      span('ti-raya', item);
+      const an = span('ti-anclas', item);
+      (Array.isArray(it.anclas) ? it.anclas : []).forEach(a => span('', an, T(a)));
+    } else if (tipo === 'cantidad') {
+      span('ti-blanco', item);
+      if (it.unidad != null) span('ti-unidad', item, T(it.unidad));
+    } else avisar(`${quien}: la tarjeta ${k}: item.tipo «${it.tipo}» no existe (likert, pares, linea o cantidad)`);
+  }
   const centro = nuevo('div', 'tarjetas-centro', el);
   const grupos = [];
   let grupoEl = null, parPrevio;
@@ -1414,6 +1455,7 @@ function tarjetas(el) {
       if (detalle) c.det = nuevo('p', 't-detalle', cuerpo, T(detalle));
       if (c.correccion.length) { c.cor = nuevo('div', 't-correccion' + (c.correccion.length > 1 ? ' partida' : ''), cuerpo); c.partes = c.correccion.map(t => nuevo('p', 't-parte', c.cor, T(t))); }
     }
+    if (d.item != null) itemLiteral(d.item, k, c.el);
     c.botones = [];
     c.retros = [];
     const retro = (botones.length || razon) ? nuevo('div', 't-retro') : null;
@@ -1829,6 +1871,92 @@ M.tarjetas = {
     return (r && tarjeteros.get(r)) || null;
   }
 };
+
+/* ======================= H · guías de mirada medidas (13 dic 2026; cosecha de la Clase 3b de Estadística PUJ 2027-1) =======================
+   data-guia="<selector de la figura> | <partes>" en un elemento HTML de la diapositiva (un recuadro o una nota): al entrar la
+   diapositiva el motor lo ubica sobre esas partes de la figura, en px de la diapositiva (1920 × 1080), así la guía sigue al
+   dibujo también en inglés. Las partes son un selector dentro de la figura (sin partes, la figura entera), o
+   «extremos-izq» y «extremos-der» (los rótulos text.extremo a cada lado de las .casillas de figure.escala). La medida de lo
+   que está en un SVG se toma con getBBox y la matriz de su <svg> (getScreenCTM), sin los desplazamientos que el motor anima
+   en los grupos al entrar: la guía queda donde la parte termina. Si la figura ubica sus partes con el transform de un grupo
+   (las cajas de figure.arbol, por ejemplo), data-medir="pantalla" las mide como se ven (getBoundingClientRect).
+   - Sin data-lado es un recuadro que rodea las partes, con data-margen (10 por defecto).
+   - Con data-lado="derecha|izquierda|arriba|abajo" es una nota al lado, separada data-separa (12); arriba o abajo,
+     data-alinear="inicio|fin" la alinea a un borde (por defecto, centrada).
+   El elemento va con position: absolute en su diapositiva (o en un contenedor sin desplazamiento); las clases .guia-recuadro
+   (borde de 4 px en el principal, radio 10) y .guia-nota (600, 29 px, sans, en el principal, sin saltos) dan el estilo de
+   siempre. Corre en cada entrada (también al reconstruir al ir y volver y en la lectura, PDF y celular) y al cambiar el
+   tamaño de la ventana. La figura se busca en la diapositiva y, si no, en su secuencia. Motor.guias(el) las vuelve a
+   ubicar a mano. */
+(() => {
+  const partesDe = (fig, sel) => {
+    if (!sel) return [fig];
+    const m = /^extremos-(izq|der)$/.exec(sel);
+    if (!m) return [...fig.querySelectorAll(sel)];
+    const cas = fig.querySelector('.casillas');
+    if (!cas) return [];
+    const c = cas.getBoundingClientRect(), cx = c.left + c.width / 2;
+    return [...fig.querySelectorAll('text.extremo')].filter(t => {
+      const r = t.getBoundingClientRect(), x = r.left + r.width / 2;
+      return m[1] === 'izq' ? x < cx : x > cx;
+    });
+  };
+  const cajas = (p, pantalla) => {
+    if (pantalla || !(p instanceof SVGElement) || p.matches('svg')) return [p.getBoundingClientRect()];
+    const hojas = p.matches('g') ? [...p.querySelectorAll('rect, text, path, line, circle, ellipse, polygon')] : [p];
+    return hojas.map(h => {
+      const s = h.ownerSVGElement, m = s && s.getScreenCTM();
+      let b; try { b = h.getBBox(); } catch (e) { return { width: 0, height: 0 }; }
+      if (!m) return h.getBoundingClientRect();
+      const P = (x, y) => new DOMPoint(x, y).matrixTransform(m), q = [P(b.x, b.y), P(b.x + b.width, b.y + b.height)];
+      const left = Math.min(q[0].x, q[1].x), top = Math.min(q[0].y, q[1].y), right = Math.max(q[0].x, q[1].x), bottom = Math.max(q[0].y, q[1].y);
+      return { left, top, right, bottom, width: right - left, height: bottom - top };
+    });
+  };
+  const offset = n => { let x = 0, y = 0; for (; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
+  const ubicar = (el, g, k) => {
+    const [a, sel] = g.dataset.guia.split('|').map(s => s.trim());
+    let fig = null;
+    try { fig = el.querySelector(a) || el.closest('section.secuencia')?.querySelector(a) || null; } catch (e) { avisar(`guía ${describir(g)}: «${a}» no es un selector`); return; }
+    if (!fig) { avisar(`guía ${describir(g)}: no encuentro la figura «${a}»`); return; }
+    const F = fig.getBoundingClientRect();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, partes;
+    try { partes = partesDe(fig, sel); } catch (e) { avisar(`guía ${describir(g)}: «${sel}» no es un selector`); return; }
+    const pantalla = g.dataset.medir === 'pantalla';
+    partes.forEach(p => cajas(p, pantalla).forEach(r => {
+      if (!r.width && !r.height) return;
+      x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+    }));
+    if (!isFinite(x0)) return;
+    const [fx, fy] = offset(fig), [ex, ey] = offset(g.offsetParent);
+    const b = { x: fx - ex + (x0 - F.left) / k, y: fy - ey + (y0 - F.top) / k, w: (x1 - x0) / k, h: (y1 - y0) / k };
+    const lado = g.dataset.lado;
+    if (!lado) {
+      const m = +(g.dataset.margen ?? 10);
+      Object.assign(g.style, { left: `${b.x - m}px`, top: `${b.y - m}px`, width: `${b.w + 2 * m}px`, height: `${b.h + 2 * m}px` });
+      return;
+    }
+    const w = g.offsetWidth, h = g.offsetHeight, s = +(g.dataset.separa ?? 12), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    const al = g.dataset.alinear, hx = al === 'fin' ? b.x + b.w - w : al === 'inicio' ? b.x : cx - w / 2;
+    const [L, T] = lado === 'derecha' ? [b.x + b.w + s, cy - h / 2] : lado === 'izquierda' ? [b.x - s - w, cy - h / 2]
+      : lado === 'arriba' ? [hx, b.y - s - h] : [hx, b.y + b.h + s];
+    Object.assign(g.style, { left: `${L}px`, top: `${T}px` });
+  };
+  M.guias = el => {
+    if (!el) return;
+    const gs = el.querySelectorAll('[data-guia]');
+    if (!gs.length) return;
+    const k = el.getBoundingClientRect().width / (el.offsetWidth || 1920) || 1;
+    gs.forEach(g => ubicar(el, g, k));
+  };
+  /* Guías de mirada medidas (13 dic 2026; cosecha de la Clase 3b de Estadística PUJ 2027-1): un recuadro o una nota HTML con
+     data-guia="<figura> | <partes>" se ubica sobre esas partes de la figura (selector, o extremos-izq / extremos-der de
+     figure.escala); sin data-lado es un recuadro (data-margen), con data-lado una nota al lado (data-separa, data-alinear);
+     data-medir="pantalla" para partes ubicadas con el transform de un grupo. Estilo: .guia-recuadro y .guia-nota. El motor
+     las ubica en cada entrada (motor.js) y al cambiar el tamaño de la ventana. MOTOR.md, «Guías de mirada medidas». */
+  M.momentosDe('[data-guia]', () => ({ momentos: () => [] }));
+  addEventListener('resize', () => { if (!M.lectura) document.querySelectorAll('#lienzo .diapositiva.on').forEach(M.guias); });
+})();
 
 /* ======================= burbuja en SVG (29 nov) =======================
    data-explica="texto" en cualquier elemento de un SVG (una casilla, un nodo, una barra): al pasar el puntero sale una

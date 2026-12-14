@@ -1,0 +1,46 @@
+<!-- 05-sintesis (D10 y referencias del Word, guion del 11 dic): dos diapositivas sueltas.
+     D10 (C9): arriba vuelven los dos esquemas de la meta, pequeños y con el mismo dibujo de la D4 y la D6 (12 dic):
+       a la izquierda el ítem Likert «Me molesta que vapeen cerca de mí» (figure.escala con DATOS.esquemas.likert; la
+       afirmación la pone 05-sintesis.js desde DATOS.vapeo) y a la derecha «La gaseosa» (figure.escala con filas,
+       DATOS.gaseosa), los dos como molde, sin respuestas (ronda 2, 13 dic: el docente quitó los perfiles). Una línea los
+       separa (regla del contraste). Cada dibujo entra con su fila de la ficha.
+       Debajo, la ficha (figure.tabla-esquema, DATOS.esquemas.ficha), con las dos filas que se llenan de a una, el
+       recuadro de cada fila, el foco en «Qué se registra» y la frase de cierre. En el paso 3 los dibujos bajan al 60 %
+       y en el 4 baja todo menos la frase (clases sn-v3 y sn-v4, que pone 05-sintesis.js).
+       Las notas son HTML y las ubica 05-sintesis.js al entrar (data-guia).
+     Referencias (fija): las del Word. -->
+
+<!-- D10 · Síntesis -->
+<section class="diapositiva arriba" id="sintesis-d10" data-composicion="C9">
+  <h2>Síntesis</h2>
+  <div class="sn-dibujo sn-lk" data-paso="1">
+    <figure class="escala" id="sintesis-lk" data-esquema="DATOS.esquemas.likert" data-registra="no" data-ancho="860"
+            aria-label="El ítem Likert «Me molesta que vapeen cerca de mí», con sus cinco opciones de acuerdo numeradas de 1 a 5"></figure>
+  </div>
+  <div class="sn-dibujo sn-df" data-paso="2">
+    <figure class="escala" id="sintesis-df" data-esquema="DATOS.esquemas.diferencial" data-concepto="DATOS.gaseosa.concepto"
+            data-filas="DATOS.gaseosa.pares" data-registra="no" data-ancho="740" data-ancho-extremos="190" data-alto-fila="70"
+            aria-label="«La gaseosa» con sus cuatro pares de adjetivos opuestos y siete casillas vacías en cada uno"></figure>
+  </div>
+  <!-- la línea que separa los dos formatos (regla del contraste, 13 dic): entra con el segundo -->
+  <i class="separador" data-paso="2" style="--x: 1020px; --y: 200px; --alto: 360px"></i>
+  <figure class="tabla-esquema" id="sintesis-ficha" data-esquema="DATOS.esquemas.ficha" data-anchos="29 19 29 23" data-lineas="3"
+          data-tenue="filas"
+          data-estados="llenar=likert:item:DATOS.esquemas.ficha.likert.item; likert:formato:DATOS.esquemas.ficha.likert.formato; likert:opciones:DATOS.esquemas.ficha.likert.opciones; likert:registra:DATOS.esquemas.ficha.likert.registra; tenue=diferencial; foco=likert | llenar=diferencial:item:DATOS.esquemas.ficha.diferencial.item; diferencial:formato:DATOS.esquemas.ficha.diferencial.formato; diferencial:opciones:DATOS.esquemas.ficha.diferencial.opciones; diferencial:registra:DATOS.esquemas.ficha.diferencial.registra; tenue=no; foco=diferencial | DATOS.esquemas.ficha.momentos.registra | DATOS.esquemas.ficha.momentos.completa"
+          data-pasos-en="1 2 3 4"
+          aria-label="Ficha con cuatro columnas (Ítem, Formato, Opciones de respuesta y Qué se registra) y dos filas: el ítem Likert del vapeo y el par del diferencial de la gaseosa"></figure>
+  <p class="sn-nota" data-paso="1" data-sale="ocultar" data-guia="#sintesis-ficha | tr.f-likert" data-lado="derecha" data-separa="20">Likert</p>
+  <p class="sn-nota" data-paso="3" data-sale="ocultar" data-guia="#sintesis-ficha | th.c-registra" data-lado="arriba" data-separa="16">lo que llega a la base de datos</p>
+  <p class="sn-frase" data-paso="4">Los dos son formas de <b>autorreporte</b> que le dan <b>un número</b> a lo que no se observa directamente.</p>
+</section>
+
+<!-- Referencias (fija), las del Word -->
+<section class="diapositiva arriba referencias" id="sintesis-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias sn-refs">
+    <li>Corbetta, P. (2003). <i>Social research: Theory, methods and techniques</i>. SAGE.</li>
+    <li>Likert, R. (1932). A technique for the measurement of attitudes. <i>Archives of Psychology, 22</i>(140), 1–55.</li>
+    <li>Ohanian, R. (1990). Construction and validation of a scale to measure celebrity endorsers' perceived expertise, trustworthiness, and attractiveness. <i>Journal of Advertising, 19</i>(3), 39–52. https://doi.org/10.1080/00913367.1990.10673191</li>
+    <li>Osgood, C. E., Suci, G. J., &amp; Tannenbaum, P. H. (1957). <i>The measurement of meaning</i>. University of Illinois Press.</li>
+  </ul>
+</section>

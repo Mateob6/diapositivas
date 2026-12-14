@@ -1,0 +1,54 @@
+<!-- 04-practica (D8 y D9 del Word, guion del 11 dic): dos diapositivas sueltas.
+     D8 (C12): las tres instrucciones a la izquierda y, a la derecha, los dos moldes vacíos con el mismo dibujo de la D4 y
+       la D6 (figure.escala con DATOS.esquemas.likert y DATOS.esquemas.diferencial, sin marcas ni «Se registra»).
+     D9 (C3): el árbol vertical «Formato» con tres bandejas (figure.arbol; la raíz «Formato» en data-nodos y las hojas de
+       DATOS.tarjetas.d9.cajas) y las seis tarjetas (DATOS.tarjetas.d9: lista y botones), que entran y caen de a una.
+       Quiz de arrastrar (ronda 2 de la puerta 3, 13 dic, notas del docente): cada tarjeta es el ítem literal, con sus
+       opciones dibujadas (el campo «item» de las tarjetas del motor, desde la cosecha del 13 dic); se arrastra a su caja: si es la suya se pone verde con ✓ y
+       cae con su razón (la columna «Por qué» del Word), y si no, roja con ✕, y vuelve. Un clic hace caer la del centro y
+       entrar la siguiente (data-ritmo="entra-arrastra": 7 pasos). El árbol es más pequeño para que la tarjeta quepa.
+     Las notas y el recuadro del molde Likert son HTML y los ubica el motor al entrar (data-guia). En el paso 8, el estado
+     recuadro=ninguno del árbol encierra la bandeja «Ninguno de los dos» con sus dos tarjetas. -->
+
+<!-- D8 · Actividad: escribir ítems -->
+<section class="diapositiva arriba" id="practica-d8" data-composicion="C12">
+  <h2>Actividad: escribir ítems</h2>
+  <ol class="lista pr-instr">
+    <li>En parejas, elijan un concepto (por ejemplo, las redes sociales, el café o la universidad).</li>
+    <li data-paso="1">Escriban <b>tres afirmaciones Likert</b> con sus opciones de respuesta, unas <b>a favor</b> y otras <b>en contra</b>.</li>
+    <li data-paso="2">Escriban <b>tres pares de adjetivos opuestos</b> para el mismo concepto en formato <b>diferencial semántico</b>.</li>
+  </ol>
+
+  <div class="pr-molde pr-m1" data-paso="1">
+    <figure class="escala" id="practica-ml" data-esquema="DATOS.esquemas.likert" data-nombre="«…»" data-registra="no" data-ancho="940"
+            data-estados="atenuar=todo" data-pasos-en="2"
+            aria-label="Molde de un ítem Likert: una afirmación por escribir y cinco opciones de acuerdo numeradas de 1 a 5"></figure>
+  </div>
+  <div class="pr-molde pr-m2" data-paso="2">
+    <figure class="escala" id="practica-md" data-esquema="DATOS.esquemas.diferencial" data-concepto="«…»" data-filas="… | …"
+            data-registra="no" data-ancho="940" data-foco="extremos"
+            aria-label="Molde de un par del diferencial semántico: un concepto por escribir y dos adjetivos opuestos con siete casillas sin nombre entre ellos"></figure>
+  </div>
+
+  <div class="pr-rec" data-paso="1" data-sale="ocultar" data-guia="#practica-ml | text.nombre-escala" data-margen="8"></div>
+  <p class="pr-nota" data-paso="1" data-sale="ocultar" data-guia="#practica-ml | text.nombre-escala" data-lado="derecha" data-separa="22">una afirmación</p>
+  <p class="pr-nota" data-paso="2" data-guia="#practica-md" data-lado="abajo">dos adjetivos opuestos</p>
+  <i data-paso="3" data-verbo="sostener"></i>
+</section>
+
+<!-- D9 · Quiz: ¿Likert, diferencial semántico o ninguno? -->
+<section class="diapositiva arriba" id="practica-d9" data-composicion="C3">
+  <h2>Quiz: ¿Likert, diferencial semántico o ninguno?</h2>
+  <p class="pr-linea pr-arriba">Cada tarjeta muestra un ítem. ¿En qué caja cae?</p>
+
+  <figure class="arbol" id="practica-arbol" data-orientacion="vertical" data-hojas="DATOS.tarjetas.d9.cajas"
+          data-nodos='[{"id": "formato", "texto": "Formato", "ramas": [{"rotulo": "", "va": "likert"}, {"rotulo": "", "va": "diferencial"}, {"rotulo": "", "va": "ninguno"}]}]' data-bandejas="likert diferencial ninguno"
+          data-estados="recuadro=ninguno" data-pasos-en="8"
+          data-ancho-bandeja="230" data-alto-bandeja="420" data-hueco="16"
+          aria-label="Las tres cajas del formato: Likert, Diferencial semántico y Ninguno de los dos, cada una con su bandeja"></figure>
+  <div class="tarjetas" id="practica-tarjetas" data-tarjetas="DATOS.tarjetas.d9" data-arbol="#practica-arbol" data-ritmo="entra-arrastra"
+       data-arrastrar="si" data-pasos-en="1 2 3 4 5 6 7"></div>
+
+  <p class="pr-linea pr-abajo">El curso dice la caja y la tarjeta se arrastra hasta ella.</p>
+  <p class="pr-nota" data-paso="8" data-guia="#practica-arbol | [data-bandeja='ninguno']" data-lado="abajo" data-alinear="fin" data-separa="8">sin opciones de acuerdo ni pares</p>
+</section>

@@ -285,6 +285,8 @@
          pide data-ancho-bandeja a sus columnas y todas llegan al mismo fondo)
        Partes: además, g.bandeja.b-<id> > rect.marco-bandeja y, en HTML, div.arbol-capa > div.bandeja-caja.b-<id>
          [data-bandeja="<id>"], encima del dibujo y a su escala (ahí caen las tarjetas de interaccion.js)
+         · recuadro=<cajas>|no (13 dic; cosecha de la Clase 3b de Estadística PUJ 2027-1: un recuadro en el principal que
+         encierra la bandeja de esas cajas con sus tarjetas; entra y sale con un fundido. Parte: div.recuadro-bandeja.b-<id>)
        JS: además, bandeja(id) → su caja HTML · medidas() → { ancho, alto, caja, bandejas }
        En un escenario el dibujo va arriba y centrado en su caja y no crece más allá de su tamaño natural (la letra queda
        en 28 px si cabe); data-escala="libre" lo deja llenar la caja, como las demás figuras.
@@ -3967,6 +3969,15 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
     }
   });
   const bandejaEls = n => [n.bg, n.bc].filter(Boolean);
+  /* recuadro=<cajas>|no (13 dic 2026; cosecha de la Clase 3b de Estadística PUJ 2027-1): un recuadro en el principal que
+     encierra la bandeja de esas cajas con lo que cayó en ella (CONTENER no mide sobre las tarjetas chicas). Es un
+     div.recuadro-bandeja.b-<id> de la capa HTML, a 6 px de la bandeja; se crea solo para las cajas que lo usan */
+  const RQ = 6;
+  const ponRq = n => { const t = cur.tr[n.id]; if (!n.rq || !t) return; Object.assign(n.rq.style, { left: r1(t.x - RQ) + 'px', top: r1(t.y - RQ) + 'px', width: r1(t.w + 2 * RQ) + 'px', height: r1(t.h + 2 * RQ) + 'px' }); };
+  const rqDe = n => {
+    if (!n.rq && capa) { n.rq = document.createElement('div'); n.rq.className = `recuadro-bandeja b-${nombreClase(n.id)}`; capa.append(n.rq); gsap.set(n.rq, { opacity: 0 }); ponRq(n); }
+    return n.rq || null;
+  };
   /* la capa HTML sigue al dibujo: el mismo origen y la misma escala que el viewBox dentro de la caja de la figura */
   let cur = G0;
   const tope = !esSVG && !!fig.closest('.escenario') && !/^libre$/i.test(String(op('escala') ?? '').trim());
@@ -3997,6 +4008,7 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
       const t = G.tr[n.id] || { x: 0, y: 0, w: 0, h: 0 };
       n.br.setAttribute('x', r1(t.x)); n.br.setAttribute('y', r1(t.y)); n.br.setAttribute('width', r1(t.w)); n.br.setAttribute('height', r1(t.h));
       if (n.bc) Object.assign(n.bc.style, { left: r1(t.x) + 'px', top: r1(t.y) + 'px', width: r1(t.w) + 'px', height: r1(t.h) + 'px' });
+      ponRq(n);
     });
     /* en un escenario el dibujo no crece más allá de su tamaño natural (data-escala="libre" lo deja llenar su caja) */
     if (tope) { fig.style.setProperty('--arbol-w', r1(G.W) + 'px'); fig.style.setProperty('--arbol-h', r1(G.H) + 'px'); }
@@ -4041,7 +4053,7 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
     });
     return [...new Set(out)];
   };
-  const CLAVES_E = ['entra', 'sale', 'bandejas', 'camino', 'foco', 'atenuar', 'ver'];
+  const CLAVES_E = ['entra', 'sale', 'bandejas', 'camino', 'foco', 'atenuar', 'ver', 'recuadro'];
   const normal = e => {
     const o = {};
     for (const k0 in e) {
@@ -4052,29 +4064,32 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
       else if (k === 'atenuar') o.atenuar = /^auto$/i.test(v) ? 'auto' : si(v, true) ? 'si' : 'no';
       else if (k === 'ver') o.ver = si(v, true);
       else if (k === 'bandejas') o.bandejas = piezasDe(v, true);
+      else if (k === 'recuadro') o.recuadro = piezasDe(v, true);
       else o[k] = piezasDe(v);
     }
     return o;
   };
   const estados = estadosDe(op).map(normal);
   if (esSVG && (op('bandejas') != null || estados.some(e => e.bandejas && e.bandejas.length))) avisar(`${quien}: las bandejas necesitan un <figure class="arbol"> (no un svg anidado)`);
+  if (esSVG && estados.some(e => e.recuadro && e.recuadro.length)) avisar(`${quien}: recuadro= necesita un <figure class="arbol"> con bandejas (no un svg anidado)`);
   const clon = s => JSON.parse(JSON.stringify(s));
   /* lo que entra en un estado empieza oculto (si antes no sale); data-ocultos suma lo que maneje el JavaScript */
   const ocultos0 = new Set(op('ocultos') != null ? piezasDe(op('ocultos')) : []);
   { const vistos = new Set(); estados.forEach(e => { (e.sale || []).forEach(k => vistos.add(k)); (e.entra || []).forEach(k => { if (!vistos.has(k)) { ocultos0.add(k); vistos.add(k); } }); }); }
   const enOrden = B => vivos.filter(n => B.includes(n.id)).map(n => n.id);
-  const inicial = { ver: true, camino: [], foco: '', atenuar: 'auto', ocultos: [...ocultos0], bandejas: [] };
-  { const e = {}; ['camino', 'foco', 'atenuar', 'ver', 'bandejas'].forEach(k => { if (op(k) != null) e[k] = op(k); }); Object.assign(inicial, normal(e)); inicial.bandejas = enOrden(inicial.bandejas); }
+  const inicial = { ver: true, camino: [], foco: '', atenuar: 'auto', ocultos: [...ocultos0], bandejas: [], recuadro: [] };
+  { const e = {}; ['camino', 'foco', 'atenuar', 'ver', 'bandejas', 'recuadro'].forEach(k => { if (op(k) != null) e[k] = op(k); }); Object.assign(inicial, normal(e)); inicial.bandejas = enOrden(inicial.bandejas); }
+  [...inicial.recuadro, ...estados.flatMap(e => e.recuadro || [])].forEach(id => rqDe(E[id]));
   const siguiente = (s0, e) => {
     const s = clon(s0);
     if (e.entra || e.sale) { const oc = new Set(s.ocultos); (e.entra || []).forEach(k => oc.delete(k)); (e.sale || []).forEach(k => oc.add(k)); s.ocultos = [...oc]; }
-    ['camino', 'foco', 'atenuar', 'ver'].forEach(k => { if (e[k] !== undefined) s[k] = e[k]; });
+    ['camino', 'foco', 'atenuar', 'ver', 'recuadro'].forEach(k => { if (e[k] !== undefined) s[k] = e[k]; });
     if (e.bandejas) s.bandejas = enOrden(e.bandejas);
     return s;
   };
   /* lo que se ve: por rama, caja y bandeja, si está, si va en el camino y si baja al 60 % */
   const vista = s => {
-    const oc = new Set(s.ocultos), enc = new Set(s.camino), v = { r: {}, n: {}, b: {}, orden: [] };
+    const oc = new Set(s.ocultos), enc = new Set(s.camino), v = { r: {}, n: {}, b: {}, q: {}, orden: [] };
     const visN = n => !oc.has(n.id), visR = r => visN(r.de) && visN(r.a) && !oc.has(r.clave);
     const nodosEnc = new Set(), completo = ramas.some(r => enc.has(r.clave) && term(r.a));
     ramas.forEach(r => { if (enc.has(r.clave)) { nodosEnc.add(r.de.id); nodosEnc.add(r.a.id); } });
@@ -4084,6 +4099,7 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
       const on = nodosEnc.has(n.id) && (term(n) || ramas.some(r => r.de === n && enc.has(r.clave)));
       v.n[n.id] = { vis: visN(n), on, foco: s.foco === n.id, aten: s.foco ? s.foco !== n.id : bajar && !on, sinHijos: !term(n) && !ramas.some(r => r.de === n && visR(r)) };
       v.b[n.id] = s.bandejas.includes(n.id) && visN(n);
+      v.q[n.id] = v.b[n.id] && (s.recuadro || []).includes(n.id);
     });
     v.orden = ramas.filter(r => enc.has(r.clave)).sort((a, b) => a.de.d - b.de.d).map(r => r.clave);
     return v;
@@ -4133,6 +4149,7 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
       if (a.foco !== b.foco) tl.call(pone, [n.g, 'en-foco', b.foco], at + .1);
       if (a.sinHijos !== b.sinHijos) tl.call(pone, [n.g, 'sin-hijos', b.sinHijos], at + .15);
       if (v0.b[n.id] !== v1.b[n.id]) fundir(bandejaEls(n), v0.b[n.id] ? 1 : 0, v1.b[n.id] ? 1 : 0, tl, v1.b[n.id] ? Math.max(tB, tDe(n)) : at, v1.b[n.id] ? .45 : .3);
+      if (v0.q[n.id] !== v1.q[n.id] && rqDe(n)) fundir(n.rq, v0.q[n.id] ? 1 : 0, v1.q[n.id] ? 1 : 0, tl, v1.q[n.id] ? Math.max(tB, at) + .1 : at, v1.q[n.id] ? .45 : .3);
     });
     if (tTit.length) fundir(tTit, v0.n[raizN.id].vis ? 1 : 0, v1.n[raizN.id].vis ? 1 : 0, tl, at);
     tl.call(() => fig.dispatchEvent(new CustomEvent('arbol:cambio', { bubbles: true, detail: Object.assign(x.estado(), { figura: fig }) })), null, at + .45 + k * .3);
@@ -4142,11 +4159,11 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
     reset() {
       pararLibre(x);
       /* todo oculto: la entrada lleva al estado inicial, fila por fila */
-      st = { ver: true, camino: [], foco: '', atenuar: 'auto', bandejas: inicial.bandejas.slice(), ocultos: [...new Set([...vivos.map(n => n.id), ...inicial.ocultos])] };
+      st = { ver: true, camino: [], foco: '', atenuar: 'auto', bandejas: inicial.bandejas.slice(), recuadro: [], ocultos: [...new Set([...vivos.map(n => n.id), ...inicial.ocultos])] };
       gsap.set([raiz, capa].filter(Boolean), { opacity: 1 });
       pinta(geo(st.bandejas));
       ramas.forEach(r => { r.g.classList.remove('en-camino'); gsap.set(r.g, { opacity: 0 }); gsap.set([r.linea, r.viva], { attr: { 'stroke-dashoffset': 1 } }); if (r.rot.length) gsap.set(r.rot, { opacity: 1 }); });
-      vivos.forEach(n => { n.g.classList.remove('en-camino', 'en-foco'); n.g.classList.toggle('sin-hijos', !term(n)); gsap.set(n.g, { opacity: 0 }); gsap.set(bandejaEls(n), { opacity: 0 }); });
+      vivos.forEach(n => { n.g.classList.remove('en-camino', 'en-foco'); n.g.classList.toggle('sin-hijos', !term(n)); gsap.set(n.g, { opacity: 0 }); gsap.set(bandejaEls(n), { opacity: 0 }); if (n.rq) gsap.set(n.rq, { opacity: 0 }); });
       if (tTit.length) gsap.set(tTit, { opacity: 0 });
     },
     entrada(tl, at) { _ir(clon(inicial), tl, at); },

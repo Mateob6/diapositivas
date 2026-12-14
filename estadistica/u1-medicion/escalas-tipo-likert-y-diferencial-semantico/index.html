@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es" data-paleta="naranja crema">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos especiales en psicología: escalas tipo Likert y diferencial semántico</title>
+<!-- credito -->
+<meta name="author" content="Mateo Belalcazar">
+<meta name="citation_author" content="Belalcazar, Mateo">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="materiales" content="estadistica">
+<meta name="materiales-tipo" content="clase">
+<meta name="citation_title" content="Casos especiales en psicología: escalas tipo Likert y diferencial semántico">
+<meta name="citation_publication_date" content="2026">
+<!-- /credito -->
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+<!-- secuencias:css -->
+<link rel="stylesheet" href="secuencias/01-apertura.css">
+<link rel="stylesheet" href="secuencias/02-likert.css">
+<link rel="stylesheet" href="secuencias/03-diferencial.css">
+<link rel="stylesheet" href="secuencias/04-practica.css">
+<link rel="stylesheet" href="secuencias/05-sintesis.css">
+<!-- /secuencias:css -->
+</head>
+<body>
+<!-- Clase 3b - Likert y diferencial semántico. Diapositivas web hechas con el motor (copia fija en motor/; uso en motor/MOTOR.md).
+     El contenido sale del Word base de la clase; cada marca se traduce con la tabla de MOTOR.md.
+     Revisar después de cada cambio: uv run ~/Desktop/Cursos/diapositivas-web/herramientas/clase.py revisar <carpeta de la clase> -->
+<main id="lienzo" data-titulo="Escalas tipo Likert y diferencial semántico">
+
+  <!-- Las diapositivas viven en secuencias/NN-*.html (y .js/.css) y `clase.py unir` las arma aquí, entre las marcas.
+       No se edita entre las marcas: se edita el archivo de cada secuencia. Contrato en diapositivas-web/SISTEMA.md. -->
+  <!-- secuencias -->
+<!-- secuencias/00-portada.html -->
+<!-- Portada: el curso (antetítulo), el nombre técnico del tema, «Mateo Belalcazar» y sus títulos abreviados; nunca la universidad (DECISIONES.md).
+     El curso y los títulos los pone clase.py portada (publicacion.json, cursos.json y herramientas/autor.json). -->
+<section class="diapositiva portada">
+  <p class="antetitulo">Estadística</p>
+  <h1 class="largo">Casos especiales en psicología: escalas tipo Likert y diferencial semántico</h1>
+  <hr class="regla">
+  <p class="pie">Mateo Belalcazar</p>
+  <p class="titulos">Ps., M.Sc. en Estadística</p>
+</section>
+
+
+<!-- secuencias/01-apertura.html -->
+<!-- 01-apertura (D2 y D3 del Word, guion del 11 dic): dos diapositivas sueltas.
+     D2 (C1): la pregunta de la meta, palabra por palabra; «en números» y «si no se puede observar directamente» se
+       subrayan en su paso, cada uno con su nota corta (la nota vive dentro de su subrayado, así sigue a la frase).
+     D3 (C4): el texto de las clases anteriores a la izquierda y, a la derecha, los tres ítems de 2023 (figure.escala
+       numérica, DATOS.ejemplos), uno por paso; el anterior baja al 60 %. Los recuadros y las notas son HTML y los ubica
+       el motor sobre las partes de cada escala al entrar (data-guia). -->
+
+<!-- D2 · La pregunta de hoy -->
+<section class="diapositiva" id="apertura-d2" data-composicion="C1">
+  <h2>La pregunta de hoy</h2>
+  <p class="pregunta">¿Cómo se mide <span class="subraya ap-sub" data-paso="1" data-sale="atenuar">en números<span class="ap-nota ap-arriba" data-paso="1" data-sale="ocultar">lo que se registra</span></span> lo que una persona piensa o siente frente a algo, <span class="ap-junto"><span class="subraya ap-sub" data-paso="2">si no se puede observar directamente<span class="ap-nota ap-abajo" data-paso="2">autorreporte: la persona responde</span></span>?</span></p>
+</section>
+
+<!-- D3 · Escalas de autorreporte en psicología: casos especiales -->
+<section class="diapositiva arriba" id="apertura-d3" data-composicion="C4">
+  <h2>Escalas de autorreporte en psicología: casos especiales</h2>
+  <ul class="lista ap-lado">
+    <li><b>Casos especiales.</b> En psicología le damos <b>valor numérico</b> a ciertas formas de proponer <b>variables ordinales</b>.</li>
+    <li data-paso="5">Aunque utilizar estas estrategias no da como resultado estricto un número, existe <b>consenso</b> en su uso para aproximar conceptos que no pueden ser <b>medidos directamente</b> de forma cuantitativa.</li>
+    <li data-paso="6">Este tipo de escalas permiten capturar <b>actitudes, opiniones y percepciones</b> de manera estructurada, y facilitan el análisis de fenómenos psicológicos complejos que de otra forma serían difíciles de sistematizar.</li>
+  </ul>
+
+  <!-- los tres ítems (Ejemplos): cada uno entra en su paso y baja al 60 % cuando llega el siguiente; en el paso 4 vuelven -->
+  <div class="ap-esc ap-e1" data-paso="1">
+    <figure class="escala" id="apertura-agot" data-esquema="DATOS.ejemplos.agotamiento" data-registra="no" data-ancho="980"
+            data-estados="atenuar=todo | atenuar=no" data-pasos-en="2 4"
+            aria-label="Ítem «Siento agotamiento emocional por mi trabajo», con siete opciones numeradas de 0 (Nunca) a 6 (Siempre)"></figure>
+  </div>
+  <div class="ap-esc ap-e2" data-paso="2">
+    <figure class="escala" id="apertura-motiv" data-esquema="DATOS.ejemplos.motivacion" data-registra="no" data-ancho="980"
+            data-estados="atenuar=todo | atenuar=no" data-pasos-en="3 4"
+            aria-label="Ítem «En los últimos años… mi motivación por el trabajo», con siete opciones numeradas de 1 (Baja) a 7 (Sube)"></figure>
+  </div>
+  <div class="ap-esc ap-e3" data-paso="3">
+    <figure class="escala" id="apertura-terapia" data-esquema="DATOS.ejemplos.terapia" data-registra="no" data-ancho="980"
+            aria-label="Ítem «La terapia en línea es tan efectiva como la presencial», con cinco opciones numeradas de 1 (Totalmente en desacuerdo) a 5 (Totalmente de acuerdo)"></figure>
+  </div>
+
+  <!-- guías de mirada (las ubica el motor): paso 1, los números del primer ítem; paso 4, los extremos de los tres -->
+  <div class="ap-rec" data-paso="1" data-sale="ocultar" data-guia="#apertura-agot | .casillas"></div>
+  <p class="ap-nota" data-paso="1" data-sale="ocultar" data-guia="#apertura-agot | .casillas" data-lado="abajo">un número por opción</p>
+  <div class="ap-recs" data-paso="4" data-sale="ocultar">
+    <div class="ap-rec" data-guia="#apertura-agot | extremos-izq" data-margen="8"></div>
+    <div class="ap-rec" data-guia="#apertura-agot | extremos-der" data-margen="8"></div>
+    <div class="ap-rec" data-guia="#apertura-motiv | extremos-izq" data-margen="8"></div>
+    <div class="ap-rec" data-guia="#apertura-motiv | extremos-der" data-margen="8"></div>
+    <div class="ap-rec" data-guia="#apertura-terapia | extremos-izq" data-margen="8"></div>
+    <div class="ap-rec" data-guia="#apertura-terapia | extremos-der" data-margen="8"></div>
+  </div>
+  <p class="ap-nota" data-paso="4" data-sale="ocultar" data-guia="#apertura-terapia" data-lado="abajo">las anclas cambian: frecuencia, cambio y acuerdo</p>
+</section>
+
+
+<!-- secuencias/02-likert.html -->
+<!-- S2-likert (D4 y D5 del Word, guion del 11 dic): la actitud hacia el vapeo y la definición de la escala Likert.
+     Escenario (lienzo de 1024 × 704; la caja conserva esa proporción en las dos diapositivas, así todo se mueve junto):
+       · dos ítems Likert (figure.escala verbal, esquema de la meta DATOS.esquemas.likert), uno por afirmación de
+         DATOS.vapeo; la afirmación y las respuestas de A y B las pone 02-likert.js desde los datos;
+       · encima, un SVG con las guías de mirada (recuadros y notas cortas), en las mismas coordenadas.
+     Lo que baja al 60 % en cada paso va con clases (data-clase-en) y está en 02-likert.css.
+     D4, paso 5 («¿Y ustedes?», 12 dic): la segunda afirmación y las marcas de A y B se retiran; bajo las cinco opciones de
+     la primera entran las barras y el registro en vivo (una columna bajo cada opción). En vivo el registro arranca vacío
+     y el ejemplo (DATOS.vapeo.curso.ejemplo) va solo en la lectura; 02-likert.js une el registro con las barras.
+     D5: la lámina L1 abre a página completa y al primer clic se encoge a una franja bajo la figura, donde se queda
+     (figure.lamina del motor, data-modo="franja"); la definición va en su cuadro (.def-caja).
+     Ronda 2 de la puerta 3 (13 dic, notas del docente): en la D5 quedan solo las respuestas de A y sin la columna
+     «Se registra» (clase lk-d5 desde 2.0), sale la viñeta «Principio» (Boari y Nai Ruscone, 2015) y la definición tiene
+     cuatro pasos; el último señala la marca de A en cada afirmación. Antes de la secuencia va la sección «Escala Likert». -->
+<!-- Sección (ronda 2 de la puerta 3, 13 dic): abre el bloque de la escala Likert. Diapositiva suelta, fuera de la secuencia, así sus
+     momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15 y 3). -->
+<section class="diapositiva titulo-seccion" id="seccion-likert" data-composicion="C1">
+  <h2>Escala Likert</h2>
+</section>
+
+<section class="secuencia" id="likert">
+  <div class="escenario">
+    <figure class="escala lk-item" id="likert-i1" data-esquema="DATOS.esquemas.likert" data-personas="DATOS.vapeo.personas"
+            data-ancho="1024" data-ancho-registra="140" data-caja="0 0 100 48.864"
+            data-pasos-en="1.2 1.3 1.4 1.5"
+            data-clase-en="1.1:lk-v-frase 1.2:-lk-v-frase 1.3:lk-a-baja 1.4:-lk-a-baja 1.4:lk-v-reg 1.5:-lk-v-reg 1.5:lk-curso 2.0:-lk-curso 2.0:lk-d5 2.1:lk-v-frase 2.2:-lk-v-frase 2.2:lk-v-c3 2.3:-lk-v-c3 2.3:lk-v-frase 2.4:-lk-v-frase 2.4:lk-v-marca"
+            aria-label="Primera afirmación sobre el vapeo, con cinco opciones de acuerdo numeradas de 1 a 5 y la casilla donde se registra el número de cada persona"></figure>
+    <figure class="escala lk-item" id="likert-i2" data-esquema="DATOS.esquemas.likert" data-personas="DATOS.vapeo.personas"
+            data-ancho="1024" data-ancho-registra="140" data-caja="0 51.136 100 48.864" data-en="1.1"
+            data-pasos-en="1.2 1.3 1.4 1.5"
+            data-clase-en="1.1:lk-v-frase 1.2:-lk-v-frase 1.3:lk-a-baja 1.4:-lk-a-baja 1.4:lk-v-reg 1.5:-lk-v-reg 1.5:lk-fuera 2.0:-lk-fuera 2.0:lk-d5 2.1:lk-v-todo 2.3:-lk-v-todo 2.3:lk-v-frase 2.4:-lk-v-frase 2.4:lk-v-marca"
+            aria-label="Segunda afirmación sobre el vapeo, con cinco opciones de acuerdo numeradas de 1 a 5 y la casilla donde se registra el número de cada persona"></figure>
+
+    <!-- guías de mirada: recuadros y notas (coordenadas del lienzo; el segundo ítem empieza en y = 360) -->
+    <svg class="lk-guias" viewBox="0 0 1024 704" aria-hidden="true">
+      <!-- un elemento por aparición: cada momento (data-en) es uno solo -->
+      <!-- D4 paso 1: las dos frases -->
+      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="1.1" data-sale-en="1.2" data-sale="ocultar"/>
+      <rect class="lk-rec" x="-4" y="358" width="534" height="48" rx="10" data-en="1.1" data-sale-en="1.2" data-sale="ocultar"/>
+      <text class="lk-nota" x="656" y="22" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">a favor</text>
+      <text class="lk-nota" x="550" y="382" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">en contra</text>
+      <!-- D4 pasos 2 y 3: lo que se registra, persona por persona -->
+      <rect class="lk-rec" x="866" y="52" width="160" height="152" rx="10" data-en="1.2" data-sale-en="1.5" data-sale="ocultar"/>
+      <rect class="lk-rec" x="866" y="412" width="160" height="152" rx="10" data-en="1.2" data-sale-en="1.5" data-sale="ocultar"/>
+      <text class="lk-nota lk-medio" x="946" y="230" data-en="1.2" data-sale-en="1.3" data-sale="ocultar">persona A</text>
+      <text class="lk-nota lk-medio lk-b" x="946" y="230" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">persona B</text>
+      <!-- D4 paso 5: la afirmación que responde el curso -->
+      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="1.5" data-sale-en="2.0" data-sale="ocultar"/>
+      <!-- D5 paso 1: la afirmación -->
+      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="2.1" data-sale-en="2.2" data-sale="ocultar"/>
+      <text class="lk-nota" x="656" y="22" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">afirmación</text>
+      <!-- D5 paso 2: la opción del medio -->
+      <rect class="lk-rec" x="378" y="100" width="88" height="88" rx="10" data-en="2.2" data-sale-en="2.3" data-sale="ocultar"/>
+      <text class="lk-nota lk-medio" x="422" y="70" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">la posición neutral</text>
+      <!-- D5 paso 3: las dos frases -->
+      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"/>
+      <rect class="lk-rec" x="-4" y="358" width="534" height="48" rx="10" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"/>
+      <text class="lk-nota" x="656" y="22" data-en="2.3" data-sale-en="2.4" data-sale="ocultar">a favor</text>
+      <text class="lk-nota" x="550" y="382" data-en="2.3" data-sale-en="2.4" data-sale="ocultar">en contra</text>
+      <!-- D5 paso 4 (ronda 2, 13 dic: sin la columna «Se registra»): la marca de A en cada afirmación, con su número.
+           La casilla k está centrada en x = 422 + (k − 3) · 168; el segundo ítem va 360 más abajo -->
+      <rect class="lk-rec" x="538" y="92" width="104" height="104" rx="12" data-en="2.4"/>
+      <rect class="lk-rec" x="202" y="452" width="104" height="104" rx="12" data-en="2.4"/>
+      <text class="lk-nota lk-medio" x="590" y="70" data-en="2.4">se registra 4</text>
+      <text class="lk-nota lk-medio" x="254" y="430" data-en="2.4">se registra 2</text>
+    </svg>
+  </div>
+
+  <!-- D4 · Un caso: la actitud hacia el vapeo -->
+  <div class="diapositiva arriba" id="likert-d4" data-composicion="C4" data-escenario="756 250 1024 704">
+    <h2>Un caso: la actitud hacia el vapeo</h2>
+    <p class="lk-preg">¿Qué se le pregunta a la persona y qué se registra?</p>
+    <p class="lk-linea" data-paso="4" data-sale="atenuar">Dos personas responden. De cada afirmación se registra <b>un número</b>.</p>
+    <p class="lk-ustedes" data-paso="5">¿Y ustedes?</p>
+    <!-- el curso responde: una barra sobre cada casilla del registro, y cada columna bajo su opción de la afirmación -->
+    <div class="pila lk-curso-pila" data-paso="5">
+      <figure class="barras" id="likert-barras" data-orientacion="vertical" data-valores="0 0 0 0 0" data-crecer
+              data-dominio="0 40" data-marcas="0 20 40" data-alto="150" data-margen="160" data-ancho="840" data-grosor="88"
+              aria-label="Barras con el número de personas del curso que eligió cada una de las cinco opciones"></figure>
+      <figure class="registro" id="likert-registro" data-columnas="1 | 2 | 3 | 4 | 5" data-filas="n=Personas"
+              data-ejemplo="DATOS.vapeo.curso.ejemplo" data-ejemplo-en="lectura" data-ancho-rotulos="160" data-ancho-columna="168"
+              aria-label="Tabla para escribir cuántas personas del curso eligieron cada una de las cinco opciones"></figure>
+    </div>
+  </div>
+
+  <!-- D5 · La escala Likert -->
+  <div class="diapositiva arriba" id="likert-d5" data-composicion="C8" data-escenario="140 184 934 642">
+    <figure class="medio lamina lk-lamina" data-modo="franja">
+      <img src="medios/laminas/L1-likert-1932.jpg" width="1920" height="1080"
+           alt="Rensis Likert en 1932, en su oficina, inclina el lápiz sobre hojas escritas a máquina con cinco casillas bajo cada renglón, con luz de tarde">
+    </figure>
+    <h2>La escala Likert</h2>
+    <div class="def-caja lk-def" data-paso="1">
+    <p class="def-nombre">Escala Likert</p>
+    <ul class="lista">
+      <li data-paso="1" data-sale="atenuar">Creada por <b>Likert (1932)</b>: se le entrega al participante una <b>afirmación</b> y una serie de opciones en las que la persona indica su <b>grado de acuerdo</b> o desacuerdo.</li>
+      <li data-paso="2" data-sale="atenuar">Suele tener <b>5 o 7 opciones</b>, de «Totalmente en desacuerdo» a «Totalmente de acuerdo». Con un número par de opciones se quita la <b>posición neutral</b>.</li>
+      <li data-paso="3" data-sale="atenuar">Una escala reúne <b>varias afirmaciones</b> sobre el mismo concepto, unas <b>a favor</b> y otras <b>en contra</b>, para que la persona lea cada una y no marque lo mismo en todas (Corbetta, 2003).</li>
+      <li data-paso="4">Se registra <b>un número por afirmación</b>.</li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/03-diferencial.html -->
+<!-- S3-diferencial (D6 y D7 del Word, guion del 11 dic): el significado de la gaseosa y la definición del diferencial.
+     Escenario (lienzo de 1040 × 498; la caja conserva esa proporción: 1,1 en la D6 y 0,912 en la D7):
+       · el diferencial (figure.escala con filas, esquema de la meta DATOS.esquemas.diferencial) con «La gaseosa», sus
+         cuatro pares y las respuestas de A y B (DATOS.gaseosa); el recuadro y el 60 % de cada paso son su estado foco=;
+       · encima, un SVG con las notas cortas, en las mismas coordenadas (en la D6, las de las personas van a la derecha).
+     D7: la lámina L2 abre a página completa y al primer clic se encoge a una franja bajo la figura, donde se queda
+     (figure.lamina del motor, data-modo="franja"); la definición va en su cuadro (.def-caja), y la cita de Corbetta con
+     su pasaje subrayado (receta cita-subrayado, 03-diferencial.js).
+     Ronda 2 de la puerta 3 (13 dic, notas del docente): la D7 va sin respuestas (estado en 2.0: marca=no y perfil=no) y
+     sin la columna «Se registra» (clase df-d7); el paso 5 ya no señala el perfil. Antes de la secuencia va la sección
+     «Diferencial semántico». -->
+<!-- Sección (ronda 2 de la puerta 3, 13 dic): abre el bloque del diferencial semántico. Diapositiva suelta, fuera de la secuencia, así sus
+     momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15 y 3). -->
+<section class="diapositiva titulo-seccion" id="seccion-diferencial" data-composicion="C1">
+  <h2>Diferencial semántico</h2>
+</section>
+
+<section class="secuencia" id="diferencial">
+  <div class="escenario">
+    <figure class="escala" id="diferencial-fig" data-esquema="DATOS.esquemas.diferencial" data-concepto="DATOS.gaseosa.concepto"
+            data-filas="DATOS.gaseosa.pares" data-personas="DATOS.gaseosa.personas" data-respuestas="DATOS.gaseosa.respuestas"
+            data-ancho="1040" data-ancho-registra="150" data-ocultas="todas"
+            data-estados="entra=todas; foco=saludable:extremos | foco=no; marca=a | perfil=a; foco=perfil | foco=no; marca=b; perfil=a b; atenuar=a | atenuar=no; foco=agradable | foco=no | marca=no; perfil=no; foco=no | foco=extremos | foco=concepto | foco=no | foco=saludable:casillas | foco=no"
+            data-pasos-en="1.1 1.2 1.3 1.4 1.5 1.6 2.0 2.1 2.2 2.3 2.4 2.5"
+            data-clase-en="1.0:df-ini 1.1:-df-ini 1.6:df-v-todo 2.0:-df-v-todo 2.0:df-d7"
+            aria-label="El concepto «La gaseosa» con cuatro pares de adjetivos opuestos, siete casillas sin nombre entre ellos, las marcas de dos personas unidas en un perfil y la casilla donde se registra el número de cada par"></figure>
+
+    <!-- notas cortas (coordenadas del lienzo: la fila de arriba va en y = 84 y los pares en 156, 252, 348 y 444) -->
+    <svg class="df-guias" viewBox="0 0 1040 498" aria-hidden="true">
+      <text class="df-nota df-medio" x="402" y="84" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">solo los extremos tienen nombre</text>
+      <g data-en="1.2" data-sale-en="1.3" data-sale="ocultar"><path class="df-raya" d="M1048 156H1070"/><text class="df-nota" x="1080" y="156">persona A</text></g>
+      <text class="df-nota df-medio" x="402" y="84" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">su perfil</text>
+      <g class="df-b" data-en="1.4" data-sale-en="1.5" data-sale="ocultar"><path class="df-raya" d="M1048 156H1070"/><text class="df-nota" x="1080" y="156">persona B</text></g>
+      <g data-en="1.5" data-sale-en="1.6" data-sale="ocultar"><path class="df-raya" d="M1048 252H1070"/><text class="df-nota" x="1080" y="252">aquí piensan distinto</text></g>
+      <!-- D7 -->
+      <text class="df-nota df-medio" x="76" y="84" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">polaridad</text>
+      <text class="df-nota" x="526" y="28" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">el concepto</text>
+      <text class="df-nota df-medio" x="402" y="84" data-en="2.4" data-sale-en="2.5" data-sale="ocultar">7 puntos</text>
+    </svg>
+  </div>
+
+  <!-- D6 · Un caso: el significado de la gaseosa -->
+  <div class="diapositiva arriba" id="diferencial-d6" data-composicion="C3" data-escenario="140 240 1144 548">
+    <h2>Un caso: el significado de la gaseosa</h2>
+    <p class="df-preg">¿Qué significa la gaseosa para cada persona?</p>
+    <p class="df-linea" data-paso="5" data-sale="atenuar">Dos personas marcan. De cada par se registra <b>un número del 1 al 7</b>, y las marcas de una persona, unidas, forman su <b>perfil</b>.</p>
+    <p class="df-pie" data-paso="6"><b>En mercadeo.</b> El diferencial semántico se usa mucho para conocer la imagen de una marca o de un producto, y cómo se percibe a quien lo recomienda, como los influenciadores (Ohanian, 1990).</p>
+  </div>
+
+  <!-- D7 · El diferencial semántico -->
+  <div class="diapositiva arriba" id="diferencial-d7" data-composicion="C8" data-escenario="140 185 948 454">
+    <figure class="medio lamina df-lamina" data-modo="franja">
+      <img src="medios/laminas/L2-osgood-1950s.jpg" width="1920" height="1080"
+           alt="Charles Osgood a mediados de los años cincuenta, en su oficina, ordena tarjetas con un concepto arriba y pares de trazos con siete casillas entre ellos, con luz de mañana">
+    </figure>
+    <h2>El diferencial semántico</h2>
+    <div class="def-caja df-def" data-paso="1">
+    <p class="def-nombre">Diferencial semántico</p>
+    <ul class="lista">
+      <li data-paso="1" data-sale="atenuar">Creado por <b>Charles Osgood</b> y sus colegas (Osgood et al., 1957): se le entrega al participante una <b>serie de adjetivos</b> y la persona indica su postura frente a la <b>polaridad</b> de los adjetivos seleccionados.</li>
+      <li data-paso="2" data-sale="atenuar">Se pensó para investigar el <b>significado de los conceptos</b>, no a través de descripciones subjetivas de los participantes, sino a través de la asociación con <b>conceptos estandarizados</b> entre participantes.</li>
+      <li class="df-cita" data-paso="3" data-sale="atenuar">«Incluso aunque los adjetivos aparentemente no tienen nada que ver con el objeto bajo examinación, pueden ser útiles en <span class="df-pas">revelar el significado que el objeto tiene para el intérprete</span>» (Corbetta, 2003, p. 181).</li>
+      <li data-paso="4" data-sale="atenuar">Suele tener <b>7 puntos</b>, y <b>solo los extremos</b> tienen nombre; la persona gradúa los puntos intermedios.</li>
+      <li data-paso="5">Se registra <b>un número por par</b>, y los pares juntos forman el <b>perfil</b> del concepto.</li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- secuencias/04-practica.html -->
+<!-- 04-practica (D8 y D9 del Word, guion del 11 dic): dos diapositivas sueltas.
+     D8 (C12): las tres instrucciones a la izquierda y, a la derecha, los dos moldes vacíos con el mismo dibujo de la D4 y
+       la D6 (figure.escala con DATOS.esquemas.likert y DATOS.esquemas.diferencial, sin marcas ni «Se registra»).
+     D9 (C3): el árbol vertical «Formato» con tres bandejas (figure.arbol; la raíz «Formato» en data-nodos y las hojas de
+       DATOS.tarjetas.d9.cajas) y las seis tarjetas (DATOS.tarjetas.d9: lista y botones), que entran y caen de a una.
+       Quiz de arrastrar (ronda 2 de la puerta 3, 13 dic, notas del docente): cada tarjeta es el ítem literal, con sus
+       opciones dibujadas (el campo «item» de las tarjetas del motor, desde la cosecha del 13 dic); se arrastra a su caja: si es la suya se pone verde con ✓ y
+       cae con su razón (la columna «Por qué» del Word), y si no, roja con ✕, y vuelve. Un clic hace caer la del centro y
+       entrar la siguiente (data-ritmo="entra-arrastra": 7 pasos). El árbol es más pequeño para que la tarjeta quepa.
+     Las notas y el recuadro del molde Likert son HTML y los ubica el motor al entrar (data-guia). En el paso 8, el estado
+     recuadro=ninguno del árbol encierra la bandeja «Ninguno de los dos» con sus dos tarjetas. -->
+
+<!-- D8 · Actividad: escribir ítems -->
+<section class="diapositiva arriba" id="practica-d8" data-composicion="C12">
+  <h2>Actividad: escribir ítems</h2>
+  <ol class="lista pr-instr">
+    <li>En parejas, elijan un concepto (por ejemplo, las redes sociales, el café o la universidad).</li>
+    <li data-paso="1">Escriban <b>tres afirmaciones Likert</b> con sus opciones de respuesta, unas <b>a favor</b> y otras <b>en contra</b>.</li>
+    <li data-paso="2">Escriban <b>tres pares de adjetivos opuestos</b> para el mismo concepto en formato <b>diferencial semántico</b>.</li>
+  </ol>
+
+  <div class="pr-molde pr-m1" data-paso="1">
+    <figure class="escala" id="practica-ml" data-esquema="DATOS.esquemas.likert" data-nombre="«…»" data-registra="no" data-ancho="940"
+            data-estados="atenuar=todo" data-pasos-en="2"
+            aria-label="Molde de un ítem Likert: una afirmación por escribir y cinco opciones de acuerdo numeradas de 1 a 5"></figure>
+  </div>
+  <div class="pr-molde pr-m2" data-paso="2">
+    <figure class="escala" id="practica-md" data-esquema="DATOS.esquemas.diferencial" data-concepto="«…»" data-filas="… | …"
+            data-registra="no" data-ancho="940" data-foco="extremos"
+            aria-label="Molde de un par del diferencial semántico: un concepto por escribir y dos adjetivos opuestos con siete casillas sin nombre entre ellos"></figure>
+  </div>
+
+  <div class="pr-rec" data-paso="1" data-sale="ocultar" data-guia="#practica-ml | text.nombre-escala" data-margen="8"></div>
+  <p class="pr-nota" data-paso="1" data-sale="ocultar" data-guia="#practica-ml | text.nombre-escala" data-lado="derecha" data-separa="22">una afirmación</p>
+  <p class="pr-nota" data-paso="2" data-guia="#practica-md" data-lado="abajo">dos adjetivos opuestos</p>
+  <i data-paso="3" data-verbo="sostener"></i>
+</section>
+
+<!-- D9 · Quiz: ¿Likert, diferencial semántico o ninguno? -->
+<section class="diapositiva arriba" id="practica-d9" data-composicion="C3">
+  <h2>Quiz: ¿Likert, diferencial semántico o ninguno?</h2>
+  <p class="pr-linea pr-arriba">Cada tarjeta muestra un ítem. ¿En qué caja cae?</p>
+
+  <figure class="arbol" id="practica-arbol" data-orientacion="vertical" data-hojas="DATOS.tarjetas.d9.cajas"
+          data-nodos='[{"id": "formato", "texto": "Formato", "ramas": [{"rotulo": "", "va": "likert"}, {"rotulo": "", "va": "diferencial"}, {"rotulo": "", "va": "ninguno"}]}]' data-bandejas="likert diferencial ninguno"
+          data-estados="recuadro=ninguno" data-pasos-en="8"
+          data-ancho-bandeja="230" data-alto-bandeja="420" data-hueco="16"
+          aria-label="Las tres cajas del formato: Likert, Diferencial semántico y Ninguno de los dos, cada una con su bandeja"></figure>
+  <div class="tarjetas" id="practica-tarjetas" data-tarjetas="DATOS.tarjetas.d9" data-arbol="#practica-arbol" data-ritmo="entra-arrastra"
+       data-arrastrar="si" data-pasos-en="1 2 3 4 5 6 7"></div>
+
+  <p class="pr-linea pr-abajo">El curso dice la caja y la tarjeta se arrastra hasta ella.</p>
+  <p class="pr-nota" data-paso="8" data-guia="#practica-arbol | [data-bandeja='ninguno']" data-lado="abajo" data-alinear="fin" data-separa="8">sin opciones de acuerdo ni pares</p>
+</section>
+
+
+<!-- secuencias/05-sintesis.html -->
+<!-- 05-sintesis (D10 y referencias del Word, guion del 11 dic): dos diapositivas sueltas.
+     D10 (C9): arriba vuelven los dos esquemas de la meta, pequeños y con el mismo dibujo de la D4 y la D6 (12 dic):
+       a la izquierda el ítem Likert «Me molesta que vapeen cerca de mí» (figure.escala con DATOS.esquemas.likert; la
+       afirmación la pone 05-sintesis.js desde DATOS.vapeo) y a la derecha «La gaseosa» (figure.escala con filas,
+       DATOS.gaseosa), los dos como molde, sin respuestas (ronda 2, 13 dic: el docente quitó los perfiles). Una línea los
+       separa (regla del contraste). Cada dibujo entra con su fila de la ficha.
+       Debajo, la ficha (figure.tabla-esquema, DATOS.esquemas.ficha), con las dos filas que se llenan de a una, el
+       recuadro de cada fila, el foco en «Qué se registra» y la frase de cierre. En el paso 3 los dibujos bajan al 60 %
+       y en el 4 baja todo menos la frase (clases sn-v3 y sn-v4, que pone 05-sintesis.js).
+       Las notas son HTML y las ubica 05-sintesis.js al entrar (data-guia).
+     Referencias (fija): las del Word. -->
+
+<!-- D10 · Síntesis -->
+<section class="diapositiva arriba" id="sintesis-d10" data-composicion="C9">
+  <h2>Síntesis</h2>
+  <div class="sn-dibujo sn-lk" data-paso="1">
+    <figure class="escala" id="sintesis-lk" data-esquema="DATOS.esquemas.likert" data-registra="no" data-ancho="860"
+            aria-label="El ítem Likert «Me molesta que vapeen cerca de mí», con sus cinco opciones de acuerdo numeradas de 1 a 5"></figure>
+  </div>
+  <div class="sn-dibujo sn-df" data-paso="2">
+    <figure class="escala" id="sintesis-df" data-esquema="DATOS.esquemas.diferencial" data-concepto="DATOS.gaseosa.concepto"
+            data-filas="DATOS.gaseosa.pares" data-registra="no" data-ancho="740" data-ancho-extremos="190" data-alto-fila="70"
+            aria-label="«La gaseosa» con sus cuatro pares de adjetivos opuestos y siete casillas vacías en cada uno"></figure>
+  </div>
+  <!-- la línea que separa los dos formatos (regla del contraste, 13 dic): entra con el segundo -->
+  <i class="separador" data-paso="2" style="--x: 1020px; --y: 200px; --alto: 360px"></i>
+  <figure class="tabla-esquema" id="sintesis-ficha" data-esquema="DATOS.esquemas.ficha" data-anchos="29 19 29 23" data-lineas="3"
+          data-tenue="filas"
+          data-estados="llenar=likert:item:DATOS.esquemas.ficha.likert.item; likert:formato:DATOS.esquemas.ficha.likert.formato; likert:opciones:DATOS.esquemas.ficha.likert.opciones; likert:registra:DATOS.esquemas.ficha.likert.registra; tenue=diferencial; foco=likert | llenar=diferencial:item:DATOS.esquemas.ficha.diferencial.item; diferencial:formato:DATOS.esquemas.ficha.diferencial.formato; diferencial:opciones:DATOS.esquemas.ficha.diferencial.opciones; diferencial:registra:DATOS.esquemas.ficha.diferencial.registra; tenue=no; foco=diferencial | DATOS.esquemas.ficha.momentos.registra | DATOS.esquemas.ficha.momentos.completa"
+          data-pasos-en="1 2 3 4"
+          aria-label="Ficha con cuatro columnas (Ítem, Formato, Opciones de respuesta y Qué se registra) y dos filas: el ítem Likert del vapeo y el par del diferencial de la gaseosa"></figure>
+  <p class="sn-nota" data-paso="1" data-sale="ocultar" data-guia="#sintesis-ficha | tr.f-likert" data-lado="derecha" data-separa="20">Likert</p>
+  <p class="sn-nota" data-paso="3" data-sale="ocultar" data-guia="#sintesis-ficha | th.c-registra" data-lado="arriba" data-separa="16">lo que llega a la base de datos</p>
+  <p class="sn-frase" data-paso="4">Los dos son formas de <b>autorreporte</b> que le dan <b>un número</b> a lo que no se observa directamente.</p>
+</section>
+
+<!-- Referencias (fija), las del Word -->
+<section class="diapositiva arriba referencias" id="sintesis-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias sn-refs">
+    <li>Corbetta, P. (2003). <i>Social research: Theory, methods and techniques</i>. SAGE.</li>
+    <li>Likert, R. (1932). A technique for the measurement of attitudes. <i>Archives of Psychology, 22</i>(140), 1–55.</li>
+    <li>Ohanian, R. (1990). Construction and validation of a scale to measure celebrity endorsers' perceived expertise, trustworthiness, and attractiveness. <i>Journal of Advertising, 19</i>(3), 39–52. https://doi.org/10.1080/00913367.1990.10673191</li>
+    <li>Osgood, C. E., Suci, G. J., &amp; Tannenbaum, P. H. (1957). <i>The measurement of meaning</i>. University of Illinois Press.</li>
+  </ul>
+</section>
+
+<!-- /secuencias -->
+
+</main>
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="i18n/en.js"></script>
+<script src="motor/apariencia.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/datos.js"></script>
+<script src="motor/senderos.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/interaccion.js"></script>
+<script src="datos/esquemas.js"></script>
+<script src="datos/ejemplos.js"></script>
+<script src="datos/vapeo.js"></script>
+<script src="datos/gaseosa.js"></script>
+<script src="datos/tarjetas.js"></script>
+<script src="clase.js"></script>
+<!-- secuencias:js -->
+<script src="secuencias/01-apertura.js"></script>
+<script src="secuencias/02-likert.js"></script>
+<script src="secuencias/03-diferencial.js"></script>
+<script src="secuencias/04-practica.js"></script>
+<script src="secuencias/05-sintesis.js"></script>
+<!-- /secuencias:js -->
+</body>
+</html>

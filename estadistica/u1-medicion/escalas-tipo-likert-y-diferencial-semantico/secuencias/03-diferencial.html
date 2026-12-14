@@ -1,0 +1,68 @@
+<!-- S3-diferencial (D6 y D7 del Word, guion del 11 dic): el significado de la gaseosa y la definición del diferencial.
+     Escenario (lienzo de 1040 × 498; la caja conserva esa proporción: 1,1 en la D6 y 0,912 en la D7):
+       · el diferencial (figure.escala con filas, esquema de la meta DATOS.esquemas.diferencial) con «La gaseosa», sus
+         cuatro pares y las respuestas de A y B (DATOS.gaseosa); el recuadro y el 60 % de cada paso son su estado foco=;
+       · encima, un SVG con las notas cortas, en las mismas coordenadas (en la D6, las de las personas van a la derecha).
+     D7: la lámina L2 abre a página completa y al primer clic se encoge a una franja bajo la figura, donde se queda
+     (figure.lamina del motor, data-modo="franja"); la definición va en su cuadro (.def-caja), y la cita de Corbetta con
+     su pasaje subrayado (receta cita-subrayado, 03-diferencial.js).
+     Ronda 2 de la puerta 3 (13 dic, notas del docente): la D7 va sin respuestas (estado en 2.0: marca=no y perfil=no) y
+     sin la columna «Se registra» (clase df-d7); el paso 5 ya no señala el perfil. Antes de la secuencia va la sección
+     «Diferencial semántico». -->
+<!-- Sección (ronda 2 de la puerta 3, 13 dic): abre el bloque del diferencial semántico. Diapositiva suelta, fuera de la secuencia, así sus
+     momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15 y 3). -->
+<section class="diapositiva titulo-seccion" id="seccion-diferencial" data-composicion="C1">
+  <h2>Diferencial semántico</h2>
+</section>
+
+<section class="secuencia" id="diferencial">
+  <div class="escenario">
+    <figure class="escala" id="diferencial-fig" data-esquema="DATOS.esquemas.diferencial" data-concepto="DATOS.gaseosa.concepto"
+            data-filas="DATOS.gaseosa.pares" data-personas="DATOS.gaseosa.personas" data-respuestas="DATOS.gaseosa.respuestas"
+            data-ancho="1040" data-ancho-registra="150" data-ocultas="todas"
+            data-estados="entra=todas; foco=saludable:extremos | foco=no; marca=a | perfil=a; foco=perfil | foco=no; marca=b; perfil=a b; atenuar=a | atenuar=no; foco=agradable | foco=no | marca=no; perfil=no; foco=no | foco=extremos | foco=concepto | foco=no | foco=saludable:casillas | foco=no"
+            data-pasos-en="1.1 1.2 1.3 1.4 1.5 1.6 2.0 2.1 2.2 2.3 2.4 2.5"
+            data-clase-en="1.0:df-ini 1.1:-df-ini 1.6:df-v-todo 2.0:-df-v-todo 2.0:df-d7"
+            aria-label="El concepto «La gaseosa» con cuatro pares de adjetivos opuestos, siete casillas sin nombre entre ellos, las marcas de dos personas unidas en un perfil y la casilla donde se registra el número de cada par"></figure>
+
+    <!-- notas cortas (coordenadas del lienzo: la fila de arriba va en y = 84 y los pares en 156, 252, 348 y 444) -->
+    <svg class="df-guias" viewBox="0 0 1040 498" aria-hidden="true">
+      <text class="df-nota df-medio" x="402" y="84" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">solo los extremos tienen nombre</text>
+      <g data-en="1.2" data-sale-en="1.3" data-sale="ocultar"><path class="df-raya" d="M1048 156H1070"/><text class="df-nota" x="1080" y="156">persona A</text></g>
+      <text class="df-nota df-medio" x="402" y="84" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">su perfil</text>
+      <g class="df-b" data-en="1.4" data-sale-en="1.5" data-sale="ocultar"><path class="df-raya" d="M1048 156H1070"/><text class="df-nota" x="1080" y="156">persona B</text></g>
+      <g data-en="1.5" data-sale-en="1.6" data-sale="ocultar"><path class="df-raya" d="M1048 252H1070"/><text class="df-nota" x="1080" y="252">aquí piensan distinto</text></g>
+      <!-- D7 -->
+      <text class="df-nota df-medio" x="76" y="84" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">polaridad</text>
+      <text class="df-nota" x="526" y="28" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">el concepto</text>
+      <text class="df-nota df-medio" x="402" y="84" data-en="2.4" data-sale-en="2.5" data-sale="ocultar">7 puntos</text>
+    </svg>
+  </div>
+
+  <!-- D6 · Un caso: el significado de la gaseosa -->
+  <div class="diapositiva arriba" id="diferencial-d6" data-composicion="C3" data-escenario="140 240 1144 548">
+    <h2>Un caso: el significado de la gaseosa</h2>
+    <p class="df-preg">¿Qué significa la gaseosa para cada persona?</p>
+    <p class="df-linea" data-paso="5" data-sale="atenuar">Dos personas marcan. De cada par se registra <b>un número del 1 al 7</b>, y las marcas de una persona, unidas, forman su <b>perfil</b>.</p>
+    <p class="df-pie" data-paso="6"><b>En mercadeo.</b> El diferencial semántico se usa mucho para conocer la imagen de una marca o de un producto, y cómo se percibe a quien lo recomienda, como los influenciadores (Ohanian, 1990).</p>
+  </div>
+
+  <!-- D7 · El diferencial semántico -->
+  <div class="diapositiva arriba" id="diferencial-d7" data-composicion="C8" data-escenario="140 185 948 454">
+    <figure class="medio lamina df-lamina" data-modo="franja">
+      <img src="medios/laminas/L2-osgood-1950s.jpg" width="1920" height="1080"
+           alt="Charles Osgood a mediados de los años cincuenta, en su oficina, ordena tarjetas con un concepto arriba y pares de trazos con siete casillas entre ellos, con luz de mañana">
+    </figure>
+    <h2>El diferencial semántico</h2>
+    <div class="def-caja df-def" data-paso="1">
+    <p class="def-nombre">Diferencial semántico</p>
+    <ul class="lista">
+      <li data-paso="1" data-sale="atenuar">Creado por <b>Charles Osgood</b> y sus colegas (Osgood et al., 1957): se le entrega al participante una <b>serie de adjetivos</b> y la persona indica su postura frente a la <b>polaridad</b> de los adjetivos seleccionados.</li>
+      <li data-paso="2" data-sale="atenuar">Se pensó para investigar el <b>significado de los conceptos</b>, no a través de descripciones subjetivas de los participantes, sino a través de la asociación con <b>conceptos estandarizados</b> entre participantes.</li>
+      <li class="df-cita" data-paso="3" data-sale="atenuar">«Incluso aunque los adjetivos aparentemente no tienen nada que ver con el objeto bajo examinación, pueden ser útiles en <span class="df-pas">revelar el significado que el objeto tiene para el intérprete</span>» (Corbetta, 2003, p. 181).</li>
+      <li data-paso="4" data-sale="atenuar">Suele tener <b>7 puntos</b>, y <b>solo los extremos</b> tienen nombre; la persona gradúa los puntos intermedios.</li>
+      <li data-paso="5">Se registra <b>un número por par</b>, y los pares juntos forman el <b>perfil</b> del concepto.</li>
+    </ul>
+    </div>
+  </div>
+</section>
