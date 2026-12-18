@@ -1,0 +1,12 @@
+        
+         Alturas Animales Lugares cerrados Sangre e inyecciones Volar
+  Hombre      21       12                9                    6    12
+  Mujer        9       24                9                    6    12
+        
+         Alturas Animales Lugares cerrados Sangre e inyecciones Volar
+  Hombre      35       20               15                   10    20
+  Mujer       15       40               15                   10    20
+        
+          Alturas Animales Lugares cerrados Sangre e inyecciones    Volar
+  Hombre 70.00000 33.33333         50.00000             50.00000 50.00000
+  Mujer  30.00000 66.66667         50.00000             50.00000 50.00000

@@ -211,6 +211,12 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-arbol .nodo.en-camino rect { stroke: var(--principal); stroke-width: 4; }
 .d-arbol .hoja.en-camino rect { stroke: var(--principal); stroke-width: 6; fill: var(--principal-tinte); }
 .d-arbol .en-foco rect { stroke: var(--principal) !important; stroke-width: 6 !important; }
+/* el análisis de la hoja (hojas[].detalle, 17 dic): segunda caja a la derecha, unida por un tramo; se enciende con su hoja */
+.d-arbol .hoja rect.detalle-hoja { fill: var(--fondo); }
+.d-arbol .hoja.en-camino rect.detalle-hoja { fill: var(--principal-tinte); }
+.d-arbol .hoja text.texto-detalle { font-weight: 400; }
+.d-arbol .hoja path.tramo-detalle { fill: none; stroke: var(--tinta-2); stroke-width: 3; transition: stroke .4s, stroke-width .4s; }
+.d-arbol .hoja.en-camino path.tramo-detalle { stroke: var(--principal); stroke-width: 6; }
 .d-arbol .rama path { fill: none; stroke-dasharray: 1; stroke-linejoin: round; }
 .d-arbol .rama path.linea { stroke: var(--tinta-2); stroke-width: 3; }
 .d-arbol .rama path.viva { stroke: var(--principal); stroke-width: 6; }
@@ -250,6 +256,7 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-barras .tono-secundario { --d-b: var(--secundario); }
 .d-barras .tono-tinta { --d-b: var(--tinta); }
 .d-barras .tono-tenue { --d-b: var(--tinta-2); }
+.d-barras .tono-claro { --d-b: color-mix(in srgb, var(--tinta-2) 45%, var(--fondo)); }   /* 18 dic: más claro que tenue */
 .d-barras rect.barra { fill: var(--d-b, var(--principal)); stroke: none; }
 .d-barras text.nombre-barra { font: 400 28px var(--sans); fill: var(--tinta); }
 .d-barras text.detalle-barra { font: 400 26px var(--sans); fill: var(--tinta-2); }
@@ -270,6 +277,17 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-barras text.fuente { font: 400 26px var(--sans); fill: var(--tinta-2); }
 .d-barras tspan.sim { font: italic 400 1.1em var(--serif); }
 .d-barras tspan.sub { font-size: .78em; baseline-shift: sub; }
+/* apilar= y orientacion= como estado (17 dic 2026; Clase 6 de Estadística PUJ 2027-1): un hilo del fondo separa los
+   trozos de la barra del todo, el marco del todo, la guía de cada nombre y la cifra dentro del trozo */
+.d-barras.flex .apilada rect.barra { stroke: var(--fondo); stroke-width: 3; }
+.d-barras.flex rect.marco-todo { fill: none; stroke: var(--tinta-2); stroke-width: 2; }
+.d-barras.flex line.guia-barra { stroke: var(--tinta-2); stroke-width: 2; }
+.d-barras.flex text.cifra-barra.dentro { fill: var(--fondo); }
+.d-barras.flex text.titulo-panel { fill: var(--tinta); }
+/* el tono claro (18 dic): su cifra va en tinta, dentro y fuera del trozo; la leyenda de data-leyenda (cosecha de la Clase 6) */
+.d-barras .tono-claro text.cifra-barra, .d-barras.flex .tono-claro text.cifra-barra.dentro { fill: var(--tinta); }
+.d-barras.flex .leyenda-barras rect.ley-cuadro { fill: var(--d-b, var(--principal)); stroke: none; }
+.d-barras.flex .leyenda-barras text.ley-nombre { font: 400 26px var(--sans); fill: var(--tinta); }
 
 /* ---------- lectura (PDF y celular): cada estado en su final, sin transiciones y nada atenuado ---------- */
 :is(body.imprimir, body.desplazar) .d-svg, :is(body.imprimir, body.desplazar) .d-svg * { transition: none !important; }
@@ -377,6 +395,18 @@ figure.d-tabla-esquema { width: 100%; }
 .d-tabla-esquema th[data-foco="si"], .d-tabla-esquema .te-campo[data-foco="si"] .te-nombre { color: var(--principal); }
 .d-tabla-esquema sub { font-size: .7em; }
 :is(body.imprimir, body.desplazar) .d-tabla-esquema [data-borde] { transition: none; }
+
+/* figure.parrafo (17 dic 2026; Clase 6 de Estadística PUJ 2027-1): el párrafo que se arma, frases con huecos que se llenan */
+figure.d-parrafo { width: 100%; }
+.escenario > figure.d-parrafo { pointer-events: none; }
+.d-parrafo .pa-raiz { margin: 0 auto; font: 400 var(--pa-letra, 34px)/1.45 var(--sans); color: var(--tinta); }
+.d-parrafo .pa-raiz p { margin: 0; }
+.d-parrafo .pa-bloque + .pa-bloque { margin-top: .7em; }
+.d-parrafo .pa-titulo { font-weight: 600; font-size: .85em; color: var(--tinta-2); margin-bottom: .2em !important; }
+.d-parrafo .pa-texto.lineas > .pa-frase { display: block; }
+.d-parrafo .pa-hueco.vacio { display: inline-block; min-width: 2.6em; height: .9em; border-bottom: 3px solid var(--tinta-2); vertical-align: baseline; }
+.d-parrafo .pa-hueco.lleno { color: var(--principal); font-weight: 600; }
+.d-parrafo sub { font-size: .7em; }
 
 /* figure.categorias (11 dic; GAP D de la Clase 3 de Estadística PUJ 2027-1): las categorías de una variable, con su código y
    una marca por persona; en fila (nominal) o sobre la recta del orden (ordinal) */

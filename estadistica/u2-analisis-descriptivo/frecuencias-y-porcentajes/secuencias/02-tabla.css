@@ -1,0 +1,82 @@
+/* 02-tabla.css: D7 a D12 (S2-tabla). Todo bajo .t2 (diapositivas sueltas con id t2-dN). Colores solo de paleta.css. */
+
+/* ---- comunes ---- */
+/* ronda 2, E2: el h2 deja el margen del motor (64), así el cuerpo empieza en y ≈ 240 como en las que llevan contador */
+.t2 .t2-cabeza > * + * { margin-top: 10px; }
+.t2 .t2-pregunta { margin: 0; font: 600 34px/1.28 var(--sans); color: var(--tinta); }
+.t2 .t2-caso { margin: 0; font: 400 30px/1.38 var(--sans); color: var(--tinta); max-width: 1640px; }
+.t2 .t2-def-caja .lista { max-width: none; }
+.t2 .t2-def-caja .lista > li { padding-left: 36px; }
+.t2 .t2-def-caja .lista > li + li { margin-top: 12px; }
+.t2 .guia-nota.t2-nota { margin: 0; }
+.t2 .guia-recuadro { margin: 0; }
+
+/* ---- D7 · C4: la definición a la izquierda, el caso y la tabla a la derecha ---- */
+.t2-d7 .t2-c4 { display: grid; grid-template-columns: 620px 980px; column-gap: 40px; align-items: start; }
+.t2-d7 .t2-figura { margin-top: 56px; }
+.t2-d7 .t2-tabla { margin-inline: auto; }
+
+/* ---- D8 · C13: jamovi en dos columnas; R y Python, Pedir arriba y Leer abajo ---- */
+.t2-d8 .procedimiento.t2-proc-jamovi { --proc-izq: 640px; }
+.t2-d8 .procedimiento.t2-proc-codigo { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+.t2-d8 .t2-cap { position: relative; }
+.t2-d8 .t2-cap-pedir { width: 640px; }
+.t2-d8 .t2-cap-leer { width: 800px; }
+.t2-d8 .t2-cap figure.pantalla { margin: 0; width: 100%; }
+.t2-d8 .t2-caja { position: absolute; margin: 0; border: 4px solid var(--principal); border-radius: 8px; pointer-events: none; }
+.t2-d8 .t2-velo { position: absolute; margin: 0; background: var(--fondo); opacity: .45; pointer-events: none; }
+.t2-d8 .t2-leer-nota { margin: 0 0 14px; color: var(--tinta-2); }
+.t2-d8 .t2-salidas pre { margin: 0; }
+/* ronda 2, E2: en R y Python, Leer en dos columnas (la salida | su lectura), para no dejar media fila vacía; el cierre
+   queda debajo de la lectura, en la misma columna */
+.t2-d8 .t2-proc-codigo > .proc-col:last-child { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 48px;
+  align-items: start; }
+.t2-d8 .t2-proc-codigo > .proc-col:last-child > .proc-cab { grid-column: 1 / -1; }
+.t2-d8 .t2-proc-codigo > .proc-col:last-child > .t2-leer-nota { grid-column: 2; grid-row: 2; margin: 0; }
+.t2-d8 .t2-proc-codigo > .proc-col:last-child > :is(pre.salida, .t2-salidas) { grid-column: 1; grid-row: 2; margin: 0; }
+.t2-d8 .t2-d8-cierre { position: absolute; left: 980px; top: 850px; width: 800px; margin: 0; font: 400 32px/1.4 var(--sans); }
+.t2-d8 .t2-enlace { margin-left: 24px; font-size: 26px; color: var(--tinta-2); }
+
+/* ---- D9 · C5: definición a la izquierda | caso, tabla, lecturas y barra del todo a la derecha ---- */
+.t2-d9 .t2-c5 { display: grid; grid-template-columns: 620px 980px; column-gap: 40px; align-items: start; }
+.t2-d9 .t2-cabeza > * + * { margin-top: 6px; }
+.t2-d9 .t2-caso { line-height: 1.32; }
+.t2-d9 .t2-d9-tabla { margin-top: 20px; }
+.t2-d9 .t2-d9-tabla > * + * { margin-top: 6px; }
+.t2-d9 .t2-tabla { margin-inline: 0; }
+.t2-d9 .t2-tabla .te-tabla { margin-top: 0; }
+.t2-d9 .t2-tabla .te-tabla th, .t2-d9 .t2-tabla .te-tabla td { padding-top: 6px; padding-bottom: 6px; height: auto; }
+.t2 .t2-nota-tabla { margin: 0; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
+/* ronda 3: queda una sola lectura (en proporción), bajo la barra del todo, a 30 px */
+.t2 .t2-lectura { margin: 0; font: 400 30px/1.35 var(--sans); }
+.t2-d9 .t2-d9-der { margin-top: 36px; }
+.t2-d9 .t2-d9-lectura { margin-top: 28px; }
+/* la barra del todo, centrada en su columna (17 dic, ronda 2) */
+.t2-d9 .t2-barras { margin: 0 auto; width: fit-content; }
+/* la grande en el secundario, la pequeña en el principal (un color, un significado en la diapositiva) */
+#t2-d9-barras .p-grande .b-bajo rect.barra { fill: var(--secundario); }
+#t2-d9-barras .b-resto text.cifra-barra { display: none; }
+#t2-d9-barras .b-resto rect.barra { fill: var(--linea); }
+
+/* ---- D10 · C5: definición a la izquierda | caso, tabla y barra del todo vertical a la derecha ---- */
+.t2-d10 .t2-d10-c { display: grid; grid-template-columns: 620px 980px; column-gap: 40px; align-items: start; }
+.t2-d10 .t2-d10-figuras { display: grid; grid-template-columns: 500px 456px; column-gap: 24px; align-items: start; margin-top: 56px; }
+.t2-d10 .t2-tabla { margin-inline: 0; }
+.t2-d10 .t2-barras { margin: 0; width: fit-content; }
+
+/* ---- D11 · Formas de representar (ronda 3): las dos columnas de pastillas, iguales y centradas como bloque en la diapositiva.
+        Con width: fit-content, las columnas 1fr toman el ancho de la pastilla más larga. ---- */
+#lienzo #t2-d11 > ol.forma-lista { grid-template-columns: repeat(2, 1fr); width: fit-content; margin-inline: auto; align-self: center; }
+
+/* ---- D12 · C12: definición a la izquierda | el registro y su fila Total a la derecha.
+        Ronda 3: el registro a 34 px (casillas a 40) y centrado en el alto y el ancho de su columna (cuerpo de 240 a 1000). ---- */
+.t2-d12 .t2-d12-c { display: grid; grid-template-columns: 620px 980px; column-gap: 40px; align-items: stretch; height: 740px; }
+.t2-d12 .t2-def-caja { align-self: start; }
+.t2-d12 .t2-caso-col { display: flex; flex-direction: column; min-height: 0; }
+.t2-d12 .t2-d12-tabla { margin: auto; width: fit-content; }
+.t2-d12 .t2-d12-tabla .registro { margin: 0; }
+#t2-d12-registro .registro-tabla, #t2-d12-registro .registro-tabla thead th, #t2-d12-registro .registro-tabla tbody th { font-size: 34px; }
+#t2-d12-registro .registro-tabla thead th { padding: 16px 12px 14px; }
+#t2-d12-registro .registro-tabla tbody th { padding: 14px 28px 14px 4px; }
+#t2-d12-registro .registro-tabla td { padding: 12px 14px; }
+#t2-d12-registro .casilla-entrada, #t2-d12-registro .registro-tabla output { font-size: 40px; }

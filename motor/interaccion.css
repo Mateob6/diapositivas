@@ -238,3 +238,46 @@ svg [data-explica] { cursor: help; pointer-events: visible; text-decoration: non
    estas dos clases dan el estilo de siempre a quien las quiera */
 .guia-recuadro { position: absolute; margin: 0; box-sizing: border-box; border: 4px solid var(--principal); border-radius: 10px; pointer-events: none; }
 .guia-nota { position: absolute; margin: 0; white-space: nowrap; font: 600 29px/1.2 var(--sans); color: var(--principal); }
+
+/* ══════ F · registro que comprueba (17 dic; Clase 6 de Estadística PUJ 2027-1) ══════
+   data-correctos: al pasar el estado comprobar=<fila>, la casilla bien escrita se pone verde con ✓; la mal escrita (o vacía),
+   roja con ✕, tiembla y pasa al valor correcto. Las columnas de data-fijas se leen y no se escriben. */
+.registro-tabla td.comprobada { position: relative; }
+.registro-tabla td.comprobada .casilla-entrada { color: var(--tinta); }
+.registro-tabla td.acierto { background: var(--acierto-tinte); }
+.registro-tabla td.acierto .casilla-entrada { border-bottom-color: var(--acierto); }
+.registro-tabla td.fallo { background: var(--fallo-tinte); }
+.registro-tabla td.fallo .casilla-entrada { border-bottom-color: var(--fallo); }
+.registro-tabla td .marca-comprobar { position: absolute; right: 4px; top: 4px; font: 700 26px/1 var(--sans); pointer-events: none; }
+.registro-tabla td.acierto .marca-comprobar { color: var(--acierto); }
+.registro-tabla td.fallo .marca-comprobar { color: var(--fallo); }
+.registro-tabla td.fija .casilla-entrada { border-bottom-color: transparent; color: var(--tinta); }
+.registro-tabla td.vacia .casilla-entrada { border-bottom-style: dashed; }
+
+/* ══════ I · variantes con botón (17 dic; Clase 6 de Estadística PUJ 2027-1) ══════
+   Pestañas pequeñas (26 px) sobre las variantes; la elegida va en el principal con su raya. Una variante a la vez: las demás
+   con el atributo hidden (no ocupan lugar, no cuentan en el área útil ni en las palabras). */
+.m-variantes { min-width: 0; }
+.m-variantes > [data-variante][hidden] { display: none !important; }
+:where(.m-variantes) > :where(* + *) { margin-top: 0; }
+:where(.m-variantes > [data-variante]) > :where(* + *) { margin-top: 18px; }   /* Pedir y Leer, uno bajo el otro */
+.variantes-pestanas { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 22px; border-bottom: 2px solid var(--linea); }
+.variantes-pestana { padding: 8px 20px 10px; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; cursor: pointer;
+  font: 500 26px/1.1 var(--sans); color: var(--tinta-2); transition: color .25s, border-color .25s; }
+.variantes-pestana:hover { color: var(--tinta); }
+.variantes-pestana.activa { color: var(--principal); border-bottom-color: var(--principal); font-weight: 600; }
+.variantes-pestana:focus-visible { outline: 2px solid var(--tinta-2); outline-offset: 2px; }
+:is(body.imprimir, body.desplazar) .variantes-pestana { cursor: default; }
+/* variantes dentro de variantes (dos preferencias): las de adentro, sin raya de fondo */
+.m-variantes .m-variantes > .variantes-pestanas { border-bottom-color: transparent; margin-bottom: 14px; }
+
+/* bloques de código y de salida: Plex Mono, 28 px (nunca menos de 26), colores solo de paleta.css. El código va con
+   translate="no" (lo pone el motor); los comentarios en <span class="comentario"> sí se traducen. En la salida, <mark>
+   resalta la cifra que se lee */
+:where(.diapositiva, .escenario) :is(pre.codigo, pre.salida) { margin: 0; max-width: 100%; box-sizing: border-box; padding: 18px 26px; border-radius: 12px;
+  font: 500 28px/1.4 var(--mono); letter-spacing: -.01em; color: var(--tinta); white-space: pre; tab-size: 2; overflow: visible; }
+:where(.diapositiva, .escenario) pre.codigo { border: 2px solid var(--linea); background: var(--fondo); }
+:where(.diapositiva, .escenario) pre.salida { border-left: 6px solid var(--tinta-2); background: none; border-radius: 0; }
+:is(pre.codigo, pre.salida) .comentario { color: var(--tinta-2); font-style: italic; font-weight: 400; }
+:is(pre.codigo, pre.salida, .m-variantes) mark { padding: 0 .12em; border-radius: 4px; background: var(--principal-relleno); color: var(--tinta); font-weight: 700; }
+:is(pre.salida, .m-variantes) mark.secundario { background: var(--secundario-relleno); }

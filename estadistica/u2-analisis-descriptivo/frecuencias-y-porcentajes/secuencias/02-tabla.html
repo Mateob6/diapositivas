@@ -1,0 +1,245 @@
+<!-- 02-tabla: D7 a D12 del Word (S2-tabla; D11 suelta). Todas son diapositivas sueltas: cada una trae su caso (mascotas,
+     bienestar, bebida, cronotipo) y la tabla que gana columnas vuelve con el mismo dibujo (data-esquema
+     DATOS.esquemas.tablaFrecuencias; solo cambia el nombre de la columna de la categoría). Datos en 02-tabla.js (DATOS.t2).
+     · D7 «Frecuencia absoluta» (C4): la tabla en el orden del cuestionario, f cuenta, entra el total y se ordena.
+     · D8 «La tabla de frecuencias en el programa» (C13): jamovi · R · Python, Pedir y Leer.
+     · D9 «Frecuencia relativa» (C5): primero la lectura con las cuentas; después f / N y la barra del todo de 0 a 1.
+     · D10 «Porcentaje» (C5): la tabla gana f / N y %, y la barra del todo de 0 a 100 %.
+     · D11 «Formas de representar frecuencias» (C1): título de sección con las seis formas (17 dic, ronda 2).
+     · D12 «La tabla de frecuencias» (C12): forma 1 del contador; el registro del cronotipo que la clase llena y se comprueba.
+     Después vienen 03-cruce (forma 2), 04-graficar (formas 3 a 6), 05-reporte y 06-cine. -->
+<!-- El contador de las formas (ol.forma-contador, pieza local de clase.css) va justo después del <h2> de cada forma. -->
+
+<!-- D7 · Frecuencia absoluta (C4): primero la definición a la izquierda, después el caso con la tabla a la derecha -->
+<section class="diapositiva arriba t2 t2-d7" id="t2-d7" data-composicion="C4">
+  <h2>Frecuencia absoluta</h2>
+  <div class="t2-c4">
+    <div class="def-caja t2-def-caja" data-paso="1">
+      <p class="def-nombre">Frecuencia absoluta</p>
+      <ul class="lista">
+        <li>La <b>frecuencia absoluta</b>, también conocida como frecuencia o recuento, es el estadístico más básico y directo: dice cuántas veces aparece cada valor o categoría en un conjunto de datos.</li>
+        <li>Una categoría aparece cada vez que una unidad de análisis (persona, caso u objeto) presenta esa característica.</li>
+        <li>Se escribe <span class="t2-fi"><i>f</i><sub>i</sub></span>: el subíndice <i>i</i> identifica cada categoría.</li>
+        <li>La suma de todas las frecuencias es el <b>total de la muestra</b> (<span class="t2-n">N</span>).</li>
+      </ul>
+    </div>
+    <div class="t2-caso-col">
+      <div class="t2-cabeza" data-paso="2">
+        <p class="t2-pregunta">¿Cuántos casos hay en cada categoría?</p>
+        <p class="t2-caso">Se preguntó a <span class="mono">80</span> personas: «¿Qué mascota tienen en casa?». Cada respuesta cae en su categoría y se cuenta.</p>
+      </div>
+      <div class="t2-figura" data-paso="3">
+        <figure class="tabla-esquema t2-tabla" id="t2-d7-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
+                data-columnas="categoria=Mascota | f=<i>f</i>" data-anchos="66 34" data-ancho="600"
+                data-filas="perro gato perroygato otra ninguna total" data-llenar="DATOS.t2.mascotas.categorias"
+                data-ocultos="total" data-tenue="f" data-contar="f"
+                data-estados="llenar=DATOS.t2.mascotas.f; tenue=no | entra=total; llenar=total:f:DATOS.t2.mascotas.n | orden=f desc | foco=f | foco=total"
+                data-pasos-en="4 5 6 7 8"
+                aria-label="Tabla de frecuencias de las mascotas: perro 32, gato 12, perro y gato 8, otra 8 y ninguna 20; total 80. Después se ordena de la más a la menos frecuente"></figure>
+      </div>
+    </div>
+  </div>
+  <p class="guia-nota t2-nota" data-paso="4" data-sale="ocultar" data-guia="#t2-d7-tabla | tr.f-total" data-lado="abajo">cada respuesta suma 1</p>
+  <p class="guia-nota t2-nota" data-paso="5" data-sale="ocultar" data-guia="#t2-d7-tabla | tr.f-total" data-lado="abajo">la suma es N</p>
+  <p class="guia-nota t2-nota" data-paso="6" data-sale="ocultar" data-guia="#t2-d7-tabla" data-lado="arriba" data-alinear="inicio">Ahora, ordenada</p>
+  <i data-paso="7" data-verbo="señalar" data-de="#t2-d7 .t2-fi" data-atenuar="no"></i>
+  <i data-paso="8" data-verbo="señalar" data-de="#t2-d7 .t2-n" data-atenuar="no"></i>
+</section>
+
+<!-- D8 · La tabla de frecuencias en el programa (C13): jamovi en dos columnas (Pedir | Leer, con las capturas);
+     R y Python, Pedir arriba y Leer abajo, porque las líneas de código piden todo el ancho -->
+<section class="diapositiva arriba t2 t2-d8" id="t2-d8" data-composicion="C13">
+  <h2>La tabla de frecuencias en el programa</h2>
+  <div class="variantes t2-variantes" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento t2-proc-jamovi">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-paso="1">Exploración → Descriptivas → «mascota» a Variables → marcar «Tablas de frecuencia»</p>
+          <div class="t2-cap t2-cap-pedir" data-paso="1">
+            <figure class="pantalla" data-recorte="630 505 690 565" data-regiones="tabla 898 988 354 64" data-recuadro-en="1:tabla" aria-label="Cuadro de Descriptivas de jamovi con «mascota» en Variables y «Tabla de frecuencias» marcada">
+              <img src="medios/jamovi/mascotas-frecuencias.png" width="2560" height="1600" alt="Descriptivas en jamovi: mascota en Variables y la casilla Tabla de frecuencias marcada">
+            </figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">La tabla con Niveles, Recuentos, % del total y % acumulado.</p>
+          <div class="t2-cap t2-cap-leer" data-paso="2">
+            <figure class="pantalla" data-recorte="1430 1060 780 395" aria-label="Tabla Frecuencias de mascota en jamovi: gato 12, ninguna 20, otra 8, perro 32 y perro y gato 8">
+              <img src="medios/jamovi/mascotas-frecuencias.png" width="2560" height="1600" alt="Frecuencias de mascota en jamovi, con Recuentos, % del Total y % Acumulado">
+            </figure>
+            <div class="t2-velo" style="left: 48%; top: 18%; width: 52%; height: 80%"></div>
+            <div class="t2-caja" style="left: 26.5%; top: 15%; width: 22%; height: 83%"></div>
+            <div class="t2-caja t2-32" data-paso="4" style="left: 35%; top: 67%; width: 10.5%; height: 13%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento t2-proc-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1"><span class="comentario"># Mascota en casa: tabla de frecuencias (datos de ejemplo, n = 80)</span>
+mascotas &lt;- read.csv("mascotas.csv")
+table(mascotas$mascota)                            <span class="comentario"># por defecto: orden alfabético</span>
+<span class="t2-sort">sort(table(mascotas$mascota), decreasing = TRUE)</span>   <span class="comentario"># de la más a la menos frecuente</span></pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta t2-leer-nota" data-paso="2">Primero en orden alfabético, después de la más a la menos frecuente</p>
+          <div class="relevo t2-salidas">
+            <pre class="salida" data-paso="2">        Gato      Ninguna         Otra        Perro Perro y gato
+          12           20            8           <mark>32</mark>            8 </pre>
+            <pre class="salida" data-paso="3">       Perro      Ninguna         Gato         Otra Perro y gato
+          <mark class="t2-32">32</mark>           20           12            8            8 </pre>
+          </div>
+        </div>
+      </div>
+      <i data-paso="3" data-verbo="señalar" data-de="#t2-d8 .t2-sort" data-atenuar="no"></i>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento t2-proc-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1"><span class="comentario"># Mascota en casa: tabla de frecuencias (datos de ejemplo, n = 80)</span>
+import pandas as pd
+mascotas = pd.read_csv("mascotas.csv")
+print(mascotas["mascota"].value_counts())   <span class="comentario"># ya sale de la más a la menos frecuente</span></pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta t2-leer-nota" data-paso="2">Ya sale de la más a la menos frecuente</p>
+          <pre class="salida" data-paso="2">mascota
+Perro           <mark class="t2-32">32</mark>
+Ninguna         20
+Gato            12
+Perro y gato     8
+Otra             8
+Name: count, dtype: int64</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="t2-d8-cierre" data-paso="4">El orden cambia según el programa; el conteo es el mismo (perro: <b class="principal">32</b>). <a class="t2-enlace" href="descargas/frecuencias-y-porcentajes.zip" download="frecuencias-y-porcentajes.zip">Base y código</a></p>
+  <i data-paso="4" data-verbo="señalar" data-de="#t2-d8 .t2-32" data-atenuar="no"></i>
+</section>
+
+<!-- D9 · Frecuencia relativa (C5): primero la definición a la izquierda, después el caso con tabla, lecturas y barra del todo a la derecha -->
+<section class="diapositiva arriba t2 t2-d9" id="t2-d9" data-composicion="C5">
+  <h2>Frecuencia relativa</h2>
+  <div class="t2-c5">
+    <div class="def-caja t2-def-caja" data-paso="1">
+      <p class="def-nombre">Frecuencia relativa</p>
+      <ul class="lista">
+        <li>La <b>frecuencia relativa</b> es una transformación de la frecuencia absoluta, útil para comparar distribuciones de grupos de distinto tamaño.</li>
+        <li>Es el cociente entre la frecuencia de una categoría y el total: <i>f</i><sub>r</sub> = <i>f</i><sub>i</sub> / N.</li>
+        <li>Va de <span class="mono">0</span> (la categoría no aparece) a <span class="mono">1</span> (todos los casos están en ella).</li>
+      </ul>
+    </div>
+    <div class="t2-caso-col">
+      <div class="t2-cabeza" data-paso="2">
+        <p class="t2-pregunta">¿Qué parte del total es cada una?</p>
+        <p class="t2-caso">En dos universidades se midió el bienestar psicológico con el índice WHO-5 (Topp et al., 2015).</p>
+      </div>
+      <div class="t2-d9-tabla" data-paso="3">
+        <figure class="tabla-esquema t2-tabla" id="t2-d9-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
+                data-columnas="categoria=Universidad | f=Bienestar bajo (<i>f</i>) | fr=<i>f</i> / N" data-anchos="30 46 24" data-ancho="660"
+                data-filas="grande pequena" data-llenar="DATOS.t2.bienestar.inicial" data-ocultos="fr" data-contar="fr"
+                data-estados="entra=fr; llenar=DATOS.t2.bienestar.fr" data-pasos-en="4"
+                aria-label="Bienestar bajo en dos universidades: grande 60 (0,15) y pequeña 25 (0,25)"></figure>
+        <p class="t2-nota-tabla"><i>Nota.</i> La universidad grande tiene <span class="mono">400</span> encuestados y la pequeña, <span class="mono">100</span>.</p>
+      </div>
+      <div class="t2-d9-der" data-paso="5">
+        <figure class="barras t2-barras" id="t2-d9-barras" data-esquema="DATOS.esquemas.barraTodo"
+                data-barras="grande=DATOS.t2.bienestar.grande; pequena=DATOS.t2.bienestar.pequena" data-paneles="grande=Grande | pequena=Pequeña"
+                data-apilar="si" data-dominio="0 1" data-marcas="0 0,25 0,5 0,75 1" data-decimales="2" data-ancho="540" data-grosor-todo="34" data-rejilla="no"
+                data-tonos-barras="bajo=principal; resto=tenue"
+                data-estados="entra=todas | foco=bajo" data-pasos-en="5 6"
+                aria-label="La barra del todo de cada universidad, de 0 a 1: el bienestar bajo es 0,15 en la grande y 0,25 en la pequeña"></figure>
+      </div>
+      <!-- ronda 3: queda solo la lectura en proporción, sin rótulo (ya no contrasta con la de la cuenta), bajo la barra -->
+      <p class="t2-lectura t2-d9-lectura" data-paso="6">«En proporción, el bienestar bajo es mayor en la pequeña (<b class="principal mono">0,25</b> frente a <b class="secundario mono">0,15</b>).»</p>
+    </div>
+  </div>
+  <p class="guia-nota t2-nota" data-paso="4" data-sale="ocultar" data-guia="#t2-d9-tabla" data-lado="arriba" data-alinear="fin">Ahora, cada cuenta sobre su total</p>
+</section>
+
+<!-- D10 · Porcentaje (C5): primero la definición a la izquierda, después el caso con la tabla y la barra del todo de 0 a 100 % a la derecha -->
+<section class="diapositiva arriba t2 t2-d10" id="t2-d10" data-composicion="C5">
+  <h2>Porcentaje</h2>
+  <div class="t2-c5 t2-d10-c">
+    <div class="def-caja t2-def-caja" data-paso="1">
+      <p class="def-nombre">Porcentaje</p>
+      <ul class="lista">
+        <li>El <b>porcentaje</b> lleva la frecuencia relativa a una escala de <span class="mono">0</span> a <span class="mono">100</span>.</li>
+        <li>% = <i>f</i><sub>r</sub> × <span class="mono">100</span>.</li>
+        <li>Los porcentajes de una distribución suman <span class="mono">100 %</span>.</li>
+        <li>Decir «el <span class="mono">37 %</span>» se entiende mejor que decir «<span class="mono">0,37</span>».</li>
+        <li>Es lo más utilizado y recomendado para interpretar proporciones.</li>
+      </ul>
+    </div>
+    <div class="t2-caso-col">
+      <p class="t2-caso" data-paso="2">Se preguntó a <span class="mono">50</span> personas: «¿Qué toman en la mañana?».</p>
+      <div class="t2-d10-figuras">
+        <div class="t2-d10-tabla" data-paso="2">
+          <figure class="tabla-esquema t2-tabla" id="t2-d10-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
+                  data-columnas="categoria=Bebida | f=<i>f</i> | fr=<i>f</i> / N | pct=%"
+                  data-filas="cafe aromatica chocolate jugo nada total" data-llenar="DATOS.t2.bebida.inicial"
+                  data-ocultos="fr pct" data-contar="fr pct" data-anchos="36 16 24 24" data-ancho="500"
+                  data-estados="entra=fr; llenar=DATOS.t2.bebida.fr | entra=pct; llenar=DATOS.t2.bebida.pct | foco=total | foco=no; tenue=fr"
+                  data-pasos-en="3 4 6 7"
+                  aria-label="La bebida de la mañana: café 20 (0,40; 40 %), aromática 10 (0,20; 20 %), chocolate 8 (0,16; 16 %), jugo 7 (0,14; 14 %) y nada 5 (0,10; 10 %); total 50 (1,00; 100 %)"></figure>
+        </div>
+        <div class="t2-d10-barra" data-paso="5">
+          <figure class="barras t2-barras" id="t2-d10-barras" data-esquema="DATOS.esquemas.barraTodo"
+                  data-barras="DATOS.t2.bebida.barras" data-apilar="si" data-orientacion="vertical"
+                  data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %" data-alto="460" data-ancho-vertical="380" data-rejilla="no"
+                  data-tonos="tinta" data-tonos-barras="cafe=principal; aromatica=tenue; jugo=tenue"
+                  data-estados="entra=todas" data-pasos-en="5"
+                  aria-label="La barra del todo de 0 a 100 %: café 40 %, aromática 20 %, chocolate 16 %, jugo 14 % y nada 10 %"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="guia-nota t2-nota" data-paso="4" data-sale="ocultar" data-guia="#t2-d10-tabla | th.c-pct" data-lado="arriba">× 100</p>
+  <p class="guia-nota t2-nota" data-paso="6" data-sale="ocultar" data-guia="#t2-d10-tabla | tr.f-total" data-lado="abajo" data-alinear="fin">suman 100 %</p>
+  <div class="guia-recuadro" data-paso="6" data-sale="ocultar" data-guia="#t2-d10-barras | rect.marco-todo" data-margen="8"></div>
+</section>
+
+<!-- D11 · Formas de representar frecuencias (C1): título de sección; en el paso 1, las seis formas (las del contador) -->
+<section class="diapositiva titulo-seccion t2-d11" id="t2-d11" data-composicion="C1">
+  <h2>Formas de representar frecuencias</h2>
+  <ol class="forma-lista" data-paso="1" aria-label="Las seis formas de representar frecuencias">
+    <li>1 Tabla de frecuencias</li><li>2 Tabla de contingencia</li><li>3 Gráfico de barras</li>
+    <li>4 Gráfico de torta</li><li>5 Barras apiladas al 100 %</li><li>6 Histograma</li>
+  </ol>
+</section>
+
+<!-- D12 · La tabla de frecuencias (C12): primero la definición a la izquierda, después el registro que la clase llena a la derecha -->
+<section class="diapositiva arriba t2 t2-d12" id="t2-d12" data-composicion="C12">
+  <h2>La tabla de frecuencias</h2>
+  <ol class="forma-contador" aria-label="Formas de representar: 1 de 6">
+    <li class="actual">1 Frecuencias</li><li>2 Contingencia</li><li>3 Barras</li>
+    <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
+  </ol>
+  <div class="t2-d12-c">
+    <div class="def-caja t2-def-caja" data-paso="1">
+      <p class="def-nombre">Tabla de frecuencias</p>
+      <ul class="lista">
+        <li>La <b>tabla de frecuencias</b> reúne, para cada categoría, su <i>f</i>, su <i>f</i> / N y su porcentaje, y cierra con el total.</li>
+      </ul>
+    </div>
+    <div class="t2-caso-col">
+      <p class="t2-caso" data-paso="2">Se preguntó a <span class="mono">40</span> personas por su cronotipo: a qué hora del día rinden mejor.</p>
+      <div class="t2-d12-tabla" data-paso="2">
+        <figure class="registro" id="t2-d12-registro" data-columnas="f=f | fr=f / N | pct=%" data-filas="Matutino | Intermedio | Vespertino"
+                data-rotulo-filas="Cronotipo" data-calculadas="total=Total" data-fijas="f" data-correctos="DATOS.t2.cronotipo"
+                data-ancho-rotulos="280" data-ancho-columna="230"
+                data-estados="recuadro=matutino | comprobar=matutino | recuadro=intermedio | comprobar=intermedio | recuadro=vespertino | comprobar=vespertino; recuadro=total"
+                data-pasos-en="3 4 5 6 7 8"
+                aria-label="Tabla del cronotipo: matutino 6, intermedio 20 y vespertino 14, con las casillas de f / N y % para escribir"></figure>
+      </div>
+    </div>
+  </div>
+</section>

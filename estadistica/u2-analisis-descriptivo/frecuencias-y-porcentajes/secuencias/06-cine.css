@@ -1,0 +1,379 @@
+/* 06-cine.css: estilos propios de las diapositivas D21 a D25 y Referencias (secuencia 06-cine).
+   Solo variables de motor/paleta.css. Piso estricto de 26 px; listas a 36 px (32 px en columnas laterales). */
+
+/* ---------- base común de la secuencia S5-cine ---------- */
+#cine .escenario > * {
+  position: absolute;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+}
+#cine .escenario .cine-fuera {
+  display: none !important;
+}
+
+/* Bloque «La descripción con el modelo» + variantes con botón */
+.cine-modelo {
+  position: absolute;
+  margin: 0;
+}
+.cine-modelo-tit {
+  margin: 0 0 10px;
+  font: 600 28px/1.25 var(--sans);
+  color: var(--tinta-2);
+  max-width: none;
+}
+.cine-variantes .variantes-pestanas {
+  margin-bottom: 16px;
+}
+.cine-parrafo .pa-raiz {
+  margin: 0;
+  line-height: 1.4;
+}
+/* una cifra con su unidad no se parte en dos renglones («30 %», «n = 9») */
+.cine-parrafo .pa-hueco.lleno,
+#cine-d22 .cine-d22-lista .mono {
+  white-space: nowrap;
+}
+
+/* ---------- D21 (D22 de la clase) · Otro ejemplo: el género de cine favorito (C5) ----------
+   Ronda 2, E2: la lámina abre bajo el título (como la D4) y sale al primer clic; después, la intro a todo el ancho, la tabla
+   y las barras lado a lado, cada una centrada en su mitad (x = 140 a 960 y 960 a 1780), y el modelo abajo, a todo el ancho. */
+#lienzo #cine-d21 #d21-lamina[data-modo="pagina"] {
+  left: 140px;
+  top: 224px;
+  width: 1640px;
+  height: 760px;
+  border-radius: 10px;
+}
+#lienzo #cine-d21 #d21-lamina[data-modo="pagina"]::after { display: none; }
+/* Espacio reservado cuando medios/laminas/L2-cine.jpg todavía no existe */
+#lienzo #cine-d21 #d21-lamina.lamina-pendiente {
+  left: 140px !important;
+  top: 224px !important;
+  width: 1640px !important;
+  height: 760px !important;
+  border-radius: 8px !important;
+  border: 2px dashed color-mix(in srgb, var(--tinta-2) 42%, var(--fondo));
+  background: transparent;
+  pointer-events: none;
+}
+#lienzo #cine-d21 #d21-lamina.lamina-pendiente::after,
+#lienzo #cine-d21 #d21-lamina.lamina-pendiente img {
+  display: none;
+}
+
+#cine-d21 .cine-d21-intro {
+  position: absolute;
+  left: 140px;
+  top: 224px;
+  width: 1640px;
+  margin: 0;
+  font: 400 30px/1.4 var(--sans);
+  color: var(--tinta);
+  max-width: none;
+}
+/* la tabla (680 px) centrada en la mitad izquierda: 140 + (820 − 680) / 2 = 210 */
+#cine #cine-tabla-uni {
+  left: 70px;  /* 140 + 70 = 210px */
+  top: 96px;   /* 224 + 96 = 320px */
+  width: 680px;
+}
+#cine #cine-tabla-uni .te-raiz {
+  margin: 0;
+}
+/* las barras: la caja mide 770 px (la barra del todo la llena); ordenadas dibujan unos 440, sobre la izquierda de la caja.
+   La caja va contra el borde derecho del área útil (1010 a 1780), así el dibujo final queda más cerca del centro de su mitad */
+#cine #cine-barras-uni {
+  left: 870px; /* 140 + 870 = 1010px */
+  top: 96px;    /* 320px */
+  width: 770px;
+}
+#cine-d21 .cine-d21-modelo {
+  left: 140px;
+  top: 722px;
+  width: 1640px;
+}
+
+/* ---------- D22 · El cine según la edad (C5) ---------- */
+/* Ronda 2, E2: cada celda en un renglón («27 (30 %)», en sans como las demás tablas); la tabla mide 910 px y deja a la
+   derecha una columna de 690 px (x = 1090 a 1780) para las barras y el modelo */
+#cine #cine-edad-wrap {
+  left: 0;
+  top: 0;
+  width: 910px;
+  transform-origin: left top;
+}
+#cine table.cine-tabla-edad {
+  width: 910px;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 400 27px/1.24 var(--sans);
+  table-layout: fixed;
+}
+#cine .cine-tabla-edad thead th {
+  border-top: 3px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  padding: 10px 8px;
+  font: 600 26.5px/1.2 var(--sans);
+}
+#cine .cine-tabla-edad tbody td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--linea);
+  vertical-align: middle;
+}
+#cine .cine-tabla-edad tbody tr:last-child td {
+  border-bottom: 3px solid var(--tinta);
+}
+#cine .cine-tabla-edad .col-edad { width: 136px; text-align: left; white-space: nowrap; }
+#cine .cine-tabla-edad .col-comedia { width: 134px; }
+#cine .cine-tabla-edad .col-drama { width: 134px; }
+#cine .cine-tabla-edad .col-terror { width: 134px; }
+#cine .cine-tabla-edad .col-accion { width: 134px; }
+#cine .cine-tabla-edad .col-animacion { width: 152px; }
+#cine .cine-tabla-edad .col-total { width: 86px; }
+
+#cine .cine-tabla-edad .c-par {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+#cine .cine-tabla-edad .c-f {
+  font-weight: 600;
+}
+#cine .cine-tabla-edad .c-p {
+  font: 400 26px/1.2 var(--sans);
+  color: var(--tinta-2);
+}
+
+#cine .cine-tabla-edad :is(th, td) {
+  transition: color .35s, filter .35s;
+}
+#cine .cine-tabla-edad.foco-comedia .col-comedia,
+#cine .cine-tabla-edad.foco-comedia .col-comedia .c-p {
+  color: var(--principal);
+}
+#cine .cine-tabla-edad.foco-comedia :is(th, td):not(.col-comedia) {
+  filter: opacity(var(--atenuado));
+}
+#cine .cine-tabla-edad.foco-accion .col-accion,
+#cine .cine-tabla-edad.foco-accion .col-accion .c-p {
+  color: var(--secundario);
+}
+#cine .cine-tabla-edad.foco-accion :is(th, td):not(.col-accion) {
+  filter: opacity(var(--atenuado));
+}
+:is(body.imprimir, body.desplazar) #cine .cine-tabla-edad :is(th, td) {
+  filter: none;
+}
+
+#cine .cine-rec-col {
+  position: absolute;
+  margin: 0;
+  border: 4px solid var(--principal);
+  border-radius: 10px;
+  pointer-events: none;
+}
+#cine .cine-rec-col.es-secundario {
+  border-color: var(--secundario);
+}
+#cine .cine-nota-col {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap; /* centrada por JS (medirColumna): un translateX en el CSS choca con GSAP al volver */
+  font: 600 27px/1.25 var(--sans);
+  color: var(--principal);
+  pointer-events: none;
+}
+#cine .cine-nota-col.es-secundario {
+  color: var(--secundario);
+}
+
+#cine #cine-barras-edad {
+  left: 950px; /* 140 + 950 = 1090px */
+  top: 0;      /* 224px */
+  width: 690px;
+}
+/* la leyenda, con animación en el tono claro, la dibuja el motor (data-leyenda="si", 18 dic; cosecha de la Clase 6) */
+
+#cine-d22 .cine-d22-lista {
+  position: absolute;
+  left: 140px;
+  top: 470px;
+  width: 910px;
+  margin: 0;
+}
+#cine-d22 .cine-d22-lista > li {
+  font: 400 30px/1.36 var(--sans);
+}
+#cine-d22 .cine-d22-lista > li + li {
+  margin-top: 16px;
+}
+#cine-d22 .cine-d22-modelo {
+  left: 1090px;
+  top: 590px;
+  width: 690px;
+}
+
+/* ---------- D23 · Síntesis (C8) ---------- */
+#cine-d23 {
+  padding-top: 76px;
+}
+#cine-d23 .d23-col-lista {
+  position: absolute;
+  left: 140px;
+  top: 192px;
+  width: 504px;
+  margin: 0;
+}
+#cine-d23 .d23-intro {
+  margin: 0 0 18px;
+  font: 600 32px/1.28 var(--serif);
+  color: var(--tinta);
+  max-width: none;
+}
+#cine-d23 .d23-lista {
+  margin: 0;
+}
+#cine-d23 .d23-lista > li {
+  font: 400 29.5px/1.32 var(--sans);
+  padding-left: 36px;
+}
+#cine-d23 .d23-lista > li + li {
+  margin-top: 14px;
+}
+
+#cine-d23 .d23-esquemas {
+  position: absolute;
+  left: 820px;
+  top: 192px;
+  width: 960px;
+  height: 780px;
+  margin: 0;
+}
+#cine-d23 .d23-esq-caja {
+  position: absolute;
+  left: 0;
+  margin: 0;
+}
+#cine-d23 #d23-caja-tabla {
+  top: 0;
+  width: 640px;
+}
+#cine-d23 #d23-tabla .te-raiz {
+  margin: 0;
+}
+#cine-d23 #d23-tabla .te-tabla {
+  margin-top: 0;
+}
+#cine-d23 #d23-tabla .te-tabla th {
+  padding: 7px 14px;
+}
+#cine-d23 #d23-tabla .te-tabla td {
+  padding: 6px 14px;
+  height: auto;
+}
+#cine-d23 .d23-caja-barras {
+  top: 222px;
+  width: 820px;
+}
+#cine-d23 .d23-barras > svg.d-svg {
+  margin: 0;
+}
+/* ronda 4 (18 dic): en las apiladas de la síntesis, los nombres van en la leyenda del motor (data-leyenda="si"), en la
+   franja de arriba, como la D19 y la D23; animación, en el tono claro, para que no se confunda con drama */
+#cine-d23 #d23-caja-barras-100 { position: absolute; }
+#cine-d23 .d23-caja-parrafo {
+  top: 564px;
+  width: 940px;
+}
+#cine-d23 #d23-parrafo .pa-raiz {
+  margin: 0;
+  padding: 16px 22px;
+  background: var(--principal-tinte);
+  border-left: 6px solid var(--principal);
+  border-radius: 0 10px 10px 0;
+  line-height: 1.38;
+}
+
+/* Paso 6: el árbol cubre el área útil como un panel (con el fondo de la clase), al mismo tamaño que en la D2,
+   para que su letra no baje de 26 px (en la columna derecha quedaba en 18,5 px). */
+#cine-d23 .d23-arbol-caja {
+  position: absolute;
+  left: 140px;
+  top: 150px;
+  width: 1640px;
+  height: 850px;
+  margin: 0;
+  background: var(--fondo);
+  z-index: 5;
+}
+/* el árbol que crece (ronda 3, 17 dic): a todo el ancho y centrado en el alto del panel */
+#cine-d23 .d23-arbol-caja { display: flex; align-items: center; }
+#cine-d23 #d23-arbol {
+  margin: 0;
+  width: 1640px;
+}
+#cine-d23 #d23-arbol > svg.d-svg {
+  margin: 0;
+  width: 1640px;
+  height: auto;
+  max-height: 800px;
+}
+/* Desde el 17 dic el árbol cabe a escala 1 (hoja y análisis aparte): la letra es la del motor, sin compensación */
+
+/* ---------- D24 · Actividad 1: de la tabla a la IA (C12) ---------- */
+/* Ronda 2, E2: el cuerpo empieza en y ≈ 240 (el margen del h2 del motor); la intro, como el caso, en 30 px */
+.cine-suelta .cine-act-intro {
+  margin-top: 0;
+  font: 400 30px/1.35 var(--sans);
+  color: var(--tinta);
+  max-width: 1640px;
+}
+/* la tabla, en sans como las demás tablas de la clase (era mono), con las cifras en columnas alineadas */
+#cine-d24 .cine-tabla-transporte {
+  margin-top: 28px;
+  max-width: 1360px;
+  font: 400 32px/1.3 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+#cine-d24 .cine-tabla-transporte :is(th, td) {
+  padding: 14px 24px;
+  font-family: var(--sans);
+}
+#cine-d24 .cine-tabla-transporte th {
+  font-weight: 600;
+}
+#cine-d24 .cine-d24-inst {
+  margin-top: 40px;
+  max-width: 1560px;
+}
+#cine-d24 .cine-d24-inst > li + li {
+  margin-top: 18px;
+}
+
+/* ---------- D25 · Actividad 2: en jamovi (C12) ---------- */
+#cine-d25 .cine-d25-inst {
+  margin-top: 44px;
+  max-width: 1520px;
+}
+#cine-d25 .cine-d25-inst > li + li {
+  margin-top: 34px;
+}
+/* 18 dic: sin .arriba, el bloque va al centro óptico como lo pone el motor (antes, 250 px vacíos abajo) */
+#cine-d25 .cine-act-intro { margin-top: auto; }
+#cine-d25 .cine-d25-descarga {
+  margin-bottom: auto;
+  margin-top: 64px;
+  font: 500 30px/1.35 var(--sans);
+}
+#cine-d25 .cine-enlace {
+  color: var(--principal);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}

@@ -68,8 +68,12 @@
    "en": "Learning theories, from behavioral and cognitive to sociocultural perspectives, and their application in educational settings."
   },
   "unidades": [
-   {"numero": 1, "slug": "u1-procesos-conductuales-y-cognitivos", "es": "Procesos conductuales y cognitivos de aprendizaje", "en": "Behavioral and cognitive learning processes"},
-   {"numero": 2, "slug": "u2-procesos-socioculturales", "es": "Procesos socioculturales de aprendizaje en contextos educativos", "en": "Sociocultural learning processes in educational settings"}
+   {"numero": 1, "slug": "u1-que-es-aprender", "es": "¿Qué es aprender?", "en": "What is learning?"},
+   {"numero": 2, "slug": "u2-conductismo", "es": "Conductismo: ¿cómo aprendemos por asociación y consecuencias?", "en": "Behaviorism: how do we learn through association and consequences?"},
+   {"numero": 3, "slug": "u3-sociocognitiva", "es": "Teoría sociocognitiva: ¿cómo aprendemos de los demás?", "en": "Social cognitive theory: how do we learn from others?"},
+   {"numero": 4, "slug": "u4-cognitivismo", "es": "Cognitivismo: ¿qué pasa en la mente cuando aprendemos?", "en": "Cognitivism: what happens in the mind when we learn?"},
+   {"numero": 5, "slug": "u5-constructivismo", "es": "Constructivismo: ¿cómo se construye el significado?", "en": "Constructivism: how is meaning built?"},
+   {"numero": 6, "slug": "u6-sociocultural", "es": "Sociocultural: ¿cómo aprendemos con otros y en contexto?", "en": "Sociocultural: how do we learn with others and in context?"}
   ]
  }
 }

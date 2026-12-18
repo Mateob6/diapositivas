@@ -428,6 +428,8 @@
               otra hacia b, con «× 2», MULTIPLICAR; con dos filas, la primera baja al 60 %) · negar=2,5 (tacha ese punto) |
               veces (tacha las copias) | no · resaltar=2 3|no (un recuadro en ese tramo; en la continua, lleno) ·
               bajo-piso=si|no · piso=si|no · techo=si|no (un recuadro en los pisos o en los techos) ·
+              candado=no|si (14 dic, cosecha de la Clase 4; con data-cero="fijo": el dibujo del candado se va o vuelve
+              con un fundido y la raya del cero se queda; también en data-inicial; sin candado= nada cambia) ·
               desempeno=0,5>0,8|no (en paralelo: la marca que cruza las reglas, de 0 en el piso a 1 en el techo) ·
               atenuar=<marcas, reglas, desempeno>|todo|no · foco=valores|regla|no · cifras=si|no ·
               arrastrar=<marcas> cero desempeno|todas|no · ver=si|no ·
@@ -3435,7 +3437,8 @@ M.componente('figure.hipotesis', fig => {
 /* figure.grupos (6 dic 2026; GAP A de la Clase 15). Una marca por persona y tres vistas de los mismos datos (puntos,
    diagrama de caja clásico e histograma de barras con su curva de densidad; ronda 2, 6 dic), más la fila de rangos. Todo lo que se ve es una función del estado (y de la perilla, si
    la vista la sigue): cada cambio es una sola tween que mezcla la vista anterior con la nueva, así TRANSFORMAR mueve las
-   mismas marcas y el estado se reconstruye igual al ir que al volver. */
+   mismas marcas y el estado se reconstruye igual al ir que al volver.
+   17 dic 2026 (Clase 6 de Estadística PUJ 2027-1): data-densidad="no", el histograma sin la curva de densidad. */
 M.componente('figure.grupos', fig => {
   const op = base(fig, 'grupos');
   if (!op) return null;
@@ -3572,6 +3575,9 @@ M.componente('figure.grupos', fig => {
   const nClases = Math.max(1, Math.ceil((d1 - d0) / clase - 1e-9)), wClase = AW * clase / (d1 - d0);
   const claseDe = v => Math.max(0, Math.min(nClases - 1, Math.floor((v - d0) / clase + 1e-9)));
   const NS = 72, xCurva = Array.from({ length: NS }, (_, j) => d0 + (d1 - d0) * j / (NS - 1));
+  /* data-densidad="no" (17 dic 2026; Clase 6 de Estadística PUJ 2027-1): el histograma sin la curva de densidad; la escala
+     la ponen solo las barras. Sin la opción, todo igual */
+  const conDensidad = si(op('densidad'), true);
   const histDe = ef => {
     let tope = 0;
     const porG = GR.map((G, g) => {
@@ -3582,7 +3588,7 @@ M.componente('figure.grupos', fig => {
       const h = Number.isFinite(s) && s > 0 ? .9 * s * Math.pow(n, -.2) : clase / 2;
       const k0 = n * clase / (n * h * Math.sqrt(2 * Math.PI));
       const curva = xCurva.map(x => { let a = 0; for (let k = 0; k < n; k++) { const z = (x - v[k]) / h; if (z > -6 && z < 6) a += Math.exp(-.5 * z * z); } return a * k0; });
-      tope = Math.max(tope, ...cuenta, ...curva);
+      tope = Math.max(tope, ...cuenta, ...(conDensidad ? curva : []));
       return { cuenta, curva, nivel, cl };
     });
     return { porG, tope };
@@ -3619,6 +3625,7 @@ M.componente('figure.grupos', fig => {
     p.hist = M.svg('g', { class: `histograma ${tono} ${kc}` }, gHist);
     p.barras = Array.from({ length: nClases }, (_, b) => M.svg('rect', { class: 'barra', x: r1(x0 + b * wClase + 1.5), width: r1(Math.max(1, wClase - 3)), y: yB(g), height: 0 }, p.hist));
     p.densidad = M.svg('path', { class: 'densidad' }, p.hist);
+    if (!conDensidad) p.densidad.setAttribute('display', 'none');
     p.caja = M.svg('g', { class: `caja-tukey ${tono} ${kc}` }, gCajas);
     const hc = Math.min(70, hF * .48);
     p.bigote = M.svg('line', { class: 'bigote', y1: yC(g), y2: yC(g) }, p.caja);
@@ -3824,7 +3831,8 @@ function palabrasSVG(html) {
     if (!p) return;
     const m = p.match(/^<(\/?)([a-zA-Z]+)[^<>]*>$/);
     if (m) { cls = m[1] ? '' : m[2] === 'i' ? 'sim' : m[2] === 'sub' ? 'sub' : m[2] === 'b' ? 'neg' : ''; return; }
-    p.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { cur = null; return; } if (!cur) { cur = []; out.push(cur); } cur.push({ t, cls }); });
+    /* 18 dic: el espacio duro (U+00A0, U+202F) no parte el renglón: «100\u00a0%» queda junto */
+    p.split(/([^\S\u00a0\u202f]+)/).forEach(t => { if (!t) return; if (/^[^\S\u00a0\u202f]+$/.test(t)) { cur = null; return; } if (!cur) { cur = []; out.push(cur); } cur.push({ t, cls }); });
   });
   return out;
 }
@@ -4203,8 +4211,39 @@ M.componente('figure.arbol', fig => {
   /* ---------- la estructura ---------- */
   const E = {}, lista = [];
   nodos0.forEach(n => { const o = { id: String(n.id), hoja: false, html: n.texto ?? n.id, nota: n.nota ?? '', ramas: (n.ramas || []).map(r => ({ rotulo: r.rotulo ?? '', va: String(r.va) })) }; E[o.id] = o; lista.push(o); });
-  hojas0.forEach(h => { const o = { id: String(h.id), hoja: true, html: h.texto ?? h.id, ramas: [] }; if (E[o.id]) avisar(`${quien}: «${o.id}» está dos veces`); E[o.id] = o; lista.push(o); });
+  hojas0.forEach(h => { const o = { id: String(h.id), hoja: true, html: h.texto ?? h.id, detalle: h.detalle ?? '', ramas: [] }; if (E[o.id]) avisar(`${quien}: «${o.id}» está dos veces`); E[o.id] = o; lista.push(o); });
   for (const n of lista) for (const r of n.ramas) if (!E[r.va]) { avisar(`${quien}: la rama «${sinTags(r.rotulo)}» de «${n.id}» va a «${r.va}», que no es un nodo ni una hoja`); return null; }
+  /* visibles (17 dic; ronda 3 de la Clase 6 de Estadística PUJ 2027-1): el árbol que crece con las clases. Con
+     data-visibles="cuali cualiCuali" (o una referencia a DATOS) quedan solo esas hojas y lo que lleva a ellas, sin parte
+     atenuada. Las ramas conservan su número de siempre (k0), así los caminos por número no cambian; una pregunta que se
+     queda sin ramas sale. Solo en el árbol horizontal. */
+  {
+    const vis = leer(op('visibles'));
+    const lv = Array.isArray(vis) ? vis.map(String) : typeof vis === 'string' && vis.trim() ? vis.trim().split(/[\s,]+/) : null;
+    /* data-forma="final" (18 dic; ronda 4 de la Clase 6, decisión del docente: «la forma no cambia, solo lo que se ve»): el
+       árbol se arma entero, con la forma de la última clase, y lo que no está en data-visibles queda en su lugar pero
+       invisible (las hojas, las preguntas que solo llevan a ellas y sus ramas). Sin data-forma, el árbol crece como antes. */
+    const final = /^(final|completa|entera)$/i.test(String(op('forma') ?? '').trim());
+    if (lv && final) {
+      const ok = new Set(lv), memo = {};
+      lv.forEach(id => { if (!E[id] || !E[id].hoja) avisar(`${quien}: visibles: «${id}» no es una hoja`); });
+      const ve = (id, pila = []) => {
+        if (memo[id] != null) return memo[id];
+        if (pila.includes(id)) return false;
+        return (memo[id] = E[id].hoja ? ok.has(id) : E[id].ramas.some(r => ve(r.va, [...pila, id])));
+      };
+      lista.forEach(n => { n.oculto = !ve(n.id); });
+    } else if (lv) {
+      const ok = new Set(lv);
+      lv.forEach(id => { if (!E[id] || !E[id].hoja) avisar(`${quien}: visibles: «${id}» no es una hoja`); });
+      lista.forEach(n => { n.ramas = n.ramas.map((r, k) => Object.assign(r, { k0: r.k0 ?? k })); });
+      const vivo = id => E[id].hoja ? ok.has(id) : E[id].ramas.length > 0;
+      for (let cambio = true; cambio;) {
+        cambio = false;
+        lista.forEach(n => { if (n.hoja) return; const antes = n.ramas.length; n.ramas = n.ramas.filter(r => vivo(r.va)); if (n.ramas.length !== antes) cambio = true; });
+      }
+    }
+  }
   const raizN = lista[0];
   /* de arriba abajo, como una jerarquía que crece y lleva bandejas (11 dic): arbolVertical, arriba */
   if (/^vert/i.test(String(op('orientacion') ?? '').trim())) return arbolVertical(fig, op, quien, E, lista, raizN);
@@ -4229,10 +4268,20 @@ M.componente('figure.arbol', fig => {
   hojas.forEach(h => { h.ls = renglones(h.html, wHojaMax - 32, FH(LH)); });
   const wHoja = Math.ceil(Math.max(...hojas.map(h => Math.max(...h.ls.map(l => l.w)))) + 34);
   hojas.forEach(h => { h.w = wHoja; h.h = h.ls.length * LH * INT + 24; });
-  /* ramas: el rótulo en dos renglones si trae un paréntesis («Sí (p > 0,05)») */
+  /* el análisis de cada hoja (17 dic; Clase 6 de Estadística PUJ 2027-1): hojas: [{ id, texto, detalle }] dibuja una segunda
+     caja a la derecha de la hoja, unida por un tramo corto; vive en el mismo g.hoja y se enciende y se atenúa con ella */
+  const GAP_DET = 40, hayDet = hojas.some(h => String(h.detalle).trim());
+  const wDetMax = num(op('anchoDetalle'), wHojaMax);
+  hojas.forEach(h => { h.lsDet = String(h.detalle).trim() ? renglones(h.detalle, wDetMax - 32, F(LH)) : []; });
+  const wDet = hayDet ? Math.ceil(Math.max(...hojas.filter(h => h.lsDet.length).map(h => Math.max(...h.lsDet.map(l => l.w)))) + 34) : 0;
+  hojas.forEach(h => { h.hDet = h.lsDet.length ? h.lsDet.length * LH * INT + 24 : 0; });
+  /* ramas: el rótulo en dos renglones si trae un paréntesis («Sí (p > 0,05)») o dos puntos («Una: su distribución») */
   const ramas = [];
-  preguntas.forEach(n => n.ramas.forEach((r, k) => {
-    const html = M.t(String(r.rotulo)), i = html.indexOf(' ('), partes = i > 0 ? [html.slice(0, i), html.slice(i + 1)] : [html];
+  preguntas.forEach(n => n.ramas.forEach((r, k0) => {
+    const k = r.k0 ?? k0;
+    /* 18 dic: también con dos puntos («Una: su distribución» → «Una:» y «su distribución»), si no trae paréntesis */
+    const html = M.t(String(r.rotulo)), i = html.indexOf(' ('), j = html.indexOf(': ');
+    const partes = i > 0 ? [html.slice(0, i), html.slice(i + 1)] : j > 0 ? [html.slice(0, j + 1), html.slice(j + 2)] : [html];
     const ls = partes.map(p => renglones(p, Infinity, FH(L))[0]);
     ramas.push({ de: n, a: E[r.va], k, clave: n.id + ':' + k, ls, w: Math.max(...ls.map(l => l.w)), llano: sinTags(html).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim() });
   }));
@@ -4243,7 +4292,7 @@ M.componente('figure.arbol', fig => {
   vivos.forEach(n => { n.x = xCol[n.col]; });
   /* las filas: una por hoja, en el orden en que se llega a ellas; cada pregunta, en el medio de sus ramas */
   const altoRot = Math.max(...ramas.map(r => r.ls.length)) * L * 1.15;
-  const paso = num(op('fila'), Math.max(Math.max(...hojas.map(h => h.h)) + 26, altoRot + 36));
+  const paso = num(op('fila'), Math.max(Math.max(...hojas.map(h => Math.max(h.h, h.hDet))) + 26, altoRot + 36));
   const extra = hojas.map(() => 0);
   const ubicar = () => {
     hojas.forEach((h, i) => { h.y = i * paso + extra.slice(0, i + 1).reduce((a, b) => a + b, 0); });
@@ -4278,7 +4327,8 @@ M.componente('figure.arbol', fig => {
   const lsTit = titulo ? renglones(titulo, wNodo, FH(LH)) : [], yTit = i => raizN.y - raizN.h / 2 - 24 - (lsTit.length - 1 - i) * LH * 1.15;
   if (titulo) yMin = Math.min(yMin, yTit(0) - LH / 2);
   preguntas.forEach(n => { if (n.lsNota.length) yMax = Math.max(yMax, n.y + n.h / 2 + 14 + n.lsNota.length * L * 1.15); });
-  const dy = MG - yMin, W = xCol[colH] + wHoja + MG, H = yMax + dy + MG;
+  hojas.forEach(h => { if (h.hDet) { yMin = Math.min(yMin, h.y - h.hDet / 2); yMax = Math.max(yMax, h.y + h.hDet / 2); } });
+  const dy = MG - yMin, W = xCol[colH] + wHoja + (hayDet ? GAP_DET + wDet : 0) + MG, H = yMax + dy + MG;
 
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-arbol');
@@ -4290,20 +4340,28 @@ M.componente('figure.arbol', fig => {
     r.linea = M.svg('path', { class: 'linea', d: r.d, pathLength: 1 }, r.g);
     r.viva = M.svg('path', { class: 'viva', d: r.d, pathLength: 1 }, r.g);
     r.ls.forEach((l, i) => escribir(r.g, r.xRot, r.yRot[i], l, 'rotulo-rama inicio'));
+    if (r.a.oculto) r.g.setAttribute('visibility', 'hidden');          /* data-forma="final": ocupa su lugar, no se ve */
   });
   vivos.forEach(n => {
     n.g = M.svg('g', { class: n.hoja ? `hoja h-${nombreClase(n.id)}` : `nodo n-${nombreClase(n.id)}` }, gN);
+    if (n.oculto) n.g.setAttribute('visibility', 'hidden');
     M.svg('rect', { x: r1(n.x), y: r1(n.y - n.h / 2), width: r1(n.w), height: r1(n.h), rx: 12 }, n.g);
     const lh = (n.hoja ? LH : L) * INT;
     n.ls.forEach((l, i) => escribir(n.g, n.x + n.w / 2, n.y + (i - (n.ls.length - 1) / 2) * lh, l, 'texto-nodo'));
     (n.lsNota || []).forEach((l, i) => escribir(n.g, n.x + n.w / 2, n.y + n.h / 2 + 14 + (i + .75) * L * 1.15, l, 'nota-nodo'));
+    if (n.hoja && n.hDet) {
+      const xd = n.x + n.w + GAP_DET;
+      M.svg('path', { class: 'tramo-detalle', d: `M${r1(n.x + n.w)} ${r1(n.y)}H${r1(xd)}` }, n.g);
+      M.svg('rect', { class: 'detalle-hoja', x: r1(xd), y: r1(n.y - n.hDet / 2), width: r1(wDet), height: r1(n.hDet), rx: 12 }, n.g);
+      n.lsDet.forEach((l, i) => escribir(n.g, xd + wDet / 2, n.y + (i - (n.lsDet.length - 1) / 2) * LH * INT, l, 'texto-nodo texto-detalle'));
+    }
   });
 
   /* ---------- caminos y estados ---------- */
   const CAM = (() => { const v = leer(op('caminos')); return v && typeof v === 'object' && !Array.isArray(v) ? v : typeof v === 'string' ? pares(v) : {}; })();
   const llano = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   /* todos los caminos de la raíz a una hoja */
-  const hasta = id => { const out = []; (function ir(n, c) { n.ramas.forEach((r, k) => { const a = E[r.va], c2 = [...c, n.id + ':' + k]; if (a.id === id) out.push(c2); else if (!a.hoja) ir(a, c2); }); })(raizN, []); return out.flat(); };
+  const hasta = id => { const out = []; (function ir(n, c) { n.ramas.forEach((r, k) => { const a = E[r.va], c2 = [...c, n.id + ':' + (r.k0 ?? k)]; if (a.id === id) out.push(c2); else if (!a.hoja) ir(a, c2); }); })(raizN, []); return out.flat(); };
   /* «student», «mw+mwOrdinal», una hoja (todos sus caminos) o «cuanti:Sí normal:No» (la rama, por su rótulo o su número) */
   const caminoDe = v => {
     const s = String(v ?? '').trim(), out = [];
@@ -4357,7 +4415,8 @@ M.componente('figure.arbol', fig => {
   const _ir = (s1, tl, at) => {
     const s0 = st;
     st = s1;
-    const at60 = ATEN_D(), v0 = vista(s0), v1 = vista(s1);
+    /* atenuado (17 dic): el nivel de lo que no se prende en esta figura; sin él, el 60 % de siempre. En la lectura, nada atenuado */
+    const atOp = op('atenuado'), at60 = atOp != null && String(atOp).trim() !== '' && !(M.lectura || M.leyendo) ? num(atOp, .6) : ATEN_D(), v0 = vista(s0), v1 = vista(s1);
     if (s0.ver !== s1.ver) fundir(raiz, s0.ver ? 1 : 0, s1.ver ? 1 : 0, tl, at);
     /* las ramas del camino se dibujan una tras otra, de la raíz a la hoja; cada caja se enciende cuando le llega la suya */
     const turno = {}, llega = {};
@@ -4683,7 +4742,10 @@ M.componente('figure.cadena', fig => {
    en uno o varios paneles con la misma escala (pequeños múltiplos): el nombre junto a cada barra (con su detalle entre
    paréntesis), la cifra al final, el eje con su escala y su nombre, y una línea de referencia con rótulo. Las barras que
    entran crecen desde 0 y su cifra cuenta (ESCALAR). Desde JavaScript, valores(v) las lleva al instante (datos en vivo,
-   como los que escribe el docente en un registro). */
+   como los que escribe el docente en un registro).
+   17 dic 2026 (Clase 6 de Estadística PUJ 2027-1): apilar=si|100|no y orientacion=horizontal|vertical|perilla como
+   estados (la barra del todo, las apiladas al 100 % y la gráfica que gira); con ellos la dibuja barrasFlex (P2, abajo).
+   Sin esas opciones, todo igual. */
 M.componente('figure.barras', fig => {
   const op = base(fig, 'barras');
   if (!op) return null;
@@ -4691,7 +4753,7 @@ M.componente('figure.barras', fig => {
   const crecer = si(op('crecer'), false);
   const vertical = /^vert/i.test(String(op('orientacion') ?? '').trim());
   const campoDet = String(op('detalle') ?? 'detalle').trim() || 'detalle';
-  const TONOS = ['principal', 'secundario', 'tinta', 'tenue'];
+  const TONOS = ['principal', 'secundario', 'tinta', 'tenue', 'claro'];   /* claro: 18 dic, gris más claro que tenue */
   const tonoOk = (t, donde) => { t = String(t ?? '').trim().toLowerCase(); if (!t) return null; if (TONOS.includes(t)) return t; avisar(`${quien}: tono «${t}» en ${donde} (${TONOS.join(', ')})`); return null; };
   const clavesLista = v => { let c = leer(v); if (typeof c === 'string') c = c.includes('|') ? c.split('|') : c.trim().split(/\s+/); return Array.isArray(c) ? c.map(s => String(s).trim()) : []; };
   /* «clave=Título | clave=Título» (o con «;»); sin «=», la clave es el título */
@@ -4791,7 +4853,10 @@ M.componente('figure.barras', fig => {
   };
 
   /* ---------- estados ---------- */
-  const CLAVES_E = ['entra', 'sale', 'valores', 'foco', 'atenuar', 'titulo', 'ver', 'orden', 'media'];
+  const CLAVES_E = ['entra', 'sale', 'valores', 'foco', 'atenuar', 'titulo', 'ver', 'orden', 'media', 'apilar', 'orientacion'];
+  /* apilar= y orientacion= como estado (17 dic; Clase 6 de Estadística PUJ 2027-1): la figura la dibuja barrasFlex */
+  const apilarDe = v => { const t = String(v ?? '').trim().toLowerCase(); return /^100/.test(t) ? '100' : !t || /^(no|false|0)$/.test(t) ? 'no' : 'si'; };
+  const orientDe = v => { const t = String(v ?? '').trim().toLowerCase(); return t === 'perilla' ? 'perilla' : /^vert/.test(t) ? 'v' : 'h'; };
   /* la media sobre el eje de las categorías (11 dic; GAP C de la Clase 4): media=<paneles>|todas|no */
   const panelesDe = v => { const t = String(v ?? '').trim(); if (!t || /^no$/i.test(t)) return []; if (/^tod[oa]s?$/i.test(t)) return paneles.map(p => p.k);
     return [...new Set(t.split(/[\s,]+/).filter(Boolean).map(x => { const p = panelDe(x); if (!p) avisar(`${quien}: media=«${x}» no es un panel (${paneles.map(q => q.k).join(', ')})`); return p && p.k; }).filter(Boolean))]; };
@@ -4814,6 +4879,8 @@ M.componente('figure.barras', fig => {
       }
       else if (k === 'orden') { const t = ordenDeTexto(v); if (t) o.orden = t; else avisar(`${quien}: orden=«${v}» (original, desc, asc o perilla)`); }
       else if (k === 'media') o.med = panelesDe(v);
+      else if (k === 'apilar') o.apilar = apilarDe(v);
+      else if (k === 'orientacion') o.orient = orientDe(v);
       else o.ver = si(v, true);
     }
     return o;
@@ -4897,6 +4964,9 @@ M.componente('figure.barras', fig => {
   const fuente = op('fuente') != null ? M.t(String(op('fuente'))) : '';
   const refRot = op('referenciaRotulo') != null ? M.t(String(op('referenciaRotulo'))) : '';
   const hayTit = paneles.some(p => p.titulo) || estados.some(e => e.titulo && e.titulo[1]);
+  /* con apilar= u orientacion= como estado (o data-apilar, o data-orientacion="perilla"), otra figura: barrasFlex */
+  if (op('apilar') != null || orientDe(op('orientacion')) === 'perilla' || estados.some(e => e.apilar || e.orient))
+    return barrasFlex(fig, { op, quien, paneles, barras, estados, lista, normal, valoresDe, panelDe, B, orden0, unidad, decDe, conMiles, sinCifra, eje, fuente, todosV, apilarDe, orientDe, PALABRAS });
 
   /* ---------- geometría ---------- */
   const MG = 8, FNB = SANS(28), FDT = SANS(26), FC = MONO(28), FNUM = MONO(26), FRF = 'italic ' + SANS(26);
@@ -5171,6 +5241,381 @@ M.componente('figure.barras', fig => {
   }
   return x;
 });
+
+/* ======================= P2. barras que se apilan y giran ======================= */
+/* barrasFlex (17 dic 2026; Clase 6 de Estadística PUJ 2027-1: la barra del todo, las barras apiladas al 100 % y la
+   gráfica que gira). Es la figure.barras cuando lleva apilar= u orientacion= como estado (o data-apilar, o
+   data-orientacion="perilla"); sin esas opciones, figure.barras es la de siempre. Todo lo que se ve es una función del
+   estado: geom() da el lugar de cada barra, su nombre, su cifra, su guía y los ejes en una de seis disposiciones
+   (horizontal o vertical × no, si o 100) y cada cambio es una sola tween que mezcla la de antes con la nueva, así las
+   mismas barras viajan (TRANSFORMAR), crecen (ESCALAR) y se reordenan (ORDENAR), y el estado se reconstruye igual al ir
+   que al volver. Apiladas, cada panel es una sola barra (extremo con extremo); con 100, todas del mismo largo (data-todo,
+   100 por defecto; 1 para proporciones) y la cifra dentro del trozo si cabe. Cada categoría conserva su tono. */
+function barrasFlex(fig, c) {
+  const { op, quien, paneles, barras, estados, lista, valoresDe, panelDe, B, orden0, unidad, decDe, conMiles, sinCifra, eje, todosV, apilarDe, orientDe, PALABRAS } = c;
+  const ap0 = op('apilar') != null ? apilarDe(op('apilar')) : 'no', or0 = orientDe(op('orientacion'));
+  if (orden0 === 'perilla' || estados.some(e => e.orden === 'perilla')) avisar(`${quien}: orden=perilla no va con apilar= ni con orientacion= como estado (quedan en su orden)`);
+  if (op('referencia') != null || estados.some(e => e.med || e.titulo) || barras.some(b => b.detalle)) avisar(`${quien}: con apilar= u orientacion= no hay referencia, media=, titulo= ni detalles`);
+  const APS = new Set([ap0, ...estados.map(e => e.apilar).filter(Boolean)]);
+  const ORS = new Set([or0, ...estados.map(e => e.orient).filter(Boolean)]);
+  if (ORS.has('perilla')) { ORS.delete('perilla'); ORS.add('h'); ORS.add('v'); }
+  const LAY = []; ORS.forEach(o => APS.forEach(a => LAY.push(o + '-' + a)));
+  const apilado = [...APS].some(a => a !== 'no');
+
+  /* ---------- escalas: EV (los valores y, apiladas, sus sumas) y EC (el todo) ---------- */
+  const todo = num(op('todo'), 100), unidadTodo = op('unidadTodo') != null ? String(op('unidadTodo')) : (todo === 100 ? ' %' : '');
+  const decTodo = Math.max(0, Math.round(num(op('decimalesTodo'), todo >= 10 ? 1 : 2)));
+  const pos = v => Number.isFinite(v) ? Math.max(0, v) : 0;
+  let sumaMax = 0;
+  paneles.forEach(p => { sumaMax = Math.max(sumaMax, p.barras.reduce((a, b) => a + pos(B[b.id]), 0)); });
+  estados.forEach(e => { for (const k in (e.valores || {})) sumaMax = Math.max(sumaMax, e.valores[k].reduce((a, v) => a + pos(v), 0)); });
+  const escalaDe = (lo, hi, fijo, n, marcasOp) => {
+    const m = marcas(lo, hi, n);
+    if (!fijo) { lo = Math.min(lo, m.ini); hi = m.fin; }
+    if (!(hi > lo)) hi = lo + 1;
+    const ticks = marcasOp != null ? conDecimales(marcasOp).filter(t => t.v >= lo - 1e-9 && t.v <= hi + 1e-9)
+      : m.lista.filter(v => v >= lo - 1e-9 && v <= hi + 1e-9).map(v => ({ v, d: m.dec }));
+    return { lo, hi, ticks };
+  };
+  const dom = numeros(op('dominio'));
+  const EV = dom.length === 2 ? escalaDe(Math.min(...dom), Math.max(...dom), true, 6, op('marcas'))
+    : escalaDe(Math.min(0, ...todosV), Math.max(1e-9, ...todosV, APS.has('si') ? sumaMax : 0), false, 6, op('marcas'));
+  const EC = escalaDe(0, todo, true, 5, op('marcasTodo'));
+  if (op('marcasTodo') == null) { const d = Math.max(0, ...EC.ticks.map(t => M.decimales(String(t.v)))); EC.ticks.forEach(t => { t.d = d; }); }
+  const cifraV = (v, d) => Number.isFinite(v) ? conMiles(M.fmt(v, d)) + unidad : '';
+  const cifraC = p => { if (!Number.isFinite(p)) return ''; const r = +p.toFixed(decTodo); return conMiles(M.fmt(r, todo >= 10 ? Math.min(decTodo, M.decimales(String(r))) : decTodo)) + unidadTodo; };
+  const ejeTodo = op('ejeTodo') != null ? M.t(String(op('ejeTodo'))) : eje;
+
+  /* ---------- medidas ---------- */
+  const MG = 8, FNB = SANS(28), FC = MONO(28), FNUM = MONO(26), FT = SANS(30, 600);
+  barras.forEach(b => { b.wN = b.nombre ? ancho(sinTags(M.t(b.nombre)), FNB) : 0; });
+  paneles.forEach(p => { p.wT = p.titulo ? ancho(sinTags(M.t(p.titulo)), FT) : 0; });
+  const wNom = Math.max(0, ...barras.map(b => b.wN)), wTit = Math.max(0, ...paneles.map(p => p.wT));
+  const wCif = sinCifra ? 0 : Math.max(ancho(cifraV(EV.hi, decDe(EV.hi)), FC), ...todosV.map(v => ancho(cifraV(v, decDe(v)), FC)), APS.has('100') ? ancho(cifraC(todo * .999), FC) : 0);
+  const fmtT = t => conMiles(M.fmt(t.v, t.d));
+  const wTick = E => Math.max(0, ...E.ticks.map(t => ancho(fmtT(t), FNUM)));
+  const nP = paneles.length, nB = Math.max(...paneles.map(p => p.barras.length));
+  const multi = nP > 1 && paneles.some(p => p.titulo), hayNom = barras.some(b => b.nombre);
+  /* horizontal: las barras sueltas (no) en filas; apiladas (st), una fila por panel con los nombres arriba, en dos renglones */
+  const Wd = num(op('ancho'), 1000), gH = num(op('grosor'), 40), pasoH = Math.max(gH + 14, 44), gT = num(op('grosorTodo'), 64), pasoT = gT + 34;
+  /* con data-leyenda y sin apilar=no en ningún estado, los nombres no van junto a las barras: no ocupan ancho (18 dic) */
+  const wNomL = si(op('leyenda'), false) && apilado && !APS.has('no') ? 0 : wNom;
+  const xH = MG + Math.ceil(Math.max(wNomL, apilado ? wTit : 0)) + 18;
+  /* data-leyenda="si" (18 dic 2026; cosecha de la Clase 6 de Estadística PUJ 2027-1): apiladas, la leyenda (un cuadrito del
+     tono de cada categoría y su nombre, en el orden de los tramos) va en la franja de arriba, desde el inicio de las barras,
+     en filas de 36 px; los nombres y sus guías ya no se dibujan sobre las barras. Sin apilar, la leyenda no se ve. */
+  const pideLey = si(op('leyenda'), false), conLey = pideLey && apilado, FL = SANS(26), leyCats = [];
+  if (pideLey && !apilado) avisar(`${quien}: data-leyenda va con apilar=si o 100 (sin apilar, los nombres van junto a cada barra)`);
+  let topeH = hayNom ? 84 : 0, legV = 0;
+  if (conLey) {
+    barras.forEach(b => {
+      let c = leyCats.find(q => q.k === b.k);
+      if (!c) leyCats.push(c = { k: b.k, cls: b.cls, tono: b.tono, nombre: '', bs: [] });
+      if (!c.nombre && b.nombre) c.nombre = M.t(b.nombre);
+      c.bs.push(b);
+    });
+    leyCats.forEach(c => { if (!c.nombre) { avisar(`${quien}: la categoría «${c.k}» no tiene nombre para la leyenda`); c.nombre = c.k; } c.w = 32 + ancho(sinTags(c.nombre), FL); });
+    let xx = xH, fila = 0;
+    leyCats.forEach(c => { if (xx > xH && xx + c.w > xH + Wd + 12) { xx = xH; fila++; } c.x = xx; c.y = MG + 20 + fila * 36; xx += c.w + 24; });
+    const legH = (fila + 1) * 36 + 12;
+    topeH = Math.max(84, legH); legV = ORS.has('v') ? legH : 0;
+  }
+  const HN = { yb: {}, yt: {} }, HS = { yc: {}, filas: [MG + 56, MG + 20] };
+  { let y = MG; paneles.forEach(p => { if (multi) { HN.yt[p.k] = y + 18; y += 48; } HN.yb[p.k] = y; y += p.barras.length * pasoH + 28; }); HN.yEje = y - 28 + 4; }
+  { let y = MG + topeH; paneles.forEach(p => { HS.yc[p.k] = y + gT / 2; y += pasoT; }); HS.yEje = y - pasoT + gT + 14; }
+  const altoH = yEje => yEje + 32 + 18 + (eje ? 50 : 0) + MG;
+  /* vertical: sueltas en columnas por panel; apiladas, una columna por panel con los nombres a la derecha */
+  const Hd = num(op('alto'), 420), Wv = num(op('anchoVertical'), nB * 160), slot = Wv / nB, gV = num(op('grosorVertical'), Math.min(110, slot * .56));
+  const gTV = Math.max(gT, wCif + 20, 96), slotP = Math.max(gTV + 80, wTit + 30);
+  const xV = MG + Math.ceil(Math.max(wTick(EV), APS.has('100') ? wTick(EC) : 0)) + 18;
+  const yNomEjeV = MG + legV + 16, yTop = MG + legV + (eje ? 48 : 0) + 46, yBase = yTop + Hd;
+  const VN = { x0: {}, yNom: yBase + 32, yTit: yBase + (hayNom ? 78 : 32) }, VS = { xc: {}, xLab: xV + 24 + nP * slotP + 30, yTit: yBase + 32 };
+  paneles.forEach((p, i) => { VN.x0[p.k] = xV + i * (Wv + 48); VS.xc[p.k] = xV + 24 + (i + .5) * slotP; });
+  const caja = { 'h-no': [xH + Wd + (wCif ? wCif + 14 : 0) + MG, altoH(HN.yEje)], 'h-si': [xH + Wd + 12 + MG, altoH(HS.yEje)],
+    'v-no': [xV + nP * Wv + (nP - 1) * 48 + MG, (multi ? VN.yTit : VN.yNom) + 20 + MG], 'v-si': [VS.xLab + wNomL + MG, VS.yTit + 20 + MG] };
+  caja['h-100'] = caja['h-si']; caja['v-100'] = caja['v-si'];
+  const W = Math.max(...LAY.map(l => caja[l][0])), H = Math.max(...LAY.map(l => caja[l][1]));
+  const XH = (E, v) => xH + (Math.max(E.lo, Math.min(E.hi, v)) - E.lo) / (E.hi - E.lo) * Wd;
+  const YV = (E, v) => yBase - (Math.max(E.lo, Math.min(E.hi, v)) - E.lo) / (E.hi - E.lo) * Hd;
+
+  /* ---------- el SVG: un eje por disposición (se funden entre sí), los marcos del todo y las barras ---------- */
+  const svg = lienzoSVG(fig, W, H, 'd-barras');
+  svg.classList.add('flex');
+  const raiz = M.svg('g', { class: 'd-raiz' }, svg), rejilla = si(op('rejilla'), true);
+  const AX = {};
+  LAY.forEach(l => {
+    const g = M.svg('g', { class: 'eje-barras eje-' + l }, raiz), E = l.endsWith('100') ? EC : EV, nom = l.endsWith('100') ? ejeTodo : eje;
+    AX[l] = g;
+    if (l[0] === 'h') {
+      const yE = l === 'h-no' ? HN.yEje : HS.yEje, yA = (l === 'h-no' ? Math.min(...Object.values(HN.yb)) : MG + topeH) - 8;
+      E.ticks.forEach(t => {
+        const xx = XH(E, t.v);
+        if (rejilla && Math.abs(t.v) > 1e-9) M.svg('line', { class: 'rejilla', x1: r1(xx), y1: r1(yA), x2: r1(xx), y2: r1(yE) }, g);
+        M.svg('line', { class: 'marca-eje', x1: r1(xx), y1: r1(yE), x2: r1(xx), y2: r1(yE + 10) }, g);
+        texto(g, xx, yE + 32, fmtT(t), 'numero');
+      });
+      M.svg('line', { class: 'eje', x1: r1(xH), y1: r1(yE), x2: r1(xH + Wd), y2: r1(yE) }, g);
+      M.svg('line', { class: 'base-barras', x1: r1(XH(E, 0)), y1: r1(yA + 2), x2: r1(XH(E, 0)), y2: r1(yE) }, g);
+      if (nom) ricoSVG(texto(g, xH + Wd / 2, yE + 76, '', 'nombre-eje'), nom);
+    } else {
+      const xFin = l === 'v-no' ? xV + nP * Wv + (nP - 1) * 48 : VS.xLab - 30;
+      E.ticks.forEach(t => {
+        const yy = YV(E, t.v);
+        if (rejilla && Math.abs(t.v) > 1e-9) M.svg('line', { class: 'rejilla', x1: r1(xV), y1: r1(yy), x2: r1(xFin), y2: r1(yy) }, g);
+        M.svg('line', { class: 'marca-eje', x1: r1(xV - 10), y1: r1(yy), x2: r1(xV), y2: r1(yy) }, g);
+        texto(g, xV - 16, yy, fmtT(t), 'numero fin');
+      });
+      M.svg('line', { class: 'eje', x1: r1(xV), y1: r1(yTop - 8), x2: r1(xV), y2: r1(yBase) }, g);
+      M.svg('line', { class: 'base-barras', x1: r1(xV), y1: r1(YV(E, 0)), x2: r1(xFin), y2: r1(YV(E, 0)) }, g);
+      if (nom) ricoSVG(texto(g, MG, yNomEjeV, '', 'nombre-eje inicio'), nom);
+    }
+  });
+  const gMarcos = M.svg('g', { class: 'marcos-todo' }, raiz);
+  paneles.forEach(p => {
+    p.marco = M.svg('rect', { class: 'marco-todo' }, gMarcos);
+    p.g = M.svg('g', { class: `panel p-${p.cls} tono-${p.tono}` }, raiz);
+    p.tT = texto(p.g, 0, 0, '', 'titulo-panel');
+    if (p.titulo) ricoSVG(p.tT, M.t(p.titulo));
+    p.barras.forEach(b => {
+      b.g = M.svg('g', { class: `barra b-${b.cls} tono-${b.tono}` }, p.g);
+      b.rect = M.svg('rect', { class: 'barra' }, b.g);
+      b.guia = M.svg('line', { class: 'guia-barra' }, b.g);
+      b.tN = b.nombre ? texto(b.g, 0, 0, '', 'nombre-barra') : null;
+      if (b.tN) ricoSVG(b.tN, M.t(b.nombre));
+      b.tC = texto(b.g, 0, 0, '', 'cifra-barra');
+      b.pal = { nombres: b.tN, detalles: null, cifras: b.tC };
+    });
+  });
+
+  /* la leyenda (data-leyenda): fija en su lugar; cada categoría se ve si alguna de sus barras se ve, y se atenúa con ellas */
+  if (conLey) {
+    const gLey = M.svg('g', { class: 'leyenda-barras' }, raiz);
+    leyCats.forEach(c => {
+      c.g = M.svg('g', { class: `ley-item b-${c.cls} tono-${c.tono}` }, gLey);
+      M.svg('rect', { class: 'ley-cuadro', x: r1(c.x), y: r1(c.y - 11), width: 22, height: 22, rx: 4 }, c.g);
+      ricoSVG(texto(c.g, c.x + 32, c.y, '', 'ley-nombre inicio'), c.nombre);
+    });
+  }
+
+  /* ---------- estados ---------- */
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const ordenOk = t => t === 'perilla' ? 'original' : t;
+  const entran = new Set(estados.flatMap(e => e.entra || []));
+  const base0 = () => ({ or: or0, ap: ap0, orden: ordenOk(orden0), ver: true, eje: true, v: clon(B), foco: [], aten: [] });
+  const inicialDe = () => Object.assign(base0(), { vis: Object.fromEntries(barras.map(b => [b.id, !entran.has('b:' + b.id)])), foco: lista(op('foco')), aten: lista(op('atenuar')) });
+  const llanoDe = () => Object.assign(base0(), { vis: Object.fromEntries(barras.map(b => [b.id, false])), eje: false });
+  const siguiente = (s0, e) => {
+    const s = clon(s0);
+    (e.entra || []).forEach(id => { if (id.startsWith('b:')) s.vis[id.slice(2)] = true; });
+    (e.sale || []).forEach(id => { if (id.startsWith('b:')) s.vis[id.slice(2)] = false; });
+    if (e.valores) for (const pk in e.valores) { const p = panelDe(pk); if (p) e.valores[pk].forEach((v, j) => { if (p.barras[j]) s.v[p.barras[j].id] = v; }); }
+    if (e.foco) s.foco = e.foco;
+    if (e.aten) s.aten = e.aten;
+    if (e.ver != null) s.ver = e.ver;
+    if (e.orden) s.orden = ordenOk(e.orden);
+    if (e.apilar) s.ap = e.apilar;
+    if (e.orient) s.or = e.orient;
+    return s;
+  };
+
+  /* ---------- la geometría de un estado ---------- */
+  const ordDe = s => {
+    const o = {};
+    paneles.forEach(p => {
+      const l = [...p.barras];
+      if (s.orden === 'desc' || s.orden === 'asc') l.sort((a, b) => {
+        const va = s.v[a.id], vb = s.v[b.id], fa = Number.isFinite(va), fb = Number.isFinite(vb);
+        if (!fa || !fb) return fa === fb ? a.j - b.j : fa ? -1 : 1;
+        return (s.orden === 'desc' ? vb - va : va - vb) || a.j - b.j;
+      });
+      l.forEach((b, k) => { o[b.id] = k; });
+    });
+    return o;
+  };
+  const atenDe = s => {
+    const F = new Set(s.foco), A_ = new Set(s.aten), hay = F.size > 0, n = ATEN_D();
+    const at = (...ks) => (hay ? !ks.some(k => F.has(k)) : ks.some(k => A_.has(k))) ? n : 1, o = { b: {}, p: {} };
+    barras.forEach(b => { const k = 'b:' + b.id, w = g => `w:${b.id}:${g}`; o.b[b.id] = { r: at(k), n: at(k, w('nombres')), c: at(k, w('cifras')) }; });
+    paneles.forEach(p => { o.p[p.k] = at('p:' + p.k); });
+    return o;
+  };
+  const valsDe = s => Object.fromEntries(barras.map(b => [b.id, { v: pos(s.v[b.id]), vis: s.vis[b.id] ? 1 : 0, ok: Number.isFinite(s.v[b.id]) ? 1 : 0 }]));
+  const mezV = (A, C, t) => { const o = {}; for (const k in A) o[k] = { v: lerp(A[k].v, C[k].v, t), vis: lerp(A[k].vis, C[k].vis, t), ok: t < .5 ? A[k].ok : C[k].ok }; return o; };
+  /* los nombres de las apiladas, en una fila (horizontal) o una columna (vertical), separados sin cambiar su orden */
+  const repartir = (it, gap, lo, hi) => {
+    const n = it.length, x = it.map(i => i.c), d = i => (it[i - 1].w + it[i].w) / 2 + gap;
+    if (!n) return x;
+    for (let i = 1; i < n; i++) x[i] = Math.max(x[i], x[i - 1] + d(i));
+    x[n - 1] = Math.min(x[n - 1], hi - it[n - 1].w / 2);
+    for (let i = n - 2; i >= 0; i--) x[i] = Math.min(x[i], x[i + 1] - d(i + 1));
+    x[0] = Math.max(x[0], lo + it[0].w / 2);
+    for (let i = 1; i < n; i++) x[i] = Math.max(x[i], x[i - 1] + d(i));
+    return x;
+  };
+  const geomL = (lay, s, V) => {
+    const [o, a] = lay.split('-'), E = a === '100' ? EC : EV, ord = ordDe(s), A = atenDe(s), Vs = valsDe(s);
+    const G = { b: {}, p: {}, ax: {}, ley: {}, raiz: s.ver ? 1 : 0 };
+    LAY.forEach(l => { G.ax[l] = l === lay && s.eje ? 1 : 0; });
+    leyCats.forEach(c => { G.ley[c.k] = a === 'no' ? 0 : Math.max(0, ...c.bs.map(b => V[b.id].vis * A.b[b.id].n)); });
+    paneles.forEach(p => {
+      const enOrden = [...p.barras].sort((x1, x2) => ord[x1.id] - ord[x2.id]);
+      const suma = VV => p.barras.reduce((acc, b) => acc + VV[b.id].v, 0), tot = suma(V), totS = suma(Vs);
+      const esc = (VV, t, b) => { const val = VV[b.id].vis * VV[b.id].v; return a === '100' ? (t > 0 ? val / t * todo : 0) : val; };
+      const seg = {}, segS = {};
+      let u = 0, uS = 0;
+      enOrden.forEach(b => { const w = esc(V, tot, b), wS = esc(Vs, totS, b); seg[b.id] = [u, u + w]; segS[b.id] = [uS, uS + wS]; if (a !== 'no') { u += w; uS += wS; } });
+      /* los nombres: los del primer panel arriba (horizontal) o los del último a la derecha (vertical) */
+      const lab = {};
+      if (a !== 'no' && !conLey && (o === 'h' ? p.i === 0 : p.i === nP - 1)) {
+        const it = enOrden.filter(b => b.tN && Vs[b.id].vis && segS[b.id][1] - segS[b.id][0] > 0)
+          .map(b => ({ b, c: o === 'h' ? XH(E, (segS[b.id][0] + segS[b.id][1]) / 2) : YV(E, (segS[b.id][0] + segS[b.id][1]) / 2), w: o === 'h' ? b.wN : 34 }));
+        if (o === 'v') it.reverse();
+        const xs = o === 'h' ? repartir(it, 18, MG, W - MG) : repartir(it, 2, yTop - 30, yBase + 30);
+        it.forEach((q, i) => { lab[q.b.id] = xs[i]; });
+      }
+      const pt = A.p[p.k], fin = a === '100' ? todo : tot;
+      if (o === 'h') {
+        if (a === 'no') G.p[p.k] = { t: [MG + p.wT / 2, HN.yt[p.k] ?? 0, multi ? pt : 0], m: [XH(E, 0), HN.yb[p.k], 0, 0, 0] };
+        else { const yc = HS.yc[p.k]; G.p[p.k] = { t: [xH - 16 - p.wT / 2, yc, p.titulo ? pt : 0], m: [XH(E, 0), yc - gT / 2, XH(E, fin) - XH(E, 0), gT, 1] }; }
+      } else {
+        if (a === 'no') G.p[p.k] = { t: [VN.x0[p.k] + Wv / 2, VN.yTit, multi ? pt : 0], m: [VN.x0[p.k], yBase, 0, 0, 0] };
+        else { const xc = VS.xc[p.k], yt = YV(E, fin); G.p[p.k] = { t: [xc, VS.yTit, p.titulo ? pt : 0], m: [xc - gTV / 2, yt, gTV, yBase - yt, 1] }; }
+      }
+      p.barras.forEach(b => {
+        const vb = V[b.id], at_ = A.b[b.id], [u0, u1] = seg[b.id], vis = vb.vis, k = ord[b.id];
+        const ct = !vb.ok || sinCifra ? '' : a === '100' ? cifraC(u1 - u0) : cifraV(vis * vb.v, decDe(Number.isFinite(s.v[b.id]) ? s.v[b.id] : 0));
+        const wc = ct ? ancho(ct, FC) : 0, g = { ct, dentro: a !== 'no' }, conC = ct ? 1 : 0;
+        if (o === 'h') {
+          const xa = XH(E, u0), xb = XH(E, u1), xm = (xa + xb) / 2;
+          if (a === 'no') {
+            const yc = HN.yb[p.k] + k * pasoH + pasoH / 2;
+            Object.assign(g, { r: [xa, yc - gH / 2, xb - xa, gH, at_.r], n: [xH - 16 - b.wN / 2, yc, vis * at_.n], c: [xb + 12 + wc / 2, yc, vis * at_.c * conC], l: [xa, yc, xa, yc, 0] });
+          } else {
+            const yc = HS.yc[p.k], y0 = yc - gT / 2, cabe = wc + 16 <= xb - xa ? 1 : 0, lx = lab[b.id];
+            Object.assign(g, { r: [xa, y0, xb - xa, gT, at_.r], c: [xm, yc, vis * at_.c * conC * cabe] });
+            if (lx != null) Object.assign(g, { n: [lx, HS.filas[1], vis * at_.n], l: [lx, HS.filas[1] + 18, xm, y0 - 4, xb - xa > 1 ? vis * at_.n : 0] });
+            else Object.assign(g, { n: [xm, y0 - 34, 0], l: [xm, y0 - 4, xm, y0 - 4, 0] });
+          }
+        } else {
+          const ya = YV(E, u0), yb = YV(E, u1), ym = (ya + yb) / 2;
+          if (a === 'no') {
+            const xc = VN.x0[p.k] + (k + .5) * slot;
+            Object.assign(g, { r: [xc - gV / 2, yb, gV, ya - yb, at_.r], n: [xc, VN.yNom, vis * at_.n], c: [xc, yb - 22, vis * at_.c * conC], l: [xc, ya, xc, ya, 0] });
+          } else {
+            const xc = VS.xc[p.k], cabe = ya - yb >= 34 && wc + 10 <= gTV ? 1 : 0, ly = lab[b.id];
+            Object.assign(g, { r: [xc - gTV / 2, yb, gTV, ya - yb, at_.r], c: [xc, ym, vis * at_.c * conC * cabe] });
+            if (ly != null) Object.assign(g, { n: [VS.xLab + b.wN / 2, ly, vis * at_.n], l: [xc + gTV / 2 + 4, ym, VS.xLab - 8, ly, ya - yb > 1 ? vis * at_.n : 0] });
+            else Object.assign(g, { n: [xc, ym, 0], l: [xc, ym, xc, ym, 0] });
+          }
+        }
+        if (!b.tN) g.n = [0, 0, 0];
+        G.b[b.id] = g;
+      });
+    });
+    return G;
+  };
+  const mezA = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+  const mezclar = (A, C, t) => {
+    if (t <= 0) return A;
+    if (t >= 1) return C;
+    const G = { b: {}, p: {}, ax: {}, ley: {}, raiz: lerp(A.raiz, C.raiz, t) };
+    for (const k in A.ley) G.ley[k] = lerp(A.ley[k], C.ley[k], t);
+    for (const k in A.b) { const a = A.b[k], c = C.b[k]; G.b[k] = { r: mezA(a.r, c.r, t), n: mezA(a.n, c.n, t), c: mezA(a.c, c.c, t), l: mezA(a.l, c.l, t), ct: t < .5 ? a.ct : c.ct, dentro: t < .5 ? a.dentro : c.dentro }; }
+    for (const k in A.p) G.p[k] = { t: mezA(A.p[k].t, C.p[k].t, t), m: mezA(A.p[k].m, C.p[k].m, t) };
+    for (const k in A.ax) G.ax[k] = lerp(A.ax[k], C.ax[k], t);
+    return G;
+  };
+  /* orientacion=perilla: entre dos posiciones del selector, la mezcla de las dos disposiciones */
+  const per = { hay: false, pos: 0, modos: null };
+  const geomS = (s, V) => {
+    if (s.or !== 'perilla') return geomL(s.or + '-' + s.ap, s, V);
+    const modos = per.hay && per.modos ? per.modos : ['h'], n = modos.length, q = Math.max(0, Math.min(n - 1, per.pos)), i = Math.floor(q), t = q - i;
+    const A = geomL(modos[i] + '-' + s.ap, s, V);
+    return t < 1e-6 || i + 1 >= n ? A : mezclar(A, geomL(modos[i + 1] + '-' + s.ap, s, V), t);
+  };
+
+  /* ---------- pintar ---------- */
+  const pon = (el, k, v) => el.setAttribute(k, r1(v));
+  const opa = (el, v) => { el.style.opacity = String(Math.round(v * 1000) / 1000); };
+  const pintar = G => {
+    opa(raiz, G.raiz);
+    raiz.classList.toggle('apilada', !!G.b[barras[0].id].dentro);
+    for (const l in AX) opa(AX[l], G.ax[l]);
+    leyCats.forEach(c => opa(c.g, G.ley[c.k] ?? 0));
+    barras.forEach(b => {
+      const g = G.b[b.id];
+      pon(b.rect, 'x', g.r[0]); pon(b.rect, 'y', g.r[1]); pon(b.rect, 'width', Math.max(0, g.r[2])); pon(b.rect, 'height', Math.max(0, g.r[3])); opa(b.rect, g.r[4]);
+      if (b.tN) { pon(b.tN, 'x', g.n[0]); pon(b.tN, 'y', g.n[1]); opa(b.tN, g.n[2]); }
+      pon(b.tC, 'x', g.c[0]); pon(b.tC, 'y', g.c[1]); opa(b.tC, g.c[2]);
+      if (b.tC.textContent !== g.ct) b.tC.textContent = g.ct;
+      b.tC.classList.toggle('dentro', g.dentro);
+      ['x1', 'y1', 'x2', 'y2'].forEach((k, i) => pon(b.guia, k, g.l[i])); opa(b.guia, g.l[4]);
+    });
+    paneles.forEach(p => {
+      const q = G.p[p.k];
+      pon(p.tT, 'x', q.t[0]); pon(p.tT, 'y', q.t[1]); opa(p.tT, q.t[2]);
+      ['x', 'y', 'width', 'height'].forEach((k, i) => pon(p.marco, k, i > 1 ? Math.max(0, q.m[i]) : q.m[i])); opa(p.marco, q.m[4]);
+    });
+  };
+  let st = null;
+  const pone = (el, cls, on) => el.classList.toggle(cls, on);
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const V0 = valsDe(s0), V1 = valsDe(s1);
+    moverDatos(tl, at, { t: 0 }, { t: 1 }, o => { const V = mezV(V0, V1, o.t); pintar(mezclar(geomS(s0, V), geomS(s1, V), o.t)); }, .9);
+    const F = new Set(s1.foco), F0 = new Set(s0.foco);
+    barras.forEach(b => PALABRAS.forEach(g => { const el = b.pal[g]; if (el && F0.has(`w:${b.id}:${g}`) !== F.has(`w:${b.id}:${g}`)) tl.call(pone, [el, 'en-foco', F.has(`w:${b.id}:${g}`)], at + .1); }));
+    tl.call(() => fig.dispatchEvent(new CustomEvent('barras:cambio', { bubbles: true, detail: Object.assign(x.calculo(), { figura: fig }) })), null, at + .9);
+  };
+  const x = { libre: null };
+  Object.assign(x, {
+    reset() {
+      pararLibre(x);
+      st = llanoDe();
+      pintar(geomS(st, valsDe(st)));
+      barras.forEach(b => [b.tN, b.tC].forEach(e => e && e.classList.remove('en-foco')));
+    },
+    /* el eje y las barras del estado inicial entran juntos (crecen desde 0) */
+    entrada(tl, at) { _ir(inicialDe(), tl, at); },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    detener() { revisarLetra(fig, svg, quien); },
+    aplicar(e, tl, at) { const nn = typeof e === 'string' ? c.normal(cambios(e)) : c.normal(e); correr(x, tl, at, (t, a) => _ir(siguiente(st, nn), t, a)); },
+    valores(v, tl, at) {
+      const V = valoresDe(v);
+      if (tl) { _ir(siguiente(st, { valores: V }), tl, at || 0); return; }
+      for (const pk in V) { const p = panelDe(pk); if (p) V[pk].forEach((val, j) => { if (p.barras[j]) B[p.barras[j].id] = val; }); }
+      if (!st) return;
+      pararLibre(x);
+      const t = gsap.timeline();
+      _ir(siguiente(st, { valores: V }), t, 0);
+      t.progress(1); t.kill();
+    },
+    calculo: () => {
+      const s = st || inicialDe(), q = ordDe(s);
+      const orient = s.or !== 'perilla' ? s.or : per.modos ? per.modos[Math.round(Math.max(0, Math.min(per.modos.length - 1, per.pos)))] : 'h';
+      return { paneles: Object.fromEntries(paneles.map(p => [p.k, p.barras.map(b => s.v[b.id])])), visibles: barras.filter(b => s.vis[b.id]).map(b => b.id),
+        orden: s.orden, apilar: s.ap, orientacion: orient === 'v' ? 'vertical' : 'horizontal',
+        puestos: Object.fromEntries(paneles.map(p => [p.k, [...p.barras].sort((a, b) => q[a.id] - q[b.id]).map(b => b.k)])),
+        porcentajes: Object.fromEntries(paneles.map(p => { const t = p.barras.reduce((a, b) => a + pos(s.v[b.id]), 0); return [p.k, p.barras.map(b => t > 0 ? +(pos(s.v[b.id]) / t * todo).toFixed(4) : null)]; })) };
+    }
+  });
+  /* orientacion=perilla: el selector (botones con data-valor="horizontal" y "vertical") gira las barras */
+  if (or0 === 'perilla' || estados.some(e => e.orient === 'perilla')) {
+    if (!M.perilla) avisar(`${quien}: orientacion=perilla necesita motor/interaccion.js`);
+    else M.perilla.escuchar(fig, (val, d) => {
+      const bs = [...d.perilla.querySelectorAll('button[data-valor]')].map(e => e.dataset.valor);
+      const l = (bs.length ? bs : String(d.perilla.dataset.valores || '').trim().split(/[;\s]+/)).filter(Boolean).map(orientDe);
+      if (!l.length || l.some(t => t === 'perilla')) { avisar(`${quien}: los valores de su perilla deben ser horizontal y vertical`); return; }
+      per.hay = true; per.pos = d.posicion; per.modos = l;
+      if (st && st.or === 'perilla') {
+        pintar(geomS(st, valsDe(st)));
+        if (d.final) fig.dispatchEvent(new CustomEvent('barras:cambio', { bubbles: true, detail: Object.assign(x.calculo(), { figura: fig }) }));
+      }
+    });
+  }
+  return x;
+}
 /* ======================= Q. escala de respuesta ======================= */
 /* figure.escala (11 dic 2026; GAP A de la Clase 3 de Estadística PUJ 2027-1). La escala de respuesta de un instrumento,
    con su rótulo y sus extremos: verbal (casillas con su palabra y un tinte que sube), numérica (casillas de «de» a «a») y
@@ -6177,7 +6622,10 @@ function escalaFilas(fig, op, quien) {
    caso (la ficha de la variable, la tabla de operacionalización, la tabla de especificaciones). Es HTML, de solo lectura:
    el texto se parte solo en su celda y la letra no cambia con el ancho. Los estados ponen columnas en tenue, un recuadro
    en el principal sobre una columna, una fila o un campo (lo demás al 60 %), hacen entrar filas, columnas o campos y
-   llenan celdas. */
+   llenan celdas.
+   17 dic 2026 (Clase 6 de Estadística PUJ 2027-1, la tabla que gana columnas: categoría → f → f/N → %): orden=<columna>
+   desc|asc|original como estado (ORDENAR: las filas viajan a su puesto; la fila «total» y data-fijas se quedan) y
+   data-contar="si|<columnas>" (ESCALAR: las cifras cuentan al llenarse). Sin esas opciones, todo igual. */
 M.componente('figure.tabla-esquema', fig => {
   const op = base(fig, 'tabla-esquema');
   if (!op) return null;
@@ -6254,14 +6702,41 @@ M.componente('figure.tabla-esquema', fig => {
     return out;
   };
 
+  /* ---------- orden de las filas y cifras que cuentan (17 dic 2026; Clase 6 de Estadística PUJ 2027-1) ----------
+     orden=<columna> desc|asc (u original): las filas viajan a su puesto según la cifra de esa columna (ORDENAR); las filas
+     fijas (data-fijas; por defecto la que se llama «total») no se mueven. data-contar="si|<columnas>": al llenarse, una
+     celda con cifra cuenta desde 0 (o desde la cifra que tenía) hasta su valor, fila por fila (ESCALAR) */
+  const ordenTE = v => {
+    const t = String(v ?? '').trim();
+    if (!t || /^(original|no|natural)$/i.test(t)) return null;
+    const [c, d] = t.split(/\s+/), cid = ref(c);
+    if (!cid || cid[0] !== 'c') { avisar(`${quien}: orden=«${t}» va como «<columna> desc» o «original»`); return null; }
+    return { c: cid, dir: /^(asc|menor)/i.test(d || '') ? 'asc' : 'desc' };
+  };
+  const fijas = new Set(op('fijas') != null ? lista(op('fijas')).filter(id => id[0] === 'f') : filas.filter(f => /^total$/i.test(f.k) || /^total$/i.test(f.cls)).map(f => f.id));
+  const cifraTE = t => { const m = sinTags(String(t ?? '')).match(/^(\D*?)([−-]?\d+(?:[.,]\d+)?)(\D*)$/); return m ? { pre: m[1], v: M.numero(m[2]), d: M.decimales(m[2]), suf: m[3] } : null; };
+  const contarCols = (() => { const v = op('contar'); if (v == null || !si(v, true)) return new Set(); return /^(si|tod[oa]s?|true)$/i.test(String(v).trim()) ? new Set(cols.map(c => c.id)) : new Set(lista(v).filter(id => id[0] === 'c')); })();
+  /* el puesto (0, 1, …) de cada fila en el estado s */
+  const puestosTE = s => {
+    const out = {}, txt = s.txt || {};
+    filas.forEach(f => { out[f.id] = f.i; });
+    if (!s.orden) return out;
+    const mov = filas.filter(f => !fijas.has(f.id)), lugares = mov.map(f => f.i);
+    const val = f => { const c = cifraTE(txt[celdaId(f.id, s.orden.c)]); return c && Number.isFinite(c.v) ? c.v : null; };
+    mov.slice().sort((a, b) => { const va = val(a), vb = val(b); if (va == null || vb == null) return va == null && vb == null ? a.i - b.i : va == null ? 1 : -1; return (s.orden.dir === 'asc' ? va - vb : vb - va) || a.i - b.i; })
+      .forEach((f, k) => { out[f.id] = lugares[k]; });
+    return out;
+  };
+
   /* ---------- estados ---------- */
-  const CLAVES_E = ['tenue', 'foco', 'entra', 'sale', 'llenar', 'ver'];
+  const CLAVES_E = ['tenue', 'foco', 'entra', 'sale', 'llenar', 'ver', 'orden'];
   const normal = e => {
     const o = {};
     for (const k0 in e) {
       const k = k0.trim(), v = String(e[k0] ?? '').trim();
       if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
-      if (k === 'llenar') o.txt = textos(v);
+      if (k === 'orden') o.orden = ordenTE(v) || 'original';
+      else if (k === 'llenar') o.txt = textos(v);
       else if (k === 'ver') o.ver = si(v, true);
       else o[k] = lista(v);
     }
@@ -6270,8 +6745,10 @@ M.componente('figure.tabla-esquema', fig => {
   const estados = estadosDe(op).map(normal);
   const clon = s => JSON.parse(JSON.stringify(s));
   const inicial = { ver: true, tenue: lista(op('tenue')), foco: lista(op('foco')), ocultos: lista(op('ocultos')), txt: textos(op('llenar') ?? op('datos')) };
+  { const o0 = op('orden') != null ? ordenTE(op('orden')) : null; if (o0) inicial.orden = o0; }
   const siguiente = (s0, e) => {
     const s = clon(s0);
+    if (e.orden) { if (e.orden === 'original') delete s.orden; else s.orden = e.orden; }
     if (e.tenue) s.tenue = e.tenue;
     if (e.foco) { s.foco = e.foco; s.tenue = s.tenue.filter(id => !e.foco.includes(id)); }   /* lo que toma el foco deja de ser tenue */
     if (e.entra) s.ocultos = s.ocultos.filter(id => !e.entra.includes(id));
@@ -6310,7 +6787,7 @@ M.componente('figure.tabla-esquema', fig => {
   const trH = nuevo('tr', '', nuevo('thead', '', tabla));
   cols.forEach(c => { const th = nuevo('th', `c-${c.cls}`, trH); th.scope = 'col'; const u = unidad(th, { col: c.id, fila: null, gi: 0, gj: c.i, id: 'h|' + c.id }); u.txt.innerHTML = M.t(c.nombre); u.fijo = true; });
   const tbody = nuevo('tbody', '', tabla);
-  filas.forEach(f => { const tr = nuevo('tr', `f-${f.cls}`, tbody); cols.forEach(c => unidad(nuevo('td', `c-${c.cls}`, tr), { col: c.id, fila: f.id, gi: f.i + 1, gj: c.i, id: celdaId(f.id, c.id) })); });
+  filas.forEach(f => { const tr = nuevo('tr', `f-${f.cls}`, tbody); f.tr = tr; cols.forEach(c => unidad(nuevo('td', `c-${c.cls}`, tr), { col: c.id, fila: f.id, gi: f.i + 1, gj: c.i, id: celdaId(f.id, c.id) })); });
   const rejilla = {};
   U.forEach(u => { if (u.col) rejilla[u.gi + ',' + u.gj] = u; });
 
@@ -6318,11 +6795,14 @@ M.componente('figure.tabla-esquema', fig => {
   const vista = s => {
     const F = new Set(s.foco), T = new Set(s.tenue), O = new Set(s.ocultos), hay = F.size > 0, v = {};
     const en = (u, C) => !!u && (u.campo ? C.has(u.campo) : C.has(u.col) || (u.fila != null && C.has(u.fila)));
+    /* con orden=, los vecinos de una celda son los de su puesto */
+    let rej = rejilla, gi = u => u.gi;
+    if (s.orden) { const q = puestosTE(s); gi = u => u.fila ? q[u.fila] + 1 : u.gi; rej = {}; U.forEach(u => { if (u.col) rej[gi(u) + ',' + u.gj] = u; }); }
     U.forEach(u => {
       const foco = en(u, F);
       let borde = '';
       if (foco && u.campo) borde = 'abid';
-      else if (foco) borde = [['a', -1, 0], ['b', 1, 0], ['i', 0, -1], ['d', 0, 1]].filter(([, di, dj]) => !en(rejilla[(u.gi + di) + ',' + (u.gj + dj)], F)).map(l => l[0]).join('');
+      else if (foco) borde = [['a', -1, 0], ['b', 1, 0], ['i', 0, -1], ['d', 0, 1]].filter(([, di, dj]) => !en(rej[(gi(u) + di) + ',' + (u.gj + dj)], F)).map(l => l[0]).join('');
       v[u.id] = { oculto: en(u, O), foco, aten: hay && !foco, tenue: en(u, T), borde, txt: u.fijo ? null : (s.txt[u.id] || '') };
     });
     return v;
@@ -6331,16 +6811,33 @@ M.componente('figure.tabla-esquema', fig => {
   const marcar = (u, b) => { u.el.dataset.tenue = b.tenue ? 'si' : 'no'; u.el.dataset.foco = b.foco ? 'si' : 'no'; u.el.dataset.borde = b.borde; };
   const escribir = (u, t) => { u.txt.innerHTML = t ? M.t(t) : ''; };
   const OP = (b, n) => b.oculto ? 0 : b.aten ? n : 1;
+  /* cuánto se corre cada fila (px) para quedar en su puesto del estado s */
+  const desplTE = s => {
+    const q = puestosTE(s), out = {};
+    let y = Math.min(...filas.map(f => f.tr.offsetTop));
+    filas.slice().sort((a, b) => q[a.id] - q[b.id]).forEach(f => { out[f.id] = y - f.tr.offsetTop; y += f.tr.offsetHeight; });
+    return out;
+  };
   const _ir = (s1, tl, at) => {
     const s0 = st;
     st = s1;
     const n = ATEN_D(), v0 = vista(s0), v1 = vista(s1);
     if (s0.ver !== s1.ver) tl.fromTo(raiz, { opacity: s0.ver ? 1 : 0 }, { opacity: s1.ver ? 1 : 0, duration: .45, immediateRender: false }, at);
+    /* ORDENAR: cada fila viaja a su puesto (se mide al animar, con la tabla ya a la vista) */
+    const q0 = puestosTE(s0), q1 = puestosTE(s1);
+    filas.forEach(f => { if (q0[f.id] !== q1[f.id] || (s0.orden && s1.orden && s0.orden.c !== s1.orden.c)) tl.fromTo(f.tr, { y: () => desplTE(s0)[f.id] }, { y: () => desplTE(s1)[f.id], duration: .8, ease: MOV.cambio, immediateRender: false }, at); });
+    /* ESCALAR: las celdas que cuentan, fila por fila en el orden en que se ven */
+    const cuentan = U.filter(u => !u.fijo && u.fila && contarCols.has(u.col) && v0[u.id].txt !== v1[u.id].txt && cifraTE(v1[u.id].txt));
+    const rangos = [...new Set(cuentan.map(u => q1[u.fila]))].sort((a, b) => a - b);
     U.forEach(u => {
       const a = v0[u.id], b = v1[u.id];
       if (a.tenue !== b.tenue || a.foco !== b.foco || a.borde !== b.borde) tl.call(marcar, [u, b], at + .05);
       if (OP(a, n) !== OP(b, n)) tl.fromTo(u.caja, { opacity: OP(a, n) }, { opacity: OP(b, n), duration: .45, immediateRender: false }, at);
-      if (!u.fijo && a.txt !== b.txt) {
+      if (cuentan.includes(u)) {
+        const c1 = cifraTE(b.txt), c0 = cifraTE(a.txt), desde = c0 && c0.pre === c1.pre && c0.suf === c1.suf ? c0.v : 0, dec = Math.max(c1.d, c0 ? c0.d : 0);
+        const pinta = o => { u.txt.innerHTML = o.v === c1.v ? M.t(b.txt) : c1.pre + M.fmt(o.v, dec) + c1.suf; };
+        moverDatos(tl, at + rangos.indexOf(q1[u.fila]) * .22, { v: desde }, { v: c1.v }, pinta, .7);
+      } else if (!u.fijo && a.txt !== b.txt) {
         if (a.txt) tl.fromTo(u.txt, { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, at);
         const t = at + (a.txt ? .25 : 0);
         tl.call(escribir, [u, b.txt], t);
@@ -6359,15 +6856,187 @@ M.componente('figure.tabla-esquema', fig => {
       const n = ATEN_D(), v = vista(st);
       gsap.set(raiz, { opacity: 0, y: 0 });
       U.forEach(u => { const b = v[u.id]; marcar(u, b); gsap.set(u.caja, { opacity: OP(b, n) }); gsap.set(u.txt, { opacity: 1 }); if (!u.fijo) escribir(u, b.txt); });
+      if (inicial.orden) { const d = desplTE(st); filas.forEach(f => gsap.set(f.tr, { y: d[f.id] })); }
+      else if (fijas.size || contarCols.size || estados.some(e => e.orden)) gsap.set(filas.map(f => f.tr), { clearProps: 'transform' });
     },
-    entrada(tl, at) { tl.fromTo(raiz, { opacity: 0, y: 14 }, { opacity: inicial.ver ? 1 : 0, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at); },
+    entrada(tl, at) {
+      tl.fromTo(raiz, { opacity: 0, y: 14 }, { opacity: inicial.ver ? 1 : 0, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at);
+      if (inicial.orden) filas.forEach(f => tl.set(f.tr, { y: () => desplTE(inicial)[f.id] }, at));
+    },
     pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
     aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a2) => _ir(siguiente(st, nn), t, a2)); },
     estado: () => {
       const s = clon(st || inicial), celdas = {};
       for (const id in s.txt) { if (!s.txt[id]) continue; const [a, b] = id.split('|'); if (b) (celdas[nombreDe(a)] = celdas[nombreDe(a)] || {})[nombreDe(b)] = s.txt[id]; else celdas[nombreDe(a)] = s.txt[id]; }
-      return { tenue: s.tenue.map(nombreDe), foco: s.foco.map(nombreDe), ocultos: s.ocultos.map(nombreDe), textos: celdas, ver: s.ver };
+      const q = puestosTE(s);
+      return { tenue: s.tenue.map(nombreDe), foco: s.foco.map(nombreDe), ocultos: s.ocultos.map(nombreDe), textos: celdas, ver: s.ver,
+        orden: s.orden ? nombreDe(s.orden.c) + ' ' + s.orden.dir : 'original', filas: filas.slice().sort((a, b) => q[a.id] - q[b.id]).map(f => f.k) };
     }
+  });
+  return x;
+});
+
+/* ======================= R2. párrafo que se arma ======================= */
+/* figure.parrafo (17 dic 2026; Clase 6 de Estadística PUJ 2027-1). El párrafo que se arma (esquema de la meta): frases
+   con huecos «{hueco}» que se llenan con su cifra, escritas una vez en datos/esquemas.js y de vuelta con data-esquema.
+   Las frases van en bloques (cada uno con su título opcional y sus frases seguidas en un párrafo). Los estados hacen
+   entrar frases (entra=), llenan huecos (llenar=hueco:texto) y ponen el foco: la frase que entra o se llena queda al
+   100 % y las ya vistas bajan al 60 % (foco= lo fija a mano; foco=no, todas al 100 %). Es HTML, de solo lectura: el
+   texto se parte solo y la letra (data-letra, 34 por defecto) no baja de 26. Sirve para el reporte de cualquier
+   resultado (las Clases 7 a 10, el párrafo que suma frases). */
+M.componente('figure.parrafo', fig => {
+  const op = base(fig, 'parrafo');
+  if (!op) return null;
+  const quien = quienEs('parrafo', fig);
+  /* bloques: [{ clave, titulo, frases: [{ clave, texto } o texto] }]; o solo frases (un bloque, con data-titulo) */
+  let nF = 0;
+  const frasesDe = l => (Array.isArray(l) ? l : listaBarra(l)).filter(o => o != null && o !== '').map(o => {
+    nF++;
+    const obj = o && typeof o === 'object', k = obj && o.clave != null ? String(o.clave) : 'f' + nF;
+    return { k, cls: nombreClase(k), texto: String(obj ? o.texto ?? '' : o), i: nF - 1, id: 'f:' + k };
+  });
+  const bl = leer(op('bloques'));
+  const bloques = Array.isArray(bl) && bl.length
+    ? bl.map((b, i) => { const k = String(b.clave ?? 'b' + (i + 1)); return { k, cls: nombreClase(k), titulo: b.titulo != null ? String(b.titulo) : '', lineas: si(b.lineas, false), frases: frasesDe(leer(b.frases) ?? []) }; })
+    : [{ k: 'b1', cls: 'b1', titulo: op('titulo') != null ? String(op('titulo')) : '', lineas: si(op('lineas'), false), frases: frasesDe(leer(op('frases')) ?? []) }];
+  const F = bloques.flatMap(b => b.frases.map(f => Object.assign(f, { b })));
+  if (!F.length) { avisar(`${quien}: faltan las frases (data-frases, o frases o bloques en su esquema)`); return null; }
+  const HUECOS = new Set();
+  F.forEach(f => { f.huecos = [...f.texto.matchAll(/\{([\w-]+)\}/g)].map(m => m[1]); f.huecos.forEach(h => HUECOS.add(h)); });
+  /* a quién nombra un estado: una frase (su clave o su número), un bloque (sus frases) o todas */
+  const REF = new Map();
+  const anotar = (r, ids) => { r = String(r).toLowerCase(); if (r && !REF.has(r)) REF.set(r, ids); };
+  F.forEach((f, i) => [f.k, f.cls, String(i + 1), 'f' + (i + 1)].forEach(r => anotar(r, [f.id])));
+  bloques.forEach(b => [b.k, b.cls].forEach(r => anotar(r, b.frases.map(f => f.id))));
+  const lista = v => {
+    const s = String(v ?? '').trim();
+    if (!s || /^no$/i.test(s)) return [];
+    if (/^tod[oa]s?$/i.test(s)) return F.map(f => f.id);
+    const out = [];
+    s.split(/[\s,]+/).filter(Boolean).forEach(t => { const r = REF.get(t.toLowerCase()); if (r) out.push(...r); else avisar(`${quien}: «${t}» no es una frase (${F.map(f => f.k).join(', ')}) ni un bloque (${bloques.map(b => b.k).join(', ')})`); });
+    return [...new Set(out)];
+  };
+  /* los textos de los huecos: «hueco:texto; hueco:texto», una ruta a un objeto { hueco: texto } o el objeto; «no» los vacía */
+  const leerTexto = t => { t = String(t ?? '').trim(); if (/^no$/i.test(t)) return ''; if (RUTA.test(t)) { const r = leer(t); return r == null ? '' : String(r); } return t; };
+  const textos = v => {
+    const out = {};
+    if (v == null) return out;
+    let x = typeof v === 'string' ? v.trim() : v;
+    if (typeof x === 'string' && (RUTA.test(x) || /^[{[]/.test(x))) x = leer(x);
+    if (x && typeof x === 'object') { for (const h in x) { if (HUECOS.has(h)) out[h] = leerTexto(x[h]); else avisar(`${quien}: «${h}» no es un hueco (${[...HUECOS].join(', ')})`); } return out; }
+    const s = String(x ?? '').trim();
+    if (!s) return out;
+    if (/^no$/i.test(s)) { HUECOS.forEach(h => { out[h] = ''; }); return out; }
+    s.split(/;(?=\s*[\w-]+\s*:)/).forEach(parte => {
+      const i = parte.indexOf(':'), h = i > 0 ? parte.slice(0, i).trim() : '';
+      if (!HUECOS.has(h)) { avisar(`${quien}: «${parte.trim()}» va como «hueco:texto» (${[...HUECOS].join(', ')})`); return; }
+      out[h] = leerTexto(parte.slice(i + 1));
+    });
+    return out;
+  };
+
+  /* ---------- estados ---------- */
+  const CLAVES_E = ['entra', 'sale', 'llenar', 'foco', 'ver'];
+  const normal = e => {
+    const o = {};
+    for (const k0 in e) {
+      const k = k0.trim(), v = String(e[k0] ?? '').trim();
+      if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
+      if (k === 'llenar') o.txt = textos(v);
+      else if (k === 'ver') o.ver = si(v, true);
+      else o[k] = lista(v);
+    }
+    return o;
+  };
+  const estados = estadosDe(op).map(normal);
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const auto = si(op('focoAuto'), true);
+  const inicial = { ver: true, ocultas: lista(op('ocultas')), foco: lista(op('foco')), txt: textos(op('llenar')) };
+  /* lo que entra o se llena toma el foco (si el estado no dice foco=) */
+  const siguiente = (s0, e) => {
+    const s = clon(s0), cambia = new Set();
+    if (e.entra) { e.entra.forEach(id => { if (s.ocultas.includes(id)) cambia.add(id); }); s.ocultas = s.ocultas.filter(id => !e.entra.includes(id)); }
+    if (e.sale) s.ocultas = [...new Set([...s.ocultas, ...e.sale])];
+    if (e.txt) for (const h in e.txt) { if ((s.txt[h] || '') !== e.txt[h]) F.forEach(f => { if (f.huecos.includes(h)) cambia.add(f.id); }); s.txt[h] = e.txt[h]; }
+    if (e.ver != null) s.ver = e.ver;
+    if (e.foco) s.foco = e.foco;
+    else if (auto && cambia.size) s.foco = [...cambia];
+    return s;
+  };
+
+  /* ---------- el HTML ---------- */
+  const nuevo = (tag, cls, padre) => { const e = document.createElement(tag); if (cls) e.className = cls; padre.append(e); return e; };
+  [...fig.children].forEach(c => { if (!c.matches('script, figcaption')) c.remove(); });
+  fig.classList.add('d-parrafo');
+  const raiz = nuevo('div', 'pa-raiz', fig);
+  const figcap = fig.querySelector(':scope > figcaption');
+  if (figcap) fig.append(figcap);
+  const anchoOp = num(op('ancho'), 0);
+  if (anchoOp) raiz.style.maxWidth = anchoOp + 'px';
+  raiz.style.setProperty('--pa-letra', Math.max(LETRA_MIN, num(op('letra'), 34)) + 'px');
+  const HUE = {};
+  bloques.forEach(b => {
+    b.el = nuevo('div', `pa-bloque b-${b.cls}`, raiz);
+    if (b.titulo) { b.tit = nuevo('p', 'pa-titulo', b.el); b.tit.innerHTML = M.t(b.titulo); }
+    const p = nuevo('p', 'pa-texto' + (b.lineas ? ' lineas' : ''), b.el);
+    b.frases.forEach((f, j) => {
+      if (j) p.append(' ');
+      f.el = nuevo('span', `pa-frase f-${f.cls}`, p);
+      M.t(f.texto).split(/(\{[\w-]+\})/).filter(Boolean).forEach(t => {
+        const m = t.match(/^\{([\w-]+)\}$/);
+        if (!m) { nuevo('span', '', f.el).innerHTML = t; return; }
+        const h = nuevo('span', `pa-hueco h-${nombreClase(m[1])} vacio`, f.el);
+        h.dataset.hueco = m[1];
+        (HUE[m[1]] = HUE[m[1]] || []).push(h);
+      });
+    });
+  });
+
+  /* ---------- lo que se ve en cada estado ---------- */
+  let st = null;
+  const OPF = (s, f, n) => s.ocultas.includes(f.id) ? 0 : s.foco.length && !s.foco.includes(f.id) ? n : 1;
+  const OPB = (s, b, n) => Math.max(0, ...b.frases.map(f => s.ocultas.includes(f.id) ? 0 : 1)) * (s.foco.length && !b.frases.some(f => s.foco.includes(f.id)) ? n : 1);
+  const escribir = (h, t) => { h.innerHTML = t ? M.t(t) : ''; h.classList.toggle('vacio', !t); h.classList.toggle('lleno', !!t); };
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const n = ATEN_D();
+    if (s0.ver !== s1.ver) tl.fromTo(raiz, { opacity: s0.ver ? 1 : 0 }, { opacity: s1.ver ? 1 : 0, duration: .45, immediateRender: false }, at);
+    F.forEach(f => { const a = OPF(s0, f, n), b = OPF(s1, f, n); if (a !== b) tl.fromTo(f.el, { opacity: a }, { opacity: b, duration: .45, immediateRender: false }, at); });
+    bloques.forEach(b => { if (!b.tit) return; const a = OPB(s0, b, n), c = OPB(s1, b, n); if (a !== c) tl.fromTo(b.tit, { opacity: a }, { opacity: c, duration: .45, immediateRender: false }, at); });
+    /* APARECER: el hueco se llena (lo de antes se va primero) */
+    let k = 0;
+    HUECOS.forEach(h => {
+      const a = s0.txt[h] || '', b = s1.txt[h] || '';
+      if (a === b) return;
+      const t = at + (k++) * .15 + (a ? .25 : 0);
+      (HUE[h] || []).forEach(el => {
+        if (a) tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, t - .25);
+        tl.call(escribir, [el, b], t);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, t);
+      });
+    });
+    tl.call(() => fig.dispatchEvent(new CustomEvent('parrafo:cambio', { bubbles: true, detail: Object.assign(x.estado(), { figura: fig }) })), null, at + .5);
+  };
+  const nombreDe = id => id.slice(2);
+  const x = { libre: null };
+  Object.assign(x, {
+    /* queda ya en su estado inicial (sin verse): la entrada solo la muestra */
+    reset() {
+      pararLibre(x);
+      st = clon(inicial);
+      const n = ATEN_D();
+      gsap.set(raiz, { opacity: 0, y: 0 });
+      F.forEach(f => gsap.set(f.el, { opacity: OPF(st, f, n) }));
+      bloques.forEach(b => { if (b.tit) gsap.set(b.tit, { opacity: OPB(st, b, n) }); });
+      HUECOS.forEach(h => (HUE[h] || []).forEach(el => { escribir(el, st.txt[h] || ''); gsap.set(el, { opacity: 1 }); }));
+    },
+    entrada(tl, at) { tl.fromTo(raiz, { opacity: 0, y: 14 }, { opacity: inicial.ver ? 1 : 0, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at); },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a2) => _ir(siguiente(st, nn), t, a2)); },
+    estado: () => { const s = clon(st || inicial); return { ocultas: s.ocultas.map(nombreDe), foco: s.foco.map(nombreDe), textos: Object.fromEntries(Object.entries(s.txt).filter(([, t]) => t)), ver: s.ver }; },
+    /* el párrafo tal como se lee (sin las frases ocultas), para copiarlo o comprobarlo */
+    texto: () => { const s = st || inicial; return F.filter(f => !s.ocultas.includes(f.id)).map(f => sinTags(f.texto.replace(/\{([\w-]+)\}/g, (m0, h) => s.txt[h] || '__'))).join(' '); }
   });
   return x;
 });
@@ -7060,7 +7729,7 @@ M.componente('figure.medida', fig => {
     if (l.length !== 2 || l[0] === l[1]) { avisar(`${quien}: ${que}=«${v}» pide dos marcas (${que}=a b)`); return null; }
     return l;
   };
-  const CLAVES_E = ['marca', 'tono', 'cero', 'dominio', 'diferencia', 'veces', 'negar', 'resaltar', 'bajo-piso', 'piso', 'techo', 'desempeno', 'atenuar', 'foco', 'cifras', 'arrastrar', 'ver', 'puntos', 'alinear', 'rangos'];
+  const CLAVES_E = ['marca', 'tono', 'cero', 'dominio', 'diferencia', 'veces', 'negar', 'resaltar', 'bajo-piso', 'piso', 'techo', 'desempeno', 'atenuar', 'foco', 'cifras', 'arrastrar', 'ver', 'puntos', 'alinear', 'rangos', 'candado'];
   const soloUna = k => { if (paralelo) avisar(`${quien}: ${k}= es de una sola regla (sin data-reglas)`); return !paralelo; };
   const normal = e => {
     const o = {};
@@ -7116,6 +7785,8 @@ M.componente('figure.medida', fig => {
         else avisar(`${quien}: rangos=«${v}» (los límites en orden: rangos=18 30 50 80; si, con «rangos» en sus datos; o no)`);
       }
       else if (k === 'bajo-piso' || k === 'piso' || k === 'techo') o[k === 'bajo-piso' ? 'bajo' : k] = si(v, true);
+      /* (14 dic; cosecha de la Clase 4) el dibujo del candado del cero fijo se va o vuelve con un fundido; la raya del cero se queda */
+      else if (k === 'candado') { if (fijo) o.cand = si(v, true); else avisar(`${quien}: candado= es para una regla con data-cero="fijo"`); }
       else if (k === 'desempeno') {
         if (!paralelo) { avisar(`${quien}: desempeno= es de las reglas en paralelo (data-reglas)`); continue; }
         if (no) { o.des = null; continue; }
@@ -7146,9 +7817,9 @@ M.componente('figure.medida', fig => {
   const ultimo = { cero: -1, des: -1 };
   estados.forEach((e, i) => { if (e.m) for (const k in e.m) C[k.toLowerCase()].ultimo = i; if (e.cero != null) ultimo.cero = i; if (e.des !== undefined) ultimo.des = i; });
   const clon = s => JSON.parse(JSON.stringify(s));
-  const CAMPOS = ['cero', 'dom', 'dif', 'veces', 'negP', 'negV', 'resal', 'bajo', 'piso', 'techo', 'des', 'aten', 'foco', 'cifras', 'arr', 'ver', 'n', 'pts', 'ptsU', 'alin', 'rg'];
+  const CAMPOS = ['cero', 'dom', 'dif', 'veces', 'negP', 'negV', 'resal', 'bajo', 'piso', 'techo', 'des', 'aten', 'foco', 'cifras', 'arr', 'ver', 'n', 'pts', 'ptsU', 'alin', 'rg', 'cand'];
   const llanoS = { ver: true, n: 0, m: Object.fromEntries(casos.map(c => [c.k, null])), tono: Object.fromEntries(casos.map(c => [c.k, c.tono])), cero: c0, dom: null, dif: null, veces: [],
-    negP: null, negV: false, resal: null, bajo: false, piso: false, techo: false, des: null, aten: [], foco: 'no', cifras: si(op('cifras'), true), arr: [], pts: [], ptsU: false, alin: null, rg: null };
+    negP: null, negV: false, resal: null, bajo: false, piso: false, techo: false, des: null, aten: [], foco: 'no', cifras: si(op('cifras'), true), arr: [], pts: [], ptsU: false, alin: null, rg: null, cand: true };
   const siguiente = (s0, e) => {
     const s = clon(s0);
     if (e.m) Object.assign(s.m, e.m);
@@ -7667,6 +8338,8 @@ M.componente('figure.medida', fig => {
     /* el cero: corre la numeración y las marcas se quedan (TRANSFORMAR) */
     if (hayTir && (s0.cero !== s1.cero || e.ceroRuta)) fin = Math.max(fin, viajar(tl, at, s0.cero, e.ceroRuta || [s1.cero], v => { vivo.c = v; }, false));
     if (e.intenta) { temblar(tl, at); fin = Math.max(fin, at + .95); }
+    /* (14 dic) candado=no|si: el dibujo del candado se funde */
+    if (tirCand && s0.cand !== s1.cand) fundir(tirCand, s0.cand ? 1 : 0, s1.cand ? 1 : 0, tl, at, .35);
     /* el desempeño */
     if (gDes && s1.des == null && s0.des != null) tl.call(() => { vivo.des = null; pintar(); }, null, at + .3);
     else if (gDes && s1.des != null) {
@@ -7775,6 +8448,7 @@ M.componente('figure.medida', fig => {
       gsap.set([raiz, ...gReglas], { opacity: 1 });
       gsap.set([...fijos, ...reglas.flatMap(R => [...R.g.children].filter(c => c !== R.linea))], { opacity: 0 });
       gsap.set([gDif, gResal, gNeg, gBajo, gRecP, gRecT, gCop, gDes, gRg].filter(Boolean), { opacity: 0 });
+      if (tirCand) gsap.set(tirCand, { opacity: 1 });
       reglas.forEach(R => { gsap.set(R.linea, { opacity: 1 }); A.ocultarTrazo(R.linea); });
       pintar();
     },
@@ -7790,6 +8464,8 @@ M.componente('figure.medida', fig => {
         st = Object.assign(clon(st), { alin: inicial.alin });
         tl.call(() => { vivo.al = 1; vivo.vlo = inicial.alin[0]; vivo.vhi = inicial.alin[1]; pintar(); }, null, at);
       }
+      /* (14 dic) con candado=no en data-inicial, la regla entra ya sin el dibujo del candado */
+      if (tirCand && !inicial.cand) { st = Object.assign(clon(st), { cand: false }); tl.set(tirCand, { opacity: 0, immediateRender: false }, at); }
       _ir(clon(inicial), tl, at + .5 + (reglas.length - 1) * .12, eIni);
     },
     pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at, e)),

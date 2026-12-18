@@ -1,0 +1,239 @@
+<!-- 01-apertura: D2 a D6 del Word (todas sueltas).
+     · D2 «La pregunta de hoy» (C1): pregunta ancla, cinco subpreguntas y árbol completo de la Unidad 2 con momento «clase6».
+     · D3 «Tres situaciones con frecuencias» (C3): un caso a la vez con su lámina a la derecha (.ej-par; puerta 3, 17 dic).
+     · D4 «El miedo más intenso» (C4): la lámina bajo el título con los cinco miedos rotulados, que se retira al primer clic
+       (puerta 3, 17 dic); después, la pregunta con cinco opciones y la base en bruto (8 filas de DATOS.miedos.base).
+     · D5 «Una variable o dos» (C9): primera bifurcación del árbol a escala 1,2 («bifurcacion», «una», «dos») y bloques univariado / bivariado con i.separador; la nota de cada paso bajo su rótulo y todo en el centro óptico (18 dic).
+     · D6 «Análisis de frecuencias» (C1): título de sección con nueve tarjetas en 3 × 3 (medidas; tablas y barras; torta, apiladas e histograma), cada una con un ejemplo pequeño (17 dic, ronda 2). -->
+
+<!-- D2 · La pregunta de hoy (C1) -->
+<section class="diapositiva arriba apertura ap-d2" id="apertura-d2" data-composicion="C1">
+  <h2 id="d2-titulo">La pregunta de hoy</h2>
+  <p class="pregunta pregunta-ancla" id="d2-pregunta" data-paso="1">Si nos situáramos en una base de datos, ¿qué principios deberíamos seguir para presentar información que nos sea útil?</p>
+  <ul class="lista ap-subpreguntas grupo" id="d2-subpreguntas">
+    <li data-paso="2">¿Cuántos casos hay en cada categoría?</li>
+    <li data-paso="2">¿Qué parte del total es cada una?</li>
+    <li data-paso="2">¿Cómo se ve de un vistazo?</li>
+    <li data-paso="2">¿Se reparten igual dos grupos?</li>
+    <li data-paso="2">¿Qué podemos decir, y qué no?</li>
+  </ul>
+  <figure class="arbol ap-arbol-d2" id="d2-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase6" data-paso="3"
+          data-estados="DATOS.esquemas.unidad2.momentos.clase6" data-pasos-en="4"
+          aria-label="Árbol de la Unidad 2: ¿Qué quiero describir?, cuántas variables, de qué tipo y cinco hojas con su pregunta, su medida y su gráfico; se encienden las dos hojas de frecuencias y contingencia"></figure>
+  <!-- sin la nota «hoy: estas dos hojas» desde la ronda 3 (17 dic): el árbol solo muestra las hojas de esta clase -->
+</section>
+
+<!-- D3 · Tres situaciones con frecuencias (C3): un caso a la vez, la ficha a la izquierda y su lámina a la derecha
+     (.ej-par data-lado="derecha"); al avanzar, el anterior se va (puerta 3, 17 dic). Al final, los tres en pequeño, con su lámina,
+     también para el PDF. -->
+<section class="diapositiva arriba apertura ap-d3" id="apertura-d3" data-composicion="C3">
+  <h2>Tres situaciones con frecuencias</h2>
+  <p class="ap-consigna" data-paso="1">¿Qué concluirían en cada caso?</p>
+  <div class="ej-par" data-lado="derecha" data-paso="2" data-sale="ocultar">
+    <figure class="ej-lamina"><img src="medios/laminas/L3-bienestar.jpg" width="1920" height="1080" alt="Una estudiante conversa con una consejera en la oficina de bienestar universitario; afuera esperan otros estudiantes"></figure>
+    <div class="ej-ficha">
+      <p class="ej-tema">Caso 1</p>
+      <p class="ej-variable">Bienestar universitario</p>
+      <p class="ej-cats">Un servicio de bienestar atendió <span class="mono">250</span> consultas el último semestre y las clasificó por motivo: el <b class="mono principal">40 %</b> fueron por ansiedad, el <b class="mono secundario">25 %</b> por estado de ánimo y el resto por otros motivos.</p>
+      <p class="ej-escala"><b>¿Qué grupo de apoyo abrirían primero?</b></p>
+    </div>
+  </div>
+  <div class="ej-par" data-lado="derecha" data-paso="3" data-sale="ocultar">
+    <figure class="ej-lamina"><img src="medios/laminas/L4-sedes.jpg" width="1920" height="1080" alt="Dos campus universitarios lado a lado: uno grande, con muchos estudiantes, y uno pequeño, con pocos"></figure>
+    <div class="ej-ficha">
+      <p class="ej-tema">Caso 2</p>
+      <p class="ej-variable">Dos sedes</p>
+      <p class="ej-cats">Una universidad tiene dos sedes: la A, con <span class="mono">3.000</span> estudiantes, y la B, con <span class="mono">500</span>. En una encuesta, <b class="mono principal">30</b> estudiantes de la A y <b class="mono secundario">10</b> de la B reportaron haber vivido acoso.</p>
+      <p class="ej-escala"><b>¿En cuál sede hay más acoso?</b></p>
+    </div>
+  </div>
+  <div class="ej-par" data-lado="derecha" data-paso="4" data-sale="ocultar">
+    <figure class="ej-lamina"><img src="medios/laminas/L5-satisfaccion.jpg" width="1920" height="1080" alt="Una persona llena una encuesta en papel en la recepción de un centro de atención psicológica"></figure>
+    <div class="ej-ficha">
+      <p class="ej-tema">Caso 3</p>
+      <p class="ej-variable">Satisfacción con un servicio</p>
+      <p class="ej-cats">Un centro de atención psicológica preguntó a <span class="mono">200</span> usuarios qué tan satisfechos estaban: el <b class="mono principal">72 %</b> respondió satisfecho o muy satisfecho y el <b class="mono secundario">10 %</b>, insatisfecho.</p>
+      <p class="ej-escala"><b>¿Mantendrían el servicio como está?</b></p>
+    </div>
+  </div>
+  <div class="ap-d3-final" data-paso="5">
+    <div class="ap-d3-mini"><img src="medios/laminas/L3-bienestar.jpg" width="1920" height="1080" alt=""><p><b>Bienestar universitario.</b> El <span class="mono">40 %</span> de <span class="mono">250</span> consultas fue por ansiedad. <span class="ap-d3-preg">¿Qué grupo de apoyo abrirían primero?</span></p></div>
+    <div class="ap-d3-mini"><img src="medios/laminas/L4-sedes.jpg" width="1920" height="1080" alt=""><p><b>Dos sedes.</b> <span class="mono">30</span> reportes en la A (<span class="mono">3.000</span>) y <span class="mono">10</span> en la B (<span class="mono">500</span>). <span class="ap-d3-preg">¿En cuál hay más acoso?</span></p></div>
+    <div class="ap-d3-mini"><img src="medios/laminas/L5-satisfaccion.jpg" width="1920" height="1080" alt=""><p><b>Satisfacción con un servicio.</b> El <span class="mono">72 %</span> de <span class="mono">200</span> usuarios está satisfecho. <span class="ap-d3-preg">¿Lo mantendrían como está?</span></p></div>
+  </div>
+</section>
+
+<!-- D4 · El miedo más intenso (C4) -->
+<section class="diapositiva arriba apertura ap-d4" id="apertura-d4" data-composicion="C4">
+  <h2>El miedo más intenso</h2>
+  <!-- la lámina abre la diapositiva bajo el título, con el nombre de cada miedo abajo de su panel, y se retira al primer clic
+       (puerta 3, 17 dic: «solo al inicio»; antes iba en franja, donde solo se veía el avión) -->
+  <figure class="medio lamina ap-lamina-miedos" id="d4-lamina" data-modo="pagina" data-paso="0" data-sale="ocultar">
+    <img src="medios/laminas/L1-miedos.jpg" width="1920" height="1080"
+         alt="Personas anónimas ante las cinco situaciones del cuestionario de miedos: una araña, un balcón alto, un avión, un ascensor y una jeringa">
+    <div class="ap-miedos-rotulos" aria-hidden="true">
+      <span>Animales</span><span>Alturas</span><span>Volar</span><span>Lugares cerrados</span><span>Sangre e inyecciones</span>
+    </div>
+  </figure>
+  <div class="grupo ap-d4-cuerpo">
+    <div class="pila ap-d4-izq">
+      <p class="ap-d4-intro" data-paso="1">Se preguntó a <span class="mono">120</span> personas (<span class="mono">60</span> mujeres y <span class="mono">60</span> hombres): «¿Cuál de estas situaciones le produce más miedo?». Cada una eligió una sola opción.</p>
+      <ul class="lista ap-d4-opciones" data-paso="1">
+        <li>Animales (arañas, serpientes).</li>
+        <li>Alturas.</li>
+        <li>Volar.</li>
+        <li>Lugares cerrados.</li>
+        <li>Sangre e inyecciones.</li>
+      </ul>
+      <p class="nota ap-d4-cita" data-paso="5">Datos de ejemplo, con el patrón de los estudios sobre miedos específicos (Fredrikson et al., 1996; Curtis et al., 1998).</p>
+    </div>
+    <div class="pila ap-d4-der">
+      <div class="grupo ap-base-marco" id="d4-base-marco">
+        <table class="tabla ap-base grupo" id="d4-base" aria-label="Base en bruto de miedos específicos: primeras 8 filas de 120 personas con número, sexo y miedo">
+          <thead class="grupo">
+            <tr data-paso="2">
+              <th class="num col-num">número</th>
+              <th class="col-sexo">sexo</th>
+              <th class="col-miedo">miedo</th>
+            </tr>
+          </thead>
+          <tbody class="grupo">
+            <tr data-paso="2"><td class="num col-num">1</td><td class="col-sexo">Mujer</td><td class="col-miedo">Volar</td></tr>
+            <tr data-paso="2"><td class="num col-num">2</td><td class="col-sexo">Mujer</td><td class="col-miedo">Alturas</td></tr>
+            <tr data-paso="2"><td class="num col-num">3</td><td class="col-sexo">Mujer</td><td class="col-miedo">Volar</td></tr>
+            <tr data-paso="2"><td class="num col-num">4</td><td class="col-sexo">Hombre</td><td class="col-miedo">Alturas</td></tr>
+            <tr data-paso="2"><td class="num col-num">5</td><td class="col-sexo">Mujer</td><td class="col-miedo">Volar</td></tr>
+            <tr data-paso="2"><td class="num col-num">6</td><td class="col-sexo">Mujer</td><td class="col-miedo">Alturas</td></tr>
+            <tr data-paso="2"><td class="num col-num">7</td><td class="col-sexo">Mujer</td><td class="col-miedo">Sangre e inyecciones</td></tr>
+            <tr data-paso="2"><td class="num col-num">8</td><td class="col-sexo">Mujer</td><td class="col-miedo">Alturas</td></tr>
+          </tbody>
+          <tfoot class="grupo">
+            <tr class="ap-base-mas" data-paso="2">
+              <td colspan="3">… <span class="mono">120</span> filas</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="ap-recuadro-col" id="d4-rec-miedo" data-paso="3" data-sale="ocultar"></div>
+        <div class="ap-recuadro-col" id="d4-rec-sexo" data-paso="4" data-sale="ocultar"></div>
+      </div>
+      <div class="relevo ap-d4-notas">
+        <p class="ap-nota-foco" data-paso="3" data-sale="ocultar">una sola respuesta por persona</p>
+        <p class="ap-nota-foco" data-paso="4" data-sale="ocultar">60 mujeres y 60 hombres</p>
+        <p class="ap-nota-foco ap-nota-tinta2" data-paso="5">todavía sin resumir</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D5 · Una variable o dos (C9) -->
+<section class="diapositiva arriba apertura ap-d5" id="apertura-d5" data-composicion="C9">
+  <h2>Una variable o dos</h2>
+  <p class="ap-d5-intro" data-paso="1">Con la misma base se pueden decir dos clases de cosas.</p>
+  <figure class="arbol ap-arbol-d5" id="d5-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase6" data-forma="crece" data-ancho-nodo="250" data-foco="cuantas" data-paso="1"
+          data-estados="DATOS.esquemas.unidad2.momentos.una | DATOS.esquemas.unidad2.momentos.dos" data-pasos-en="4 6"
+          aria-label="Primera bifurcación del árbol de la Unidad 2: ¿Cuántas variables?, con las ramas Una y Dos"></figure>
+  <div class="grupo ap-d5-frases">
+    <div class="grupo ap-d5-bloque" id="d5-bloque-una">
+      <p class="ap-d5-rotulo" data-paso="2">Sobre una variable (Análisis univariados)</p>
+      <p class="ap-nota-foco ap-d5-nota" id="d5-nota-una" data-paso="4">una sola columna de la base</p>
+      <ul class="lista ap-d5-lista grupo">
+        <li data-paso="2">Hay <span class="mono">60</span> mujeres y <span class="mono">60</span> hombres.</li>
+        <li data-paso="3">El <span class="mono">30 %</span> eligió los animales como su mayor miedo.</li>
+      </ul>
+    </div>
+    <div class="grupo ap-d5-bloque" id="d5-bloque-dos">
+      <p class="ap-d5-rotulo" data-paso="5">Sobre dos variables a la vez (Análisis bivariados)</p>
+      <p class="ap-nota-foco ap-d5-nota" id="d5-nota-dos" data-paso="6">dos columnas a la vez</p>
+      <ul class="lista ap-d5-lista grupo">
+        <li data-paso="5">El <span class="mono">40 %</span> de las mujeres eligió los animales, frente al <span class="mono">20 %</span> de los hombres.</li>
+        <li data-paso="5">Sangre e inyecciones lo eligió el <span class="mono">10 %</span> en los dos grupos.</li>
+      </ul>
+    </div>
+  </div>
+  <i class="separador horizontal ap-d5-sep" data-paso="5"></i>
+</section>
+
+<!-- D6 · Análisis de frecuencias (C1): título de sección con nueve tarjetas, cada una con un ejemplo pequeño de la clase
+     (puerta 3, 17 dic: «son listas, coloquemos en chiquito ejemplos de cada uno»). Arriba, los números (paso 1); abajo, las
+     tablas y los gráficos que los muestran (paso 2). Las miniaturas son SVG sin cifras; los datos son los de la clase. -->
+<section class="diapositiva titulo-seccion apertura ap-d6" id="apertura-d6" data-composicion="C1">
+  <h2>Análisis de frecuencias</h2>
+  <div class="ap-d6-tarjetas mini-grilla">
+    <div class="mini-tarjeta" data-paso="1">
+      <p class="mini-nombre">Frecuencia absoluta</p>
+      <div class="mini-ej"><p class="mini-cifra">Perro: <i>f</i> = <span class="mono">32</span></p><p class="mini-nota">de <span class="mono">80</span> personas</p></div>
+    </div>
+    <div class="mini-tarjeta" data-paso="1">
+      <p class="mini-nombre">Frecuencia relativa</p>
+      <div class="mini-ej"><p class="mini-cifra mono">32 / 80 = 0,40</p><p class="mini-nota">la parte del total</p></div>
+    </div>
+    <div class="mini-tarjeta" data-paso="1">
+      <p class="mini-nombre">Porcentaje</p>
+      <div class="mini-ej"><p class="mini-cifra mono">0,40 × 100 = 40 %</p><p class="mini-nota">la misma parte, de 0 a 100</p></div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Tabla de frecuencias</p>
+      <div class="mini-ej">
+        <table class="mini-tabla">
+          <tr><th>Cronotipo</th><th><i>f</i></th></tr>
+          <tr><td>Matutino</td><td class="mono">6</td></tr>
+          <tr><td>Intermedio</td><td class="mono">20</td></tr>
+          <tr><td>Vespertino</td><td class="mono">14</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Tabla de contingencia</p>
+      <div class="mini-ej">
+        <table class="mini-tabla">
+          <tr><th></th><th>Animales</th><th>Alturas</th></tr>
+          <tr><td>Mujeres</td><td class="mono">24</td><td class="mono">9</td></tr>
+          <tr><td>Hombres</td><td class="mono">12</td><td class="mono">21</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Gráfico de barras</p>
+      <div class="mini-ej">
+        <svg class="mini-svg" viewBox="0 0 320 170" width="320" height="170" aria-label="Barras separadas del género musical favorito, de la más a la menos frecuente">
+          <rect class="b1" x="0" y="4" width="300" height="24" rx="3"/><rect class="b2" x="0" y="38" width="250" height="24" rx="3"/>
+          <rect class="b2" x="0" y="72" width="200" height="24" rx="3"/><rect class="b3" x="0" y="106" width="150" height="24" rx="3"/>
+          <rect class="b3" x="0" y="140" width="100" height="24" rx="3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Gráfico de torta</p>
+      <div class="mini-ej">
+        <svg class="mini-svg ap-mini-torta" viewBox="0 0 170 170" width="170" height="170" aria-label="Torta del cronotipo: intermedio la mitad, vespertino y matutino el resto">
+          <path class="b1" d="M85,85 L85,5 A80,80 0 0 1 85,165 Z"/><path class="b2" d="M85,85 L85,165 A80,80 0 0 1 20.3,38 Z"/>
+          <path class="b3" d="M85,85 L20.3,38 A80,80 0 0 1 85,5 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Barras apiladas al 100 %</p>
+      <div class="mini-ej">
+        <svg class="mini-svg" viewBox="0 0 320 130" width="320" height="130" aria-label="Dos barras al 100 %, mujeres y hombres, partidas en sus miedos">
+          <text x="0" y="40" class="mini-rot">M</text>
+          <rect class="b1" x="40" y="16" width="112" height="34"/><rect class="b2" x="152" y="16" width="42" height="34"/>
+          <rect class="b3" x="194" y="16" width="56" height="34"/><rect class="b4" x="250" y="16" width="42" height="34"/><rect class="b5" x="292" y="16" width="28" height="34"/>
+          <text x="0" y="104" class="mini-rot">H</text>
+          <rect class="b1" x="40" y="80" width="56" height="34"/><rect class="b2" x="96" y="80" width="98" height="34"/>
+          <rect class="b3" x="194" y="80" width="56" height="34"/><rect class="b4" x="250" y="80" width="42" height="34"/><rect class="b5" x="292" y="80" width="28" height="34"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Histograma</p>
+      <div class="mini-ej">
+        <svg class="mini-svg" viewBox="0 0 320 170" width="320" height="170" aria-label="Histograma de los minutos al día en redes: barras pegadas">
+          <rect class="b1" x="5" y="119" width="44" height="51"/><rect class="b1" x="49" y="51" width="44" height="119"/>
+          <rect class="b1" x="93" y="0" width="44" height="170"/><rect class="b1" x="137" y="17" width="44" height="153"/>
+          <rect class="b1" x="181" y="68" width="44" height="102"/><rect class="b1" x="225" y="119" width="44" height="51"/>
+          <rect class="b1" x="269" y="136" width="44" height="34"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

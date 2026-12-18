@@ -1,0 +1,361 @@
+/* 01-apertura.css: estilos propios de las diapositivas D2 a D6 (secuencia 01-apertura).
+   Solo variables de motor/paleta.css. Piso estricto de 26 px; listas a 36 px (32 px en columnas laterales). */
+
+/* ---------- comunes de 01-apertura ---------- */
+.apertura .ap-nota-foco {
+  margin: 0;
+  font: 600 29px/1.25 var(--sans);
+  color: var(--principal);
+}
+.apertura .ap-nota-foco.ap-nota-tinta2 {
+  color: var(--tinta-2);
+}
+
+/* ---------- D2 · La pregunta de hoy ---------- */
+#apertura-d2 #d2-pregunta {
+  position: absolute;
+  left: 140px;
+  top: 224px;
+  width: 1640px;
+  max-width: 1640px;
+  margin: 0;
+  font: 400 64px/1.18 var(--serif);
+  letter-spacing: -.014em;
+  transform-origin: left top;
+}
+/* las cinco subpreguntas, centradas y en pastillas de color (puerta 3, 17 dic); entran en cascada en el paso 2 */
+#apertura-d2 #d2-subpreguntas {
+  position: absolute;
+  left: 140px;
+  top: 470px;
+  width: 1640px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+#apertura-d2 #d2-subpreguntas > li {
+  margin: 0;
+  padding: 10px 34px 12px;
+  border-radius: 999px;
+  border: 3px solid var(--principal);
+  background: var(--principal-tinte);
+  color: var(--tinta);
+  font: 600 34px/1.25 var(--sans);
+  text-align: center;
+}
+#apertura-d2 #d2-subpreguntas > li::before { content: none; }
+/* el árbol que crece (ronda 3, 17 dic): con solo las hojas de la clase, ocupa el ancho y queda centrado en el alto del cuerpo */
+#apertura-d2 #d2-arbol {
+  position: absolute;
+  left: 140px;
+  top: 200px;
+  width: 1640px;
+  height: 800px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+#apertura-d2 #d2-arbol > svg.d-svg {
+  margin: 0;
+  width: 1640px;
+  height: auto;
+  max-height: 800px;
+}
+/* Desde el 17 dic el árbol cabe a escala 1 (hoja y análisis aparte), así que la letra es la del motor: sin compensación */
+#apertura-d2 #d2-nota-hojas {
+  position: absolute;
+  left: 1350px;
+  top: 410px;
+  max-width: 420px;
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--principal-tinte);
+  border-left: 6px solid var(--principal);
+  border-radius: 0 10px 10px 0;
+  color: var(--tinta);
+  font: 600 28px/1.25 var(--sans);
+}
+#apertura-d2 svg.ap-d2-guias {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+#apertura-d2 svg.ap-d2-guias path {
+  fill: none;
+  stroke: var(--principal);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- D3 · Tres situaciones: un caso por paso, la ficha a la izquierda y la lámina a la derecha (.ej-par, 17 dic) ---------- */
+/* 18 dic: el bloque baja 64 px, al centro óptico (antes quedaba pegado al título y con 236 px vacíos abajo) */
+#apertura-d3 { --ej-y: 382px; --ej-lamina: 840px; }
+#apertura-d3 .ap-consigna {
+  position: absolute;
+  left: 140px;
+  top: 288px;
+  margin: 0;
+  font: 500 38px/1.3 var(--sans);
+  color: var(--tinta);
+}
+#apertura-d3 .ej-par .ej-ficha { border-width: 4px; background: var(--principal-tinte); }
+#apertura-d3 .ej-par .ej-tema { color: var(--principal); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+#apertura-d3 .ej-par .ej-cats { font-size: 31px; }
+#apertura-d3 .ej-par .ej-escala { border-top-color: var(--principal); }
+#apertura-d3 .ej-par .ej-escala b { font-weight: 600; }
+#apertura-d3 .ap-d3-final {
+  position: absolute;
+  left: 140px;
+  top: 382px;
+  width: 1640px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+#apertura-d3 .ap-d3-mini img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; }
+#apertura-d3 .ap-d3-mini p { margin: 16px 0 0; max-width: none; font: 400 28px/1.32 var(--sans); color: var(--tinta); }
+#apertura-d3 .ap-d3-mini .ap-d3-preg { display: block; margin-top: 8px; color: var(--principal); font-weight: 600; }
+
+/* ---------- D4 · El miedo más intenso ---------- */
+/* la lámina abre bajo el título (no a página completa: el título no queda encima de los paneles) y se retira al primer clic */
+#lienzo #apertura-d4 #d4-lamina[data-modo="pagina"] {
+  left: 140px;
+  top: 224px;
+  width: 1640px;
+  height: 760px;
+  border-radius: 10px;
+}
+#lienzo #apertura-d4 #d4-lamina[data-modo="pagina"]::after { display: none; }
+/* el nombre de cada miedo, pequeño y en el secundario, abajo de su panel (los paneles están cada 19,5 % del ancho) */
+#apertura-d4 .ap-miedos-rotulos {
+  position: absolute;
+  left: 1.2%;
+  right: 1.2%;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  pointer-events: none;
+}
+#apertura-d4 .ap-miedos-rotulos > span {
+  padding: 6px 18px 7px;
+  border: 2px solid var(--secundario);
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--secundario);
+  font: 600 27px/1.2 var(--sans);
+  white-space: nowrap;
+}
+/* Espacio reservado cuando medios/laminas/L1-miedos.jpg todavía no existe */
+#lienzo #apertura-d4 #d4-lamina.lamina-pendiente {
+  left: 140px !important;
+  top: 224px !important;
+  width: 1640px !important;
+  height: 760px !important;
+  border-radius: 8px !important;
+  border: 2px dashed color-mix(in srgb, var(--tinta-2) 42%, var(--fondo));
+  background: transparent;
+  pointer-events: none;
+}
+#lienzo #apertura-d4 #d4-lamina.lamina-pendiente::after {
+  display: none;
+}
+#lienzo #apertura-d4 #d4-lamina.lamina-pendiente img {
+  display: none;
+}
+
+#apertura-d4 .ap-d4-cuerpo {
+  position: absolute;
+  left: 140px;
+  top: 224px;
+  width: 1640px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 656px;
+  column-gap: 120px;
+  align-items: start;
+}
+#apertura-d4 .ap-d4-izq {
+  gap: 28px;
+}
+#apertura-d4 .ap-d4-intro {
+  font: 400 32px/1.38 var(--sans);
+  max-width: none;
+}
+#apertura-d4 .ap-d4-opciones > li {
+  font: 400 32px/1.36 var(--sans);
+}
+#apertura-d4 .ap-d4-opciones > li + li {
+  margin-top: 12px;
+}
+#apertura-d4 .ap-d4-cita {
+  margin-top: 20px;
+  font: 400 26px/1.36 var(--sans);
+  color: var(--tinta-2);
+  max-width: none;
+}
+
+#apertura-d4 .ap-d4-der {
+  gap: 22px;
+}
+#apertura-d4 .ap-base-marco {
+  position: relative;
+  width: 100%;
+}
+#apertura-d4 table.ap-base {
+  width: 100%;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 400 28px/1.25 var(--sans);
+  table-layout: fixed;
+}
+#apertura-d4 .ap-base thead th {
+  border-top: 3px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  padding: 10px 16px;
+  font: 600 28px/1.2 var(--sans);
+}
+#apertura-d4 .ap-base tbody td {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--linea);
+  vertical-align: middle;
+}
+#apertura-d4 .ap-base tfoot tr.ap-base-mas td {
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--tinta);
+  color: var(--tinta-2);
+  font: italic 400 27px/1.25 var(--sans);
+  text-align: center;
+}
+#apertura-d4 .ap-base .col-num { width: 130px; text-align: right; }
+#apertura-d4 .ap-base .col-sexo { width: 166px; }
+#apertura-d4 .ap-base .col-miedo { width: 360px; }
+
+#apertura-d4 .ap-base :is(th, td) {
+  transition: color .35s, filter .35s;
+}
+#apertura-d4 .ap-base.foco-miedo .col-miedo {
+  color: var(--principal);
+  font-weight: 600;
+}
+#apertura-d4 .ap-base.foco-miedo :is(.col-num, .col-sexo),
+#apertura-d4 .ap-base.foco-miedo .ap-base-mas td {
+  filter: opacity(var(--atenuado));
+}
+#apertura-d4 .ap-base.foco-sexo .col-sexo {
+  color: var(--principal);
+  font-weight: 600;
+}
+#apertura-d4 .ap-base.foco-sexo :is(.col-num, .col-miedo),
+#apertura-d4 .ap-base.foco-sexo .ap-base-mas td {
+  filter: opacity(var(--atenuado));
+}
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-base :is(th, td) {
+  filter: none;
+}
+
+#apertura-d4 .ap-recuadro-col {
+  position: absolute;
+  margin: 0;
+  border: 4px solid var(--principal);
+  border-radius: 10px;
+  pointer-events: none;
+}
+#apertura-d4 .ap-d4-notas {
+  min-height: 40px;
+  padding-left: 4px;
+}
+
+/* ---------- D5 · Una variable o dos ---------- */
+#apertura-d5 {
+  padding-top: 78px;
+}
+#apertura-d5 > h2 {
+  margin-bottom: 22px;
+}
+#apertura-d5 .ap-d5-intro {
+  font: 400 36px/1.35 var(--sans);
+  margin-top: 0;
+}
+#apertura-d5 #d5-arbol {
+  position: absolute;
+  left: 140px;
+  top: 256px;
+  width: 600px;
+  margin: 0;
+}
+#apertura-d5 #d5-arbol > svg.d-svg {
+  margin: 0;
+  overflow: hidden;
+}
+#apertura-d5 #d5-arbol .r-cuantas-1.ap-rama-atenuada {
+  filter: opacity(var(--atenuado));
+  transition: filter .4s;
+}
+:is(body.imprimir, body.desplazar) #apertura-d5 #d5-arbol .r-cuantas-1.ap-rama-atenuada {
+  filter: none;
+}
+/* 18 dic: left, top, width y height de la columna (y top del árbol) los pone preparar(), en el centro óptico */
+#apertura-d5 .ap-d5-frases {
+  position: absolute;
+  left: 896px;
+  top: 256px;
+  width: 884px;
+  height: 680px;
+  margin: 0;
+}
+#apertura-d5 .ap-d5-bloque {
+  position: absolute;
+  left: 0;
+  width: 960px;
+  margin: 0;
+  transition: filter .45s;
+}
+#apertura-d5 #d5-bloque-una { top: 12px; }
+#apertura-d5 #d5-bloque-dos { top: 382px; }
+#apertura-d5 .ap-d5-bloque.ap-atenuado {
+  filter: opacity(var(--atenuado));
+}
+:is(body.imprimir, body.desplazar) #apertura-d5 .ap-d5-bloque.ap-atenuado {
+  filter: none;
+}
+#apertura-d5 .ap-d5-rotulo {
+  margin: 0 0 6px;
+  font: 600 34px/1.25 var(--serif);
+  color: var(--principal);
+  max-width: none;
+}
+#apertura-d5 .ap-d5-bloque.ap-atenuado .ap-d5-rotulo {
+  color: var(--tinta);
+}
+/* la nota del paso 4 o 6, bajo su rótulo (18 dic) */
+#apertura-d5 .ap-d5-nota {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+#apertura-d5 .ap-d5-lista > li {
+  font: 400 34px/1.38 var(--sans);
+}
+#apertura-d5 .ap-d5-lista > li + li {
+  margin-top: 14px;
+}
+#apertura-d5 .ap-d5-sep {
+  --x: 896px;
+  --y: 594px;
+  --ancho: 884px;
+}
+
+/* ---------- D6 · Análisis de frecuencias: nueve tarjetas en 3 × 3 con un ejemplo pequeño (ronda 2, 17 dic; pieza del motor .mini-tarjeta).
+   Fila 1 (paso 1): las tres medidas, raya del principal. Filas 2 y 3 (paso 2): las seis formas, raya del secundario. ---------- */
+#apertura-d6 > h2 { font-size: 80px; }
+#apertura-d6 > h2::before { margin-bottom: 26px; }
+/* las tarjetas son la pieza del motor .mini-tarjeta (18 dic, cosecha de la Clase 6); aquí solo el lugar y el alto */
+#apertura-d6 .ap-d6-tarjetas { margin-top: 30px; width: 1640px; --mini-alto: 212px; }

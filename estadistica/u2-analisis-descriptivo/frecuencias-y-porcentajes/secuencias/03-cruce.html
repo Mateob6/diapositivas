@@ -1,0 +1,225 @@
+<!-- 03-cruce: forma 2 del contador (la tabla de contingencia, S4-cruce: los miedos por sexo). Va antes que los gráficos
+     (17 dic, ronda 2). Diapositivas sueltas: el botón Fila | Columna (.variantes, preferencia «porcentaje-cruce», por defecto
+     fila) es el hilo de D17 a D19. Datos en 03-cruce.js (DATOS.cruce4, derivados de DATOS.miedos), que usan también la D18
+     (04-graficar) y la D20 (05-reporte), que cargan después.
+     · D17 «Tabla de contingencia» (C4): el cuadro a la izquierda; a la derecha, la pregunta, el caso y la tabla con su botón.
+     · D19 «La tabla de contingencia en el programa» (C13): programa (jamovi · R · Python) y, adentro, fila o columna. -->
+
+<!-- D17 · Tabla de contingencia (C4): el cuadro a la izquierda (x = 140, 620 px); a la derecha (800 a 1780), la pregunta,
+     el caso y la tabla de 900 px con su botón Fila | Columna -->
+<section class="diapositiva arriba cruce cruce-d17" id="cruce-d17" data-composicion="C4">
+  <h2>Tabla de contingencia</h2>
+  <ol class="forma-contador" aria-label="Formas de representar: 2 de 6">
+    <li class="vista">1 Frecuencias</li><li class="actual">2 Contingencia</li><li>3 Barras</li>
+    <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
+  </ol>
+  <div class="c17-c4">
+  <div class="def-caja c17-def-caja" data-paso="1">
+    <p class="def-nombre">Tabla de contingencia</p>
+    <ul class="lista c17-lista">
+      <li>La <b>tabla de contingencia</b> cuenta los casos de cada <b>combinación</b> de categorías de dos variables.</li>
+      <li><b>Porcentaje de fila:</b> cada fila suma <b>100 %</b>. <b>Porcentaje de columna:</b> cada columna suma <b>100 %</b>.</li>
+      <li>Sirve para comparar <b>grupos</b> de distinto tamaño.</li>
+    </ul>
+  </div>
+  <div class="c17-der">
+    <div class="c17-intro" data-paso="2">
+      <p class="c17-pregunta">¿Se reparten igual dos grupos?</p>
+      <p class="c17-caso">Los miedos, según el sexo</p>
+    </div>
+    <div class="c17-tabla" data-paso="3">
+      <div class="variantes c17-variantes" data-preferencia="porcentaje-cruce" data-defecto="fila" data-titulo="Porcentaje">
+        <div data-variante="fila" data-rotulo="Fila">
+          <figure class="tabla-esquema cruce-tabla" id="cruce-d17-tf"
+                  data-columnas="sexo=Sexo | animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones | total=Total"
+                  data-anchos="14 15 14 11 15 19 12" data-ancho="980" data-letra="30" data-lineas="1"
+                  data-filas="mujeres hombres ambos" data-llenar="DATOS.cruce4.nombres" data-contar="si"
+                  data-estados="llenar=DATOS.cruce4.cuentas | foco=animales | llenar=DATOS.cruce4.fila | foco=animales alturas | foco=no"
+                  data-pasos-en="3 4 5 6 7"
+                  aria-label="Tabla de contingencia de los miedos según el sexo (N = 120): mujeres 24, 9, 12, 9 y 6; hombres 12, 21, 12, 9 y 6. Por fila: mujeres 40 %, 15 %, 20 %, 15 % y 10 %; hombres 20 %, 35 %, 20 %, 15 % y 10 %"></figure>
+          <p class="guia-nota c17-nota" data-paso="4" data-sale="ocultar" data-guia="#cruce-d17-tf | td.c-animales" data-lado="abajo">cuántos hay en cada combinación</p>
+          <p class="guia-nota c17-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d17-tf" data-lado="abajo" data-alinear="fin">Ahora, sobre el total de cada fila</p>
+        </div>
+        <div data-variante="columna" data-rotulo="Columna">
+          <figure class="tabla-esquema cruce-tabla" id="cruce-d17-tc"
+                  data-columnas="sexo=Sexo | animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones | total=Total"
+                  data-anchos="14 15 14 11 15 19 12" data-ancho="980" data-letra="30" data-lineas="1"
+                  data-filas="mujeres hombres ambos" data-llenar="DATOS.cruce4.nombres" data-contar="si"
+                  data-estados="llenar=DATOS.cruce4.cuentas | foco=animales | llenar=DATOS.cruce4.columna | foco=animales alturas | foco=no"
+                  data-pasos-en="3 4 5 6 7"
+                  aria-label="Tabla de contingencia de los miedos según el sexo (N = 120), con porcentajes de columna: animales, mujeres 66,7 % y hombres 33,3 %; alturas, 30 % y 70 %; volar, lugares cerrados y sangre e inyecciones, 50 % y 50 %"></figure>
+          <p class="guia-nota c17-nota" data-paso="4" data-sale="ocultar" data-guia="#cruce-d17-tc | td.c-animales" data-lado="abajo">cuántos hay en cada combinación</p>
+          <p class="guia-nota c17-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d17-tc" data-lado="abajo" data-alinear="fin">Ahora, sobre el total de cada columna</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="guia-recuadro c17-recuadro" data-paso="7" data-guia="#cruce-d17 .c17-variantes | .variantes-pestana:last-child" data-margen="6"></div>
+  <p class="guia-nota c17-nota" data-paso="7" data-guia="#cruce-d17 .c17-variantes | .variantes-pestana:last-child" data-lado="derecha">Prueben «Columna»: cada columna suma 100 %</p>
+</section>
+
+<!-- D19 · La tabla de contingencia en el programa (C13): programa por fuera y fila o columna por dentro (seis variantes).
+     jamovi: Pedir a la izquierda y Leer a la derecha (recortes sin la tabla «Pruebas de χ²» ni la columna Total, para que la
+     letra no baje). R y Python: Pedir arriba y Leer abajo, porque el código pide todo el ancho -->
+<section class="diapositiva arriba cruce cruce-d19" id="cruce-d19" data-composicion="C13">
+  <h2>La tabla de contingencia en el programa</h2>
+  <ol class="forma-contador" aria-label="Formas de representar: 2 de 6">
+    <li class="vista">1 Frecuencias</li><li class="actual">2 Contingencia</li><li>3 Barras</li>
+    <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
+  </ol>
+  <div class="variantes c19-programa" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento c19-proc-jamovi">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <div class="relevo c19-pedir">
+          <div class="c19-pedir-1" data-paso="1">
+          <p class="proc-ruta">Frecuencias → Tablas de contingencia → Muestras independientes; sexo en Filas y miedo en Columnas</p>
+          <div class="c19-cap c19-cap-dialogo">
+            <figure class="pantalla" data-recorte="592 420 470 185" aria-label="Cuadro de Tablas de contingencia de jamovi con sexo en Filas y miedo en Columnas">
+              <img src="medios/jamovi/miedos-contingencia-cuentas.png" width="2560" height="1600" alt="Tablas de contingencia en jamovi: sexo en Filas y miedo en Columnas">
+            </figure>
+          </div>
+          </div>
+          <div class="c19-pct" data-paso="3">
+            <div class="variantes c19-anidada" data-preferencia="porcentaje-cruce" data-defecto="fila" data-titulo="Porcentaje">
+              <div data-variante="fila" data-rotulo="Fila">
+                <p class="proc-ruta">Celdas → Porcentajes: Fila</p>
+                <div class="c19-cap c19-cap-celdas">
+                  <figure class="pantalla" data-recorte="548 1150 200 136" data-regiones="fila 585 1155 125 44" data-recuadro-en="3:fila" aria-label="Celdas de jamovi: en Porcentajes, Fila marcada">
+                    <img src="medios/jamovi/miedos-contingencia-fila.png" width="2560" height="1600" alt="Celdas en jamovi con el porcentaje de Fila marcado">
+                  </figure>
+                </div>
+              </div>
+              <div data-variante="columna" data-rotulo="Columna">
+                <p class="proc-ruta">Celdas → Porcentajes: Columna</p>
+                <div class="c19-cap c19-cap-celdas">
+                  <figure class="pantalla" data-recorte="548 1150 200 136" data-regiones="col 585 1198 160 44" data-recuadro-en="3:col" aria-label="Celdas de jamovi: en Porcentajes, Columna marcada">
+                    <img src="medios/jamovi/miedos-contingencia-columna.png" width="2560" height="1600" alt="Celdas en jamovi con el porcentaje de Columna marcado">
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <div class="relevo c19-leer">
+            <div class="c19-cap c19-cap-cuentas" data-paso="2">
+              <figure class="pantalla" data-recorte="1140 550 900 220" data-regiones="c24 1405 680 80 42" data-recuadro-en="2:c24" aria-label="Tabla de contingencia de jamovi con las cuentas: Hombre 21, 12, 9, 6 y 12; Mujer 9, 24, 9, 6 y 12; Total 30, 36, 18, 12 y 24">
+                <img src="medios/jamovi/miedos-contingencia-cuentas.png" width="2560" height="1600" alt="Tabla de contingencia de sexo por miedo en jamovi, con las cuentas">
+              </figure>
+            </div>
+            <div class="c19-leer-pct" data-paso="4">
+              <p class="proc-ruta">La tabla de contingencia con sus porcentajes.</p>
+              <div class="variantes c19-anidada c19-sin-pestanas" data-preferencia="porcentaje-cruce" data-defecto="fila">
+                <div data-variante="fila" data-rotulo="Fila">
+                  <div class="c19-cap c19-cap-tabla">
+                    <figure class="pantalla" data-recorte="1140 550 1040 345" data-regiones="p40 1510 768 110 42" data-recuadro-en="4:p40" aria-label="Tabla de contingencia de jamovi con el porcentaje de fila: Mujer, animales 24 y 40,0 %">
+                      <img src="medios/jamovi/miedos-contingencia-fila.png" width="2560" height="1600" alt="Tabla de contingencia en jamovi con Observado y % de fila">
+                    </figure>
+                  </div>
+                </div>
+                <div data-variante="columna" data-rotulo="Columna">
+                  <div class="c19-cap c19-cap-tabla">
+                    <figure class="pantalla" data-recorte="1140 550 1090 345" data-regiones="p67 1560 768 110 42" data-recuadro-en="4:p67" aria-label="Tabla de contingencia de jamovi con el porcentaje de columna: Mujer, animales 24 y 66,7 %">
+                      <img src="medios/jamovi/miedos-contingencia-columna.png" width="2560" height="1600" alt="Tabla de contingencia en jamovi con Observado y % de columna">
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento c19-proc-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <div class="relevo c19-pedir">
+          <pre class="codigo" data-paso="1"><span class="comentario"># Miedo más intenso según el sexo: tabla de contingencia (datos de ejemplo, N = 120)</span>
+miedos &lt;- read.csv("miedos.csv")
+table(miedos$sexo, miedos$miedo)   <span class="comentario"># las cuentas</span></pre>
+          <div class="c19-pct" data-paso="3">
+            <div class="variantes c19-anidada" data-preferencia="porcentaje-cruce" data-defecto="fila" data-titulo="Porcentaje">
+              <div data-variante="fila" data-rotulo="Fila"><pre class="codigo">prop.table(table(miedos$sexo, miedos$miedo), 1) * 100   <span class="comentario"># porcentaje de fila</span></pre></div>
+              <div data-variante="columna" data-rotulo="Columna"><pre class="codigo">prop.table(table(miedos$sexo, miedos$miedo), 2) * 100   <span class="comentario"># porcentaje de columna</span></pre></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Las cuentas y después los porcentajes</p>
+          <div class="relevo c19-salidas">
+            <pre class="salida" data-paso="2">        
+         Alturas Animales Lugares cerrados Sangre e inyecciones Volar
+  Hombre      21       12                9                    6    12
+  Mujer        9       <mark class="c19-24">24</mark>                9                    6    12</pre>
+            <div class="c19-leer-pct" data-paso="4">
+              <div class="variantes c19-anidada c19-sin-pestanas" data-preferencia="porcentaje-cruce" data-defecto="fila">
+                <div data-variante="fila" data-rotulo="Fila"><pre class="salida">        
+         Alturas Animales Lugares cerrados Sangre e inyecciones Volar
+  Hombre      35       20               15                   10    20
+  Mujer       15       <mark class="c19-p">40</mark>               15                   10    20</pre></div>
+                <div data-variante="columna" data-rotulo="Columna"><pre class="salida">        
+          Alturas Animales Lugares cerrados Sangre e inyecciones    Volar
+  Hombre 70.00000 33.33333         50.00000             50.00000 50.00000
+  Mujer  30.00000 <mark class="c19-p">66.66667</mark>         50.00000             50.00000 50.00000</pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento c19-proc-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <div class="relevo c19-pedir">
+          <pre class="codigo" data-paso="1"><span class="comentario"># Miedo más intenso según el sexo: tabla de contingencia (datos de ejemplo, N = 120)</span>
+import pandas as pd
+pd.set_option("display.width", 120)   <span class="comentario"># para que la tabla no se corte</span>
+miedos = pd.read_csv("miedos.csv")
+print(pd.crosstab(miedos["sexo"], miedos["miedo"]))   <span class="comentario"># las cuentas</span></pre>
+          <div class="c19-pct" data-paso="3">
+            <div class="variantes c19-anidada" data-preferencia="porcentaje-cruce" data-defecto="fila" data-titulo="Porcentaje">
+              <div data-variante="fila" data-rotulo="Fila"><pre class="codigo"><span class="comentario"># porcentaje de fila</span>
+print(pd.crosstab(miedos["sexo"], miedos["miedo"], normalize="index") * 100)</pre></div>
+              <div data-variante="columna" data-rotulo="Columna"><pre class="codigo"><span class="comentario"># porcentaje de columna</span>
+print(pd.crosstab(miedos["sexo"], miedos["miedo"], normalize="columns") * 100)</pre></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Las cuentas y después las proporciones por 100</p>
+          <div class="relevo c19-salidas">
+            <pre class="salida" data-paso="2">miedo   Alturas  Animales  Lugares cerrados  Sangre e inyecciones  Volar
+sexo                                                                    
+Hombre       21        12                 9                     6     12
+Mujer         9        <mark class="c19-24">24</mark>                 9                     6     12</pre>
+            <div class="c19-leer-pct" data-paso="4">
+              <div class="variantes c19-anidada c19-sin-pestanas" data-preferencia="porcentaje-cruce" data-defecto="fila">
+                <div data-variante="fila" data-rotulo="Fila"><pre class="salida">miedo   Alturas  Animales  Lugares cerrados  Sangre e inyecciones  Volar
+sexo                                                                    
+Hombre     35.0      20.0              15.0                  10.0   20.0
+Mujer      15.0      <mark class="c19-p">40.0</mark>              15.0                  10.0   20.0</pre></div>
+                <div data-variante="columna" data-rotulo="Columna"><pre class="salida">miedo   Alturas   Animales  Lugares cerrados  Sangre e inyecciones  Volar
+sexo                                                                     
+Hombre     70.0  33.333333              50.0                  50.0   50.0
+Mujer      30.0  <mark class="c19-p">66.666667</mark>              50.0                  50.0   50.0</pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <i data-paso="2" data-verbo="señalar" data-de="#cruce-d19 .c19-24" data-atenuar="no"></i>
+  <i data-paso="4" data-verbo="señalar" data-de="#cruce-d19 .c19-p" data-atenuar="no"></i>
+</section>

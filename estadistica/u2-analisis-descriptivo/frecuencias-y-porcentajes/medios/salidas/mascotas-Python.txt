@@ -1,0 +1,7 @@
+mascota
+Perro           32
+Ninguna         20
+Gato            12
+Perro y gato     8
+Otra             8
+Name: count, dtype: int64

@@ -1,0 +1,21 @@
+/* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
+   motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* El contador de pastillas bajo el título (ol.forma-contador) pasó al motor el 18 dic (cosecha de la Clase 6). */
+
+/* ---- D11 · Formas de representar: las seis formas, con el mismo dibujo, en grande (dos columnas de tres) ---- */
+#t2-d11 > ol.forma-lista {
+  position: static; display: grid; grid-template-columns: repeat(2, max-content); grid-auto-flow: column; grid-template-rows: repeat(3, auto);
+  column-gap: 28px; row-gap: 18px; margin: 56px 0 0; padding: 0; list-style: none;
+}
+#t2-d11 > ol.forma-lista > li {
+  margin: 0; padding: 6px 26px; border: 3px solid var(--principal); border-radius: 999px;
+  font: 400 36px/1.25 var(--sans); color: var(--principal); white-space: nowrap;
+}
+#t2-d11 > ol.forma-lista > li::before { content: none; }
+
+/* ---- Ronda 2, E2: el cuadro de definición, igual en todas las diapositivas que lo llevan (D7 a D20): x = 140, 620 px,
+        arranca con el cuerpo (y ≈ 240) y sus viñetas van en 30 px; la columna del caso va de 800 a 1780 ---- */
+#lienzo .diapositiva .def-caja .lista > li { font-size: 30px; line-height: 1.32; }
+
+/* Los rótulos del cuadro de definición (.def-caja .def-rotulo) pasaron al motor el 18 dic (cosecha de la Clase 6). */

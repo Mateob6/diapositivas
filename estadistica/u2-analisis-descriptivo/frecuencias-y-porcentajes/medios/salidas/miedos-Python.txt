@@ -1,0 +1,12 @@
+miedo   Alturas  Animales  Lugares cerrados  Sangre e inyecciones  Volar
+sexo                                                                    
+Hombre       21        12                 9                     6     12
+Mujer         9        24                 9                     6     12
+miedo   Alturas  Animales  Lugares cerrados  Sangre e inyecciones  Volar
+sexo                                                                    
+Hombre     35.0      20.0              15.0                  10.0   20.0
+Mujer      15.0      40.0              15.0                  10.0   20.0
+miedo   Alturas   Animales  Lugares cerrados  Sangre e inyecciones  Volar
+sexo                                                                     
+Hombre     70.0  33.333333              50.0                  50.0   50.0
+Mujer      30.0  66.666667              50.0                  50.0   50.0
