@@ -251,6 +251,7 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 
 /* ---------- referencias APA (sangría francesa) ---------- */
 .referencias { list-style: none; max-width: 1500px; }
+.diapositiva.referencias { max-width: none; }   /* la clase va también en la sección, y la angostaba (el pie se montaba en el PDF) */
 .referencias > li { font: 400 28px/1.45 var(--sans); padding-left: 1.5em; text-indent: -1.5em; }
 .referencias > li + li { margin-top: 18px; }
 
