@@ -29,3 +29,6 @@
 :is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla:not(.cr-tabla-b) tr:last-child td { border-bottom: 2px solid var(--linea-fila); }
 :is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla-b { top: 498px; }
 :is(body.imprimir, body.desplazar) #cierre-d28 > figure.cr-tipos { left: 275px; top: 616px; width: 880px; height: 340px; }
+/* en inglés dos filas pasan a dos renglones y la tabla tocaba el diagrama */
+html[lang="en"] :is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla { font-size: 23.5px; }
+html[lang="en"] :is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla :is(th, td):first-child { width: 300px; }

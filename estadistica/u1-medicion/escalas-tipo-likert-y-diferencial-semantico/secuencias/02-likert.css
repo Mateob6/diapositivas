@@ -54,3 +54,5 @@
 #likert-d5 .lk-def .lista { max-width: none; }
 #likert-d5 .lk-def .lista > li { font-size: 34px; line-height: 1.26; }
 #likert-d5 .lk-def .lista > li + li { margin-top: 10px; }
+/* en la lectura de la D5 ya solo queda la primera afirmación: sin el recuadro de la segunda (en inglés asomaba junto a las barras) */
+:is(body.imprimir, body.desplazar) #likert .lk-item.lk-curso ~ .lk-guias [data-frase="2"] { display: none; }
