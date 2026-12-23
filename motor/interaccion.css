@@ -206,6 +206,17 @@ svg .ficha.m-arrastrando { cursor: grabbing; }
 /* lectura (PDF y celular): el estado final, sin transiciones, y los botones no responden */
 :is(body.imprimir, body.desplazar) :is(.tarjeta, .tarjeta *, .tarjeta-chica, .tarjeta-chica *) { transition: none !important; }
 :is(body.imprimir, body.desplazar) .t-boton { pointer-events: none; cursor: default; }
+/* .arrastre con data-comprobar (22 dic): verde con ✓ o rojo con ✕, también en las fichas de un SVG */
+.ficha.m-acierto:not(svg *) { border-color: var(--acierto); background-color: var(--acierto-tinte); cursor: default; }
+.ficha.m-fallo:not(svg *) { border-color: var(--fallo); background-color: var(--fallo-tinte); }
+.ficha:is(.m-acierto, .m-fallo):not(svg *)::after { position: absolute; top: -20px; right: -20px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 28px/1 var(--sans); color: var(--fondo); }
+.ficha.m-acierto:not(svg *)::after { content: "✓"; background: var(--acierto); }
+.ficha.m-fallo:not(svg *)::after { content: "✕"; background: var(--fallo); }
+#lienzo svg .ficha.m-acierto :is(rect, ellipse, path) { stroke: var(--acierto); fill: var(--acierto-tinte); }
+#lienzo svg .ficha.m-fallo :is(rect, ellipse, path) { stroke: var(--fallo); fill: var(--fallo-tinte); }
+#lienzo svg text.m-signo { font: 700 36px var(--sans); text-anchor: middle; pointer-events: none; fill: var(--acierto); paint-order: stroke; stroke: var(--fondo); stroke-width: 8px; }
+#lienzo svg text.m-signo.fallo { fill: var(--fallo); }
 /* arrastrar a la bandeja (data-arrastrar="si"; 13 dic): la grande se toma con el ratón o el dedo; al soltar, ✓ en verde o ✕ en
    rojo (paleta.css: --acierto y --fallo, siempre con su signo) y el color se apaga al caer o al volver */
 .m-tarjetas.m-arrastrable .tarjeta { position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;

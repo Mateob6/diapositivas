@@ -1,0 +1,214 @@
+/* estilo-lados.css: el estilo «a los lados» (22 dic 2026; DECISIONES.md, «Estilo «a los lados»»; PLAN-ESTILO.md).
+   Se activa por clase con <html data-estilo="lados"> o, para probar, con ?estilo=lados. Sin esa marca no hace nada
+   (solo esconde las dos imágenes propias del estilo, para que una clase se pueda ver también sin él).
+
+   La regla que manda: SUMA, NO REEMPLAZA. Aquí solo hay aspecto (letra, escala, cajas, reparto). Ninguna regla oculta, quita ni
+   cambia de paso algo que haga una pieza: láminas que se encogen, guías, estados, arrastre y persistencia siguen igual.
+   Ningún color fijo: todo sale de paleta.css, así que sigue a la pareja y al fondo que elija quien mira.
+
+   Escala (px del lienzo): título 96 (84 con más de 31 letras, 72 con más de 40) · cita 50 · texto 38 · lista 36 · notas 34. Bajan de ahí el pie, el crédito,
+   las referencias y la letra de las figuras que todavía no tienen piso (ver «los dibujos», al final).
+   Piezas propias, para componer a los lados:
+     <div class="lado" style="--x: 1180px; --y: 230px; --w: 600px">…</div>     una columna suelta
+     <ul class="lista en-columna">                                             ideas sin viñeta, separadas por aire
+     <figure class="medio lamina ancha" data-modo="franja" data-lado="derecha">  abre completa, se encoge a un tercio y se queda
+     <figure class="portada-imagen"><img …></figure>                           la mitad de imagen de la portada (encuadre: --encuadre)
+     <figure class="seccion-imagen"><svg viewBox="0 0 800 1080">…</svg></figure> el dibujo de un título de sección (rect y line) */
+
+html:not([data-estilo="lados"]) :is(.portada-imagen, .seccion-imagen) { display: none; }
+
+html[data-estilo="lados"] {
+  --serif: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;     /* una sola letra; las cifras de Plex Sans ya miden todas lo mismo */
+  --mono: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --apagado: color-mix(in srgb, var(--tinta-2) 48%, var(--fondo));   /* el gris del contexto */
+  --vacio: color-mix(in srgb, var(--tinta-2) 20%, var(--fondo));     /* lo que falta o no cuenta */
+  --atenuado: .64;                                                   /* lo que ya no es foco todavía se lee */
+  /* los colores de la página, guardados: la portada y las secciones los cambian adentro (ver «a color pleno») */
+  --p-fondo: var(--fondo); --p-tinta: var(--tinta); --p-tinta-2: var(--tinta-2); --p-linea: var(--linea); --p-principal: var(--principal);
+  --p-sobre: var(--sobre-principal);
+  --pleno: var(--principal); --pleno-texto: var(--sobre-principal);
+}
+html[data-estilo="lados"][data-tema="oscuro"] { --pleno: var(--fondo); --pleno-texto: var(--tinta); }   /* a color pleno encandila */
+/* el código sí va en mono */
+html[data-estilo="lados"] :is(pre, code, .codigo-fuente) { --mono: "IBM Plex Mono", Menlo, monospace; }
+
+/* ---------- la diapositiva y el texto ---------- */
+html[data-estilo="lados"] .diapositiva { padding-top: 76px; }
+html[data-estilo="lados"] .diapositiva > h2 { font: 700 96px/1.05 var(--sans); letter-spacing: -.032em; }
+html[data-estilo="lados"] .diapositiva > h2.titulo-medio { font-size: 84px; line-height: 1.06; text-wrap: balance; }
+/* de 41 letras en adelante: un renglón o dos, pero siempre antes de y = 230, donde empieza un escenario a página completa */
+html[data-estilo="lados"] .diapositiva > h2.titulo-largo { font-size: 72px; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
+html[data-estilo="lados"] .diapositiva > .bajada { max-width: 1640px; }
+/* con un panel, el título no cruza la imagen (en oscuro no se leería) */
+html[data-estilo="lados"] .diapositiva:has(> figure.lamina[data-modo="panel"]:not([data-lado="izquierda"])) > h2 { max-width: 1000px; }
+:where(html[data-estilo="lados"]) :where(.diapositiva, .escenario) h3 { font: 700 42px/1.18 var(--sans); letter-spacing: -.012em; }
+html[data-estilo="lados"] :where(.diapositiva, .escenario) p:where(:not([class])) { font-size: 38px; line-height: 1.36; }
+html[data-estilo="lados"] :is(.bajada, p.nota, .nota) { font-size: 34px; line-height: 1.35; }
+html[data-estilo="lados"] .medio figcaption { font-size: 30px; }
+html[data-estilo="lados"] :where(.diapositiva) p.pregunta { font: 700 108px/1.16 var(--sans); letter-spacing: -.034em; }
+html[data-estilo="lados"] .cifra { font-weight: 700; letter-spacing: -.035em; }
+
+/* una columna suelta y la lista sin viñetas */
+html[data-estilo="lados"] .lado { position: absolute; left: var(--x, 140px); top: var(--y, 230px); width: var(--w, 560px); max-width: none; margin: 0; }
+html[data-estilo="lados"] .lista.en-columna { max-width: none; }
+html[data-estilo="lados"] .lista.en-columna > li { padding-left: 0; }
+html[data-estilo="lados"] .lista.en-columna > li::before { content: none; }
+html[data-estilo="lados"] .lista.en-columna > li + li { margin-top: 26px; }
+
+/* instrucciones: el número, grande y en el principal */
+html[data-estilo="lados"] .instrucciones > li { padding-left: 80px; font-size: 38px; line-height: 1.34; }
+html[data-estilo="lados"] .instrucciones > li::before { top: -10px; font: 700 64px/1 var(--sans); letter-spacing: -.03em; }
+html[data-estilo="lados"] .instrucciones > li + li { margin-top: 40px; }
+
+/* ---------- casi sin cajas: el espacio y la alineación agrupan; solo la definición lleva contorno ---------- */
+/* la definición sí lleva contorno (el docente, 22 dic): sin relleno, y más suave que el recuadro de las guías, que marca el foco */
+html[data-estilo="lados"] .def-caja { padding: 26px 32px 28px; border: 3px solid color-mix(in srgb, var(--principal) 55%, var(--fondo)); border-radius: 14px; background: none; }
+html[data-estilo="lados"] .def-caja .def-nombre { font: 700 40px/1.2 var(--sans); letter-spacing: -.012em; text-transform: none; }
+html[data-estilo="lados"] .def-caja .def-rotulo { font: 700 36px/1.2 var(--sans); }
+html[data-estilo="lados"] .def-caja .def-nombre + .def-rotulo { margin-top: 26px; }
+html[data-estilo="lados"] .def-caja .lista > li { padding-left: 0; }
+html[data-estilo="lados"] .def-caja .lista > li::before { content: none; }
+html[data-estilo="lados"] .def-caja .lista > li + li { margin-top: 22px; }
+html[data-estilo="lados"] .def-caja .lista + .def-rotulo { margin-top: 30px; }
+html[data-estilo="lados"] .recuadro { padding: 0; border: 0; border-radius: 0; background: none; }
+html[data-estilo="lados"] .recuadro.con-borde { padding: 22px 30px; }   /* la clase le puso borde (lo marca datos.js): el texto no se le pega */
+html[data-estilo="lados"] :where(.diapositiva, .escenario) :is(.recuadro, p.recuadro) { font-size: 38px; font-weight: 600; line-height: 1.32; }
+html[data-estilo="lados"] .recuadro b { color: var(--principal); }
+html[data-estilo="lados"] .recuadro.secundario b { color: var(--secundario); }
+
+/* las cajas del bloque: sin borde ni relleno; el foco se sigue marcando con su tinte */
+html[data-estilo="lados"] .bloque { font-size: 36px; }
+html[data-estilo="lados"] .bloque h3 { font-weight: 700; }
+html[data-estilo="lados"] .cajas > li { padding: 28px 30px 32px; border-color: transparent; background: transparent; }
+html[data-estilo="lados"] .cajas > li h3 { color: var(--c); }
+html[data-estilo="lados"] .cajas > li.es-foco { background: var(--c-tinte); border-color: transparent; }
+html[data-estilo="lados"] .cajas.con-linea > li > .barra { display: none; }
+
+/* la cita: sin marco; las comillas van con el texto */
+html[data-estilo="lados"] .cita { padding: 0; border: 0; }
+html[data-estilo="lados"] .cita p { font: 400 50px/1.32 var(--sans); letter-spacing: -.012em; }
+html[data-estilo="lados"] .cita .comillas { display: none; }
+html[data-estilo="lados"] .cita:has(.comillas) p:first-of-type::before { content: "«"; }
+html[data-estilo="lados"] .cita:has(.comillas) p:last-of-type::after { content: "»"; }
+html[data-estilo="lados"][lang="en"] .cita:has(.comillas) p:first-of-type::before { content: "“"; }
+html[data-estilo="lados"][lang="en"] .cita:has(.comillas) p:last-of-type::after { content: "”"; }
+html[data-estilo="lados"] .cita cite { font-size: 34px; }
+
+/* ejemplos con lámina, fichas pequeñas y procedimiento */
+html[data-estilo="lados"] .ej-par .ej-lamina { border-radius: 0; }
+html[data-estilo="lados"] .ej-par .ej-ficha { padding: 0; border: 0; border-radius: 0; }
+html[data-estilo="lados"] .ej-par .ej-tema { font: 700 36px/1.2 var(--sans); color: var(--principal); }
+html[data-estilo="lados"] .ej-par .ej-variable { font: 700 56px/1.1 var(--sans); letter-spacing: -.02em; }
+html[data-estilo="lados"] .ej-par :is(.ej-cats, .ej-escala) { font-size: 36px; }
+html[data-estilo="lados"] .ej-lista > li { font-size: 32px; }
+html[data-estilo="lados"] .mini-tarjeta { padding: 6px 0; border: 0; border-radius: 0; background: none; }
+html[data-estilo="lados"] .mini-tarjeta .mini-nombre { font: 700 32px/1.2 var(--sans); }
+html[data-estilo="lados"] .mini-tarjeta :is(.mini-nota, .mini-tabla) { font-size: 28px; }
+html[data-estilo="lados"] [data-composicion="C13"] .proc-cab { font: 700 36px/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; color: var(--principal); }
+html[data-estilo="lados"] [data-composicion="C13"] :is(.proc-ruta, .proc-col .lista) { font-size: 36px; }
+html[data-estilo="lados"] .paso-titulo { font-size: 40px; font-weight: 700; }
+html[data-estilo="lados"] .lista + .paso-titulo { margin-top: 44px; }
+html[data-estilo="lados"] .paso-n { padding: 0; margin-right: 10px; border-radius: 0; background: none; }
+
+/* el contador de una serie: palabras, no pastillas; las vistas en tinta, la actual en el principal */
+html[data-estilo="lados"] .diapositiva > ol.forma-contador { gap: 34px; margin-top: 14px; }
+html[data-estilo="lados"] .diapositiva > ol.forma-contador > li { padding: 0; border: 0; border-radius: 0; font-size: 30px; }
+html[data-estilo="lados"] .diapositiva > ol.forma-contador > li.vista { color: var(--tinta); }
+html[data-estilo="lados"] .diapositiva > ol.forma-contador > li.actual { background: none; color: var(--principal); font-weight: 700; }
+
+/* tabla y referencias */
+/* toda tabla lleva una línea entre filas (el docente, 22 dic): con letra grande y filas de dos renglones, sin ella no se sabe dónde termina cada una */
+html[data-estilo="lados"] { --linea-fila: color-mix(in srgb, var(--tinta-2) 38%, var(--fondo)); }
+html[data-estilo="lados"] .tabla tbody tr + tr > *, html[data-estilo="lados"] .d-tabla-esquema .te-tabla tbody tr + tr { border-top: 2px solid var(--linea-fila); }
+html[data-estilo="lados"] .tabla { font-size: 36px; }
+html[data-estilo="lados"] .tabla th { font-weight: 700; }
+html[data-estilo="lados"] .referencias > li { font-size: 31px; line-height: 1.42; }
+
+/* ---------- guía de mirada: igual que siempre, con la letra más grande ---------- */
+html[data-estilo="lados"] .guia-nota { font: 700 34px/1.2 var(--sans); letter-spacing: -.01em; }
+
+/* ---------- a color pleno: la portada y los títulos de sección ----------
+   Adentro, la página cambia de papeles: el fondo es el principal y todo lo demás va en el color que se lee sobre él. Así
+   el motivo, la regla o un dibujo de la clase se ven sin tocarlos. El menú «Apariencia» conserva los colores de la página. */
+html[data-estilo="lados"] :is(.portada, .titulo-seccion) {
+  --fondo: var(--pleno); --tinta: var(--pleno-texto); --tinta-2: var(--pleno-texto); --principal: var(--pleno-texto); --sobre-principal: var(--pleno);
+  --linea: color-mix(in srgb, var(--pleno-texto) 45%, var(--pleno)); background: var(--pleno); color: var(--pleno-texto); }
+html[data-estilo="lados"][data-tema="oscuro"] :is(.portada, .titulo-seccion) { --principal: var(--p-principal); --tinta-2: var(--p-tinta-2); --linea: var(--p-linea); }
+html[data-estilo="lados"] .botones-portada { --fondo: var(--p-fondo); --tinta: var(--p-tinta); --tinta-2: var(--p-tinta-2); --linea: var(--p-linea);
+  --principal: var(--p-principal); --sobre-principal: var(--p-sobre); }
+
+html[data-estilo="lados"] .portada > h1 { font: 700 190px/.98 var(--sans); letter-spacing: -.045em; }
+html[data-estilo="lados"] .portada > h1.largo { font-size: 128px; line-height: 1.02; letter-spacing: -.038em; }
+html[data-estilo="lados"] .portada > .antetitulo { font: 700 40px/1.2 var(--sans); letter-spacing: -.01em; }
+html[data-estilo="lados"] .portada > .sub { color: var(--tinta); }
+html[data-estilo="lados"] .portada > .pie { font: 700 38px/1.3 var(--sans); }
+html[data-estilo="lados"] .portada > .titulos { font-size: 34px; }
+/* con imagen: la mitad de color con el título y la mitad de imagen */
+html[data-estilo="lados"] .portada:has(> .portada-imagen) > h1 { max-width: 830px; font-size: 132px; }
+html[data-estilo="lados"] .portada:has(> .portada-imagen) > h1.largo { font-size: 98px; line-height: 1.04; }
+html[data-estilo="lados"] .portada:has(> .portada-imagen) > hr.regla { width: 560px; }
+html[data-estilo="lados"] .portada > .portada-imagen { position: absolute; right: 0; top: 0; width: 880px; height: 1080px; margin: 0; }
+html[data-estilo="lados"] .portada > .portada-imagen img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0;
+  object-fit: cover; object-position: var(--encuadre, 50% 50%); }
+
+html[data-estilo="lados"] .diapositiva.titulo-seccion > h2 { font-size: 150px; line-height: 1; letter-spacing: -.042em; }
+html[data-estilo="lados"] .titulo-seccion:has(> .seccion-imagen) > h2 { max-width: 800px; font-size: 136px; }
+html[data-estilo="lados"] .titulo-seccion > .seccion-imagen { position: absolute; right: 140px; top: 0; width: 800px; height: 1080px; margin: 0; }
+html[data-estilo="lados"] .seccion-imagen svg { display: block; width: 100%; height: 100%; }
+html[data-estilo="lados"] .seccion-imagen rect { fill: none; stroke: var(--principal); stroke-width: 7; }
+html[data-estilo="lados"] .seccion-imagen line { stroke: var(--principal); stroke-width: 14; stroke-linecap: round; }
+
+/* ---------- láminas: abren a página completa, se encogen y se quedan (eso lo hace objetos.js, igual que siempre) ----------
+   .ancha solo cambia el tamaño en que se quedan: un tercio, en vez de los 240 px de la franja */
+html[data-estilo="lados"] #lienzo figure.lamina.ancha[data-modo="franja"] { --lamina-ancho: 600px; --lamina-y: 230px; --lamina-alto: 720px; }
+/* el encuadre se pone con --encuadre (un object-position de la clase no alcanza: lo pisa objetos.css); el panel sigue alineado abajo */
+html[data-estilo="lados"] #lienzo figure.lamina.ancha[data-modo="franja"] img { object-position: var(--encuadre, 50% 50%); }
+html[data-estilo="lados"][data-tema="oscuro"] :is(figure.lamina, .portada-imagen, .ej-lamina) img { filter: brightness(.84); }
+
+/* ---------- controles: se notan y son todos de la misma forma ---------- */
+html[data-estilo="lados"] :is(.boton-portada, .registro-borrar, .t-boton) { border-width: 3px; border-color: var(--tinta-2); border-radius: 10px; color: var(--tinta); }
+html[data-estilo="lados"] .boton-portada { background: var(--fondo); font-size: 30px; font-weight: 600; }
+html[data-estilo="lados"] :is(.registro-borrar, .t-boton) { font-size: 32px; font-weight: 600; }
+html[data-estilo="lados"] :is(.boton-portada, .registro-borrar, .t-boton):is(:hover, :focus-visible) { border-color: var(--principal); }
+html[data-estilo="lados"] .botones-portada { top: 48px; right: 48px; }
+html[data-estilo="lados"] :is(.apariencia-fila > .rotulo, .apariencia-propia > summary) { font: 600 22px/1.1 var(--sans); letter-spacing: 0; text-transform: none; }
+html[data-estilo="lados"] :is(.perilla > .rotulo-control, .control > .rotulo-control) { font-size: 32px; }
+html[data-estilo="lados"] .perilla .valor-perilla { font: 700 46px/1 var(--sans); }
+
+/* registro en vivo */
+html[data-estilo="lados"] .registro-tabla, html[data-estilo="lados"] .registro-tabla :is(thead th, tbody th) { font-size: 34px; }
+html[data-estilo="lados"] .registro-tabla thead th { font-weight: 700; }
+/* debajo de unas barras, los encabezados conservan su letra: si crecieran, la columna se ensancharía y dejaría de caer bajo su barra */
+html[data-estilo="lados"] .pila:has(> figure.barras) > figure.registro .registro-tabla :is(thead th, tbody th) { font-size: 28px; font-weight: 600; }
+html[data-estilo="lados"] .pila:has(> figure.barras) > figure.registro .registro-tabla tbody th { font-weight: 500; }
+html[data-estilo="lados"] .registro-ejemplo { font-size: 30px; }
+
+/* ---------- el marco ---------- */
+html[data-estilo="lados"] :is(.pie-izq, .pie-der) { bottom: 34px; opacity: 1; }
+html[data-estilo="lados"] #lienzo:has(> :is(.portada, .titulo-seccion).on) > :is(#pie-izq, #pie-der) { color: var(--pleno-texto); }
+html[data-estilo="lados"] #lienzo:has(> .portada.on > .portada-imagen) > #pie-der { visibility: hidden; }   /* caería sobre la imagen */
+html[data-estilo="lados"] #lienzo:has(> :is(.portada, .titulo-seccion).on) > #progreso { background: var(--pleno-texto); }
+html[data-estilo="lados"][data-tema="oscuro"] #lienzo:has(> :is(.portada, .titulo-seccion).on) > #progreso { background: var(--p-principal); }
+html[data-estilo="lados"] :is(.portada, .titulo-seccion) > .pie-pagina > * { color: var(--pleno-texto); }
+
+/* ---------- los dibujos (fase 2) ----------
+   El piso de 34 px no está aquí: lo calcula conLetra (datos.js) para cada figura y lo escribe en --piso, porque la figura mide su
+   texto para armar cajas, márgenes y renglones. Aquí, solo el aspecto de la bandeja en renglones: un fondo suave, sin borde */
+html[data-estilo="lados"] .d-arbol.en-renglones rect.marco-bandeja { fill: color-mix(in srgb, var(--tinta-2) 9%, var(--fondo)); stroke: none; }
+html[data-estilo="lados"] .arbol-capa.en-renglones .tarjeta-chica .t-razon { font-style: normal; }
+
+/* ---------- mostrar cómo se hace algo en un programa (C13; modelo de la Clase 6, elegido por el docente el 23 dic) ----------
+   Los botones (jamovi, R, Python), siempre arriba a la izquierda, bajo el título o bajo el contador de formas. jamovi: Pedir | Leer, a
+   los lados, con sus capturas. R y Python con salida de texto (.procedimiento.en-codigo): Pedir arriba, con el código a todo el ancho, y
+   Leer debajo, primero la frase y después la salida. Con salida gráfica, el código a la izquierda y la figura a la derecha (sin en-codigo).
+   --prog-y corre el bloque; --proc-izq cambia el ancho de Pedir. */
+html[data-estilo="lados"] .variantes-pestanas { justify-content: flex-start; gap: 12px; margin-bottom: 14px; border-bottom-color: transparent; }
+html[data-estilo="lados"] .variantes-pestana { font-size: 34px; line-height: 1.1; padding: 6px 16px 8px; }
+html[data-estilo="lados"] [data-composicion="C13"] > .variantes { position: absolute; left: 140px; top: var(--prog-y, 176px); width: 1640px; margin: 0; }
+html[data-estilo="lados"] [data-composicion="C13"] > .forma-contador ~ .variantes { top: var(--prog-y, 248px); }
+html[data-estilo="lados"] [data-composicion="C13"] > .variantes .procedimiento { margin-top: 0; }
+html[data-estilo="lados"] [data-composicion="C13"] > .variantes .proc-cab { font-size: 40px; margin-bottom: 8px; }
+html[data-estilo="lados"] [data-composicion="C13"] .procedimiento.en-codigo { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+html[data-estilo="lados"] [data-composicion="C13"] .en-codigo pre { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0; }
+html[data-estilo="lados"] [data-composicion="C13"] .en-codigo .proc-ruta { margin: 0 0 12px; }
+html[data-estilo="lados"] [data-composicion="C13"] .en-codigo pre.salida { padding: 10px 22px; line-height: 1.24; }

@@ -1,16 +1,17 @@
 /* S2-puntos: la consigna, el campo de puntos a pantalla completa, la pila (barras, registro y cuentas) y la definición */
 #puntos { --esc-arriba: 185px; --esc-abajo: 1000px; }
-/* la caja del escenario (775 px) deja a la figura de barras en su ancho natural (763): si se encoge, la pila cambia de alto */
-#puntos-resp { --capa-c4: 805px; --esc-hueco: 60px; }
-#puntos-def { --capa-c8: 805px; --esc-hueco: 45px; }
+/* la caja del escenario deja a la figura de barras en su ancho natural: si se encoge, la pila cambia de alto */
+#puntos-resp { --capa-c4: 560px; --esc-hueco: 60px; }
+#puntos-def { --capa-c8: 760px; --esc-hueco: 30px; }
 
 /* el escenario: el campo llena la diapositiva (la caja del escenario empieza en 140, 185) y la pila la mueve el .js */
 #puntos > .escenario { pointer-events: none; }
 #puntos .campo { position: absolute; left: -140px; top: -185px; right: auto; bottom: auto; margin: 0; width: 1920px; height: 1080px; }
-#puntos .puntos-pila { position: absolute; left: 0; top: 0; align-items: flex-start; gap: 4px; }
-#puntos .puntos-pila > .barras { width: fit-content; margin: 0; }
+#puntos .puntos-pila { position: absolute; left: 0; top: 0; width: 860px; align-items: flex-start; gap: 4px; }
+#puntos .puntos-pila > .barras { width: 860px; margin: 0; }   /* fijo: la caja del escenario cambia de ancho y la encogía */
 #puntos .puntos-pila > .registro { position: relative; left: auto; top: auto; pointer-events: auto; }
-#puntos .registro-tabla thead th { padding-left: 4px; padding-right: 4px; }
+#puntos .registro-tabla thead th { padding-left: 2px; padding-right: 2px; }
+#lienzo #puntos .puntos-pila > .registro .registro-tabla :is(thead th, tbody th) { font-size: 34px; letter-spacing: -.03em; }
 #puntos .registro-tabla tbody th { padding-right: 8px; }
 
 /* las cuentas reales: la tabla del Word, traspuesta, con las columnas del registro */
@@ -29,7 +30,7 @@
 
 #puntos .m-registro { gap: 4px; }
 /* «adivinar», el rótulo de la línea del 50 %: va en el margen del eje, bajo su marca, para no ensanchar la figura */
-#puntos .puntos-adivinar { position: absolute; left: 0; top: 0; font: italic 400 26px/1 var(--sans); white-space: nowrap; visibility: hidden;
+#puntos .puntos-adivinar { position: absolute; left: 0; top: 0; font: italic 400 34px/1 var(--sans); white-space: nowrap; visibility: hidden;
   color: color-mix(in srgb, var(--principal) calc(var(--p-ref, 0) * 100%), var(--tinta)); }
 
 /* el marco que guía la mirada sobre la pila */
@@ -37,23 +38,34 @@
   border: 4px solid var(--principal); border-radius: 10px; visibility: hidden; pointer-events: none; }
 :is(body.imprimir, body.desplazar) #puntos .puntos-marco { display: none; }
 
-/* la consigna: la pregunta grande y las tres reglas debajo */
-#puntos-consigna .puntos-reglas { margin-top: 56px; max-width: 1300px; }
+/* la consigna: la pregunta enorme y las tres reglas debajo */
+#puntos-consigna .pregunta { text-wrap: balance; }
+#puntos-consigna .puntos-reglas { margin-top: 60px; max-width: 1640px; }
+#puntos-consigna .puntos-reglas > li { font-size: 40px; line-height: 1.3; }
+#puntos-consigna .puntos-reglas > li + li { margin-top: 22px; }
 
 /* las rondas: el título no se ve (el campo llena la diapositiva) y el rótulo de la ronda va arriba a la izquierda */
 #puntos-rondas .puntos-sin-ver { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#puntos-rondas .puntos-ronda { position: absolute; left: 140px; top: 64px; margin: 0; font: 500 40px/1 var(--sans); color: var(--tinta-2); }
+#puntos-rondas .puntos-ronda { position: absolute; left: 140px; top: 60px; margin: 0; font: 700 52px/1 var(--sans); color: var(--tinta-2); }
 
-/* lo que respondimos: la frase y la viñeta, en la columna de la derecha */
-#puntos-resp .puntos-lado { margin-top: 40px; }
-#puntos-resp .puntos-lado > * + * { margin-top: 36px; }
+/* lo que respondimos: la frase, grande, en la columna de la derecha */
+#puntos-resp .puntos-lado { margin-top: 90px; }
+#puntos-resp .puntos-lado .lista > li { padding-left: 0; font-size: 46px; line-height: 1.26; }
+#puntos-resp .puntos-lado .lista > li::before { content: none; }
 
-/* la definición, en la columna de la izquierda */
-#puntos-def .puntos-preg { font: 400 42px/1.2 var(--serif); margin-top: 0; }
-#puntos-def .puntos-def { margin-top: 18px; }
-#puntos-def .puntos-def > li { font-size: 32px; line-height: 1.3; filter: opacity(var(--p-at, 1)); }
-#puntos-def .puntos-def > li + li { margin-top: 10px; }
-#puntos-def .puntos-def > li.puntos-verbo { margin-left: 42px; }
+/* la definición: la pregunta frente al título; el cuadro a todo el ancho; los verbos a la izquierda, la pila a la derecha y
+   la última frase al pie */
+#puntos-def > .puntos-preg { position: absolute; left: 1110px; top: 82px; width: 670px; max-width: none; margin: 0; text-wrap: balance; font: 400 38px/1.24 var(--sans); color: var(--tinta-2); }
+#puntos-def > ul.puntos-def { position: absolute; left: 140px; top: 342px; width: 745px; max-width: none; margin: 0; }
+#puntos-def .puntos-def > li { font-size: 36px; line-height: 1.2; filter: opacity(var(--p-at, 1)); }
+#puntos-def .puntos-def > li + li { margin-top: 6px; }
+#puntos-def .puntos-def > li:is(:first-child, :last-child, :nth-child(2)) { padding-left: 0; }
+#puntos-def .puntos-def > li:is(:first-child, :last-child, :nth-child(2))::before { content: none; }
+#puntos-def .puntos-def > li:first-child { position: absolute; left: 0; top: -142px; width: 1640px; box-sizing: border-box; padding: 14px 30px 16px;
+  border: 3px solid color-mix(in srgb, var(--principal) 55%, var(--fondo)); border-radius: 14px; }
+#puntos-def .puntos-def > li:last-child { margin-top: 14px; }
+#puntos-def .puntos-def > li:nth-child(2) { margin-top: 0; }
+#puntos-def .puntos-def > li.puntos-verbo { margin-left: 0; }
 #puntos-def .puntos-def > li.puntos-verbo > b { color: var(--principal); }
 
 /* la pausa entre rondas (docente, 11 dic): la pantalla en blanco y el rótulo, para levantar la mano */

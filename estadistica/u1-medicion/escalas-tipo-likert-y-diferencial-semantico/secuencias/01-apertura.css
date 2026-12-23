@@ -3,22 +3,24 @@
 
 /* D2: la pregunta va centrada (ronda 2 de la puerta 3, 13 dic); el subrayado se dibuja en el principal y el texto sigue en
    tinta; la nota vive dentro de su frase, centrada bajo ella */
-#apertura-d2 .pregunta { text-align: center; margin-inline: auto; }
+#apertura-d2 > h2 { font-size: 46px; letter-spacing: -.015em; color: var(--tinta-2); }
+#apertura-d2 .pregunta { position: absolute; left: 140px; top: 300px; width: 1660px; max-width: none; margin: 0; font-size: 96px; line-height: 1.6; text-align: left; }
 #apertura-d2 .ap-sub > .trazo-sub { background: var(--principal); }
 #apertura-d2 .ap-junto { white-space: nowrap; }
-#apertura-d2 .ap-nota { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font: 600 32px/1.2 var(--sans); letter-spacing: 0; color: var(--principal); }
-#apertura-d2 .ap-nota.ap-arriba { bottom: 100%; margin-bottom: 6px; }
+#apertura-d2 .ap-nota { position: absolute; left: 0; white-space: nowrap; font: 700 40px/1.2 var(--sans); letter-spacing: -.01em; color: var(--principal); }
+#apertura-d2 .ap-nota.ap-arriba { bottom: 100%; margin-bottom: -8px; }
 #apertura-d2 .ap-nota.ap-abajo { top: 100%; margin-top: 10px; }
 
 /* D3: viñetas en la columna lateral (32 px) y los tres ítems a la derecha, uno debajo del otro */
-#apertura-d3 .ap-lado { position: absolute; left: 140px; top: 200px; width: 610px; margin: 0; max-width: none; }
-#apertura-d3 .ap-lado > li { font-size: 32px; line-height: 1.32; }
-#apertura-d3 .ap-lado > li + li { margin-top: 18px; }
-#apertura-d3 .ap-esc { position: absolute; left: 800px; width: 980px; margin: 0; }
-#apertura-d3 .ap-esc > figure { width: 980px; margin: 0; }
-#apertura-d3 .ap-e1 { top: 205px; }
-#apertura-d3 .ap-e2 { top: 450px; }
-#apertura-d3 .ap-e3 { top: 695px; }
+#apertura-d3 .ap-lado { position: absolute; left: 140px; top: 254px; width: 710px; margin: 0; max-width: none; }
+#apertura-d3 .ap-lado > li { font-size: 36px; line-height: 1.27; }
+#apertura-d3 .ap-lado > li + li { margin-top: 22px; }
+#apertura-d3 .ap-esc { position: absolute; left: 900px; width: 880px; margin: 0; }
+#apertura-d3 .ap-esc > figure { width: 880px; margin: 0; }
+#apertura-d3 .ap-e1 { top: 240px; }
+#apertura-d3 .ap-e2 { top: 468px; }
+#apertura-d3 .ap-e3 { top: 694px; }
 #apertura-d3 .ap-recs { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; pointer-events: none; }
 #apertura-d3 .ap-rec { position: absolute; margin: 0; box-sizing: border-box; border: 4px solid var(--principal); border-radius: 10px; pointer-events: none; }
-#apertura-d3 .ap-nota { position: absolute; margin: 0; white-space: nowrap; font: 600 29px/1.2 var(--sans); color: var(--principal); }
+#apertura-d3 .ap-nota { position: absolute; margin: 0; white-space: nowrap; font: 700 34px/1.2 var(--sans); color: var(--principal); }
+html[lang="en"] #apertura-d2 .pregunta { font-size: 94px; }

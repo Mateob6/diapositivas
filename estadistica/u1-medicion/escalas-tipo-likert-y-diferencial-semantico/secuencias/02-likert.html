@@ -1,5 +1,5 @@
 <!-- S2-likert (D4 y D5 del Word, guion del 11 dic): la actitud hacia el vapeo y la definición de la escala Likert.
-     Escenario (lienzo de 1024 × 704; la caja conserva esa proporción en las dos diapositivas, así todo se mueve junto):
+     Escenario (lienzo de 1180 × 744; la caja conserva esa proporción en las dos diapositivas, así todo se mueve junto):
        · dos ítems Likert (figure.escala verbal, esquema de la meta DATOS.esquemas.likert), uno por afirmación de
          DATOS.vapeo; la afirmación y las respuestas de A y B las pone 02-likert.js desde los datos;
        · encima, un SVG con las guías de mirada (recuadros y notas cortas), en las mismas coordenadas.
@@ -7,7 +7,7 @@
      D4, paso 5 («¿Y ustedes?», 12 dic): la segunda afirmación y las marcas de A y B se retiran; bajo las cinco opciones de
      la primera entran las barras y el registro en vivo (una columna bajo cada opción). En vivo el registro arranca vacío
      y el ejemplo (DATOS.vapeo.curso.ejemplo) va solo en la lectura; 02-likert.js une el registro con las barras.
-     D5: la lámina L1 abre a página completa y al primer clic se encoge a una franja bajo la figura, donde se queda
+     D5: la lámina L1 abre a página completa y al primer clic se encoge a una franja sobre la definición, donde se queda
      (figure.lamina del motor, data-modo="franja"); la definición va en su cuadro (.def-caja).
      Ronda 2 de la puerta 3 (13 dic, notas del docente): en la D5 quedan solo las respuestas de A y sin la columna
      «Se registra» (clase lk-d5 desde 2.0), sale la viñeta «Principio» (Boari y Nai Ruscone, 2015) y la definición tiene
@@ -16,58 +16,59 @@
      momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15 y 3). -->
 <section class="diapositiva titulo-seccion" id="seccion-likert" data-composicion="C1">
   <h2>Escala Likert</h2>
+  <figure class="seccion-imagen" aria-hidden="true"><svg viewBox="0 0 800 1080"><line x1="10" y1="430" x2="620" y2="430"/><rect x="4" y="520" width="132" height="132" rx="14"/><rect x="169" y="520" width="132" height="132" rx="14"/><rect x="334" y="520" width="132" height="132" rx="14"/><rect x="499" y="520" width="132" height="132" rx="14"/><rect x="664" y="520" width="132" height="132" rx="14"/></svg></figure>
 </section>
 
 <section class="secuencia" id="likert">
   <div class="escenario">
     <figure class="escala lk-item" id="likert-i1" data-esquema="DATOS.esquemas.likert" data-personas="DATOS.vapeo.personas"
-            data-ancho="1024" data-ancho-registra="140" data-caja="0 0 100 48.864"
+            data-ancho="1180" data-ancho-registra="180" data-numeros="si" data-caja="0 0 100 52.688"
             data-pasos-en="1.2 1.3 1.4 1.5"
             data-clase-en="1.1:lk-v-frase 1.2:-lk-v-frase 1.3:lk-a-baja 1.4:-lk-a-baja 1.4:lk-v-reg 1.5:-lk-v-reg 1.5:lk-curso 2.0:-lk-curso 2.0:lk-d5 2.1:lk-v-frase 2.2:-lk-v-frase 2.2:lk-v-c3 2.3:-lk-v-c3 2.3:lk-v-frase 2.4:-lk-v-frase 2.4:lk-v-marca"
             aria-label="Primera afirmación sobre el vapeo, con cinco opciones de acuerdo numeradas de 1 a 5 y la casilla donde se registra el número de cada persona"></figure>
     <figure class="escala lk-item" id="likert-i2" data-esquema="DATOS.esquemas.likert" data-personas="DATOS.vapeo.personas"
-            data-ancho="1024" data-ancho-registra="140" data-caja="0 51.136 100 48.864" data-en="1.1"
+            data-ancho="1180" data-ancho-registra="180" data-numeros="si" data-rotulo-registra="no" data-caja="0 53.495 100 46.505" data-en="1.1"
             data-pasos-en="1.2 1.3 1.4 1.5"
             data-clase-en="1.1:lk-v-frase 1.2:-lk-v-frase 1.3:lk-a-baja 1.4:-lk-a-baja 1.4:lk-v-reg 1.5:-lk-v-reg 1.5:lk-fuera 2.0:-lk-fuera 2.0:lk-d5 2.1:lk-v-todo 2.3:-lk-v-todo 2.3:lk-v-frase 2.4:-lk-v-frase 2.4:lk-v-marca"
             aria-label="Segunda afirmación sobre el vapeo, con cinco opciones de acuerdo numeradas de 1 a 5 y la casilla donde se registra el número de cada persona"></figure>
 
-    <!-- guías de mirada: recuadros y notas (coordenadas del lienzo; el segundo ítem empieza en y = 360) -->
-    <svg class="lk-guias" viewBox="0 0 1024 704" aria-hidden="true">
+    <!-- guías de mirada: recuadros y notas (coordenadas del lienzo; el segundo ítem empieza en y = 398) -->
+    <svg class="lk-guias" viewBox="0 0 1180 744" aria-hidden="true">
       <!-- un elemento por aparición: cada momento (data-en) es uno solo -->
       <!-- D4 paso 1: las dos frases -->
-      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="1.1" data-sale-en="1.2" data-sale="ocultar"/>
-      <rect class="lk-rec" x="-4" y="358" width="534" height="48" rx="10" data-en="1.1" data-sale-en="1.2" data-sale="ocultar"/>
-      <text class="lk-nota" x="656" y="22" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">a favor</text>
-      <text class="lk-nota" x="550" y="382" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">en contra</text>
+      <rect class="lk-rec" data-frase="1" x="-4" y="0" width="752" height="54" rx="10" data-en="1.1" data-sale-en="1.2" data-sale="ocultar"/>
+      <rect class="lk-rec" data-frase="2" x="-4" y="398" width="648" height="54" rx="10" data-en="1.1" data-sale-en="1.2" data-sale="ocultar"/>
+      <text class="lk-nota" data-frase="1" x="764" y="28" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">a favor</text>
+      <text class="lk-nota" data-frase="2" x="660" y="426" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">en contra</text>
       <!-- D4 pasos 2 y 3: lo que se registra, persona por persona -->
-      <rect class="lk-rec" x="866" y="52" width="160" height="152" rx="10" data-en="1.2" data-sale-en="1.5" data-sale="ocultar"/>
-      <rect class="lk-rec" x="866" y="412" width="160" height="152" rx="10" data-en="1.2" data-sale-en="1.5" data-sale="ocultar"/>
-      <text class="lk-nota lk-medio" x="946" y="230" data-en="1.2" data-sale-en="1.3" data-sale="ocultar">persona A</text>
-      <text class="lk-nota lk-medio lk-b" x="946" y="230" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">persona B</text>
+      <rect class="lk-rec" x="980" y="50" width="204" height="176" rx="10" data-en="1.2" data-sale-en="1.5" data-sale="ocultar"/>
+      <rect class="lk-rec" x="980" y="448" width="204" height="130" rx="10" data-en="1.2" data-sale-en="1.5" data-sale="ocultar"/>
+      <text class="lk-nota lk-medio" x="1082" y="256" data-en="1.2" data-sale-en="1.3" data-sale="ocultar">persona A</text>
+      <text class="lk-nota lk-medio lk-b" x="1082" y="256" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">persona B</text>
       <!-- D4 paso 5: la afirmación que responde el curso -->
-      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="1.5" data-sale-en="2.0" data-sale="ocultar"/>
+      <rect class="lk-rec" data-frase="1" x="-4" y="0" width="752" height="54" rx="10" data-en="1.5" data-sale-en="2.0" data-sale="ocultar"/>
       <!-- D5 paso 1: la afirmación -->
-      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="2.1" data-sale-en="2.2" data-sale="ocultar"/>
-      <text class="lk-nota" x="656" y="22" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">afirmación</text>
+      <rect class="lk-rec" data-frase="1" x="-4" y="0" width="752" height="54" rx="10" data-en="2.1" data-sale-en="2.2" data-sale="ocultar"/>
+      <text class="lk-nota" data-frase="1" x="764" y="28" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">afirmación</text>
       <!-- D5 paso 2: la opción del medio -->
-      <rect class="lk-rec" x="378" y="100" width="88" height="88" rx="10" data-en="2.2" data-sale-en="2.3" data-sale="ocultar"/>
-      <text class="lk-nota lk-medio" x="422" y="70" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">la posición neutral</text>
+      <rect class="lk-rec" x="434" y="116" width="92" height="92" rx="10" data-en="2.2" data-sale-en="2.3" data-sale="ocultar"/>
+      <text class="lk-nota lk-medio" x="480" y="88" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">la posición neutral</text>
       <!-- D5 paso 3: las dos frases -->
-      <rect class="lk-rec" x="-4" y="-2" width="640" height="48" rx="10" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"/>
-      <rect class="lk-rec" x="-4" y="358" width="534" height="48" rx="10" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"/>
-      <text class="lk-nota" x="656" y="22" data-en="2.3" data-sale-en="2.4" data-sale="ocultar">a favor</text>
-      <text class="lk-nota" x="550" y="382" data-en="2.3" data-sale-en="2.4" data-sale="ocultar">en contra</text>
+      <rect class="lk-rec" data-frase="1" x="-4" y="0" width="752" height="54" rx="10" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"/>
+      <rect class="lk-rec" data-frase="2" x="-4" y="398" width="648" height="54" rx="10" data-en="2.3" data-sale-en="2.4" data-sale="ocultar"/>
+      <text class="lk-nota" data-frase="1" x="764" y="28" data-en="2.3" data-sale-en="2.4" data-sale="ocultar">a favor</text>
+      <text class="lk-nota" data-frase="2" x="660" y="426" data-en="2.3" data-sale-en="2.4" data-sale="ocultar">en contra</text>
       <!-- D5 paso 4 (ronda 2, 13 dic: sin la columna «Se registra»): la marca de A en cada afirmación, con su número.
-           La casilla k está centrada en x = 422 + (k − 3) · 168; el segundo ítem va 360 más abajo -->
-      <rect class="lk-rec" x="538" y="92" width="104" height="104" rx="12" data-en="2.4"/>
-      <rect class="lk-rec" x="202" y="452" width="104" height="104" rx="12" data-en="2.4"/>
-      <text class="lk-nota lk-medio" x="590" y="70" data-en="2.4">se registra 4</text>
-      <text class="lk-nota lk-medio" x="254" y="430" data-en="2.4">se registra 2</text>
+           La casilla k está centrada en x = 480 + (k − 3) · 189 -->
+      <rect class="lk-rec" x="615" y="108" width="108" height="108" rx="12" data-en="2.4"/>
+      <rect class="lk-rec" x="237" y="458" width="108" height="108" rx="12" data-en="2.4"/>
+      <text class="lk-nota lk-medio" x="669" y="84" data-en="2.4">se registra 4</text>
+      <text class="lk-nota" data-frase="2" x="660" y="426" data-en="2.4">se registra 2</text>
     </svg>
   </div>
 
   <!-- D4 · Un caso: la actitud hacia el vapeo -->
-  <div class="diapositiva arriba" id="likert-d4" data-composicion="C4" data-escenario="756 250 1024 704">
+  <div class="diapositiva arriba" id="likert-d4" data-composicion="C4" data-escenario="600 205 1180 744">
     <h2>Un caso: la actitud hacia el vapeo</h2>
     <p class="lk-preg">¿Qué se le pregunta a la persona y qué se registra?</p>
     <p class="lk-linea" data-paso="4" data-sale="atenuar">Dos personas responden. De cada afirmación se registra <b>un número</b>.</p>
@@ -75,17 +76,17 @@
     <!-- el curso responde: una barra sobre cada casilla del registro, y cada columna bajo su opción de la afirmación -->
     <div class="pila lk-curso-pila" data-paso="5">
       <figure class="barras" id="likert-barras" data-orientacion="vertical" data-valores="0 0 0 0 0" data-crecer
-              data-dominio="0 40" data-marcas="0 20 40" data-alto="150" data-margen="160" data-ancho="840" data-grosor="88"
+              data-dominio="0 40" data-marcas="0 20 40" data-alto="150" data-margen="160" data-ancho="944" data-grosor="96"
               aria-label="Barras con el número de personas del curso que eligió cada una de las cinco opciones"></figure>
       <figure class="registro" id="likert-registro" data-columnas="1 | 2 | 3 | 4 | 5" data-filas="n=Personas"
-              data-ejemplo="DATOS.vapeo.curso.ejemplo" data-ejemplo-en="lectura" data-ancho-rotulos="160" data-ancho-columna="168"
+              data-ejemplo="DATOS.vapeo.curso.ejemplo" data-ejemplo-en="lectura" data-ancho-rotulos="160" data-ancho-columna="188.8"
               aria-label="Tabla para escribir cuántas personas del curso eligieron cada una de las cinco opciones"></figure>
     </div>
   </div>
 
   <!-- D5 · La escala Likert -->
-  <div class="diapositiva arriba" id="likert-d5" data-composicion="C8" data-escenario="140 184 934 642">
-    <figure class="medio lamina lk-lamina" data-modo="franja">
+  <div class="diapositiva arriba" id="likert-d5" data-composicion="C8" data-escenario="140 205 1180 744">
+    <figure class="medio lamina ancha lk-lamina" data-modo="franja" data-lado="derecha">
       <img src="medios/laminas/L1-likert-1932.jpg" width="1920" height="1080"
            alt="Rensis Likert en 1932, en su oficina, inclina el lápiz sobre hojas escritas a máquina con cinco casillas bajo cada renglón, con luz de tarde">
     </figure>

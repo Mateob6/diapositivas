@@ -6,15 +6,15 @@
   const M = window.Motor, gsap = window.gsap;
   if (!M || !gsap) return;
   /* left, top, width, height en cada diapositiva de la secuencia (1 = D14 … 6 = D19) */
-  const ARBOL = {
-    1: { left: 840, top: 140, width: 800, height: 420 },
-    2: { left: 840, top: 0, width: 800, height: 310 },
+  const ARBOL = {   // 23 dic: estilo «a los lados»
+    1: { left: 760, top: 90, width: 880, height: 520 },
+    2: { left: 740, top: -48, width: 900, height: 402 },
     3: { left: 0, top: 0, width: 1640, height: 722 },
-    6: { left: 0, top: 300, width: 780, height: 400 }
+    6: { left: 0, top: 262, width: 850, height: 420 }
   };
   const REDES = {
-    2: { left: 710, top: 330, width: 930, height: 485 },
-    4: { left: 710, top: 130, width: 930, height: 330 }
+    2: { left: 690, top: 380, width: 950, height: 380 },
+    4: { left: 690, top: 130, width: 950, height: 330 }
   };
   const fig = (sec, s) => sec.querySelector(s);
   const mover = (sel, CAJA, de, a) => (sec, tl, at) => {

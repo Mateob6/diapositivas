@@ -28,13 +28,13 @@
     ['rAntes', M.t('Estrés antes del taller'), '', [0, 3.6, -2.5]],
     ['rDesp', M.t('Estrés al terminar'), '', [0, 3.6, -2.5]],
     ['rLey', M.t(`${nBaja} bajaron mucho`), 'r-baja', [-4.0, 3.0, -2.5]],
-    ['rLey', M.t(`${nIgual} casi igual`), 'r-tenue', [0, 3.0, -2.5]],
-    ['rLey', M.t(`${nSube} subieron`), 'r-sube', [3.7, 3.0, -2.5]],
+    ['rLey', M.t(`${nIgual} casi igual`), 'r-tenue', [0.5, 3.0, -2.5]],
+    ['rLey', M.t(`${nSube} subieron`), 'r-sube', [4.3, 3.0, -2.5]],
     ['rSes', M.t('Ocho sesiones'), 'r-tenue', [-0.5, 0, ZF + 0.9]],
     ['rMed', M.t('Medición final'), '', [xMed - 0.2, 0, REC.z1 + 0.55]],
     ['rMed', M.t('y fin de parciales'), 'r-l2', [xMed - 0.2, 0, REC.z1 + 0.55]],
     ['rNo', M.t(`${nNo} no respondieron`), '', [0, 3.6, -2.5]],
-    ['rCoord', M.t('¿El taller funcionó?'), 'r-pregunta', [0.2, 0, COORD.z + 0.15]]
+    ['rCoord', M.t('¿El taller funcionó?'), 'r-pregunta', [-1.4, 0, COORD.z + 0.15]]
   ];
 
   const INICIO = { llega: 0, cambio: 0, sem: 0, marca: 0, rec: 0, dimCol: 0, dimFr: 0, apaga: 0, coord: 0, lejos: 0,

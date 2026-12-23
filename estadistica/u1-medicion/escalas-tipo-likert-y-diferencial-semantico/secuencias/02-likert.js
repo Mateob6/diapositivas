@@ -8,10 +8,24 @@
     const f = document.getElementById('likert-i' + (i + 1));
     if (!f) return;
     f.dataset.nombre = it.nombre;
+    f.dataset.categorias = window.DATOS.esquemas.likert.categorias.replace(/\d+ /g, '');   /* el número va dentro de la casilla (data-numeros) */
     f.dataset.estados = `marca=a:${it.respuestas.a} | marca=b:${it.respuestas.b} | arrastrar=b | arrastrar=no`;
   });
   /* D4, paso 5: el conteo del curso (registro en vivo) lleva las barras; con data-crecer crecen al escribir */
   const M = window.Motor;
+  /* las guías de las dos frases miden su frase, así sirven también en inglés; cada ítem se apoya arriba en su caja, porque con
+     palabras más cortas el dibujo es más bajo y, centrado, se correría de sus guías */
+  document.addEventListener('motor:listo', () => {
+    const sec = document.getElementById('likert');
+    [1, 2].forEach(i => {
+      const svg = sec.querySelector(`#likert-i${i} > svg`), frase = svg && svg.querySelector('.nombre-escala');
+      if (!frase) return;
+      svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+      const w = Math.ceil(frase.getComputedTextLength());
+      if (!w) return;
+      sec.querySelectorAll(`.lk-guias [data-frase="${i}"]`).forEach(g => g.matches('rect') ? g.setAttribute('width', w + 24) : g.setAttribute('x', w + 34));
+    });
+  });
   if (!M || !M.registro) return;
   M.registro.escuchar('#likert-registro', d => {
     const fig = d.registro.closest('.diapositiva').querySelector('#likert-barras'), c = fig && M.controlador(fig);

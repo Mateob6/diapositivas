@@ -1,47 +1,41 @@
-/* S5-analizar (D17 a D20): una caja fija del escenario (140 185 1640 815) y cada figura en px */
+/* S5-analizar, en el estilo «a los lados» (23 dic). D17 y D18: la cadena en columna a la derecha, en el mismo lugar que en
+   04-medir, y el cuerpo de x 140 a 1370 (.cuerpo-lados, clase.css). D19 y D20: el cuadro de definición a un lado y la población al otro.
+   La caja del escenario es siempre 140 185 1640 815 y cada figura va en px. */
 #analizar > .escenario { pointer-events: none; }
-#analizar > .diapositiva.a-bajo > h2 { margin-bottom: 245px; }
-#analizar .a-preg { font: 400 44px/1.2 var(--serif); color: var(--tinta); }
+#lienzo #analizar > .escenario > figure.cadena.en-columna { left: 1272px; top: -127px; }
+#analizar .a-ejc > * { max-width: none; margin: 0; }
+#analizar .a-ejc > * + * { margin-top: 18px; }
 
-/* la cadena, en la misma franja que en 04-medir (140 185 1640 215) */
-#analizar > .escenario > figure.cadena { position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 1640px; height: 215px; margin: 0; }
-
-/* Nota del docente (puerta 3, 11 dic): la definición primero, a la izquierda, en .def-caja; el ejemplo constante a la derecha */
-#analizar .a-tres, #analizar .a-dos, #analizar .a-lado, #analizar .a-ramas { display: grid; column-gap: 50px; align-items: start; margin-top: 0; }
-#analizar .a-tres > * + *, #analizar .a-dos > * + *, #analizar .a-lado > * + *, #analizar .a-ramas > * + * { margin-top: 0; }
-#analizar .a-defc > * { max-width: none; }
-#analizar .a-defc p, #analizar .a-defc .lista > li { font-size: 32px; line-height: 1.32; }
-#analizar .a-defc .lista > li + li { margin-top: 10px; }
-#analizar .a-ejc > * { max-width: none; }
-#analizar .a-ejc > * + * { margin-top: 16px; }
-#analizar .a-ejc p:not(.a-preg), #analizar .a-ejc .lista > li { font-size: 32px; line-height: 1.32; }
-#analizar .a-ejc .lista > li + li { margin-top: 10px; }
-#analizar .a-ejc h3 { margin-top: 0; }
-
-/* D17: definición (380) · viñetas (560) · jamovi en el escenario (x 1040 a 1640); las columnas a la derecha, para dejar libre «Datos de ejemplo» */
-#analizar .a-tres { grid-template-columns: 380px 530px; column-gap: 50px; }
-#analizar .a-tres .a-preg { font-size: 40px; }
-#analizar > .escenario > figure.pantalla.a-col { left: 1330px; top: 250px; right: auto; bottom: auto; width: 202px; height: 555px; }
-#analizar > .escenario > figure.pantalla.a-cor { left: 1040px; top: 290px; right: auto; bottom: auto; width: 600px; height: 285px; }
-#analizar .a-pie, #analizar .a-tag { position: absolute; margin: 0; font: 400 28px/1.25 var(--sans); }
-#analizar .a-pie { left: 1040px; top: 600px; width: 600px; text-align: center; color: var(--principal); font-weight: 500; }
-#analizar .a-tag { left: 1040px; top: 780px; font-size: 26px; color: var(--tinta-2); white-space: nowrap; }
-
-/* D18: definición (800) · ejemplo */
-#analizar .a-dos { grid-template-columns: 800px 1fr; column-gap: 60px; }
-
-/* D19: definiciones (580) · la pregunta y las viñetas arriba a la derecha, y el campo 3D debajo (x 640 a 1640) */
-#analizar .a-lado { grid-template-columns: 580px 1fr; column-gap: 60px; margin-top: 20px; }
-#analizar .a-lado .a-preg { font-size: 36px; }
-#analizar > .escenario > figure.campo.a-pob3 { position: absolute; left: 640px; top: 300px; right: auto; bottom: auto; margin: 0; width: 1000px; height: 510px; pointer-events: auto; }
-
-/* D20: definiciones (820) · el experimento arriba a la derecha y el campo 2D abajo a la derecha */
-#analizar .a-ramas { grid-template-columns: 820px 1fr; column-gap: 60px; margin-top: 20px; }
-#analizar > .escenario > figure.campo.a-pob2 { position: absolute; left: 880px; top: auto; right: auto; bottom: 5px; margin: 0; width: 760px; }
-
-/* D17: las dos nubes, una sobre otra, a la derecha (docente, 11 dic) */
-#analizar > .escenario > figure.nube.a-nube { position: absolute; left: 990px; top: 250px; right: auto; bottom: auto; width: 320px; margin: 0; }
-#analizar > .escenario > figure.nube.a-nube2 { left: 1320px; }
-#analizar > .escenario > p.a-pie { left: 960px; top: 740px; width: 680px; font-size: 26px; white-space: nowrap; }
-#analizar > .escenario > p.a-tag { left: 990px; top: 780px; }
+/* D17: la definición y la lista, a la izquierda; la pregunta y las dos nubes, grandes, a la derecha */
+#lienzo #analizar .a-tres { grid-template-columns: 540px; }
+#analizar .a-tres > .def-caja { width: 540px; box-sizing: border-box; }
+#analizar .a-tres .a-ejc > :is(.a-preg, .a-preg + p) { position: absolute; left: 574px; top: 0; white-space: nowrap; margin: 0; }
+#analizar .a-tres .a-ejc > .a-preg + p { top: 54px; }
+#analizar > .escenario > figure.nube.a-nube { position: absolute; left: 566px; top: 148px; right: auto; bottom: auto; width: 323px; margin: 0; }
+#analizar > .escenario > figure.nube.a-nube2 { left: 904px; }
+#analizar .a-nube text:is(.numero, .nombre-x, .nombre-y, .valor-r) { font-size: 34px; }
+#analizar .a-nube tspan.sim { font-size: 36px; }
+#analizar .a-nube text.valor-r { transform: translateY(-9px); }   /* los puntos de arriba no lo tocan */
 #analizar .a-nube circle.punto { fill-opacity: .75; }
+#analizar > .escenario > :is(p.a-pie, p.a-tag) { position: absolute; margin: 0; max-width: none; font: 400 34px/1.2 var(--sans); }
+#analizar > .escenario > p.a-pie { left: 574px; top: 676px; width: 640px; color: var(--principal); font-weight: 600; }
+#analizar > .escenario > p.a-tag { left: 1000px; top: 722px; font-size: 30px; color: var(--tinta-2); white-space: nowrap; }
+
+/* D18: la definición | lo que concluimos */
+#lienzo #analizar .a-dos { --izq: 620px; }
+
+/* D19: la definición, la pregunta y las dos frases, a la izquierda; la población en 3D, grande, a la derecha */
+#analizar .a-lado { position: absolute; left: 140px; top: 226px; width: 720px; margin: 0; }
+#analizar .a-lado > * + * { margin-top: 26px; }
+#analizar .a-lado .a-preg { font-size: 38px; }
+#analizar > .escenario > figure.campo.a-pob3 { position: absolute; left: 725px; top: 60px; right: auto; bottom: auto; margin: 0; width: 915px; height: 690px; pointer-events: auto; }
+
+/* data-letra="46" abre el espacio de la flecha; la letra que se ve es de 36 px */
+#lienzo #analizar .a-pob3 svg.rotulos text { font-size: 36px !important; }
+
+/* D20: las cuatro definiciones | el experimento y, debajo, la población */
+#analizar .a-ramas { position: absolute; left: 140px; top: 226px; width: 1640px; margin: 0; display: grid; grid-template-columns: 960px 620px; column-gap: 60px; align-items: start; }
+#analizar .a-ramas > * + * { margin-top: 0; }
+#analizar > .escenario > figure.campo.a-pob2 { position: absolute; left: 995px; top: auto; right: auto; bottom: 52px; margin: 0; width: 630px; }
+/* data-letra="80" abre el espacio de la flecha, para que «generalizar» y «describir» no se toquen; la letra que se ve es de 34 px */
+#lienzo #analizar .a-pob2 svg text { font-size: 67px !important; }

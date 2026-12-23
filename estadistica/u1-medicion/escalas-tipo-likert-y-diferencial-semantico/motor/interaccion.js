@@ -73,6 +73,7 @@
      vuelve a la bandeja. Las fichas de la zona que deja se reacomodan.
    - Bandeja: el lugar de cada ficha en el HTML (su caja sin mover). Si las fichas viven en otro lado (en un diagrama),
      data-bandeja="#molde" las apila sueltas dentro de ese elemento, en su orden.
+   - data-comprobar="si" (22 dic): verde con ✓ si cae en su zona; rojo con ✕ y vuelve si cae en otra.
    - Botones «Ver propuesta» y «Empezar de nuevo»: en el .botones-arrastre del contenedor (o el primero libre de su
      diapositiva o secuencia) o, si no hay, al final del contenedor; data-botones="no" los quita. Un contenedor vacío
      (<i class="arrastre" data-fichas=".indicador" data-zonas="#F1, #F2"></i>) sirve de marcador junto a otra figura.
@@ -103,6 +104,12 @@
    - Los valores son datos, no estado: duran entre pasos y diapositivas y no vuelven atrás al retroceder. Al presentar se
      guardan en el navegador por clase (localStorage, con la llave data-guardar o el id) y el botón «Borrar» (dos clics)
      los quita. ?prueba, ?estatico, el PDF y el celular no leen lo guardado: muestran el ejemplo.
+   - Comprobar (17 dic; Clase 6 de Estadística PUJ 2027-1): data-correctos (o data-respuestas) con el correcto de cada
+     casilla (como el ejemplo; «15 %» vale), data-tolerancia y data-fijas="<columnas>" (se leen, no se escriben). El estado
+     comprobar=<fila | columna | fila:columna | todas>|no pone cada casilla nombrada en su correcto: verde con ✓ si lo
+     escrito estaba bien (td.acierto), roja con ✕ y un temblor si no (td.fallo), solo el valor si estaba vacía; después el
+     foco pasa a la primera casilla por escribir que sigue. Es estado: al retroceder vuelve lo escrito. Con data-correctos,
+     Enter avanza por filas (data-orden="columnas|filas").
    - El ejemplo: data-ejemplo (un objeto por fila, { izq: [24, 8, …] }, una matriz o «24 8 …; 6 22 …»). Una casilla vacía
      lo muestra en tenue y, mientras haya alguna, se ve el rótulo «Datos de ejemplo» (data-rotulo-ejemplo lo cambia). En el
      PDF y el celular va escrito en tenue. Una fila calculada va en tenue en las columnas con algún dato de ejemplo.
@@ -632,6 +639,18 @@ function arrastre(cont) {
   const fijo = num(cont.dataset.propuesta, null);
   const enBandeja = () => !conPaso && (leyendo() || ESTATICO);     // sin paso: la lectura muestra la propuesta
   const colorear = cont.dataset.colorZona !== 'no';
+  /* data-comprobar="si" (22 dic 2026; Clase 7 de Estadística PUJ): al soltar a mano, la zona de su data-va deja la ficha en verde
+     con ✓ y quieta; otra zona la pone en rojo con ✕ y la devuelve a su lugar. Fuera de las zonas vuelve sin color */
+  const comprobar = cont.hasAttribute('data-comprobar') && !/^(no|false|0)$/i.test(cont.dataset.comprobar);
+  function signo(f, v) {
+    f.el.classList.toggle('m-acierto', v === 'acierto'); f.el.classList.toggle('m-fallo', v === 'fallo');
+    if (!f.svg) return;
+    if (f.signo) { f.signo.remove(); f.signo = null; }
+    if (!v) return;
+    const b = f.el.getBBox();
+    f.signo = M.svg('text', { x: b.x + b.width - 2, y: b.y + 4, class: 'm-signo ' + v }, f.mueve); f.signo.textContent = v === 'acierto' ? '✓' : '✕';
+  }
+  const olvidar = f => { if (f.vuelve) { f.vuelve.kill(); f.vuelve = null; } };
   let fs = [], zs = [], programado = 'sueltas', botones = null;
   const conexiones = new Map();    // svg → <g class="m-conexiones">
 
@@ -712,6 +731,7 @@ function arrastre(cont) {
   function asignar(modo) {
     zs.forEach(z => { z.lista = []; });
     fs.forEach(f => {
+      olvidar(f);
       f.mano = false;
       f.enMolde = false;
       f.lugar = null;
@@ -807,6 +827,7 @@ function arrastre(cont) {
     f.el.classList.toggle('m-en-secundario', colorear && !!z && z.papel === 'secundario');
     f.el.classList.toggle('m-ambigua', f.lugar === 'entre');
     f.el.classList.toggle('m-en-zona', !!f.lugar);
+    if (comprobar) signo(f, f.mano && z && f.va.includes(z) ? 'acierto' : null);
   }
   function llevar(tl, at, { dur = DUR, cascada = .05, ease = MOV.cambio, origen = 'propuesta', animarFlechas = false } = {}) {
     const destinos = disponer();
@@ -818,6 +839,7 @@ function arrastre(cont) {
         tl.to(f, { x: o.x, y: o.y, duration: dur, ease, onUpdate: () => aplicar(f), onComplete: () => aplicar(f) }, at + cascada * n++);
       } else { f.x = o.x; f.y = o.y; tl.call(aplicar, [f], at); }
       const d = { ficha: f.el, zona: f.lugar && f.lugar !== 'entre' ? f.lugar.el : null, zonas: f.lugar === 'entre' ? f.va.map(z => z.el) : [], origen };
+      if (comprobar && origen === 'mano') d.acierto = f.mano && f.va.includes(f.lugar);
       tl.call(() => f.el.dispatchEvent(new CustomEvent('motor:ficha', { detail: Object.assign({ instantaneo: !!M.instantaneo }, d), bubbles: true })), null, at + dur);
     });
     tl.call(flechas, [destinos, animarFlechas], at);
@@ -875,6 +897,8 @@ function arrastre(cont) {
     e.addEventListener('pointerdown', ev => {
       if (leyendo() || ev.button > 0 || !aLaVista(cont) || arr) return;
       ev.preventDefault(); ev.stopPropagation();
+      /* la que ya acertó no se mueve, y arrastrarla no avanza la clase */
+      if (comprobar && (f.vuelve || (f.mano && f.va.includes(f.lugar)))) { addEventListener('pointerup', () => { tragarHasta = performance.now() + 400; }, { once: true, capture: true }); return; }
       /* encima de las demás desde que se toca (moverla después de capturar el puntero soltaría la captura) */
       if (f.svg && f.mueve.parentNode.lastChild !== f.mueve) f.mueve.parentNode.appendChild(f.mueve);
       arr = { f, id: ev.pointerId, x: ev.clientX, y: ev.clientY, x0: f.x, y0: f.y, movido: false };
@@ -905,6 +929,13 @@ function arrastre(cont) {
       e.classList.remove('m-arrastrando');
       resaltar(null);
       const z = ev.type === 'pointercancel' ? null : zonaBajo(ev.clientX, ev.clientY);
+      if (comprobar && z && f.va.length && !f.va.includes(z)) {
+        signo(f, 'fallo');
+        ensuciar(pieza);
+        e.dispatchEvent(new CustomEvent('motor:ficha', { bubbles: true, detail: { ficha: e, zona: z.el, zonas: [], origen: 'mano', instantaneo: false, acierto: false } }));
+        f.vuelve = gsap.delayedCall(.9, () => { f.vuelve = null; restaurarOrden(f); llevarMano({ dur: .45, cascada: 0, ease: 'power3.out', origen: 'regreso' }); });
+        return;
+      }
       zs.forEach(x => { x.lista = x.lista.filter(g => g !== f); });
       f.enMolde = false;
       f.lugar = z; f.mano = !!z;
@@ -965,7 +996,7 @@ function arrastre(cont) {
     },
     /* lo que tenga adentro (un svg.diagrama) entra con él: motor.js llama la entrada de los componentes anidados */
     entrada(tl, at) { if (entraSola(cont)) A.sube(cont, tl, at); },
-    detener() { fs.forEach(f => gsap.killTweensOf(f)); }
+    detener() { fs.forEach(f => { gsap.killTweensOf(f); olvidar(f); }); }
   };
   if (conPaso) c.pasos = () => [{
     paso: fijo > 0 ? fijo : null,
@@ -1032,6 +1063,43 @@ function registro(el) {
   const fmt = v => (v == null || v === '' ? '' : typeof v === 'number' ? (Number.isFinite(v) ? M.fmt(v, Number.isInteger(v) ? 0 : dec) : '—') : M.t(String(v)));
   const leyendoYa = leyendo();
 
+  /* ---------- 17 dic: comprobar (Clase 6 de Estadística PUJ 2027-1). data-correctos (o data-respuestas): el valor correcto de
+     cada casilla, como el ejemplo (un objeto por fila, una matriz o «6 0,15 15 %; 20 0,50 50 %»; «-» deja la casilla sin
+     valor). Se acepta coma o punto decimal y el «%». data-tolerancia (por defecto, media unidad del último decimal del
+     correcto: 0,15 acepta de 0,145 a 0,155). data-fijas="<columnas>": columnas que se leen y no se escriben (muestran su
+     correcto). Con data-correctos, Enter pasa por filas (data-orden="columnas" lo cambia). Sin data-correctos, todo sigue
+     igual. ---------- */
+  const correctosTxt = el.dataset.correctos ?? el.dataset.respuestas;
+  const CORR = correctosTxt != null && String(correctosTxt).trim() !== '';
+  const C = Object.fromEntries(filas.map(f => [f.k, cols.map(() => null)]));     // { v, txt, tol } por casilla
+  if (CORR) {
+    let x = leerDatos(correctosTxt);
+    if (typeof x === 'string') x = x.replace(/\s+%/g, '%').split(';').map(f => f.trim().split(/\s+/).filter(Boolean));
+    const tolFija = el.dataset.tolerancia != null ? leerNumero(el.dataset.tolerancia) : null;
+    const uno = t => {
+      if (t == null || /^[-–—]$/.test(String(t).trim())) return null;
+      const s = String(t).trim(), v = leerNumero(s.replace(/\s*%$/, ''));
+      if (v == null) { avisar(`${quien}: data-correctos trae «${s}», que no es un número`); return null; }
+      const d = typeof t === 'number' ? M.decimales(String(t)) : ((s.replace(/\s*%$/, '').split(/[.,]/)[1] || '').length);
+      const txt = typeof t === 'number' ? M.fmt(t, d) : s.replace(/\s*%$/, '') + (/%$/.test(s) ? ' %' : '');
+      return { v, txt, tol: tolFija != null ? tolFija : .5 * 10 ** -d };
+    };
+    /* una fila: una lista (por columna) o un objeto por clave de columna ({ fr: "0,15", pct: "15 %" }) */
+    const fila = (k, l) => {
+      if (!C[k] || !l || typeof l !== 'object') return;
+      cols.forEach((c, j) => { const t = Array.isArray(l) ? l[j] : (l[c.k] ?? l[Object.keys(l).find(q => slug(q) === slug(c.k))]); if (t != null || Array.isArray(l)) C[k][j] = uno(t); });
+    };
+    const filaK = k => (C[k] ? k : (filas.find(f => slug(f.k) === slug(k)) || {}).k);
+    if (Array.isArray(x)) filas.forEach((f, i) => fila(f.k, x[i]));
+    else if (x && typeof x === 'object') for (const k in x) { if (filaK(k)) fila(filaK(k), x[k]); else avisar(`${quien}: data-correctos trae la fila «${k}», que no está en data-filas`); }
+    else avisar(`${quien}: data-correctos no se entiende`);
+  }
+  const fijasK = new Set(partes(el.dataset.fijas).map(t => { const c = cols.find(c0 => c0.k === t || slug(c0.k) === slug(t)); if (!c) avisar(`${quien}: data-fijas «${t}» no es una columna`); return c && c.k; }).filter(Boolean));
+  const esFija = j => fijasK.has(cols[j].k);
+  const porFilas = (el.dataset.orden || (CORR ? 'filas' : 'columnas')).trim() === 'filas';
+  /* ¿lo escrito es el correcto? true, false o null (sin dato o sin correcto) */
+  const juzgar = (k, j, v) => { const c = C[k] && C[k][j]; if (!c || v == null) return null; return Math.abs(v - c.v) <= c.tol + 1e-9; };
+
   /* ---------- el ejemplo: un objeto por fila ({ izq: [24, 8, …] }), una matriz o «24 8 …; 6 22 …» ---------- */
   const E = Object.fromEntries(filas.map(f => [f.k, cols.map(() => null)]));
   {
@@ -1079,6 +1147,9 @@ function registro(el) {
       Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false });
       i.setAttribute('aria-label', `${M.t(f.nombre)} · ${M.t(c.nombre)}`);
       i.dataset.fila = f.k; i.dataset.columna = j;
+      /* 17 dic: una columna fija se lee y no se escribe; con data-correctos, cada casilla lleva su marca ✓ o ✕ */
+      if (esFija(j)) { td.classList.add('fija'); i.readOnly = true; i.tabIndex = -1; }
+      else if (CORR) { const mk = nuevo('span', 'marca-comprobar', td); mk.setAttribute('aria-hidden', 'true'); }
       return i;
     });
     (calculada ? salidas : entradas)[f.k] = ins;
@@ -1125,13 +1196,31 @@ function registro(el) {
 
   /* lo que se ve: en vivo, el ejemplo es el placeholder (tenue) de la casilla vacía; en la lectura (PDF, celular) va escrito
      en tenue y la casilla es de solo lectura */
+  /* 17 dic: con data-correctos, lo escrito se ve con sus propios decimales («0,2», no «0»); sin él, como antes */
+  const fmtE = v => (CORR && typeof v === 'number' && !Number.isInteger(v) ? M.fmt(v, Math.min(4, (String(v).split('.')[1] || '').length)) : fmt(v));
   function pintar() {
     const ej = ejemplos();
+    const comp = st && st.comprobadas ? new Set(st.comprobadas) : new Set();
     filas.forEach(f => entradas[f.k].forEach((i, j) => {
       const v = V[f.k][j], e = E[f.k][j];
-      if (leyendoYa) { i.value = fmt(v != null ? v : e); i.readOnly = true; i.classList.toggle('es-ejemplo', ej[f.k][j]); return; }
-      if (document.activeElement !== i) i.value = v != null ? fmt(v) : '';
-      i.placeholder = e != null ? fmt(e) : '';
+      /* 17 dic: la columna fija muestra su correcto; la casilla comprobada, el correcto con su marca (verde ✓ si lo escrito
+         estaba bien, rojo ✕ si no; sin nada escrito, solo el valor). En la lectura se juzga lo que se ve (el ejemplo) */
+      if (CORR || fijasK.size) {
+        const td = i.parentElement, c = C[f.k][j];
+        if (esFija(j)) { i.value = c ? M.t(c.txt) : fmt(v != null ? v : e); i.classList.remove('es-ejemplo'); return; }
+        const hecha = comp.has(`${f.k}|${j}`) && !!c;
+        const juicio = hecha ? juzgar(f.k, j, v != null ? v : (leyendoYa ? e : null)) : null;
+        td.classList.toggle('comprobada', hecha);
+        td.classList.toggle('acierto', juicio === true);
+        td.classList.toggle('fallo', juicio === false);
+        const mk = td.querySelector(':scope > .marca-comprobar');
+        if (mk) mk.textContent = juicio === true ? '✓' : juicio === false ? '✕' : '';
+        if (hecha) { i.value = M.t(c.txt); i.readOnly = true; i.classList.remove('es-ejemplo'); if (document.activeElement === i) i.blur(); return; }
+        if (!leyendoYa) i.readOnly = false;
+      }
+      if (leyendoYa) { i.value = fmtE(v != null ? v : e); i.readOnly = true; i.classList.toggle('es-ejemplo', ej[f.k][j]); return; }
+      if (document.activeElement !== i) i.value = v != null ? fmtE(v) : '';
+      i.placeholder = e != null ? fmtE(e) : '';
       i.classList.toggle('es-ejemplo', false);
     }));
     const hayEj = filas.some(f => ej[f.k].some(Boolean));
@@ -1159,12 +1248,13 @@ function registro(el) {
   const avisarHermanos = () => (hermanos.get(llave) || []).forEach(h => { if (h !== api) h._recibir(V); });
 
   /* ---------- escribir con el teclado (no avanza la diapositiva) ---------- */
-  const orden = cols.flatMap((_, j) => filas.map(f => entradas[f.k][j]));   // por columna: izquierda y derecha de la ronda 1, …
+  const orden = (porFilas ? filas.flatMap(f => entradas[f.k]) : cols.flatMap((_, j) => filas.map(f => entradas[f.k][j])))   // por columna: izquierda y derecha de la ronda 1, …
+    .filter(i => !esFija(+i.dataset.columna));                                 // (17 dic: por filas con data-correctos; sin las fijas)
   const ir = (i, paso) => { const k = orden.indexOf(i) + paso; if (k >= 0 && k < orden.length) { orden[k].focus(); orden[k].select(); } else i.blur(); };
   el.addEventListener('input', e => {
     const i = e.target;
     if (!i.matches || !i.matches('input.casilla-entrada') || leyendoYa) return;
-    const limpio = i.value.replace(/[^\d.,−-]/g, '');
+    const limpio = i.value.replace(CORR ? /[^\d.,−%\s-]/g : /[^\d.,−-]/g, '');
     if (limpio !== i.value) i.value = limpio;
     const f = i.dataset.fila, j = +i.dataset.columna, v = leerNumero(limpio);
     if (V[f][j] === v) return;
@@ -1211,12 +1301,31 @@ function registro(el) {
     return [];
   };
   const listaR = v => { const s = String(v ?? '').trim(); if (!s || /^no$/i.test(s)) return []; return [...new Set(s.split(/[\s,]+/).filter(Boolean).flatMap(resolver))]; };
-  const CLAVES_E = ['entra', 'sale', 'atenuar', 'recuadro', 'ver'];
+  const CLAVES_E = ['entra', 'sale', 'atenuar', 'recuadro', 'ver', 'comprobar'];
+  /* comprobar=<filas, columnas, fila:columna o todas>|no (17 dic): las casillas escribibles que nombra, con su correcto */
+  const celdasComprobar = v => {
+    if (/^no$/i.test(v)) return { limpiar: true, celdas: [] };
+    const out = [];
+    const colDe = t => cols.findIndex(c => c.k === t || slug(c.k) === slug(t));
+    const filaDe = t => (filas.find(f => f.k === t || slug(f.k) === slug(t)) || {}).k;
+    v.split(/[\s,]+/).filter(Boolean).forEach(t => {
+      const [a, b] = t.split(':');
+      let fs = [], js = [];
+      if (/^tod[oa]s?$/i.test(a)) { fs = filas.map(f => f.k); js = cols.map((_, j) => j); }
+      else if (b != null) { const fk = filaDe(a), j = colDe(b); if (fk && j >= 0) { fs = [fk]; js = [j]; } }
+      else if (filaDe(a)) { fs = [filaDe(a)]; js = cols.map((_, j) => j); }
+      else if (colDe(a) >= 0) { fs = filas.map(f => f.k); js = [colDe(a)]; }
+      if (!fs.length) { avisar(`${quien}: comprobar=«${t}» no es una fila, una columna ni «fila:columna»`); return; }
+      fs.forEach(fk => js.forEach(j => { if (!esFija(j) && C[fk][j]) out.push(`${fk}|${j}`); }));
+    });
+    return { limpiar: false, celdas: out };
+  };
   const normal = e => {
     const o = {};
     for (const k0 in e) {
       const k = k0.trim(), v = String(e[k0] ?? '').trim();
       if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
+      if (k === 'comprobar') { if (!CORR) avisar(`${quien}: comprobar= pide data-correctos`); else o.comprobar = celdasComprobar(v); continue; }
       if (k === 'recuadro') o.recuadro = /^no$/i.test(v) || !v ? '' : (resolver(v)[0] || '');
       else if (k === 'ver') o.ver = !/^(no|false|0)$/i.test(v);
       else o[k] = listaR(v);
@@ -1225,7 +1334,7 @@ function registro(el) {
   };
   const estados = estadosR(el.dataset.estados).map(normal);
   const entran = new Set(estados.flatMap(e => e.entra || []));
-  const inicial = { ver: true, ocultas: [...entran], aten: listaR(el.dataset.atenuar), recuadro: el.dataset.recuadro ? (resolver(el.dataset.recuadro)[0] || '') : '' };
+  const inicial = { ver: true, ocultas: [...entran], aten: listaR(el.dataset.atenuar), recuadro: el.dataset.recuadro ? (resolver(el.dataset.recuadro)[0] || '') : '', comprobadas: [] };
   const clon = s => JSON.parse(JSON.stringify(s));
   const siguiente = (s0, e) => {
     const s = clon(s0), oc = new Set(s.ocultas);
@@ -1235,6 +1344,7 @@ function registro(el) {
     if (e.aten) s.aten = e.aten;
     if (e.recuadro != null) s.recuadro = e.recuadro;
     if (e.ver != null) s.ver = e.ver;
+    if (e.comprobar) s.comprobadas = e.comprobar.limpiar ? [] : [...new Set([...(s.comprobadas || []), ...e.comprobar.celdas])];
     return s;
   };
   const ATEN = () => (leyendo() ? 1 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--atenuado')) || .6));
@@ -1276,6 +1386,25 @@ function registro(el) {
       const th0 = s0.recuadro && refs.get(s0.recuadro)?.tipo === 'c' ? thC[cols.findIndex(c => c.k === s0.recuadro)] : null;
       const th1 = s1.recuadro && refs.get(s1.recuadro)?.tipo === 'c' ? thC[cols.findIndex(c => c.k === s1.recuadro)] : null;
       tl.call(() => { if (th0) th0.classList.remove('en-recuadro'); if (th1) th1.classList.add('en-recuadro'); }, null, at + .1);
+    }
+    /* 17 dic: comprobar. Las casillas nuevas pasan a su correcto con la marca; las que estaban mal tiemblan; al presentar,
+       el foco pasa a la primera casilla por escribir que sigue */
+    const c0 = s0.comprobadas || [], c1 = s1.comprobadas || [];
+    if (c0.length !== c1.length || c1.some(k => !c0.includes(k))) {
+      const nuevas = c1.filter(k => !c0.includes(k));
+      const malas = nuevas.map(k => k.split('|')).filter(([fk, j]) => juzgar(fk, +j, V[fk][+j]) === false).map(([fk, j]) => entradas[fk][+j].parentElement);
+      tl.call(() => pintar(), null, at);
+      malas.forEach(td => {
+        tl.fromTo(td, { x: 0 }, { keyframes: { x: [0, -10, 10, -7, 7, -3, 0] }, duration: .5, ease: 'none', immediateRender: false }, at + .05);
+        tl.set(td, { clearProps: 'transform' }, at + .6);
+      });
+      const ultima = nuevas.length ? Math.max(...nuevas.map(k => { const [fk, j] = k.split('|'); return orden.indexOf(entradas[fk][+j]); })) : -1;
+      tl.call(() => {
+        if (ESTATICO || leyendo() || M.instantaneo || !aLaVista(el)) return;
+        const hechas = new Set(st.comprobadas || []);
+        const sig = orden.slice(ultima + 1).find(i => !hechas.has(`${i.dataset.fila}|${i.dataset.columna}`));
+        if (sig) { sig.focus(); sig.select(); }
+      }, null, at + .65);
     }
   };
   /* si la caja del escenario cambia de tamaño (otra composición), el recuadro sigue a su fila o columna */
@@ -1319,6 +1448,7 @@ function registro(el) {
       gsap.set(recuadro, Object.assign({ opacity: b ? 1 : 0 }, b || {}));
       if (b && refs.get(st.recuadro).tipo === 'c') thC[cols.findIndex(x => x.k === st.recuadro)].classList.add('en-recuadro');
       normalBoton();
+      if (CORR) pintar();          // 17 dic: sin casillas comprobadas
     },
     entrada(tl, at) { if (entraSola(el)) A.sube(el, tl, at); },
     /* en una diapositiva, data-pasos-en="2 3" fija el paso de cada estado (como en datos.js); en un escenario, «1.1 2.0» */
@@ -1337,6 +1467,12 @@ function coincide(el, ref) {
   if (typeof ref === 'string') { try { return el.matches(ref); } catch (e) { return false; } }
   return el === ref;
 }
+/* Registro en vivo (11 dic 2026; GAP C de la Clase 2 de Estadística PUJ 2027-1): una tabla de casillas que el docente llena
+   con el teclado sin que la diapositiva avance (conteos, respuestas del grupo), guardada en el navegador, con ejemplo en
+   tenue, filas calculadas y estados entra, sale, atenuar, recuadro y ver. 17 dic 2026 (Clase 6 de Estadística PUJ 2027-1):
+   el registro que comprueba, con data-correctos, data-tolerancia, data-fijas y el estado comprobar=<fila>: con el clic que
+   avanza, la casilla bien escrita se pone verde con ✓ y la mal escrita roja con ✕, tiembla y pasa al correcto; después el
+   foco pasa a la casilla siguiente. MOTOR.md, «Registro en vivo». */
 M.componente('.registro', registro);
 
 M.registro = {
@@ -1957,6 +2093,172 @@ M.tarjetas = {
   M.momentosDe('[data-guia]', () => ({ momentos: () => [] }));
   addEventListener('resize', () => { if (!M.lectura) document.querySelectorAll('#lienzo .diapositiva.on').forEach(M.guias); });
 })();
+
+/* ======================= I · variantes con botón (17 dic 2026; Clase 6 de Estadística PUJ 2027-1) =======================
+   <div class="variantes" data-preferencia="programa" data-defecto="jamovi">
+     <div data-variante="jamovi" data-rotulo="jamovi"> … </div>
+     <div data-variante="r" data-rotulo="R"> <pre class="codigo">…</pre> <pre class="salida">…</pre> </div>
+   </div>
+   - Muestra una variante a la vez, con pestañas pequeñas encima (div.variantes-pestanas > button.variantes-pestana.activa)
+     para elegir: el programa (jamovi, R, Python y, después, SPSS), fila o columna de una tabla, el estilo de un reporte.
+     Las variantes son los hijos directos con data-variante (su valor) y data-rotulo (la pestaña; sin él, el valor). Las
+     demás quedan con el atributo hidden. También vale [data-variantes] en lugar de la clase. data-inicial es sinónimo de
+     data-defecto; sin ninguno, la primera.
+   - data-preferencia="<nombre>": la elección se comparte. Todas las variantes con la misma preferencia (en la página)
+     cambian juntas y la elección se guarda en el navegador (localStorage «motor-preferencia:<nombre>», para todas las
+     clases del sitio; si no hay almacenamiento, sigue sin guardar). La preferencia «programa» es además la fila
+     «Programa» del menú Apariencia de la portada (apariencia.js), que lista los programas que hay en la clase. Sin
+     data-preferencia, la elección es local.
+   - Pasos: dentro de cada variante pueden ir data-paso (con su número: «Pedir» el 1, «Leer» el 2…) y data-en. Los de la
+     variante oculta corren igual (así ida y vuelta dan lo mismo), pero los verbos cuyos actores están todos en una
+     variante oculta no dibujan nada (motor.js, conVerbo). Al cambiar de variante a mitad de la diapositiva, el motor la
+     reconstruye en su paso, así recuadros y notas se miden sobre la variante nueva; la nueva entra con un fundido corto.
+   - Las pestañas no avanzan la diapositiva (clic y teclado; ← y → pasan de pestaña). En la lectura (PDF, ?imprimir,
+     celular) va la variante por defecto y las pestañas no responden; ?prueba y ?estatico no leen lo guardado.
+   - ?variante=<clave>:<valor>[,<clave>:<valor>] la fuerza sin guardarla. La clave es la preferencia o, si no hay, el id
+     del contenedor (sin id, «variantes-N», en orden de la página). clase.py revisar hace con eso una pasada extra por cada
+     valor que no es el de defecto (Motor.variantes.inventario(), que ?prueba devuelve en «variantes»).
+   - Evento 'motor:variante' (en document) con d = { clave, valor, preferencia }. Motor.variantes da { elegir(clave, valor),
+     actual(clave), opciones(clave), inventario() }.
+   - Código: pre.codigo y pre.salida (interaccion.css); el motor no traduce su texto (motor.js, traducirDOM), salvo lo que
+     va en <span class="comentario">. <mark> resalta la cifra de la salida. */
+const CLAVE_PREF = 'motor-preferencia:';
+const forzadas = (() => {
+  const o = {};
+  String(P.get('variante') || '').split(',').forEach(s => { const i = s.indexOf(':'); if (i > 0) o[s.slice(0, i).trim()] = s.slice(i + 1).trim(); });
+  return o;
+})();
+/* se guarda solo al presentar (no en ?prueba, ?estatico, el PDF ni el celular, ni cuando la dirección fuerza una variante) */
+const GUARDA_V = !(P.has('prueba') || P.has('estatico') || P.has('imprimir') || P.has('variante'));
+const conjuntos = [];          // un controlador por contenedor de variantes, en orden de la página
+let anonimos = 0;
+const leerPref = n => { if (!GUARDA_V || M.leyendo) return null; try { return localStorage.getItem(CLAVE_PREF + n); } catch (e) { return null; } };
+const guardarPref = (n, v) => { if (!GUARDA_V || leyendo()) return; try { localStorage.setItem(CLAVE_PREF + n, v); } catch (e) { /* sin almacenamiento */ } };
+
+function variantes(el) {
+  const quien = `variantes ${describir(el)}`;
+  const vs = [...el.children].filter(c => c.hasAttribute('data-variante'));
+  if (vs.length < 2) { avisar(`${quien}: hacen falta dos hijos o más con data-variante`); return null; }
+  const pref = String(el.dataset.preferencia || '').trim();
+  const clave = pref || el.id || `variantes-${++anonimos}`;
+  const valores = vs.map(v => ({ v: String(v.dataset.variante).trim(), rotulo: v.dataset.rotulo || v.dataset.variante, el: v }));
+  const vistos = new Set();
+  valores.forEach(x => { if (!x.v || vistos.has(x.v)) avisar(`${quien}: data-variante «${x.v}» vacía o repetida`); vistos.add(x.v); });
+  const tiene = v => valores.some(x => x.v === v);
+  const pedidoDef = String(el.dataset.defecto ?? el.dataset.inicial ?? '').trim();
+  if (pedidoDef && !tiene(pedidoDef)) avisar(`${quien}: data-defecto «${pedidoDef}» no es una variante (${valores.map(x => x.v).join(', ')})`);
+  const defecto = tiene(pedidoDef) ? pedidoDef : valores[0].v;
+  /* los pasos dentro de una variante llevan su número: sin él, se sumarían de una variante a la otra */
+  vs.forEach(v => v.querySelectorAll('[data-paso]').forEach(n => {
+    if (!/^\d+$/.test(String(n.dataset.paso).trim())) avisar(`${quien}: en una variante, data-paso lleva su número (${describir(n)})`);
+  }));
+  const forzada = forzadas[clave];
+  if (forzada && !tiene(forzada)) avisar(`?variante=${clave}:${forzada}: no hay esa variante en ${quien}`);
+  /* la de entrada: la que fuerza la dirección, la guardada (al presentar) o la de defecto. En la lectura, la de defecto
+     (salvo ?variante) */
+  const guardada = pref ? leerPref(pref) : null;
+  let actual = tiene(forzada) ? forzada : !leyendo() && tiene(guardada) ? guardada : defecto;
+
+  el.classList.add('m-variantes');
+  const barra = document.createElement('div');
+  barra.className = 'variantes-pestanas';
+  barra.setAttribute('role', 'tablist');
+  barra.setAttribute('data-interactivo', '');
+  if (el.dataset.titulo) barra.setAttribute('aria-label', M.t(el.dataset.titulo));
+  const botones = valores.map(x => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'variantes-pestana'; b.textContent = M.t(x.rotulo);
+    b.setAttribute('role', 'tab'); b.dataset.valor = x.v;
+    b.addEventListener('click', ev => { ev.stopPropagation(); b.blur(); if (leyendo()) return; elegirVariante(clave, x.v); });
+    barra.append(b);
+    return b;
+  });
+  /* el teclado en las pestañas no pasa diapositivas (salvo el control remoto); ← y → cambian de pestaña */
+  barra.addEventListener('keydown', ev => {
+    const k = ev.key;
+    if (k === 'PageDown' || k === 'PageUp') { document.activeElement?.blur?.(); return; }
+    ev.stopPropagation();
+    if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+    ev.preventDefault();
+    if (leyendo()) return;
+    const i = valores.findIndex(x => x.v === actual), j = (i + (k === 'ArrowRight' ? 1 : -1) + valores.length) % valores.length;
+    elegirVariante(clave, valores[j].v);
+    botones[j].focus();
+  });
+  el.prepend(barra);
+
+  /* poner una variante: las demás con hidden y la pestaña marcada (sin animar: es dato, no paso) */
+  const poner = v => {
+    if (!tiene(v)) return false;
+    actual = v;
+    valores.forEach((x, i) => {
+      const on = x.v === v;
+      x.el.hidden = !on;
+      botones[i].classList.toggle('activa', on);
+      botones[i].setAttribute('aria-selected', String(on));
+      botones[i].tabIndex = on ? 0 : -1;
+    });
+    return true;
+  };
+  /* el fundido de la que entra (al elegir a mano) */
+  const fundir = v => {
+    const x = valores.find(y => y.v === v);
+    if (x) gsap.fromTo(x.el, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out', clearProps: 'opacity' });
+  };
+  poner(actual);
+  const c = { el, clave, pref, defecto, valores: () => valores.map(x => ({ valor: x.v, rotulo: x.rotulo })), actual: () => actual, tiene, poner, fundir,
+    entrada(tl, at) { if (entraSola(el)) A.sube(el, tl, at); } };
+  conjuntos.push(c);
+  if (pref && conjuntos.some(o => o !== c && o.pref === pref && o.defecto !== defecto))
+    avisar(`${quien}: la preferencia «${pref}» tiene otro data-defecto en otra diapositiva (conviene el mismo: es el del PDF)`);
+  return c;
+}
+
+/* elegir a mano (pestaña, menú Apariencia o JavaScript): cambian todas las de la misma clave, se guarda la preferencia y,
+   si la diapositiva está a mitad de sus pasos, se reconstruye en su paso para que los verbos midan la variante nueva */
+function elegirVariante(clave, v) {
+  const cs = conjuntos.filter(c => c.clave === clave && c.tiene(v));
+  if (!cs.length) { avisar(`variantes: no hay «${v}» en «${clave}»`); return false; }
+  const cambia = cs.filter(c => c.actual() !== v);
+  const pref = cs[0].pref;
+  if (pref) guardarPref(pref, v);
+  cs.forEach(c => c.poner(v));
+  if (!cambia.length) return true;
+  const vista = cambia.filter(c => aLaVista(c.el));
+  let e = null;
+  try { e = M.estado(); } catch (err) { e = null; }
+  if (vista.length && e && e.paso > 0 && !ESTATICO && !leyendo() && M.ir) M.ir(e.diapositiva, e.paso);
+  if (!ESTATICO && !leyendo()) vista.forEach(c => c.fundir(v));
+  document.dispatchEvent(new CustomEvent('motor:variante', { detail: { clave, valor: v, preferencia: pref || null } }));
+  return true;
+}
+/* Variantes con botón (17 dic 2026; Clase 6 de Estadística PUJ 2027-1): un contenedor .variantes con hijos data-variante
+   muestra uno a la vez y pone pestañas para elegir (el programa con Pedir y Leer, fila o columna, el estilo de un reporte);
+   data-preferencia comparte la elección entre diapositivas y clases (localStorage) y la preferencia «programa» es la fila
+   del menú Apariencia; ?variante=<clave>:<valor> la fuerza para revisar; el PDF va con data-defecto. MOTOR.md, «Variantes
+   con botón». */
+M.componente('.variantes, [data-variantes]', variantes);
+M.variantes = {
+  elegir: (clave, valor) => elegirVariante(clave, valor),
+  actual: clave => (conjuntos.find(c => c.clave === clave) || {}).actual?.() ?? null,
+  /* los valores de una clave en la clase, sin repetir, en orden de la página: [{ valor, rotulo }] */
+  opciones(clave) {
+    const vistos = new Map();
+    conjuntos.filter(c => c.clave === clave).forEach(c => c.valores().forEach(x => { if (!vistos.has(x.valor)) vistos.set(x.valor, x); }));
+    return [...vistos.values()];
+  },
+  /* para ?prueba (clase.py revisar): cada clave con sus valores, su defecto y sus contenedores */
+  inventario() {
+    const out = new Map();
+    conjuntos.forEach(c => {
+      if (!out.has(c.clave)) out.set(c.clave, { clave: c.clave, preferencia: c.pref || null, defecto: c.defecto, valores: [], elementos: [] });
+      const o = out.get(c.clave);
+      c.valores().forEach(x => { if (!o.valores.includes(x.valor)) o.valores.push(x.valor); });
+      o.elementos.push(c.el);
+    });
+    return [...out.values()];
+  }
+};
 
 /* ======================= burbuja en SVG (29 nov) =======================
    data-explica="texto" en cualquier elemento de un SVG (una casilla, un nodo, una barra): al pasar el puntero sale una

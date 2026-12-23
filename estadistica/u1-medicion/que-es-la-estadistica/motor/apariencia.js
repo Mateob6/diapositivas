@@ -6,6 +6,8 @@
    - El navegador recuerda la elección (para todas las clases del mismo sitio); «Restablecer» vuelve a la del curso.
    - ?color=…&fondo=… la fuerza sin guardarla (revisión, PDF, laboratorio); ?oscuro pone el fondo carbón y ?claro un
      fondo claro.
+   - 17 dic: si la clase tiene variantes con data-preferencia="programa" (interaccion.js, «Variantes con botón»), el menú
+     suma la fila «Programa» con los programas de la clase; elegir uno cambia todas las pestañas y se guarda igual.
    Va antes de motor.js: aplica la paleta al cargar, y motor.js arma el menú en la portada (Apariencia.menu).
    Sin DOM (node) solo exporta el cálculo, para probarlo. */
 (function () {
@@ -151,6 +153,9 @@ if (typeof document === 'undefined') return;
 const CLAVE = 'motor-apariencia';
 const raiz = document.documentElement;
 const q = new URLSearchParams(location.search);
+/* el estilo de la clase: <html data-estilo="lados"> (motor/estilo-lados.css, 22 dic). ?estilo=lados lo prueba en cualquier clase y
+   ?estilo=no lo quita, sin guardar nada */
+if (q.has('estilo')) { if (['', 'no'].includes(q.get('estilo'))) delete raiz.dataset.estilo; else raiz.dataset.estilo = q.get('estilo'); }
 const valido = e => e && (e.propia ? ['x', 'y', 'f'].every(k => /^#[0-9a-f]{6}$/i.test(e.propia[k] || '')) : PAREJAS[e.color] && FONDOS[e.fondo]);
 const curso = (() => {
   const [color, fondo] = String(raiz.dataset.paleta || '').trim().split(/\s+/);
@@ -224,6 +229,20 @@ A.menu = (caja, op) => {
       return b;
     });
     panel.append(fila(t('Idioma'), '', ...idioma));
+    /* programa (17 dic): solo si la clase tiene variantes con data-preferencia="programa" (interaccion.js); lista los
+       programas que hay en la clase y cambia todas a la vez (la misma preferencia guardada de las pestañas) */
+    const V = window.Motor && window.Motor.variantes;
+    const progs = V && V.opciones ? V.opciones('programa') : [];
+    if (progs.length) {
+      const ahora = V.actual('programa');
+      const bs = progs.map(p => {
+        const b = crear('button', { type: 'button', className: 'apariencia-texto', textContent: p.rotulo });
+        b.setAttribute('aria-pressed', String(p.valor === ahora));
+        b.addEventListener('click', () => { V.elegir('programa', p.valor); dibujar(); });
+        return b;
+      });
+      panel.append(fila(t('Programa'), '', ...bs));
+    }
     /* color: cada muestra con su pareja calculada para el fondo de ahora */
     const parejas = Object.entries(PAREJAS).flatMap(([k, [nombre, P, S]]) => {
       const x = e.propia ? tonos(P, S, F, PAREJAS[k][4]) : paleta({ color: k, fondo: e.fondo });

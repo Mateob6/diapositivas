@@ -5,8 +5,8 @@
      las cuentas reales (la tabla del Word, traspuesta). La pila es la misma en las tres últimas diapositivas: el registro
      entra grande y al centro, se encoge y sube a la izquierda bajo las barras, y pasa a la derecha en la definición.
      En vivo el registro arranca vacío (sin datos de ejemplo); el ejemplo solo va en la lectura (PDF, ?imprimir y celular).
-     GAP-local (02-puntos.js): las rondas con exposición, el ejemplo solo en la lectura, los aciertos y el porcentaje
-     desde el registro (las barras crecen animadas al escribir) y los marcos que guían la mirada sobre la pila. -->
+     Del motor (12 dic): el ejemplo solo en la lectura (data-ejemplo-en) y las barras que crecen al escribir (data-crecer).
+     GAP-local (02-puntos.js): las rondas con exposición, los aciertos y el porcentaje desde el registro y los marcos que guían la mirada sobre la pila. -->
 <section class="secuencia" id="puntos">
   <div class="escenario">
     <figure class="campo" id="puntos-campo" data-3d data-posiciones="DATOS.puntos.rondas" data-lados="izquierda derecha"
@@ -15,15 +15,15 @@
             aria-label="Una superficie con una línea al centro; en cada ronda caen esferas a los dos lados, se ven unos segundos y se ocultan"></figure>
 
     <div class="pila puntos-pila" id="puntos-pila">
-      <figure class="barras" id="puntos-acierto" data-en="4.0" data-orientacion="vertical" data-valores="0 0 0 0 0"
-              data-dominio="0 100" data-marcas="0 50 100" data-unidad=" %" data-decimales="0" data-alto="180"
-              data-margen="165" data-ancho="590" data-grosor="64" data-referencia="50"
+      <figure class="barras" id="puntos-acierto" data-en="4.0" data-crecer data-orientacion="vertical" data-valores="0 0 0 0 0"
+              data-dominio="0 100" data-marcas="0 50 100" data-unidad=" %" data-decimales="0" data-alto="170"
+              data-margen="180" data-ancho="670" data-grosor="74" data-referencia="50"
               data-eje="Acierto (%)" data-estados="entra=todas | entra=ref | foco=cifras | foco=no | foco=ref | foco=no"
               data-pasos-en="4.2 4.3 5.4 5.5 5.6 5.7" data-clase-en="5.2:m-atenuado 5.4:-m-atenuado"
               aria-label="Barras del porcentaje de acierto en cada ronda, con la línea del 50 % de adivinar"></figure>
-      <figure class="registro" id="puntos-registro" data-en="3.0" data-columnas="Ronda 1 | Ronda 2 | Ronda 3 | Ronda 4 | Ronda 5"
+      <figure class="registro" id="puntos-registro" data-en="3.0" data-ejemplo="DATOS.puntos.ejemplo.manos" data-ejemplo-en="lectura" data-columnas="Ronda 1 | Ronda 2 | Ronda 3 | Ronda 4 | Ronda 5"
               data-filas="izq=Izquierda | der=Derecha" data-rotulo-filas="Manos" data-calculadas="ok=Acertaron"
-              data-ancho-rotulos="165" data-ancho-columna="118"
+              data-ancho-rotulos="180" data-ancho-columna="134"
               data-estados="entra=ok; recuadro=ok | recuadro=no"
               data-pasos-en="4.1 4.3" data-clase-en="5.4:m-atenuado 5.7:-m-atenuado"
               aria-label="Tabla para escribir las manos a la izquierda y a la derecha en cada una de las cinco rondas"></figure>

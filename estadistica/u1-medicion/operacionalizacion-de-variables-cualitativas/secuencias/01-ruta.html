@@ -8,7 +8,8 @@
      Lo que no es declarativo (lo que baja al 60 % y vuelve, el subrayado de la cita, el toque del cuerpo) está en 01-ruta.js. -->
 <section class="secuencia" id="ruta">
   <div class="escenario">
-    <figure class="cadena" id="ruta-cad" data-esquema="DATOS.esquemas.ruta" data-nombrar="no" data-en="1.4"
+    <figure class="cadena en-columna" id="ruta-cad" data-esquema="DATOS.esquemas.ruta" data-letra="34" data-ancho="2406" data-hueco="60"
+            data-col-caja="430" data-col-altos="100 143 143 186 186" data-col-huecos="25" data-nombrar="no" data-en="1.4"
             data-estados="foco=concepto variable | foco=no; ver=no | ver=si | nombrar=concepto conceptual; foco=concepto conceptual | llenar=concepto:DATOS.esquemas.ruta.dolor.concepto; conceptual:DATOS.esquemas.ruta.dolor.conceptual; foco=no | ver=no | ver=si | nombrar=operacional; llenar=operacional:DATOS.esquemas.ruta.dolor.operacional; foco=operacional | nombrar=variable; llenar=variable:DATOS.esquemas.ruta.dolor.variable; foco=variable | nombrar=categorias; llenar=categorias:DATOS.esquemas.ruta.dolor.categorias; foco=categorias | llenar=variable:DATOS.esquemas.ruta.variablesDolor; foco=no"
             data-pasos-en="1.5 3.0 4.0 4.4 4.5 5.0 7.0 7.3 7.4 7.5 7.6"
             aria-label="La ruta de la operacionalización: cinco cajas en fila unidas por flechas, del concepto a las categorías, que se nombran y se llenan con el ejemplo del dolor"></figure>
@@ -21,14 +22,16 @@
             data-en="5.1" data-pasos-en="5.2 5.3 5.4" data-sale-en="6.0" data-sale="ocultar"
             aria-label="Una figura del cuerpo, que se puede girar, dividida en cinco zonas: cabeza, espalda, abdomen, brazos y piernas. Al tocar una zona, se registra su nombre"></figure>
 
+    <svg class="ruta-abd" viewBox="0 0 200 50" aria-hidden="true" data-en="5.2" data-sale-en="5.3" data-sale="ocultar"><line x1="4" y1="17" x2="188" y2="62"/><circle cx="188" cy="62" r="8"/></svg>
+
     <!-- D6: las tres escalas de Bragard y Decruynaere (2010), en el orden del texto -->
-    <figure class="escala ruta-esc" id="ruta-ev" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+    <figure class="escala ruta-esc" id="ruta-ev" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.verbal" data-personas="DATOS.dolor.personas[0]" data-nombre="" data-ancho="1140" data-ancho-registra="190" data-ancho-extremos="150"
             data-en="6.1" data-estados="marca=a; atenuar=resto | atenuar=todo | atenuar=no; arrastrar=a" data-pasos-en="6.2 6.3 6.7"
             data-sale-en="7.0" data-sale="ocultar" aria-label="Escala verbal simple: no dolor, dolor leve, dolor moderado y dolor intenso"></figure>
-    <figure class="escala ruta-esc" id="ruta-en" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.numerica" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+    <figure class="escala ruta-esc" id="ruta-en" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.numerica" data-personas="DATOS.dolor.personas[0]" data-nombre="" data-ancho="1140" data-ancho-registra="190" data-ancho-extremos="150"
             data-rotulo-registra="no" data-en="6.3" data-estados="marca=a | atenuar=todo | atenuar=no; arrastrar=a" data-pasos-en="6.4 6.5 6.7"
             data-sale-en="7.0" data-sale="ocultar" aria-label="Escala numérica de 0, no dolor, a 10, el peor de los dolores"></figure>
-    <figure class="escala ruta-esc" id="ruta-ea" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.analogica" data-personas="DATOS.dolor.personas[0]" data-nombre=""
+    <figure class="escala ruta-esc" id="ruta-ea" data-clase-en="6.7:reg-foco 7.0:-reg-foco" data-esquema="DATOS.dolor.escalas.analogica" data-personas="DATOS.dolor.personas[0]" data-nombre="" data-ancho="1140" data-ancho-registra="190" data-ancho-extremos="190"
             data-rotulo-registra="no" data-en="6.5" data-estados="marca=a; cota=a | arrastrar=a" data-pasos-en="6.6 6.7"
             data-sale-en="7.0" data-sale="ocultar" aria-label="Escala analógica visual: una línea de 100 milímetros entre no dolor y el peor de los dolores"></figure>
     <!-- 12 dic: en D6.7 la guía son las tres casillas «Se registra» con el borde en el principal (clase reg-foco, en 01-ruta.css);
@@ -38,7 +41,7 @@
   <!-- D2 · La pregunta de hoy -->
   <div class="diapositiva arriba" id="ruta-d2" data-composicion="C2" data-escenario="140 185 1640 815">
     <!-- 12 dic (tanda A): la lámina abre a página completa y, con la pregunta de la meta, se encoge a una franja a la izquierda y se queda -->
-    <figure class="medio lamina ruta-franja" data-modo="franja" data-franja-en="3">
+    <figure class="medio lamina ancha ruta-franja" data-modo="franja" data-franja-en="3">
       <img src="medios/laminas/L1-felicidad-bus.jpg" width="1920" height="1080"
            alt="En un bus de Cali, una pasajera sonríe al leer un mensaje en el celular, junto a dos pasajeros con gesto neutro, con luz de media mañana">
     </figure>
@@ -55,6 +58,7 @@
        (los momentos del escenario de la D3 en adelante se corrieron un lugar: k ≥ 2 → k + 1) -->
   <div class="diapositiva titulo-seccion" id="ruta-seccion" data-composicion="C1" data-escenario="oculto">
     <h2>Del concepto a la variable</h2>
+    <figure class="seccion-imagen" aria-hidden="true"><svg viewBox="0 0 446 1080"><rect x="8" y="112" width="430" height="100" rx="14"/><rect x="8" y="258" width="430" height="140" rx="14"/><rect x="8" y="444" width="430" height="140" rx="14"/><rect x="8" y="630" width="430" height="140" rx="14"/><rect x="8" y="816" width="430" height="140" rx="14"/><line x1="223" y1="228" x2="223" y2="242"/><line x1="223" y1="414" x2="223" y2="428"/><line x1="223" y1="600" x2="223" y2="614"/><line x1="223" y1="786" x2="223" y2="800"/></svg></figure>
   </div>
 
   <!-- D3 · ¿Qué es el dolor? -->

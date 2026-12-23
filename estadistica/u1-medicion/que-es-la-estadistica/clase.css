@@ -1,10 +1,36 @@
 /* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
    motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
 
-/* Nota del docente (puerta 3, 11 dic): de la D11 en adelante, la definición va primero, a la izquierda, en un cuadro de color,
-   y el ejemplo, que es constante, a la derecha. Un solo cuadro para toda la clase (lo usan 04-medir y 05-analizar). */
-.def-caja { box-sizing: border-box; margin: 0; padding: 24px 30px 26px; background: var(--principal-tinte);
-  border-left: 8px solid var(--principal); border-radius: 0 16px 16px 0; }
-.def-caja > * { margin: 0; }
-.def-caja > * + * { margin-top: 12px; }
-.def-caja .def-nombre { font: 600 26px/1.2 var(--sans); color: var(--principal); letter-spacing: .04em; text-transform: uppercase; }
+/* Nota del docente (puerta 3, 11 dic): de la D11 en adelante, la definición va primero, a la izquierda, en un cuadro de color
+   (.def-caja y .def-nombre, del motor desde el 12 dic: motor/motor.css), y el ejemplo, que es constante, a la derecha. */
+
+/* ════════ el estilo «a los lados» (23 dic 2026) ════════ */
+
+/* ---- la cadena del hecho a la evidencia, en columna: el mapa fijo de la derecha en D14 a D21 (clase.js la pone en columna) ----
+   Ocupa de x 1412 a 1788 y de y 60 a 950 en las dos secuencias, así que no se mueve de una diapositiva a otra. */
+.d-cadena .rotulo-caja text, .d-cadena .columna text, .d-cadena .rotulo-flecha text { font-size: 34px; }
+.d-cadena text.verbo { font-size: 34px; }
+/* las cajas que todavía están vacías: contorno visible desde el fondo (3:1; con --linea quedaba en 1,3) */
+.d-cadena .caja:not(.nombrada):not(.en-foco) rect.marco-caja { stroke: color-mix(in srgb, var(--tinta-2) 72%, var(--fondo)); }
+/* «la estadística» es la respuesta de la clase: tan legible como «analizar» (en tinta-2 y atenuada quedaba en 2,98:1) */
+.d-cadena .flecha:not(.en-foco) .rotulo-flecha text { fill: var(--tinta); }
+.d-cadena text.nombre-caja { font-size: 38px; font-weight: 700; }
+.cadena.en-columna :is(text.verbo, .rotulo-flecha text) { text-anchor: start; }
+#lienzo .escenario > figure.cadena.en-columna { position: absolute; right: auto; bottom: auto; width: 376px; height: 895px; margin: 0; display: block; }
+#lienzo .escenario > figure.cadena.en-columna > svg { display: block; width: 376px; height: 895px; max-width: none; max-height: none; margin: 0; overflow: visible; }
+
+/* ---- a los lados de la cadena: el cuadro de definición | el ejemplo, de x 140 a 1370 ---- */
+#lienzo .diapositiva > .cuerpo-lados { position: absolute; left: 140px; top: 226px; width: 1230px; margin: 0;
+  display: grid; grid-template-columns: var(--izq, 600px) minmax(0, 1fr); column-gap: 50px; row-gap: 26px; align-items: start; }
+#lienzo .cuerpo-lados > * { margin: 0; }
+#lienzo .cuerpo-lados :is(p, .lista, .instrucciones) { max-width: none; }
+#lienzo :is(#medir, #analizar) .def-caja :is(p, .lista > li) { font-size: 36px; line-height: 1.28; }
+#lienzo :is(#medir, #analizar) .def-caja .lista { max-width: none; }
+#lienzo :is(#medir, #analizar) .def-caja .lista > li + li { margin-top: 18px; }
+#lienzo :is(#medir, #analizar) :is(.m-ejc, .m-der, .a-ejc) :is(.lista > li, p:not(.m-preg, .a-preg)) { font-size: 36px; line-height: 1.28; }
+#lienzo :is(#medir, #analizar) :is(.m-ejc, .m-der, .a-ejc) .lista > li + li { margin-top: 12px; }
+#lienzo :is(#medir, #analizar) :is(.m-preg, .a-preg) { font: 700 42px/1.16 var(--sans); letter-spacing: -.02em; }
+
+/* ---- el título de la sección, con las cuatro cajas de la cadena todavía vacías ---- */
+#lienzo #construccion-seccion.titulo-seccion > h2 { max-width: 1000px; font-size: 124px; }
+#lienzo #construccion-seccion > .seccion-imagen { right: 140px; width: 460px; height: 990px; }

@@ -11,14 +11,14 @@
      Las dos tarjetas para corregir (DATOS.tarjetas.d18) viven en la capa de la D18. -->
 <section class="secuencia" id="nominal">
   <div class="escenario">
-    <figure class="arbol" id="nominal-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="900" data-alto-bandeja="420"
+    <figure class="arbol" id="nominal-tipos" data-esquema="DATOS.esquemas.tipos" data-escala="libre" data-fila="46" data-ancho-bandeja="900" data-alto-bandeja="420"
             data-estados="entra=nominal ordinal; camino=nominal+ordinal; atenuar=auto | camino=cuanti; atenuar=auto | camino=no; atenuar=no; foco=nominal | ver=no | ver=si; foco=nominal"
             data-pasos-en="1.2 1.3 2.0 3.0 6.0"
             aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas y Cuantitativas; Cualitativas se divide en Nominal y Ordinal"></figure>
 
     <!-- D15 y D17: la red social que más usa, con sus códigos y diez personas -->
     <figure class="categorias" id="nominal-redes" data-categorias="DATOS.redes.categorias" data-personas="DATOS.redes.personas"
-            data-campo="red" data-botones="barajar codigos" data-codigos-azar="0-6" data-ocultas="todas" data-ancho="800"
+            data-campo="red" data-botones="barajar codigos" data-codigos-azar="0-6" data-ocultas="todas" data-letra="34" data-ancho="800"
             data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
             data-estados="entra=todas | barajar=DATOS.redes.barajado | codigos=DATOS.redes.codigosNuevos | libres=todos"
             data-pasos-en="2.1 2.3 2.4 2.5"
@@ -27,7 +27,7 @@
 
     <!-- D19: la ficha como quedó en la D13 (Escala en tenue) y la columna Escala en foco; después, Opciones de respuesta -->
     <figure class="tabla-esquema" id="nominal-ficha" data-esquema="DATOS.esquemas.ficha" data-tenue="escala"
-            data-caja="50 31 50 69" data-en="6.0" data-estados="DATOS.esquemas.ficha.momentos.escalaNominal | foco=opciones" data-pasos-en="6.1 6.2"
+            data-letra="34" data-anchos="24 34 19 23" data-caja="54.5 27 45.5 70" data-en="6.0" data-estados="DATOS.esquemas.ficha.momentos.escalaNominal | foco=opciones" data-pasos-en="6.1 6.2"
             aria-label="La ficha de la variable: concepto y definición conceptual arriba, y las columnas Pregunta, Opciones de respuesta, Tipo y Escala"></figure>
   </div>
 
@@ -151,15 +151,15 @@
     <!-- 13 dic (ronda 2): el ejemplo es el tipo de mascota, con dos preguntas una sobre otra -->
     <figure class="categorias nm-masc nm-masc-a" id="nominal-masc-a" data-categorias="DATOS.mascota.a.categorias" data-visibles=""
             data-personas="DATOS.mascota.a.personas" data-campo="mascota" data-codigos="no" data-tonos-personas="p4a=principal; p4b=principal"
-            data-ancho="900" data-estados="categorias=todas; entra=todas" data-pasos-en="4"
+            data-letra="34" data-ancho="780" data-estados="categorias=todas; entra=todas" data-pasos-en="4"
             aria-label="Pregunta A: perro, gato u otro, con seis personas; quien tiene perro y gato queda en dos opciones"></figure>
     <i data-paso="4" data-verbo="señalar" data-de="#nominal-masc-a .marca.m-p4a, #nominal-masc-a .marca.m-p4b" data-nota="la misma persona" data-lado="arriba"></i>
-    <i data-paso="5" data-verbo="señalar" data-como="soltar" data-de="#nominal-masc-a .marca.m-p4a, #nominal-masc-a .marca.m-p4b"></i>
+    <!-- «la misma persona» se queda (23 dic): si se va, el punto en el principal queda sin nombre, también en el PDF -->
     <p class="nm-ejemplo" data-paso="4"><b>Ejemplo.</b> «¿Qué mascota tiene?»: con perro, gato y otro, quien tiene perro y gato marca dos opciones; las categorías <b>no son excluyentes</b>.</p>
-    <i class="separador horizontal" data-paso="5" style="--x: 860px; --y: 648px; --ancho: 920px"></i>
+    <i class="separador horizontal" data-paso="5" style="--x: 1000px; --y: 652px; --ancho: 780px"></i>
     <figure class="categorias nm-masc nm-masc-b" id="nominal-masc-b" data-categorias="DATOS.mascota.b.categorias" data-visibles=""
             data-personas="DATOS.mascota.b.personas" data-campo="mascota" data-codigos="no" data-tonos-personas="p4=principal"
-            data-ancho="900" data-estados="categorias=todas; entra=todas" data-pasos-en="5"
+            data-letra="34" data-ancho="780" data-estados="categorias=todas; entra=todas" data-pasos-en="5"
             aria-label="Pregunta B: perro, gato, perro y gato u otros; cada persona cabe en una sola opción"></figure>
     <p class="nm-ejemplo nm-ejemplo2" data-paso="5">Con «perro y gato» como opción, cada persona cabe en <b>una sola</b>.</p>
   </div>
@@ -170,8 +170,8 @@
     <p class="pregunta nm-linea">¿Qué falla en cada pregunta y cómo se arregla?</p>
     <!-- 13 dic (ronda 2): cada tarjeta entra en el centro, se responde y se aparta a su lado (data-desde="centro"); como formulario -->
     <div class="tarjetas nm-corregir" id="nominal-corregir" data-tarjetas="DATOS.tarjetas.d18" data-lugares="fila" data-desde="centro"
-         data-ritmo="entra-revela" style="--ancho-tarjeta: 790px"></div>
-    <i class="separador" data-paso="5" style="--x: 960px; --y: 276px; --alto: 640px"></i>   <!-- 13 dic: contraste (motor.css) -->
+         data-ritmo="entra-revela" style="--ancho-tarjeta: 796px"></div>
+    <i class="separador" data-paso="5" style="--x: 960px; --y: 260px; --alto: 690px"></i>   <!-- 13 dic: contraste (motor.css) -->
   </div>
 
   <!-- D19 · Actividad: Clasificar nuestro instrumento (2) -->

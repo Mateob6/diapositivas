@@ -1,56 +1,66 @@
-/* S5-ordinal (D20 a D24): una caja fija del escenario (140 185 1640 815); el diagrama se mueve desde el .js */
+/* S5-ordinal (D23 a D28), en el estilo «a los lados» (23 dic): una caja fija del escenario (140 185 1640 815); el diagrama
+   se mueve desde el .js. La medida de base del diagrama es la menor de sus cajas: con ella el motor calcula la letra. */
 #ordinal > .escenario { pointer-events: none; }
 #ordinal-formacion, #ordinal-hambre, #ordinal-dist, #ordinal-quiz { pointer-events: auto; }
-#ordinal > .escenario > figure.arbol { position: absolute; inset: auto; margin: 0; }
+#ordinal > .escenario > figure.arbol { position: absolute; inset: auto; width: 850px; height: 390px; margin: 0; }
+#ordinal-tipos svg text { font-size: calc(var(--piso, 34px) * 1.04) !important; }
+#ordinal > .diapositiva > h2 { margin-bottom: 0; }
+#ordinal .od-linea { font: 400 38px/1.3 var(--sans); max-width: 1640px; margin: 0; }
 
-/* D20: Formacion bajo el diagrama, a la derecha; la perilla debajo */
-#ordinal > .escenario > #ordinal-formacion { position: absolute; inset: auto; left: 0; top: 367px; width: 1640px; height: 448px; margin: 0; }
-/* D24 del pie (13 dic): el grado de hambre a la derecha, con el rótulo del ítem encima y la perilla debajo */
-#ordinal > .escenario > #ordinal-hambre { position: absolute; inset: auto; left: 640px; top: 90px; width: 1000px; height: 560px; margin: 0; }
-#ordinal #ordinal-d20b ul.od-lado { width: 600px; }   /* 13 dic: más angosta, por la recta del hambre de 1000 px */
-#ordinal-d20b .od-likert { position: absolute; left: 780px; top: 220px; width: 1000px; margin: 0; text-align: center; font: 400 30px/1.3 var(--sans); color: var(--tinta-2); }
-/* la perilla solo en la D21 nueva, debajo de la recta ya subida (Formacion termina en 660) */
-#ordinal > .escenario > #ordinal-dist { position: absolute; inset: auto; left: 880px; top: 700px; width: 520px; margin: 0; }   /* 13 dic: bajo el centro de la recta del hambre */
+/* los botones de las dos rectas, a 34 px: crecen enteros, con su caja */
+:is(#ordinal-formacion, #ordinal-hambre) svg g.boton { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(1.22); }
+:is(#ordinal-formacion, #ordinal-hambre) svg .extremo-orden { font-size: 34px !important; }
+:is(#ordinal-formacion, #ordinal-hambre) svg .codigo { font-size: 38px !important; }
 
-#ordinal > .diapositiva > h2 { margin-bottom: 22px; }
-#ordinal .od-linea { font: 400 36px/1.35 var(--sans); max-width: 1640px; margin: 0; }
-
-/* columna lateral (32 px) a la izquierda del escenario */
-#ordinal .od-lado { position: absolute; left: 140px; top: 250px; width: 770px; margin: 0; }
-#ordinal .od-lado > li { font-size: 32px; line-height: 1.3; }
-#ordinal .od-lado > li + li { margin-top: 14px; }
-
-/* D20: la definición en su cuadro (def-caja), en la columna lateral */
-#ordinal-d20 .od-def { position: absolute; left: 140px; top: 205px; width: 770px; margin: 0; }   /* 13 dic: sube 45 px por la recta de abajo */
+/* D23: el cuadro a la izquierda, el diagrama a la derecha y la recta de la formación, abajo y a todo el ancho */
+#ordinal > .escenario > #ordinal-formacion { position: absolute; inset: auto; left: 0; top: 322px; width: 1640px; height: 470px; margin: 0; }
+#ordinal-d20 .od-def { position: absolute; left: 140px; top: 190px; width: 760px; box-sizing: border-box; margin: 0; padding: 16px 26px 17px; }
 #ordinal-d20 .od-d20 { margin: 0; }
-#ordinal-d20 .od-d20 > li { font-size: 32px; line-height: 1.3; }
-#ordinal-d20 .od-d20 > li + li { margin-top: 14px; }
+#lienzo #ordinal-d20 .od-d20 > li { font-size: 34px; line-height: 1.21; }
+#lienzo #ordinal-d20 .od-d20 > li + li { margin-top: 10px; }
+#ordinal .od-nota { position: absolute; margin: 0; font: 700 36px/1.2 var(--sans); letter-spacing: -.01em; color: var(--principal); }
+#ordinal-d20 .od-nota { left: 940px; top: 536px; width: 840px; text-align: center; }
 
-/* notas cortas en el principal */
-#ordinal .od-nota { position: absolute; margin: 0; font: 600 30px/1.3 var(--sans); color: var(--principal); }
-#ordinal-d20 .od-nota { left: 940px; top: 490px; width: 840px; text-align: center; }
+/* D24: las ideas a la izquierda; a la derecha, el hambre sobre su recta, con el ítem encima y la perilla debajo */
+#ordinal .od-lado { position: absolute; left: 140px; top: 226px; width: 620px; max-width: none; margin: 0; }
+#ordinal .od-lado > li { font-size: 37px; line-height: 1.3; }
+#ordinal .od-lado > li + li { margin-top: 24px; }
+#ordinal-d20b .od-likert { position: absolute; left: 820px; top: 226px; width: 960px; max-width: none; margin: 0; text-align: center; font: 600 37px/1.3 var(--sans); color: var(--tinta); }
+#ordinal > .escenario > #ordinal-hambre { position: absolute; inset: auto; left: 660px; top: 100px; width: 980px; height: 560px; margin: 0; }
+#ordinal > .escenario > #ordinal-dist { position: absolute; inset: auto; left: 850px; top: 690px; width: 600px; margin: 0; }
+#ordinal-dist .rotulo-control { font-size: 36px; }
 
-/* D22: las reglas a la izquierda; las notas junto a las tarjetas señaladas; el ejercicio en el lugar del diagrama */
-#ordinal-d22 .od-reglas { top: 200px; width: 680px; }
+/* D25: cada ejemplo, con su lámina grande; al final, los seis */
+#ordinal-d21 { --ej-y: 226px; --ej-lamina: 1080px; }
+#ordinal-d21 .ej-par .ej-variable { font-size: 58px; }
+#ordinal-d21 .ej-par :is(.ej-cats, .ej-escala) { font-size: 38px; }
+#ordinal-d21 .ej-lista > li { margin-bottom: 30px; font-size: 40px; line-height: 1.3; }
+
+/* D26: las reglas a la izquierda; a la derecha, el diagrama con los seis ejemplos y después el ejercicio */
+#ordinal-d22 .od-reglas { top: 216px; width: 650px; }
+#ordinal-d22 .od-reglas > li { padding-left: 0; font-size: 35px; line-height: 1.27; }
+#ordinal-d22 .od-reglas > li::before { content: none; }
 #ordinal-tipos.od-origen .tarjeta-chica.t-5, #ordinal-tipos.od-origen .tarjeta-chica.t-6,
 #ordinal-tipos.od-forma .tarjeta-chica.t-2, #ordinal-tipos.od-forma .tarjeta-chica.t-4 {
   outline: 4px solid var(--principal); outline-offset: 4px; border-left-color: var(--principal); }
-#ordinal-d22 .od-n-natural, #ordinal-d22 .od-n-artificial, #ordinal-d22 .od-n-direccion, #ordinal-d22 .od-n-jerarquia { left: 860px; width: 250px; text-align: right; }
-#ordinal-d22 .od-n-natural { top: 742px; }
-#ordinal-d22 .od-n-artificial { top: 786px; }
-#ordinal-d22 .od-n-direccion { top: 582px; }
-#ordinal-d22 .od-n-jerarquia { top: 700px; }
-#ordinal-d22 .od-falla { position: absolute; left: 960px; top: 200px; width: 760px; margin: 0; font-size: 36px; }
-#ordinal-d22 .od-ejercicio { position: absolute; left: 960px; top: 270px; width: 780px; margin: 0; }
+#ordinal-tipos .tarjeta-chica :is(.t-titulo, .t-razon) { font-size: 34.5px; line-height: 1.12; }
+#ordinal-tipos.od-quiz .tarjeta-chica :is(.t-titulo, .t-razon) { font-size: 37px; }
+#ordinal-d22 .od-nota { left: 800px; width: 250px; text-align: right; }
+#ordinal-d22 .od-n-natural { top: 836px; }
+#ordinal-d22 .od-n-artificial { top: 898px; }
+#ordinal-d22 .od-n-direccion { top: 576px; }
+#ordinal-d22 .od-n-jerarquia { top: 755px; }
+#ordinal-d22 .od-falla { position: absolute; left: 940px; top: 216px; width: 840px; margin: 0; font: 700 44px/1.2 var(--sans); letter-spacing: -.018em; }
+#ordinal-d22 .od-ejercicio { position: absolute; left: 940px; top: 286px; width: 840px; margin: 0; --ancho-tarjeta: 840px !important; }
 
-/* D23: la línea en la columna de la tarjeta, sobre ella */
-#ordinal-d23 .od-linea-d23 { position: absolute; left: 140px; top: 185px; width: 290px; font-size: 32px; line-height: 1.3; }
+/* D27: la consigna bajo el título; la tarjeta a la izquierda y las tres bandejas a la derecha */
+#ordinal-d23 .od-linea-d23 { position: absolute; left: 140px; top: 176px; width: 1640px; font-size: 38px; line-height: 1.25; }
+#ordinal-quiz .tarjeta { padding: 22px 24px 24px; }
 
-/* D24: las dos viñetas arriba; el diagrama a la izquierda y la ficha a la derecha */
-#ordinal-d24 .od-d24 { margin: 14px 0 0; max-width: 1640px; }
-#ordinal-d24 .od-d24 > li { font-size: 34px; line-height: 1.34; }
+/* D28: lo que se hace, arriba; el diagrama a la izquierda y la ficha a la derecha */
+#ordinal-d24 .od-d24 { position: absolute; left: 140px; top: 204px; width: 1640px; max-width: none; margin: 0; }
+#ordinal-d24 .od-d24 > li { font-size: 38px; line-height: 1.3; }
+#ordinal-d24 .od-d24 > li + li { margin-top: 10px; }
 
-/* D21: con las distancias 10, 25, 31, 70 y 92, los códigos 25 y 31 se pegaban («2531»): en la D21, 25 se alinea a la
-   izquierda de su marca y 31 a la derecha (12 dic, verificación de Gemini) */
-#ordinal-formacion.od-separa text.codigo.k-pregrado { text-anchor: end; }
-#ordinal-formacion.od-separa text.codigo.k-especializacion { text-anchor: start; }
+/* fuera del quiz las tarjetas nunca se abren: su razón y sus opciones (que siguen en la burbuja) no guardan lugar bajo la bandeja */
+#ordinal-tipos:not(.od-quiz) .tarjeta-chica .t-extra { display: none; }

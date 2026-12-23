@@ -153,6 +153,9 @@ if (typeof document === 'undefined') return;
 const CLAVE = 'motor-apariencia';
 const raiz = document.documentElement;
 const q = new URLSearchParams(location.search);
+/* el estilo de la clase: <html data-estilo="lados"> (motor/estilo-lados.css, 22 dic). ?estilo=lados lo prueba en cualquier clase y
+   ?estilo=no lo quita, sin guardar nada */
+if (q.has('estilo')) { if (['', 'no'].includes(q.get('estilo'))) delete raiz.dataset.estilo; else raiz.dataset.estilo = q.get('estilo'); }
 const valido = e => e && (e.propia ? ['x', 'y', 'f'].every(k => /^#[0-9a-f]{6}$/i.test(e.propia[k] || '')) : PAREJAS[e.color] && FONDOS[e.fondo]);
 const curso = (() => {
   const [color, fondo] = String(raiz.dataset.paleta || '').trim().split(/\s+/);

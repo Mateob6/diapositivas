@@ -11,7 +11,7 @@ svg.m-camara > g.m-ref { display: none; }
 .m-recuadros .m-recuadro { fill: none; stroke: var(--principal); stroke-width: calc(5.5 * var(--u, 1px)); rx: calc(10 * var(--u, 1px));
   stroke-linejoin: round; stroke-linecap: butt; }
 /* la nota: una pastilla del principal con el texto encima (sirve igual sobre una captura clara y en modo oscuro) */
-.m-recuadros .m-rotulo { font: 600 calc(28 * var(--u, 1px)) var(--sans); fill: var(--sobre-principal); stroke: none; text-anchor: middle; }
+.m-recuadros .m-rotulo { font: 600 calc(28 * var(--nf, 1) * var(--u, 1px)) var(--sans); fill: var(--sobre-principal); stroke: none; text-anchor: middle; }
 .m-recuadros .m-rotulo-fondo { fill: var(--principal); stroke: none; rx: calc(8 * var(--u, 1px)); }
 .m-recuadros :is(.m-rotulo, .m-rotulo-fondo).abajo { transform: translateY(calc(20 * var(--u, 1px))); }
 .m-recuadros :is(.m-rotulo, .m-rotulo-fondo).arriba { transform: translateY(calc(-20 * var(--u, 1px))); }

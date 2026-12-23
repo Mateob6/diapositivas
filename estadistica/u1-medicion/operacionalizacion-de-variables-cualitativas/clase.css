@@ -19,3 +19,40 @@
 .tarjeta .op::before { content: "○"; margin-right: .3em; color: var(--tinta-2); font-weight: 400; }
 .tarjeta .op.nueva { color: var(--principal); font-weight: 600; }
 .tarjeta .q { display: block; font-weight: 600; margin-bottom: 2px; white-space: normal; }
+
+/* ════════ el estilo «a los lados» (23 dic 2026) ════════ */
+
+/* ---- la Ruta, en columna: el mapa fijo de la derecha en D2, D5 y D8 (clase.js la pone en columna) ----
+   Ocupa de x 1334 a 1780 y de y 84 a 950, y no se mueve de una diapositiva a otra. A su izquierda quedan 1160 px. */
+.d-cadena .rotulo-caja text { font-size: 34px; }
+/* las cajas que todavía están vacías: contorno visible desde el fondo (3:1; con --linea quedaba en 1,3) */
+.d-cadena .caja:not(.nombrada):not(.en-foco) rect.marco-caja { stroke: color-mix(in srgb, var(--tinta-2) 72%, var(--fondo)); }
+.d-cadena text.nombre-caja { font-size: 36px; font-weight: 700; }
+#lienzo .escenario > figure.cadena.en-columna { position: absolute; left: 1194px; top: -101px; right: auto; bottom: auto; width: 446px; height: 866px; margin: 0; display: block; }
+#lienzo figure.cadena.en-columna > svg { display: block; width: 446px; height: 866px; max-width: none; max-height: none; margin: 0; overflow: visible; }
+
+/* ---- los títulos de sección, con su dibujo: las cinco cajas de la Ruta, los dos tipos y las dos escalas ---- */
+#lienzo #ruta-seccion > .seccion-imagen { right: 140px; width: 446px; height: 1080px; }
+#lienzo .titulo-seccion:has(> .seccion-imagen) > h2 { max-width: 900px; }
+
+#lienzo #seccion-escalas > .seccion-imagen { width: 680px; }
+/* el título de sección de la Ruta vive dentro de su secuencia: el pie y la barra de avance no saben que van sobre el color pleno */
+#lienzo:has(#ruta-seccion.on) > :is(#pie-izq, #pie-der) { color: var(--pleno-texto); }
+#lienzo:has(#ruta-seccion.on) > #progreso { background: var(--pleno-texto); }
+html[data-tema="oscuro"] #lienzo:has(#ruta-seccion.on) > #progreso { background: var(--p-principal); }
+section.secuencia:has(> .titulo-seccion:not(.m-oculta)) > .pie-pagina > * { color: var(--pleno-texto); }
+
+/* ---- los cuadros de definición y las listas de la clase, a 36 px ---- */
+#lienzo .diapositiva .def-caja :is(.lista, p) { max-width: none; }
+#lienzo .diapositiva .def-caja .lista > li { font-size: 36px; line-height: 1.28; }
+
+/* ---- «100 mm» se corre un poco a la izquierda, para no tocar «El peor de los dolores» ---- */
+.d-escala text.largo + text.largo { transform: translateX(-26px); }
+
+/* ---- las tarjetas para corregir y las que caen en su bandeja: 34 px o más ---- */
+.tarjeta .t-titulo { font-size: 42px; font-weight: 700; letter-spacing: -.012em; }
+.tarjeta :is(.t-detalle, .t-parte), .tarjeta .t-correccion.partida .t-parte { font-size: 35px; line-height: 1.32; }
+.tarjeta .t-retro > span { font-size: 34px; line-height: 1.25; }
+#lienzo .t-boton { font-size: 34px; }
+.tarjeta-chica .t-titulo { font-size: 36px; line-height: 1.18; }
+.tarjeta-chica :is(.t-razon, .t-detalle) { font-size: 36px; line-height: 1.18; font-style: normal; }

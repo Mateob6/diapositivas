@@ -1,5 +1,5 @@
 <!-- S3-diferencial (D6 y D7 del Word, guion del 11 dic): el significado de la gaseosa y la definición del diferencial.
-     Escenario (lienzo de 1040 × 498; la caja conserva esa proporción: 1,1 en la D6 y 0,912 en la D7):
+     Escenario (lienzo de 940 × 434; la caja conserva esa proporción: 1,2 en la D6 y 1 en la D7):
        · el diferencial (figure.escala con filas, esquema de la meta DATOS.esquemas.diferencial) con «La gaseosa», sus
          cuatro pares y las respuestas de A y B (DATOS.gaseosa); el recuadro y el 60 % de cada paso son su estado foco=;
        · encima, un SVG con las notas cortas, en las mismas coordenadas (en la D6, las de las personas van a la derecha).
@@ -13,34 +13,35 @@
      momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15 y 3). -->
 <section class="diapositiva titulo-seccion" id="seccion-diferencial" data-composicion="C1">
   <h2>Diferencial semántico</h2>
+  <figure class="seccion-imagen" aria-hidden="true"><svg viewBox="0 0 800 1080"><line x1="8" y1="300" x2="52" y2="300"/><line x1="752" y1="300" x2="792" y2="300"/><line x1="8" y1="460" x2="52" y2="460"/><line x1="752" y1="460" x2="792" y2="460"/><line x1="8" y1="620" x2="52" y2="620"/><line x1="752" y1="620" x2="792" y2="620"/><line x1="8" y1="780" x2="52" y2="780"/><line x1="752" y1="780" x2="792" y2="780"/><rect x="84" y="250" width="78" height="100" rx="12"/><rect x="176" y="250" width="78" height="100" rx="12"/><rect x="268" y="250" width="78" height="100" rx="12"/><rect x="360" y="250" width="78" height="100" rx="12"/><rect x="452" y="250" width="78" height="100" rx="12"/><rect x="544" y="250" width="78" height="100" rx="12"/><rect x="636" y="250" width="78" height="100" rx="12"/><rect x="84" y="410" width="78" height="100" rx="12"/><rect x="176" y="410" width="78" height="100" rx="12"/><rect x="268" y="410" width="78" height="100" rx="12"/><rect x="360" y="410" width="78" height="100" rx="12"/><rect x="452" y="410" width="78" height="100" rx="12"/><rect x="544" y="410" width="78" height="100" rx="12"/><rect x="636" y="410" width="78" height="100" rx="12"/><rect x="84" y="570" width="78" height="100" rx="12"/><rect x="176" y="570" width="78" height="100" rx="12"/><rect x="268" y="570" width="78" height="100" rx="12"/><rect x="360" y="570" width="78" height="100" rx="12"/><rect x="452" y="570" width="78" height="100" rx="12"/><rect x="544" y="570" width="78" height="100" rx="12"/><rect x="636" y="570" width="78" height="100" rx="12"/><rect x="84" y="730" width="78" height="100" rx="12"/><rect x="176" y="730" width="78" height="100" rx="12"/><rect x="268" y="730" width="78" height="100" rx="12"/><rect x="360" y="730" width="78" height="100" rx="12"/><rect x="452" y="730" width="78" height="100" rx="12"/><rect x="544" y="730" width="78" height="100" rx="12"/><rect x="636" y="730" width="78" height="100" rx="12"/></svg></figure>
 </section>
 
 <section class="secuencia" id="diferencial">
   <div class="escenario">
     <figure class="escala" id="diferencial-fig" data-esquema="DATOS.esquemas.diferencial" data-concepto="DATOS.gaseosa.concepto"
             data-filas="DATOS.gaseosa.pares" data-personas="DATOS.gaseosa.personas" data-respuestas="DATOS.gaseosa.respuestas"
-            data-ancho="1040" data-ancho-registra="150" data-ocultas="todas"
+            data-ancho="940" data-ancho-registra="150" data-alto-fila="78" data-ocultas="todas"
             data-estados="entra=todas; foco=saludable:extremos | foco=no; marca=a | perfil=a; foco=perfil | foco=no; marca=b; perfil=a b; atenuar=a | atenuar=no; foco=agradable | foco=no | marca=no; perfil=no; foco=no | foco=extremos | foco=concepto | foco=no | foco=saludable:casillas | foco=no"
             data-pasos-en="1.1 1.2 1.3 1.4 1.5 1.6 2.0 2.1 2.2 2.3 2.4 2.5"
             data-clase-en="1.0:df-ini 1.1:-df-ini 1.6:df-v-todo 2.0:-df-v-todo 2.0:df-d7"
             aria-label="El concepto «La gaseosa» con cuatro pares de adjetivos opuestos, siete casillas sin nombre entre ellos, las marcas de dos personas unidas en un perfil y la casilla donde se registra el número de cada par"></figure>
 
-    <!-- notas cortas (coordenadas del lienzo: la fila de arriba va en y = 84 y los pares en 156, 252, 348 y 444) -->
-    <svg class="df-guias" viewBox="0 0 1040 498" aria-hidden="true">
-      <text class="df-nota df-medio" x="402" y="84" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">solo los extremos tienen nombre</text>
-      <g data-en="1.2" data-sale-en="1.3" data-sale="ocultar"><path class="df-raya" d="M1048 156H1070"/><text class="df-nota" x="1080" y="156">persona A</text></g>
-      <text class="df-nota df-medio" x="402" y="84" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">su perfil</text>
-      <g class="df-b" data-en="1.4" data-sale-en="1.5" data-sale="ocultar"><path class="df-raya" d="M1048 156H1070"/><text class="df-nota" x="1080" y="156">persona B</text></g>
-      <g data-en="1.5" data-sale-en="1.6" data-sale="ocultar"><path class="df-raya" d="M1048 252H1070"/><text class="df-nota" x="1080" y="252">aquí piensan distinto</text></g>
+    <!-- notas cortas (coordenadas del lienzo: la fila de arriba va en y = 92 y los pares en 155, 233, 311 y 389) -->
+    <svg class="df-guias" viewBox="0 0 940 434" aria-hidden="true">
+      <text class="df-nota df-medio" x="336" y="92" data-en="1.1" data-sale-en="1.2" data-sale="ocultar">solo los extremos tienen nombre</text>
+      <g data-en="1.2" data-sale-en="1.3" data-sale="ocultar"><path class="df-raya" d="M948 155H966"/><text class="df-nota" x="976" y="155">persona A</text></g>
+      <text class="df-nota df-medio" x="336" y="92" data-en="1.3" data-sale-en="1.4" data-sale="ocultar">su perfil</text>
+      <g class="df-b" data-en="1.4" data-sale-en="1.5" data-sale="ocultar"><path class="df-raya" d="M948 155H966"/><text class="df-nota" x="976" y="155">persona B</text></g>
+      <g data-en="1.5" data-sale-en="1.6" data-sale="ocultar"><path class="df-raya" d="M948 233H966"/><text class="df-nota" x="976" y="233">aquí piensan distinto</text></g>
       <!-- D7 -->
-      <text class="df-nota df-medio" x="76" y="84" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">polaridad</text>
-      <text class="df-nota" x="526" y="28" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">el concepto</text>
-      <text class="df-nota df-medio" x="402" y="84" data-en="2.4" data-sale-en="2.5" data-sale="ocultar">7 puntos</text>
+      <text class="df-nota df-grande" x="8" y="92" data-en="2.1" data-sale-en="2.2" data-sale="ocultar">polaridad</text>
+      <text class="df-nota df-grande" x="464" y="28" data-en="2.2" data-sale-en="2.3" data-sale="ocultar">el concepto</text>
+      <text class="df-nota df-medio df-grande" x="336" y="92" data-en="2.4" data-sale-en="2.5" data-sale="ocultar">7 puntos</text>
     </svg>
   </div>
 
   <!-- D6 · Un caso: el significado de la gaseosa -->
-  <div class="diapositiva arriba" id="diferencial-d6" data-composicion="C3" data-escenario="140 240 1144 548">
+  <div class="diapositiva arriba" id="diferencial-d6" data-composicion="C3" data-escenario="140 300 1128 521">
     <h2>Un caso: el significado de la gaseosa</h2>
     <p class="df-preg">¿Qué significa la gaseosa para cada persona?</p>
     <p class="df-linea" data-paso="5" data-sale="atenuar">Dos personas marcan. De cada par se registra <b>un número del 1 al 7</b>, y las marcas de una persona, unidas, forman su <b>perfil</b>.</p>
@@ -48,8 +49,8 @@
   </div>
 
   <!-- D7 · El diferencial semántico -->
-  <div class="diapositiva arriba" id="diferencial-d7" data-composicion="C8" data-escenario="140 185 948 454">
-    <figure class="medio lamina df-lamina" data-modo="franja">
+  <div class="diapositiva arriba" id="diferencial-d7" data-composicion="C8" data-escenario="140 297 940 434">
+    <figure class="medio lamina ancha df-lamina" data-modo="franja">
       <img src="medios/laminas/L2-osgood-1950s.jpg" width="1920" height="1080"
            alt="Charles Osgood a mediados de los años cincuenta, en su oficina, ordena tarjetas con un concepto arriba y pares de trazos con siete casillas entre ellos, con luz de mañana">
     </figure>

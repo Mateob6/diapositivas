@@ -1,11 +1,9 @@
-/* S2-likert (D4 y D5). El escenario es un lienzo de 1024 × 704: los dos ítems por data-caja y las guías encima. */
+/* S2-likert (D4 y D5). El escenario es un lienzo de 1180 × 744: los dos ítems por data-caja y las guías encima. */
 #likert > .escenario > svg.lk-guias { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 #likert .lk-guias .lk-rec { fill: none; stroke: var(--principal); stroke-width: 4; }
-#likert .lk-guias .lk-nota { font: 600 29px var(--sans); fill: var(--principal); dominant-baseline: central; text-anchor: start; }
+#likert .lk-guias .lk-nota { font: 700 34px var(--sans); fill: var(--principal); dominant-baseline: central; text-anchor: start; }
 #likert .lk-guias .lk-nota.lk-medio { text-anchor: middle; }
 #likert .lk-guias .lk-nota.lk-b { fill: var(--secundario); }
-/* en la D5 el escenario se reduce a 0,912: el rótulo «Se registra» (26 px) sube para no bajar de 26 px */
-#likert .lk-item text.rotulo-registra { font-size: 29px; }
 
 /* lo que baja al 60 % en cada paso (por filter, el canal del atenuado del escenario) */
 #likert .lk-item .d-raiz > *, #likert .lk-item .casilla, #likert .lk-item .marca, #likert .lk-item text.valor-registra { transition: filter .45s; }
@@ -29,25 +27,30 @@
 #likert .lk-item :is(.marca.m-b, .registra, text.rotulo-registra) { transition: opacity .45s; }
 #likert .lk-item.lk-d5 :is(.marca.m-b, .registra, text.rotulo-registra) { opacity: 0 !important; pointer-events: none; }
 
-/* D5: la lámina es del motor (data-modo="franja"): se encoge a una franja bajo la figura y se queda */
-#likert .lk-lamina { --lamina-x: 140px; --lamina-y: 842px; --lamina-ancho: 790px; --lamina-alto: 158px; }
-#likert .lk-lamina img { object-position: 50% 59%; }
+/* D5: la lámina es del motor (data-modo="franja"): se encoge a una franja sobre la definición, a sangre en la esquina, y se queda. A un tercio (600 × 720)
+   taparía los ítems o la definición: los dos piden casi todo el alto con letra de 34 px */
+#lienzo #likert figure.lk-lamina.lamina { --lamina-x: 0px; --lamina-y: 0px; --lamina-ancho: 820px; --lamina-alto: 168px; border-radius: 0; }
+#likert .lk-lamina { --encuadre: 50% 29%; }
 #likert > .diapositiva > h2 { position: relative; z-index: 1; margin: 0; }
 
 /* D4: la pregunta y la línea final, en la columna de la izquierda (560 px) */
-#likert-d4 .lk-preg { position: absolute; left: 140px; top: 250px; width: 560px; margin: 0; font: 400 44px/1.25 var(--serif); color: var(--tinta); }
-#likert-d4 .lk-linea { position: absolute; left: 140px; top: 470px; width: 560px; margin: 0; font: 400 36px/1.4 var(--sans); }
+#likert-d4 .lk-preg { position: absolute; left: 140px; top: 224px; width: 410px; margin: 0; font: 700 42px/1.2 var(--sans); letter-spacing: -.015em; color: var(--tinta); }
+#likert-d4 .lk-linea { position: absolute; left: 140px; top: 420px; width: 430px; margin: 0; font: 400 36px/1.34 var(--sans); }
 
 /* D4, paso 5: «¿Y ustedes?» a la izquierda; las barras y el registro bajo las opciones de la primera afirmación
-   (columnas de 168 px, las de las casillas; el rótulo de 160 px queda a la izquierda del lienzo) */
-#likert-d4 .lk-ustedes { position: absolute; left: 140px; top: 700px; width: 440px; margin: 0; font: 400 44px/1.25 var(--serif); color: var(--tinta); }
-#likert-d4 .lk-curso-pila { position: absolute; left: 598px; top: 585px; margin: 0; align-items: flex-start; gap: 4px; }
+   (columnas de 189 px, las de las casillas; el rótulo de 160 px queda a la izquierda del lienzo) */
+#likert-d4 .lk-ustedes { position: absolute; left: 140px; top: 700px; width: 300px; margin: 0; font: 700 44px/1.2 var(--sans); letter-spacing: -.015em; color: var(--principal); }
+#likert-d4 .lk-curso-pila { position: absolute; left: 448px; top: 572px; margin: 0; align-items: flex-start; gap: 4px; }
 #likert-d4 .lk-curso-pila > figure { margin: 0; }
+/* el registro, a 34 px (sus columnas tienen ancho fijo, así que siguen bajo su barra), y su botón a la izquierda, bajo «¿Y ustedes?» */
+#likert-d4 #likert-registro { position: relative; left: -8px; }
+#likert-d4 #likert-registro .registro-tabla :is(thead th, tbody th) { font-size: 34px; }
+#likert-d4 #likert-registro .registro-borrar { position: absolute; left: -300px; top: 66px; margin: 0; }
 #likert-d4 #likert-barras { width: fit-content; }
 
 /* D5: la definición en su cuadro, a la derecha de los ítems. Sin la columna «Se registra» (ronda 2, 13 dic) el cuadro
    toma ese ancho y la letra vuelve a 32 px, la de la columna lateral */
-#likert-d5 .lk-def { position: absolute; left: 960px; top: 184px; width: 820px; padding: 22px 28px 24px; }
+#likert-d5 .lk-def { position: absolute; left: 1100px; top: 184px; width: 680px; padding: 12px 16px 14px; }
 #likert-d5 .lk-def .lista { max-width: none; }
-#likert-d5 .lk-def .lista > li { font-size: 32px; line-height: 1.3; padding-left: 36px; }
-#likert-d5 .lk-def .lista > li + li { margin-top: 14px; }
+#likert-d5 .lk-def .lista > li { font-size: 34px; line-height: 1.26; }
+#likert-d5 .lk-def .lista > li + li { margin-top: 10px; }

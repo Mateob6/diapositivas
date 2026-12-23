@@ -246,6 +246,9 @@
                                           en la vista de puntos, que es donde se ven las marcas
        atenuar=<grupos>                   el grupo al 60 % · numeros=si|no: las posiciones bajo la fila de rangos (1, 5, 10…)
        rotulo=<texto>|no                  la nota bajo el eje («Datos simulados», «Simulación») · ver=si|no
+     La recta del centro (22 dic; Clase 7 de Estadística PUJ 2027-1; en MOTOR.md, completa): mitades=<grupos> · apoyo=media|<valor>|
+       <grupo>:<valor>|no · moda=<grupos> · valor=<persona>:<valor>|no · arrastrar=todas|<personas>|no · dominio=<de a>|no ·
+       resaltar=media|mediana|moda|<personas>|no · rotular=si|no; data-colores, data-tonos, data-nombres-en="arriba".
      Partes:  circle.marca.m<k>.g-<grupo> (.alta o .baja según su mitad en el orden de todos; .atipico), g.grupo-personas
               .g-<grupo>, text.nombre-grupo, g.media.g-<grupo> > line.linea-media, text.cifra-media, line.linea-mediana,
               rect.banda-de, text.rotulo-banda, g.caja-tukey, g.histograma.g-<grupo> > rect.barra, path.densidad,
@@ -428,15 +431,21 @@
               otra hacia b, con «× 2», MULTIPLICAR; con dos filas, la primera baja al 60 %) · negar=2,5 (tacha ese punto) |
               veces (tacha las copias) | no · resaltar=2 3|no (un recuadro en ese tramo; en la continua, lleno) ·
               bajo-piso=si|no · piso=si|no · techo=si|no (un recuadro en los pisos o en los techos) ·
+              candado=no|si (14 dic, cosecha de la Clase 4; con data-cero="fijo": el dibujo del candado se va o vuelve
+              con un fundido y la raya del cero se queda; también en data-inicial; sin candado= nada cambia) ·
               desempeno=0,5>0,8|no (en paralelo: la marca que cruza las reglas, de 0 en el piso a 1 en el techo) ·
               atenuar=<marcas, reglas, desempeno>|todo|no · foco=valores|regla|no · cifras=si|no ·
-              arrastrar=<marcas> cero desempeno|todas|no · ver=si|no.
+              arrastrar=<marcas> cero desempeno|todas|no · ver=si|no ·
+              puntos=4 4 6|+6|DATOS.…|no (el diagrama de puntos) · rangos=18 30 50 80|si|no (14 dic: bandas bajo la
+              regla entre esos límites, cada una con su rótulo y su cuenta; los puntos bajan a su banda, TRANSFORMAR;
+              «si» toma los de «rangos» = [{ de, a, rotulo }] de sus datos, que también dan el rótulo de cada banda).
      Arrastre (tutorial tácito): un asa nombrada en «arrastrar» va guiada mientras queden estados que la muevan; desde el
               último queda libre (un aro, late una vez). Ratón, dedo o flechas; lo hecho a mano dura hasta el próximo paso.
      Partes:  g.regla.r-<clave> > path.linea-regla, g.ticks (line.tic, circle.punto, text.numero), text.unidad, g.piso, g.techo,
               g.tirador (.candado) · g.marca.m-<caso>.tono-… > line.trazo, circle.cabeza, text.cifra-marca · g.tramo >
               line.cuerpo, text.rotulo-tramo · g.copias > g.fila.f-<n> > line.copia, text.rotulo-veces · line.tachado ·
-              path.negado · g.resaltar · g.bajo-piso · rect.recuadro-piso, rect.recuadro-techo · g.desempeno > text.lectura.
+              path.negado · g.resaltar · g.bajo-piso · rect.recuadro-piso, rect.recuadro-techo · g.desempeno > text.lectura ·
+              g.apilados > circle.dato · g.rangos > g.rango.b-<n> > rect.caja-rango, text.rotulo-rango, text.cuenta-rango.
      JS:      aplicar('cero=500', tl, at) · estado() · poner('b' | 'cero' | 'desempeno', v) · escuchar((valor, d) => …)
               (d.quien, d.texto, d.cero, d.valores, d.diferencia, d.veces, d.lecturas, d.origen) y «motor:perilla» ·
               calculo() → { cero, valores, posiciones, diferencia, veces, desempeno, lecturas } · medidas() · «medida:cambio».
@@ -531,7 +540,7 @@ const D = M.datos = M.datos || {};
 /* ======================= utilidades ======================= */
 /* avisos de autoría, una vez cada uno: por console.error, así ?prueba (clase.py revisar) los muestra */
 const avisados = new Set();
-function avisar(s) { if (avisados.has(s)) return; avisados.add(s); console.error('Motor.datos: ' + s); }
+function avisar(s) { if (sonda || avisados.has(s)) return; avisados.add(s); console.error('Motor.datos: ' + s); }
 const quienEs = (tipo, fig) => tipo + (fig.id ? ' #' + fig.id : '');
 
 const r1 = v => Math.round(v * 10) / 10;
@@ -699,6 +708,104 @@ const MONO = px => `500 ${px}px "IBM Plex Mono", Menlo, monospace`;
 const SANS = (px, peso = 400) => `${peso} ${px}px "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif`;
 const LETRA_MIN = 26;
 
+/* ---------- la letra de los dibujos con el estilo «a los lados» (22 dic 2026; fase 2 de PLAN-ESTILO.md) ----------
+   Piso: 34 px medidos en el lienzo de 1920 × 1080, no en el dibujo. Un SVG se achica con su caja, así que antes de construir
+   la figura se sondea: conLetra la corre hasta lienzoSVG, mide a qué escala quedaría en cada diapositiva donde se ve y le
+   pide a la figura la letra que haga falta (piso, en unidades del dibujo). La figura mide y dibuja con ese mismo tamaño:
+   T(n) es el que rige (el de siempre o el piso, el mayor), S y MO son las fuentes para medir, y el CSS lo lee en --piso.
+   Si a 34 no cabe (la figura pone sonda.falla, o la diapositiva se desborda), queda la letra más grande que quepa; nunca
+   una menor que la de siempre. Sin el estilo nada de esto corre: piso es 0 y todo mide como antes. */
+const LADOS = document.documentElement.dataset.estilo === 'lados', PISO_LADOS = 34;
+/* el recuadro va sin caja; si la clase le puso borde propio, conserva su aire (22 dic). Se mira el borde ya calculado */
+if (LADOS) document.querySelectorAll('.recuadro').forEach(e => { if (parseFloat(getComputedStyle(e).borderTopWidth) > 0) e.classList.add('con-borde'); });
+let piso = 0, sonda = null;
+const falla = () => { if (sonda) sonda.falla = true; };
+/* minimo: el tamaño que pide la figura misma (data-letra), con o sin el estilo */
+const letraDe = (minimo = 0) => {
+  const p = Math.max(piso, minimo), T = n => Math.max(n, p);
+  return { p, T, X: n => T(n) - n, S: (n, peso) => SANS(T(n), peso), MO: n => LADOS ? SANS(T(n), 500) : MONO(T(n)), poner: svg => { if (p) svg.style.setProperty('--piso', p + 'px'); } };
+};
+/* las cajas (en px del lienzo) que tendrá el escenario en las diapositivas donde la figura se ve: las mismas de motor.js */
+const CAJAS_ESC = { C3: 0, C6: 0, C2: 'c4', C4: 'c4', C5: 'c5', C7: 'c8', C8: 'c8' };
+function cajasEsc(fig, esc) {
+  const capas = [...esc.parentElement.children].filter(c => c.matches('.diapositiva')), diap = (a, def) => { const n = fig.closest(`[${a}]`), m = n && esc.contains(n) ? String(n.getAttribute(a)).match(/^\s*(\d+)/) : null; return m ? +m[1] : def; };
+  const sale = fig.closest('[data-sale-en]'), d0 = diap('data-en', 1), d1 = sale && sale.dataset.sale === 'ocultar' ? diap('data-sale-en', capas.length) : capas.length, out = [];
+  capas.forEach((el, i) => {
+    if (i + 1 < d0 || i + 1 > d1) return;
+    const v = (el.dataset.escenario || '').trim().toLowerCase(), n = v.split(/[\s,]+/).map(Number);
+    if (v === 'oculto') return;
+    if (n.length === 4 && n.every(Number.isFinite)) { out.push([n[2], n[3]]); return; }
+    const t = CAJAS_ESC[(el.dataset.composicion || 'C3').trim().toUpperCase()];
+    if (t == null) return;
+    const cs = getComputedStyle(el), px = (k, def) => { const x = parseFloat(cs.getPropertyValue(k)); return Number.isFinite(x) ? x : def; }, alto = px('--esc-abajo', 980) - px('--esc-arriba', 230);
+    out.push(t ? [1640 - px('--capa-' + t, { c4: 620, c5: 780, c8: 1000 }[t]) - px('--esc-hueco', 80), alto] : [1640, alto]);
+  });
+  return out.filter((b, i) => out.findIndex(q => q[0] === b[0] && q[1] === b[1]) === i);
+}
+D.cajasEsc = cajasEsc;                                    /* la usa camara.js para las notas de una pantalla */
+/* la escala (px del lienzo por unidad) con que quedaría un dibujo de W × H, y si la diapositiva se desborda */
+function escalaEn(fig, W, H, q) {
+  const svg = M.svg('svg', { width: r1(W), height: r1(H), viewBox: `0 0 ${r1(W)} ${r1(H)}`, class: 'd-svg ' + q.clase });
+  fig.insertBefore(svg, [...fig.children].find(c => c.matches('figcaption')) || null);
+  if (q.tope) { fig.classList.add('arbol-tope'); fig.style.setProperty('--arbol-w', r1(W) + 'px'); fig.style.setProperty('--arbol-h', r1(H) + 'px'); }
+  const esc = fig.closest('.escenario'), diap = fig.closest('.diapositiva, .secuencia'), e = (diap ? diap.getBoundingClientRect().width / 1920 : 1) || 1;
+  const leeK = () => { const b = svg.getBoundingClientRect(); return b.width && b.height ? Math.min(b.width / e / W, b.height / e / H) : Infinity; };
+  let k = Infinity, fondo = 0, techo = 1080;
+  if (esc) {
+    const antes = esc.getAttribute('style'), cajas = cajasEsc(fig, esc);
+    if (!cajas.length) k = leeK();
+    cajas.forEach(([w, h]) => { esc.style.width = w + 'px'; esc.style.height = h + 'px'; k = Math.min(k, leeK()); });
+    if (antes == null) esc.removeAttribute('style'); else esc.setAttribute('style', antes);
+  } else {
+    k = leeK();
+    if (diap) { const y0 = diap.getBoundingClientRect().top; [...diap.children].forEach(c => { const b = c.getBoundingClientRect(); if (!b.height || c.matches('.lamina, script')) return; fondo = Math.max(fondo, (b.bottom - y0) / e); techo = Math.min(techo, (b.top - y0) / e); }); }
+  }
+  const y = diap ? (svg.getBoundingClientRect().top - diap.getBoundingClientRect().top) / e : 0;
+  svg.remove();
+  return { k, fondo, techo, y };
+}
+/* la caja que tiene un dibujo (px del lienzo): lo que ocuparía uno muy ancho y uno muy alto. Para una figura que reparte sus
+   anchos según el espacio (figure.arbol con análisis) */
+const cajas = new WeakMap();
+function cajaDe(fig, clase) {
+  if (!cajas.has(fig)) {
+    const a = escalaEn(fig, 20000, 100, { clase }), b = escalaEn(fig, 100, 20000, { clase });
+    const w = a.k * 20000, h = Math.min(b.k * 20000, 1000 - Math.max(0, b.y));
+    cajas.set(fig, w > 200 && h > 100 && Number.isFinite(w + h) ? { w: Math.min(w, 1640), h } : null);
+  }
+  return cajas.get(fig);
+}
+const conLetra = construir => fig => {
+  if (!LADOS || fig instanceof SVGSVGElement) return construir(fig);
+  let f0 = null;
+  const probar = p => {
+    const q = sonda = { falla: false };
+    piso = p;
+    try { construir(fig); } catch (err) { if (err !== q) throw err; } finally { sonda = null; piso = 0; }
+    if (!q.W) return null;
+    const m = escalaEn(fig, q.W, q.H, q);
+    if (!Number.isFinite(m.k) || m.k <= 0) return null;
+    if (!f0) f0 = m;
+    return { p, k: m.k, px: p * m.k, falla: q.falla || (q.guarda && m.k < f0.k * .98) || m.fondo > Math.max(1000, f0.fondo + 1) || m.techo < Math.min(60, f0.techo - 1) };
+  };
+  const m0 = probar(0);
+  let mejor = 0;
+  if (m0) {
+    let bien = { p: 0, px: 0 }, mal = null, p = PISO_LADOS / m0.k;
+    for (let i = 0; i < 10; i++) {
+      p = Math.ceil(p * 10) / 10;
+      const m = probar(p);
+      if (!m) break;
+      if (m.falla) mal = p; else if (m.px > bien.px + .05) bien = m; else mal = p;   /* si crecer ya no agranda la letra, tampoco sirve */
+      if (bien.px >= PISO_LADOS - .1 || (mal && mal - bien.p < .5)) break;
+      p = mal ? (Math.max(bien.p, 20) + mal) / 2 : bien.p * PISO_LADOS / bien.px + .1;
+    }
+    mejor = bien.p;
+  }
+  piso = mejor;
+  try { return construir(fig); } finally { piso = 0; }
+};
+
 /* ---------- la figura: su SVG, su lugar en el escenario y sus pasos ---------- */
 function base(fig, tipo) {
   if (fig.matches('table')) return null;
@@ -714,6 +821,7 @@ function base(fig, tipo) {
   return opciones(fig);
 }
 function lienzoSVG(fig, W, H, clase) {
+  if (sonda) { Object.assign(sonda, { W, H, clase }); throw sonda; }        /* conLetra solo quería la medida */
   let s;
   if (fig instanceof SVGSVGElement) s = fig;
   else {
@@ -723,6 +831,7 @@ function lienzoSVG(fig, W, H, clase) {
   s.classList.add('d-svg', clase);
   s.setAttribute('viewBox', `0 0 ${r1(W)} ${r1(H)}`);
   s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  if (piso) s.style.setProperty('--piso', piso + 'px');
   return s;
 }
 function texto(padre, x, y, t, cls) {
@@ -3431,13 +3540,14 @@ M.componente('figure.hipotesis', fig => {
 /* figure.grupos (6 dic 2026; GAP A de la Clase 15). Una marca por persona y tres vistas de los mismos datos (puntos,
    diagrama de caja clásico e histograma de barras con su curva de densidad; ronda 2, 6 dic), más la fila de rangos. Todo lo que se ve es una función del estado (y de la perilla, si
    la vista la sigue): cada cambio es una sola tween que mezcla la vista anterior con la nueva, así TRANSFORMAR mueve las
-   mismas marcas y el estado se reconstruye igual al ir que al volver. */
-M.componente('figure.grupos', fig => {
+   mismas marcas y el estado se reconstruye igual al ir que al volver.
+   17 dic 2026 (Clase 6 de Estadística PUJ 2027-1): data-densidad="no", el histograma sin la curva de densidad. */
+M.componente('figure.grupos', conLetra(fig => {
   const op = base(fig, 'grupos');
   if (!op) return null;
   const quien = quienEs('grupos', fig);
   /* ---------- los datos: un vector de valores y otro con el grupo de cada uno, o «E=… ; C=…» ---------- */
-  const vals = [], gk = [];
+  let vals = [], gk = [];
   {
     const V = leer(op('valores')), G = op('grupos') != null ? leer(op('grupos')) : null;
     const porGrupo = o => Object.entries(o).forEach(([k, l]) => numeros(l).forEach(v => { vals.push(v); gk.push(String(k).trim()); }));
@@ -3446,12 +3556,13 @@ M.componente('figure.grupos', fig => {
       (Array.isArray(G) ? G : String(G).trim().split(/[\s|]+/)).forEach(g => gk.push(String(g).trim()));
     } else if (V && typeof V === 'object' && !Array.isArray(V)) porGrupo(V);
     else if (typeof V === 'string' && V.includes('=')) porGrupo(pares(V));
+    else if (V != null && numeros(V).length) porGrupo({ '1': V });                 /* un solo vector, sin grupos (22 dic) */
   }
-  const N = vals.length;
+  let N = vals.length;
   if (!N || gk.length !== N || vals.some(v => !Number.isFinite(v))) { avisar(`${quien}: faltan data-valores y data-grupos (un valor y un grupo por persona), o «E=…; C=…» en data-valores`); return null; }
   let claves = [...new Set(gk)];
   if (op('orden') != null) { const o = String(op('orden')).trim().split(/[\s|]+/).filter(k => claves.includes(k)); claves = [...o, ...claves.filter(k => !o.includes(k))]; }
-  const nG = claves.length, gi = gk.map(k => claves.indexOf(k)), todos = [...Array(N).keys()];
+  const nG = claves.length; let gi = gk.map(k => claves.indexOf(k)), todos = [...Array(N).keys()];
   const nomG = {};
   { const v = leer(op('nombres'));
     if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(nomG, v);
@@ -3459,17 +3570,30 @@ M.componente('figure.grupos', fig => {
     else if (typeof v === 'string') v.split('|').forEach((p, i) => { const j = p.indexOf('='); if (j > 0) nomG[p.slice(0, j).trim()] = p.slice(j + 1).trim(); else if (claves[i] && p.trim()) nomG[claves[i]] = p.trim(); }); }
   /* cuartiles tipo 7 (los de JAMOVI y R) y caja de Tukey: bigotes hasta el último dato a 1,5 RIC */
   const cuantil = (o, p) => { const h = (o.length - 1) * p, lo = Math.floor(h), hi = Math.min(o.length - 1, lo + 1); return o[lo] + (h - lo) * (o[hi] - o[lo]); };
-  const GR = claves.map((k, g) => {
-    const idx = todos.filter(i => gi[i] === g), o = idx.map(i => vals[i]).sort((a, b) => a - b), n = o.length;
-    const m = o.reduce((a, b) => a + b, 0) / n, de = n > 1 ? Math.sqrt(o.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1)) : 0;
-    const q1 = cuantil(o, .25), md = cuantil(o, .5), q3 = cuantil(o, .75), ric = q3 - q1;
-    const lo = o.find(v => v >= q1 - 1.5 * ric), hi = [...o].reverse().find(v => v <= q3 + 1.5 * ric);
-    return { k, g, idx, n, m, de, q1, md, q3, lo, hi, min: o[0], max: o[n - 1], nombre: M.t(nomG[k] ?? k) };
-  });
-  const atipico = todos.map(i => { const G = GR[gi[i]]; return vals[i] < G.lo || vals[i] > G.hi; });
+  /* todo lo que sale de los valores, para poder cambiarlos (valor=, el arrastre y valores(); 22 dic): V son los que se ven */
+  const analizar = V => {
+    const GR = claves.map((k, g) => {
+      const idx = todos.filter(i => gi[i] === g), o = idx.map(i => V[i]).sort((a, b) => a - b), n = o.length;
+      const m = o.reduce((a, b) => a + b, 0) / n, de = n > 1 ? Math.sqrt(o.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1)) : 0;
+      const q1 = cuantil(o, .25), md = cuantil(o, .5), q3 = cuantil(o, .75), ric = q3 - q1;
+      const lo = o.find(v => v >= q1 - 1.5 * ric), hi = [...o].reverse().find(v => v <= q3 + 1.5 * ric);
+      return { k, g, idx, n, m, de, q1, md, q3, lo, hi, min: o[0], max: o[n - 1], nombre: M.t(nomG[k] ?? k) };
+    });
+    const atipico = todos.map(i => { const G = GR[gi[i]]; return V[i] < G.lo || V[i] > G.hi; });
+    /* el orden de todos los datos (los rangos): la posición 0 es el menor; los empates, por su orden en la base */
+    const orden = todos.slice().sort((a, b) => V[a] - V[b] || a - b), pos = []; orden.forEach((i, p) => { pos[i] = p; });
+    return { V, GR, atipico, pos, medianaPos: GR.map(G => cuantil(G.idx.map(i => pos[i]).sort((a, b) => a - b), .5)) };
+  };
+  let base0 = analizar(vals), GR = base0.GR;
+  const memo = new Map();
+  /* los datos de un estado: los de siempre o, con valor= (o a mano), con esos valores cambiados */
+  const datosEn = s => {
+    const c = s.valor, k = c && Object.keys(c).length ? JSON.stringify(c) : '';
+    if (!k) return base0;
+    if (!memo.has(k)) { if (memo.size > 60) memo.clear(); const V = vals.slice(); for (const i in c) if (i < N) V[i] = c[i]; memo.set(k, analizar(V)); }
+    return memo.get(k);
+  };
   const grupoDe = v => { const s = String(v).trim(); let g = claves.indexOf(s); if (g < 0 && /^\d+$/.test(s)) g = +s - 1; return g >= 0 && g < nG ? g : -1; };
-  /* el orden de todos los datos (los rangos): la posición 0 es el menor; los empates, por su orden en la base */
-  const orden = todos.slice().sort((a, b) => vals[a] - vals[b] || a - b), pos = []; orden.forEach((i, p) => { pos[i] = p; });
 
   /* ---------- el eje ---------- */
   const dom = numeros(op('dominio'));
@@ -3478,7 +3602,7 @@ M.componente('figure.grupos', fig => {
   const d0 = lim ? lim[0] : mk0.ini, d1 = lim ? lim[1] : mk0.fin;
   const ticks = op('marcas') != null ? numeros(op('marcas')) : mk0.lista.filter(v => v >= d0 - 1e-9 && v <= d1 + 1e-9);
   const decT = op('marcas') != null ? Math.max(0, ...String(op('marcas')).trim().split(/\s+/).map(M.decimales)) : mk0.dec;
-  const clase = num(op('clase'), ticks.length > 1 ? ticks[1] - ticks[0] : (d1 - d0) / 8);
+  const clase = num(leer(op('clase')), ticks.length > 1 ? ticks[1] - ticks[0] : (d1 - d0) / 8);
   const dec = Math.max(0, Math.round(num(op('decimales'), 1)));
   const AW = num(op('ancho'), 960), hF = num(op('altoFranja'), 150), rad = num(op('radio'), 9);
   const nombreEje = op('eje') != null ? M.t(String(op('eje'))) : '';
@@ -3504,43 +3628,145 @@ M.componente('figure.grupos', fig => {
     for (let i = 0; i + 1 < t.length; i += 2) { const g = grupoDe(t[i]), x = num(t[i + 1], NaN); if (g < 0 || !Number.isFinite(x)) { avisar(`${quien}: «${s}» debe ser «grupo valor» (por ejemplo «${claves[0]} 2,5») o «no»`); return o; } if (x !== neutro) o[g] = x; }
     return o;
   };
-  const CLAVES_E = ['vista', 'puntos', 'media', 'mediana', 'bandas', 'tramo', 'cifras', 'desplazar', 'dispersar', 'converger', 'atenuar', 'numeros', 'rotulo', 'ver'];
+  const CLAVES_E = ['vista', 'puntos', 'media', 'mediana', 'bandas', 'tramo', 'cifras', 'desplazar', 'dispersar', 'converger', 'atenuar', 'numeros', 'rotulo', 'ver',
+    'mitades', 'apoyo', 'moda', 'valor', 'arrastrar', 'dominio', 'resaltar', 'rotular'];
+  /* ---------- la recta del centro (22 dic 2026; Clase 7 de Estadística PUJ 2027-1): lo que dice cada estado ---------- */
+  /* «5:1» o «2:3,8 5:4» → { índice: valor } (la persona, por su lugar en los datos, desde 1); «no» devuelve todas */
+  const valorDe = v => {
+    const o = {};
+    if (!v || /^no$/i.test(v)) return o;
+    v.split(/\s+/).forEach(t => { const [p, x] = t.split(':'), i = +p - 1, y = num(x, NaN); if (Number.isInteger(i) && i >= 0 && i < N && Number.isFinite(y)) o[i] = y; else avisar(`${quien}: valor=«${t}» va como «persona:valor» (de 1 a ${N})`); });
+    return o;
+  };
+  /* el apoyo de cada grupo: «media» o un valor. «media», «12», «E», «E:12 C:media»; «no» lo quita */
+  const apoyoDe = v => {
+    const o = {}, val = t => /^(media|si|sí|)$/i.test(t) ? 'media' : num(t, NaN);
+    if (/^no$/i.test(v)) return o;
+    if (/^(media|si|sí|)$/i.test(v)) { claves.forEach((_, g) => { o[g] = 'media'; }); return o; }
+    v.split(/\s+/).forEach(t => {
+      const i = t.indexOf(':'), g = claves.indexOf(i > 0 ? t.slice(0, i) : t), a = i > 0 ? val(t.slice(i + 1)) : g >= 0 ? 'media' : val(t);
+      if (a !== 'media' && !Number.isFinite(a) || (i > 0 && g < 0)) { avisar(`${quien}: apoyo=«${t}» (media, un valor, un grupo o «grupo:valor»)`); return; }
+      if (g >= 0) o[g] = a; else claves.forEach((_, h) => { o[h] = a; });
+    });
+    return o;
+  };
+  const personasDe = v => /^(no|)$/i.test(v) ? [] : /^(si|sí|tod[oa]s)$/i.test(v) ? 'todas' : v.split(/[\s,]+/).map(t => +t - 1).filter(i => Number.isInteger(i) && i >= 0 && i < N);
   const normal = e => {
     const o = {};
     for (const k0 in e) {
       const k = k0.trim(), v = String(e[k0] ?? '').trim();
       if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
       if (k === 'vista') { const t = vistaDeTexto(v); if (t) o.vista = t; else avisar(`${quien}: vista=«${v}» (puntos, cajas, histograma, rangos o perilla)`); }
-      else if (k === 'media' || k === 'mediana' || k === 'bandas' || k === 'converger' || k === 'atenuar') o[k] = gruposSel(v);
+      else if (k === 'media' || k === 'mediana' || k === 'bandas' || k === 'converger' || k === 'atenuar' || k === 'mitades' || k === 'moda') o[k] = gruposSel(v);
       else if (k === 'desplazar') o.desplazar = porGrupoNum(v, 0);
       else if (k === 'dispersar') o.dispersar = porGrupoNum(v, 1);
       else if (k === 'rotulo') o.rotulo = /^no$/i.test(v) ? '' : v;
+      else if (k === 'valor') o.valor = valorDe(v);
+      else if (k === 'apoyo') o.apoyo = apoyoDe(v);
+      else if (k === 'arrastrar') o.arrastrar = personasDe(v);
+      else if (k === 'dominio') { const l = numeros(v); if (l.length === 2 && l[1] > l[0]) o.dominio = l; else if (/^no$/i.test(v)) o.dominio = null; else avisar(`${quien}: dominio=«${v}» son dos números`); }
+      else if (k === 'resaltar') o.resaltar = /^(media|mediana|moda)$/i.test(v) ? v.toLowerCase() : personasDe(v);
+      else if (k === 'rotular') o.rotular = si(v, true);
       else o[k] = si(v, true);
     }
     return o;
   };
   const estados = estadosDe(op).map(normal);
   const clon = s => JSON.parse(JSON.stringify(s));
-  const inicial = { entra: true, ver: true, vista: 'puntos', puntos: true, media: [], mediana: [], bandas: [], tramo: false, cifras: true, desplazar: {}, dispersar: {}, converger: [], atenuar: [], numeros: false, rotulo: '' };
+  const inicial = { entra: true, ver: true, vista: 'puntos', puntos: true, media: [], mediana: [], bandas: [], tramo: false, cifras: true, desplazar: {}, dispersar: {}, converger: [], atenuar: [], numeros: false, rotulo: '',
+    mitades: [], apoyo: {}, moda: [], valor: {}, arrastrar: [], dominio: null, resaltar: [], rotular: false };
   { const e = {};
-    CLAVES_E.forEach(k => { if (op(k) != null) e[k] = op(k); });
+    CLAVES_E.forEach(k => { if (k !== 'dominio' && op(k) != null) e[k] = op(k); });
     Object.assign(inicial, normal(e)); }
   const siguiente = (s0, e) => Object.assign(clon(s0), e);
   const serie = [inicial]; estados.forEach(e => serie.push(siguiente(serie[serie.length - 1], e)));
-  const usa = k => serie.some(s => Array.isArray(s[k]) ? s[k].length : s[k]);
+  const usa = k => serie.some(s => s[k] && typeof s[k] === 'object' ? Object.keys(s[k]).length : s[k]);
   const usaTramo = nG >= 2 && usa('tramo'), usaPerilla = serie.some(s => s.vista === 'perilla'), usaRangos = usaPerilla || serie.some(s => s.vista === 'rangos');
   const usaRotulo = serie.some(s => s.rotulo);
+  /* centro: la figura es la recta del centro (o el histograma con el centro) si usa alguna de sus opciones o lleva
+     data-centro="si"; sin ellas, todo se dibuja como siempre. Con valores() desde JavaScript también cambian los datos */
+  const colores = (v => { v = leer(v); return v && typeof v === 'object' ? v : v != null ? Object.fromEntries(String(v).trim().split(/[\s;|]+/).map(t => t.split('='))) : {}; })(op('colores'));
+  const centro = si(op('centro'), false) || op('colores') != null || ['mitades', 'apoyo', 'moda', 'valor', 'arrastrar', 'dominio', 'resaltar', 'rotular'].some(usa);
+  const TONOS_C = { principal: '--principal', secundario: '--secundario', tinta: '--tinta', tenue: '--tinta-2' };
+  const tonoC = (t, def, donde) => { t = String(t ?? '').trim().toLowerCase(); if (!t) return def; if (t in TONOS_C) return t; avisar(`${quien}: tono «${t}» en ${donde} (${Object.keys(TONOS_C).join(', ')})`); return def; };
+  const col = { media: tonoC(colores.media, 'principal', 'data-colores'), mediana: tonoC(colores.mediana, 'secundario', 'data-colores'), moda: tonoC(colores.moda, 'tinta', 'data-colores') };
+  /* data-tonos="tinta" (todos), «principal | tinta» (en orden) o «E=tinta | C=tenue»; sin ellos, en la recta del centro van en tinta */
+  const tonosG = (() => {
+    const v = op('tonos'), todosEn = centro ? tonoC(colores.datos, 'tinta', 'data-colores') : null;
+    if (v == null) return claves.map(() => todosEn);
+    const s = String(v), l = s.includes('=') ? null : s.split('|').map(t => t.trim()), p = l ? null : Object.fromEntries(s.split('|').map(t => t.split('=').map(z => z.trim())));
+    return claves.map((k, i) => tonoC(l ? l[Math.min(i, l.length - 1)] : p[k], todosEn, 'data-tonos'));
+  })();
 
-  const efecto = s => GR.map((G, g) => { const k = Math.max(0, s.dispersar[g] ?? 1), d = s.desplazar[g] ?? 0; return { k, d, m: G.m + d, de: G.de * k, f: v => G.m + (v - G.m) * k + d }; });
+  const efecto = (s, A = datosEn(s)) => A.GR.map((G, g) => { const k = Math.max(0, s.dispersar[g] ?? 1), d = s.desplazar[g] ?? 0; return { k, d, m: G.m + d, de: G.de * k, f: v => G.m + (v - G.m) * k + d }; });
   const eeDe = ef => { if (op('ee') != null) return num(op('ee'), 0); if (nG < 2) return 0; const a = GR[0], b = GR[1], gl = a.n + b.n - 2; return gl > 0 ? Math.sqrt(((a.n - 1) * ef[0].de ** 2 + (b.n - 1) * ef[1].de ** 2) / gl * (1 / a.n + 1 / b.n)) : 0; };
   /* ---------- la geometría (fija) ---------- */
-  const tNombres = GR.map(G => G.nombre), wNom = Math.max(...tNombres.map(t => ancho(t, SANS(28, 600))));
-  const MG = 8, x0 = MG + Math.ceil(wNom) + 22, MR = 26, W = x0 + AW + MR;
-  const CAB = 38, HUECO = usaTramo ? 56 : 22;
+  const L_ = letraDe(), { T, X: DL, S: FS, MO: FM } = L_, D26 = DL(26), D28 = DL(28);   /* cuánto crece cada texto con el piso del estilo (0 sin él) */
+  const nomArriba = /^arriba$/i.test(String(op('nombresEn') ?? '').trim()), sinNom = /^no$/i.test(String(op('nombres') ?? '').trim()) || (nG === 1 && claves[0] === '1' && op('nombres') == null);
+  const alLado = !sinNom && !nomArriba, tNombres = GR.map(G => G.nombre), wNom = Math.max(...tNombres.map(t => ancho(t, FS(28, 600))));
+  const wTick = v => ancho(M.fmt(v, decT), FM(26)) / 2;
+  const MG = 8, x0 = MG + (alLado ? Math.ceil(wNom) + 22 : Math.max(20, Math.ceil(wTick(ticks[0] ?? d0)))), MR = centro ? Math.max(26, Math.ceil(wTick(ticks[ticks.length - 1] ?? d1))) : 26, W = x0 + AW + MR;
+  /* la recta del centro: arriba de los datos, un renglón para la cifra de la mediana, otro para la cuenta de cada mitad (con su
+     llave) y los de los valores; debajo de la recta, el triángulo de apoyo con la cifra de la media */
+  const LC = T(28), LV = T(26), altoV = LV + 4;
+  const usaMit = centro && usa('mitades'), usaMdn = usaMit || (centro && usa('mediana')), usaApo = centro && usa('apoyo'), usaBajo = usaApo || (centro && usa('media'));
+  const usaMo = centro && usa('moda'), usaRot = centro && usa('rotular'), usaArr = centro && usa('arrastrar'), usaCif = serie.some(s => s.cifras);
+  const decDato = Math.min(3, Math.max(0, ...[...vals, ...serie.flatMap(s => Object.values(s.valor))].map(v => M.decimales(String(+(+v).toFixed(3))))));
+  const pasoArr = num(op('pasoArrastre'), Math.pow(10, -decDato)), limites = numeros(op('limites'));
+  const rotC = { media: M.t(String(op('rotuloMedia') ?? 'M')), mediana: M.t(String(op('rotuloMediana') ?? 'Mdn')), moda: M.t(String(op('rotuloModa') ?? 'Mo')) };
+  Object.keys(rotC).forEach(k => { if (/^no$/i.test(rotC[k])) rotC[k] = ''; });
+  const escala0 = { off: x0 - d0 * AW / (d1 - d0), k: AW / (d1 - d0) };
+  const escalaDe = s => centro && s.dominio && s.vista === 'puntos' ? { off: x0 - s.dominio[0] * AW / (s.dominio[1] - s.dominio[0]), k: AW / (s.dominio[1] - s.dominio[0]) } : escala0;
+  /* las pilas: dos datos casi en el mismo lugar van uno sobre otro, desde la recta */
+  const nivelesDe = (A, X, r) => {
+    const niv = new Array(N).fill(0); let max = 0;
+    A.GR.forEach(G => {
+      const p = [];
+      G.idx.slice().sort((a, b) => A.V[a] - A.V[b] || a - b).forEach(i => {
+        const x = X(A.V[i]); let l = 0;
+        while (p.some(q => q.l === l && Math.abs(q.x - x) < r * .9)) l++;
+        niv[i] = l; p.push({ x, l }); if (p.length > 60) p.shift(); if (l > max) max = l;
+      });
+    });
+    return { niv, max };
+  };
+  const pilaMax = centro ? Math.max(...serie.map(s => { const e = escalaDe(s); return nivelesDe(datosEn(s), v => e.off + v * e.k, rad).max + 1; })) : 1;
+  const rC = Math.max(4, Math.min(rad, hF / (1.75 * pilaMax)));   /* en una pila alta los puntos se tocan */
+  const pasoPila = max => max ? Math.min(2 * rC + 2, (hF - 2 * rC) / max) : 2 * rC + 2;
+  /* los valores de los datos, uno por pila, sobre ella; el que pisaría a otro sube. techo(x, r) es el alto (desde la recta) de lo
+     que hay a r px de x; alto es el del centro de cada rótulo */
+  const alturasDe = (A, X, g, techo) => {
+    const l = [], ya = new Set(), aire = usaMo ? 16 : 8;
+    A.GR[g].idx.slice().sort((a, b) => A.V[a] - A.V[b] || a - b).forEach(i => {
+      const t = M.fmt(A.V[i], decDato); if (ya.has(t)) return; ya.add(t);
+      const x = X(A.V[i]), w = ancho(t, FM(26)) / 2, choca = h => l.some(o => Math.abs(o.x - x) < o.w + w + 8 && Math.abs(o.alto - h) < altoV - 1);
+      let alto = Math.max(techo(x, 2) + aire, techo(x, w) + 4) + LV / 2;
+      while (choca(alto)) alto += 4;
+      l.push({ i, x, w, alto });
+    });
+    return l;
+  };
+  /* cuánto suben los valores (y el rótulo de la moda) en los estados escritos: si pasan del alto de la franja, se les hace lugar */
+  const subeMax = !(usaRot || usaMo) ? 0 : Math.max(...serie.map(s => {
+    const e = escalaDe(s), A = datosEn(s), X = v => e.off + v * e.k, n = nivelesDe(A, X, rC), pp = pasoPila(n.max);
+    return Math.max(...A.GR.map((G, g) => {
+      const techo = (x, r) => Math.max(0, ...G.idx.filter(i => Math.abs(X(A.V[i]) - x) < r).map(i => 2 + 2 * rC + n.niv[i] * pp));
+      return Math.max(0, ...(s.rotular ? alturasDe(A, X, g, techo).map(o => o.alto + LV / 2) : G.idx.map(i => 9 + 2 * rC + n.niv[i] * pp)));
+    })) + (s.moda.length ? LC + 8 : 0);
+  }));
+  const hNomA = nomArriba && !sinNom ? T(28) + 12 : 0, hMdn = usaMdn && usaCif ? LC + 10 : 0, hCta = usaMit ? LC + 8 + 24 : 0, hVal = Math.max(0, Math.ceil(subeMax - hF + 6 + (usaMdn && usaRot ? 28 : 0)));
+  const TRI = 34, hApo = usaBajo ? Math.max(TRI + 8, LC + 14) : 0;
+  const CAB = centro ? hNomA + hMdn + hCta + hVal + 6 : 38 + D26 + hNomA, HUECO = centro ? hApo + 20 + (usaTramo ? 36 : 0) : usaTramo ? 56 : 22;
   const yT = g => MG + g * (CAB + hF + HUECO), yA = g => yT(g) + CAB, yB = g => yA(g) + hF, yC = g => yA(g) + hF / 2;
-  const yEje = yB(nG - 1) + 16, yNum = yEje + 32, yNom = yEje + 72;
-  const H = (nombreEje || usaRotulo ? yNom + 22 : yNum + 22);
-  const X = v => x0 + (v - d0) / (d1 - d0) * AW;
+  const yEje = centro ? yB(nG - 1) : yB(nG - 1) + 16, yNum = centro ? yEje + hApo + 30 + D26 / 2 : yEje + 32 + D26 / 2, yNom = yNum + 40 + (D26 + D28) / 2;
+  const yMdn = g => yT(g) + hNomA + LC / 2 + 2, yCta = g => yT(g) + hNomA + hMdn + LC / 2 + 2, yLla = g => yT(g) + hNomA + hMdn + LC + 8, yTope = g => yT(g) + hNomA + (hMdn || 2);
+  /* con la letra del estilo, el rótulo de los datos baja a su propio renglón si pisaría el nombre del eje */
+  const wRot = usaRotulo ? Math.max(...serie.map(s => s.rotulo ? ancho(M.t(s.rotulo), FS(26)) : 0)) : 0;
+  const yRot = (L_.p || centro) && nombreEje && ancho(sinTags(nombreEje), FS(28, 600)) / 2 + wRot + 24 > AW / 2 ? yNom + T(26) * 1.35 : yNom;
+  const H = nombreEje || usaRotulo ? yRot + 22 + D28 / 2 : yNum + 22 + D26 / 2;
+  ticks.forEach((v, i) => { if (i && wTick(v) + wTick(ticks[i - 1]) + 10 > (v - ticks[i - 1]) * escala0.k) falla(); });
+  if (alLado && T(28) > hF + 20) falla();
+  const X = v => x0 + (v - d0) / (d1 - d0) * AW, Xbase = X;
   const yTramo = yB(0) + HUECO / 2;
   /* puntos: un enjambre a los dos lados del centro de la franja (sin taparse mientras haya alto) */
   const dyPuntos = (() => {
@@ -3568,53 +3794,70 @@ M.componente('figure.grupos', fig => {
   const nClases = Math.max(1, Math.ceil((d1 - d0) / clase - 1e-9)), wClase = AW * clase / (d1 - d0);
   const claseDe = v => Math.max(0, Math.min(nClases - 1, Math.floor((v - d0) / clase + 1e-9)));
   const NS = 72, xCurva = Array.from({ length: NS }, (_, j) => d0 + (d1 - d0) * j / (NS - 1));
-  const histDe = ef => {
+  /* data-densidad="no" (17 dic 2026; Clase 6 de Estadística PUJ 2027-1): el histograma sin la curva de densidad; la escala
+     la ponen solo las barras. Sin la opción, todo igual */
+  const conDensidad = si(op('densidad'), true);
+  const histDe = (ef, A) => {
     let tope = 0;
-    const porG = GR.map((G, g) => {
-      const v = G.idx.map(i => ef[g].f(vals[i])), n = v.length, cuenta = new Array(nClases).fill(0), nivel = {}, cl = {};
+    const porG = A.GR.map((G, g) => {
+      const v = G.idx.map(i => ef[g].f(A.V[i])), n = v.length, cuenta = new Array(nClases).fill(0), nivel = {}, cl = {};
       G.idx.map((i, k) => [i, v[k]]).sort((a, b) => a[1] - b[1] || a[0] - b[0]).forEach(([i, x]) => { const c = claseDe(x); cl[i] = c; nivel[i] = cuenta[c]++; });
       const o = v.slice().sort((a, b) => a - b), ric = cuantil(o, .75) - cuantil(o, .25);
       const sd = ef[g].de, s = Math.min(sd || Infinity, ric > 0 ? ric / 1.34 : Infinity);
       const h = Number.isFinite(s) && s > 0 ? .9 * s * Math.pow(n, -.2) : clase / 2;
       const k0 = n * clase / (n * h * Math.sqrt(2 * Math.PI));
       const curva = xCurva.map(x => { let a = 0; for (let k = 0; k < n; k++) { const z = (x - v[k]) / h; if (z > -6 && z < 6) a += Math.exp(-.5 * z * z); } return a * k0; });
-      tope = Math.max(tope, ...cuenta, ...curva);
+      tope = Math.max(tope, ...cuenta, ...(conDensidad ? curva : []));
       return { cuenta, curva, nivel, cl };
     });
     return { porG, tope };
   };
   /* rangos: una sola fila con todos, de menor a mayor */
-  const yFila = (yA(0) + yB(nG - 1)) / 2, wPos = AW / N, rFila = Math.min(rad, wPos * .42);
+  const yFila = (yA(0) + yB(nG - 1)) / 2, wPos = AW / N, rFila = Math.min(rad, wPos * .42);   /* con otra cantidad de datos (valores()), los rangos no van */
   const xPos = p => x0 + (p + .5) * wPos;
   const numerosFila = (() => {
     if (op('posiciones') != null) return numeros(op('posiciones')).map(Math.round).filter(p => p >= 1 && p <= N);
-    const wN = ancho(String(N), MONO(26)) + 14, paso = [1, 2, 5, 10, 20, 25, 50, 100].find(p => p * wPos >= wN) || 100;
+    const wN = ancho(String(N), FM(26)) + 14, paso = [1, 2, 5, 10, 20, 25, 50, 100].find(p => p * wPos >= wN) || 100;
     const l = [1]; for (let p = paso; p <= N; p += paso) if (p > 1) l.push(p);
     return l;
   })();
-  const topeHist = Math.max(num(op('tope'), 0), ...serie.map(s => histDe(efecto(s)).tope)) * 1.04;
-  const medianaPos = GR.map(G => cuantil(G.idx.map(i => pos[i]).sort((a, b) => a - b), .5));
+  const topeHist = Math.max(num(op('tope'), 0), ...serie.map(s => histDe(efecto(s), datosEn(s)).tope)) * 1.04;
   /* el desfase de cada marca en un cambio (de izquierda a derecha, en un tercio del tiempo) */
-  const DESF = .35, desfase = todos.map(i => pos[i] / Math.max(1, N - 1) * DESF);
+  const DESF = .35;
+  let desfase = todos.map(i => base0.pos[i] / Math.max(1, N - 1) * DESF);
 
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-grupos');
+  L_.poner(svg);
+  if (centro) { svg.classList.add('centro'); Object.entries(col).forEach(([k, t]) => svg.style.setProperty('--c-' + k, `var(${TONOS_C[t]})`)); }
   const raiz = M.svg('g', { class: 'd-raiz' }, svg);
   const gEje = M.svg('g', { class: 'eje-valores' }, raiz);
-  M.svg('line', { class: 'eje', x1: r1(x0), x2: r1(x0 + AW), y1: yEje, y2: yEje }, gEje);
-  ticks.forEach(v => { M.svg('line', { class: 'marca-eje', x1: r1(X(v)), x2: r1(X(v)), y1: yEje, y2: yEje + 9 }, gEje); texto(gEje, X(v), yNum, M.fmt(v, decT), 'numero'); });
+  if (!centro) {
+    M.svg('line', { class: 'eje', x1: r1(x0), x2: r1(x0 + AW), y1: yEje, y2: yEje }, gEje);
+    ticks.forEach(v => { M.svg('line', { class: 'marca-eje', x1: r1(X(v)), x2: r1(X(v)), y1: yEje, y2: yEje + 9 }, gEje); texto(gEje, X(v), yNum, M.fmt(v, decT), 'numero'); });
+  }
+  /* en la recta del centro cada grupo tiene su recta con sus marcas, y los números van una vez, abajo; con dominio= hay un
+     juego de marcas por escala y viajan con ella */
+  const DOMS = centro ? [null, ...serie.map(s => s.dominio).filter(Boolean)].filter((d, i, l) => l.findIndex(q => String(q) === String(d)) === i) : [];
+  const JUEGOS = DOMS.map((d, j) => {
+    const m = d ? marcas(d[0], d[1]) : null, l = d ? m.lista.filter(v => v >= d[0] - 1e-9 && v <= d[1] + 1e-9) : ticks, dc = d ? m.dec : decT, gj = M.svg('g', { class: 'juego-marcas' }, gEje);
+    return l.map(v => ({ v, j, g: gj, l: GR.map((_, g) => M.svg('line', { class: 'marca-eje', y1: yB(g), y2: yB(g) + 10 }, gj)), t: texto(gj, 0, yNum, M.fmt(v, dc), 'numero') }));
+  }).flat();
+  if (centro) GR.forEach((_, g) => M.svg('line', { class: 'eje', x1: r1(x0), x2: r1(x0 + AW), y1: yB(g), y2: yB(g) }, gEje));
   if (nombreEje) ricoSVG(texto(gEje, x0 + AW / 2, yNom, '', 'nombre-eje'), nombreEje);
-  const tRotulo = usaRotulo ? texto(raiz, x0 + AW, yNom, '', 'rotulo-datos fin') : null;
+  const tRotulo = usaRotulo ? texto(raiz, x0 + AW, yRot, '', 'rotulo-datos fin') : null;
   const gBandas = M.svg('g', { class: 'bandas' }, raiz), gHist = M.svg('g', { class: 'histogramas' }, raiz), gCajas = M.svg('g', { class: 'cajas-tukey' }, raiz);
+  const gFondo = centro ? M.svg('g', { class: 'centro-lineas' }, raiz) : null;
   const gPers = M.svg('g', { class: 'personas' }, raiz), gMed = M.svg('g', { class: 'medias' }, raiz);
   const P = GR.map((G, g) => {
-    const tono = 'tono-' + Math.min(2, g), kc = 'g-' + nombreClase(G.k);
-    const p = { nombre: texto(raiz, x0 - 22, yC(g), G.nombre, `nombre-grupo fin ${tono} ${kc}`) };
+    const tono = 'tono-' + (tonosG[g] || Math.min(2, g)), kc = 'g-' + nombreClase(G.k);
+    const p = { nombre: alLado ? texto(raiz, x0 - 22, yC(g), G.nombre, `nombre-grupo fin ${tono} ${kc}`) : texto(raiz, x0, yT(g) + T(28) / 2, sinNom ? '' : G.nombre, `nombre-grupo inicio ${tono} ${kc}`) };
     p.banda = M.svg('rect', { class: `banda-de ${tono} ${kc}`, y: yA(g), height: hF, x: 0, width: 0 }, gBandas);
-    p.tBanda = texto(gBandas, 0, yA(g) + 18, rotBanda, `rotulo-banda inicio ${tono} ${kc}`);
+    p.tBanda = texto(gBandas, 0, yA(g) + 18 + D26 / 2, rotBanda, `rotulo-banda inicio ${tono} ${kc}`);
     p.hist = M.svg('g', { class: `histograma ${tono} ${kc}` }, gHist);
     p.barras = Array.from({ length: nClases }, (_, b) => M.svg('rect', { class: 'barra', x: r1(x0 + b * wClase + 1.5), width: r1(Math.max(1, wClase - 3)), y: yB(g), height: 0 }, p.hist));
     p.densidad = M.svg('path', { class: 'densidad' }, p.hist);
+    if (!conDensidad) p.densidad.setAttribute('display', 'none');
     p.caja = M.svg('g', { class: `caja-tukey ${tono} ${kc}` }, gCajas);
     const hc = Math.min(70, hF * .48);
     p.bigote = M.svg('line', { class: 'bigote', y1: yC(g), y2: yC(g) }, p.caja);
@@ -3624,26 +3867,41 @@ M.componente('figure.grupos', fig => {
     p.pers = M.svg('g', { class: `grupo-personas ${tono} ${kc}` }, gPers);
     p.media = M.svg('g', { class: `media ${tono} ${kc}` }, gMed);
     p.lMedia = M.svg('line', { class: 'linea-media' }, p.media);
-    p.tMedia = texto(p.media, 0, yA(g) - 18, '', 'cifra-media inicio');
+    p.tMedia = texto(p.media, 0, yA(g) - 18 - D26 / 2, '', 'cifra-media inicio');
     p.rombo = M.svg('path', { class: 'rombo-media', d: 'M0 -12L12 0L0 12L-12 0Z' }, p.media);
     p.lMediana = M.svg('line', { class: `linea-mediana ${tono} ${kc}` }, gMed);
+    if (centro) {
+      p.gC = M.svg('g', { class: `centro-grupo ${kc}` }, gMed);
+      p.viga = M.svg('line', { class: 'viga' }, gFondo);
+      p.lMe = M.svg('line', { class: `linea-centro media ${kc}` }, gFondo); p.lMd = M.svg('line', { class: `linea-centro mediana ${kc}` }, gFondo);
+      p.tMd = texto(p.gC, 0, yMdn(g), '', 'cifra-centro mediana');
+      p.lla = M.svg('g', { class: 'mitades' }, p.gC);
+      p.llaves = [0, 1].map(() => M.svg('path', { class: 'llave-mitad' }, p.lla)); p.cuentas = [0, 1].map(k => texto(p.lla, 0, yCta(g), '', 'cuenta-mitad ' + (k ? 'mayor' : 'menor')));
+      p.modas = [0, 1, 2].map(() => { const m = M.svg('g', { class: 'moda' }, p.gC); return { g: m, r: M.svg('rect', { class: 'marco-moda', rx: 8 }, m), t: texto(m, 0, 0, rotC.moda, 'rotulo-moda inicio') }; });
+      p.apoyo = M.svg('path', { class: `apoyo ${kc}`, d: `M0 3L20 ${TRI + 1}H-20Z` }, p.gC);
+      p.tMe = texto(p.gC, 0, yB(g) + 8 + LC / 2, '', 'cifra-centro media inicio');
+    }
     return p;
   });
-  const marcasEl = todos.map(i => M.svg('circle', { class: `marca m${i + 1} g-${nombreClase(gk[i])} ${pos[i] >= N / 2 ? 'alta' : 'baja'}${atipico[i] ? ' atipico' : ''}`, r: rad }, P[gi[i]].pers));
+  const claseMarca = i => `marca m${i + 1} g-${nombreClase(gk[i])} ${base0.pos[i] >= N / 2 ? 'alta' : 'baja'}${base0.atipico[i] ? ' atipico' : ''}`;
+  const marcasEl = todos.map(i => M.svg('circle', { class: claseMarca(i), r: rad }, P[gi[i]].pers));
+  const gVal = usaRot ? M.svg('g', { class: 'valores-datos' }, raiz) : null, valEl = usaRot ? todos.map(() => texto(gVal, 0, 0, '', 'valor-dato')) : [];
+  const gAros = usaArr ? M.svg('g', { class: 'aros' }, raiz) : null;
   const gTramo = M.svg('g', { class: 'tramo-diferencia' }, raiz), NT = 14;
   const lTramo = M.svg('line', { class: 'cuerpo', y1: yTramo, y2: yTramo }, gTramo);
   const tics = Array.from({ length: NT }, () => M.svg('line', { class: 'tic', y1: yTramo - 11, y2: yTramo + 11 }, gTramo));
   const gFila = M.svg('g', { class: 'fila-posiciones' }, raiz);
-  if (usaRangos || usa('numeros')) numerosFila.forEach(p => texto(gFila, xPos(p - 1), yFila + rFila + 42, String(p), 'posicion'));
+  if (usaRangos || usa('numeros')) numerosFila.forEach(p => texto(gFila, xPos(p - 1), yFila + rFila + 42 + D26 / 2, String(p), 'posicion'));
 
   /* ---------- la vista: todo lo que se ve, en números (así dos vistas se mezclan) ---------- */
   /* por grupo: 0 x de la media · 1 su opacidad · 2 su valor · 3 y de arriba · 4 y de abajo · 5 cifra · 6-7 banda · 8 su
      opacidad · 9-13 caja (bigote, Q1, Mdn, Q3, bigote) · 14 su opacidad · 15 nombre · 16 x de la mediana · 17-18 sus y · 19 su opacidad */
   /* 20 el rombo de la media (en las cajas) · 21 el histograma · 22… el alto de cada barra · después, el alto de la curva en cada x */
   const NGV = 22 + nClases + NS;
-  const vistaEn = (s, vista) => {
-    const ef = efecto(s), at = ATEN_D(), ver = s.entra, rg = vista === 'rangos', hs = vista === 'histograma', cj = vista === 'cajas';
-    const HI = hs ? histDe(ef) : null, uH = hs ? hF / Math.max(topeHist, HI.tope * 1.04) : 0;
+  const vistaEn = (s, vista, A = datosEn(s)) => {
+    const { GR, V: vals, atipico, pos, medianaPos } = A, esc = escalaDe(s), X = esc === escala0 ? Xbase : v => esc.off + v * esc.k;   /* la misma cuenta de siempre, para que no cambie ni el redondeo */
+    const ef = efecto(s, A), at = ATEN_D(), ver = s.entra, rg = vista === 'rangos', hs = vista === 'histograma', cj = vista === 'cajas';
+    const HI = hs ? histDe(ef, A) : null, uH = hs ? hF / Math.max(topeHist, HI.tope * 1.04) : 0;
     const m = new Float64Array(4 * N), gv = new Float64Array(NGV * nG);
     const aten = g => s.atenuar.includes(g) ? at : 1;
     todos.forEach(i => {
@@ -3676,22 +3934,80 @@ M.componente('figure.grupos', fig => {
       gv[b + 16] = rg ? xPos(medianaPos[g]) : X(e.f(G.md));
       gv[b + 17] = rg ? yFila - rFila - 40 : yA(g) - 6; gv[b + 18] = !vd ? gv[b + 17] : rg ? yFila + rFila + 6 : yB(g);
       gv[b + 19] = vd ? a : 0;
+      if (centro) { gv[b + 1] = gv[b + 5] = gv[b + 19] = 0; }                       /* las líneas y las cifras las pone la recta del centro */
     });
+    const C = centro ? centroEn(s, vista, A, ef, esc, m, uH, HI) : null;
     const vt = ver && !rg && s.tramo && usaTramo, xr = usaTramo ? X(ef[1].m) : 0;
     /* tramo: desde la media del segundo grupo hasta la del primero, con una marca cada error estándar; eje; números de la fila; figura */
     const t = new Float64Array([xr, vt ? X(ef[0].m) : xr, vt ? 1 : 0, eeDe(ef) / (d1 - d0) * AW]);
-    const e = new Float64Array([ver && !rg ? 1 : 0, ver && rg && s.numeros ? 1 : 0, s.ver ? 1 : 0]);
-    return { m, g: gv, t, e };
+    const e = new Float64Array([ver && !rg ? 1 : 0, ver && rg && s.numeros ? 1 : 0, s.ver ? 1 : 0, esc.off, esc.k, ...DOMS.map(d => String(vista === 'puntos' ? s.dominio : null) === String(d) ? 1 : 0)]);
+    return { m, g: gv, t, e, C, junto: vista };
+  };
+  /* la recta del centro en números. Por grupo, NC: 0 mediana · 1 su x · 2 y de arriba · 3 y de abajo · 4 su cifra · 5 su valor ·
+     6 mitades · 7-10 x de las llaves · 11 la cuenta · 12 apoyo · 13 su x · 14 inclinación · 15 viga · 16 cifra de la media · 17 su
+     valor · 18 línea de la media · 19 su x · 20… tres modas (opacidad, x, y del marco, y del rótulo). w: por dato, x, y, opacidad y valor de su rótulo */
+  const NC = 32, CAIDA = 26;
+  const centroEn = (s, vista, A, ef, esc, m, uH, HI) => {
+    const c = new Float64Array(NC * nG), w = new Float64Array(4 * N), cl = new Array(N).fill(''), X = v => esc.off + v * esc.k, ver = s.entra, at = ATEN_D();
+    const pt = vista === 'puntos', hs = vista === 'histograma', pila = pt ? nivelesDe({ V: A.V.map((v, i) => ef[gi[i]].f(v)), GR: A.GR }, X, rC) : null;
+    const paso = pasoPila(pt ? pila.max : 0);
+    A.GR.forEach((G, g) => {
+      const b = NC * g, e = ef[g], a = s.atenuar.includes(g) ? at : 1, val = i => e.f(A.V[i]), xm = X(e.m), xd = X(e.f(G.md)), yb = yB(g);
+      const ap = s.apoyo[g], hayA = ver && ap != null && vista !== 'rangos', xa = hayA && ap !== 'media' ? X(ap) : xm;
+      /* cuánto se inclina: hacia donde está la media, más cuanto más lejos, con un tope de CAIDA px en la punta (es una idea, no física) */
+      const brazo = Math.max(xa - x0, x0 + AW - xa, 1), incl = hayA && pt ? Math.max(-1, Math.min(1, (xm - xa) / (AW * .1))) * CAIDA / brazo : 0;
+      const cae = x => (x - xa) * incl, sx = i => X(val(i));
+      if (pt) G.idx.forEach(i => { const x = m[4 * i], y = yb - 2 - rC - (s.converger.includes(g) ? 0 : pila.niv[i] * paso) + cae(x); m[4 * i + 1] = y; m[4 * i + 2] = rC; });
+      const techo = (x, r) => { let y = yb; G.idx.forEach(i => { if (Math.abs(m[4 * i] - x) < r) y = Math.min(y, m[4 * i + 1] - rC); }); return y; };
+      /* el valor de cada dato sobre su pila */
+      const alt = usaRot && pt ? alturasDe({ V: A.V.map((v, i) => ef[gi[i]].f(v)), GR: A.GR }, X, g, (x, r) => yb - techo(x, r)) : [];
+      if (usaRot) G.idx.forEach(i => { w[4 * i] = sx(i); w[4 * i + 1] = techo(sx(i), 2) - 8 - LV / 2; w[4 * i + 3] = val(i); });
+      alt.forEach(o => { o.y = yb - o.alto; w[4 * o.i + 1] = o.y; w[4 * o.i + 2] = ver && s.rotular && s.puntos ? a : 0; });
+      const rot = pt && s.rotular && ver ? alt : [];
+      /* la mediana y las mitades */
+      const mit = ver && s.mitades.includes(g) && (pt || hs), md = ver && (pt || hs) && (mit || s.mediana.includes(g)), tapa = rot.filter(o => Math.abs(o.x - xd) < o.w + 6);
+      const lm = ver && (hs ? hayA || s.media.includes(g) : pt && s.media.includes(g));
+      /* si las dos líneas caen en el mismo lugar, van juntas, cada una con su color */
+      const dx = md && lm && Math.abs(xd - xm) < 6 ? 3 * (xd > xm ? 1 : -1) : 0;
+      c[b] = md ? a : 0; c[b + 1] = xd + dx; c[b + 2] = yTope(g); c[b + 3] = !md ? yb : tapa.length ? Math.min(...tapa.map(o => o.y)) - LV / 2 - 4 : yb; c[b + 4] = md && s.cifras ? a : 0; c[b + 5] = e.f(G.md);
+      if (!md) c[b + 2] = c[b + 3];
+      c[b + 6] = mit ? a : 0; c[b + 7] = X(e.f(G.min)) - rC; c[b + 8] = xd - 12; c[b + 9] = xd + 12; c[b + 10] = X(e.f(G.max)) + rC; c[b + 11] = Math.floor(G.n / 2);
+      /* la media: el apoyo, su cifra y su línea */
+      const enM = hayA && (ap === 'media' || Math.abs(xa - xm) < .5);
+      c[b + 12] = hayA ? a : 0; c[b + 13] = xa - (hs ? dx : 0); c[b + 14] = incl; c[b + 15] = hayA && pt ? a : 0;
+      c[b + 16] = s.cifras && (enM || lm) ? a : 0; c[b + 17] = e.m; c[b + 18] = lm ? a : 0; c[b + 19] = xm - dx;
+      /* la moda: un marco en la pila más alta (hasta tres, si empatan); si ningún valor se repite, no hay */
+      const cta = new Map(); G.idx.forEach(i => { const v = +val(i).toFixed(6); cta.set(v, (cta.get(v) || 0) + 1); });
+      const mx = Math.max(...cta.values()), modas = mx > 1 ? [...cta.keys()].filter(v => cta.get(v) === mx).sort((p, q) => p - q) : [];
+      for (let k = 0; k < 3; k++) {
+        const v = modas[k], q = b + 20 + 4 * k, on = v != null && pt && modas.length <= 3;
+        if (!on) { c[q] = 0; c[q + 1] = c[q + 2] = c[q + 3] = NaN; continue; }
+        const x = X(v), y = techo(x, 2) - 7, cerca = rot.filter(o => Math.abs(o.x - x) < o.w + LC * 1.6);
+        c[q] = ver && s.moda.includes(g) ? a : 0; c[q + 1] = x; c[q + 2] = y; c[q + 3] = Math.min(y, ...cerca.map(o => o.y - LV / 2)) - 4 - LC / 2;
+      }
+      /* resaltar: lo que usa cada medida (todas, la del centro o las repetidas), o unas personas */
+      const R = s.resaltar;
+      if (R && R.length && R !== 'todas') {
+        const o = G.idx.slice().sort((p, q) => A.V[p] - A.V[q] || p - q), n = o.length, cen = new Set([o[Math.floor((n - 1) / 2)], o[Math.ceil((n - 1) / 2)]]);
+        G.idx.forEach(i => {
+          const si_ = R === 'media' || (R === 'mediana' ? cen.has(i) : R === 'moda' ? modas.includes(+val(i).toFixed(6)) : R.includes(i));
+          if (si_) cl[i] = typeof R === 'string' ? 'c-' + R : 'c-foco'; else { m[4 * i + 3] *= at; w[4 * i + 2] *= at; }
+        });
+      }
+    });
+    return { c, w, cl };
   };
   /* la perilla (un selector de vistas, interaccion.js): entre dos vistas, las marcas viajan */
   const per = { hay: false, pos: 0, vistas: null };
+  /* en la recta del centro un número puede no existir (NaN: una moda que no hay): manda el que sí */
+  const mezclaC = (a, b, t) => ({ c: a.c.map((v, i) => Number.isNaN(v) ? b.c[i] : Number.isNaN(b.c[i]) ? v : lerp(v, b.c[i], t)), w: b.w.map((v, i) => i < a.w.length ? lerp(a.w[i], v, t) : v), cl: t < .3 ? a.cl : b.cl });
   const mezclaLista = (a, b, t, o) => { for (let i = 0; i < a.length; i++) o[i] = lerp(a[i], b[i], t); return o; };
   const local = (t, d) => t >= 1 ? 1 : Math.max(0, Math.min(1, (t - d) / (1 - DESF)));
   const mezcla = (a, b, t) => {
     if (t >= 1) return b;
-    const m = new Float64Array(4 * N);
-    for (let i = 0; i < N; i++) { const u = local(t, desfase[i]); for (let j = 0; j < 4; j++) m[4 * i + j] = lerp(a.m[4 * i + j], b.m[4 * i + j], u); }
-    return { m, g: mezclaLista(a.g, b.g, t, new Float64Array(a.g.length)), t: mezclaLista(a.t, b.t, t, new Float64Array(4)), e: mezclaLista(a.e, b.e, t, new Float64Array(3)) };
+    const m = new Float64Array(4 * N), junto = b.C && a.junto === b.junto;       /* en la recta del centro, los datos y sus medidas van a la par */
+    for (let i = 0; i < N; i++) { const u = junto ? t : local(t, desfase[i]); if (4 * i >= a.m.length) { m.set(b.m.subarray(4 * i, 4 * i + 4), 4 * i); continue; } for (let j = 0; j < 4; j++) m[4 * i + j] = lerp(a.m[4 * i + j], b.m[4 * i + j], u); }
+    return { m, g: mezclaLista(a.g, b.g, t, new Float64Array(a.g.length)), t: mezclaLista(a.t, b.t, t, new Float64Array(4)), e: mezclaLista(a.e, b.e, t, new Float64Array(a.e.length)), C: b.C && mezclaC(a.C, b.C, t), junto: b.junto };
   };
   const vistaDe = s => {
     if (s.vista !== 'perilla') return vistaEn(s, s.vista);
@@ -3700,11 +4016,52 @@ M.componente('figure.grupos', fig => {
     const a = vistaEn(s, per.vistas[i]);
     return t < 1e-6 ? a : mezcla(a, vistaEn(s, per.vistas[Math.min(n - 1, i + 1)]), t);
   };
+  const asas = [];
   const op2 = (el, v) => { const t = String(Math.round(v * 100) / 100); if (el.getAttribute('opacity') !== t) el.setAttribute('opacity', t); };
   const pon = (el, k, v) => el.setAttribute(k, r1(v));
   let actual = null;
+  const decMd = Math.min(3, op('decimalesMediana') != null ? num(op('decimalesMediana'), 0) : centro ? Math.max(...serie.flatMap(s => datosEn(s).GR.map(G => M.decimales(String(+G.md.toFixed(decDato + 1)))))) : 0);
+  /* la mediana lleva los decimales que necesita (37,5) mientras no se fijen con data-decimales-mediana */
+  const fmtMd = v => { if (op('decimalesMediana') == null) for (let d = decMd; d <= decDato + 1; d++) if (Math.abs(+v.toFixed(d) - v) < 1e-6) return M.fmt(v, d); return M.fmt(v, decMd); };
+  const pone = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const conRot = (k, t) => rotC[k] ? rotC[k] + ' = ' + t : t;
+  const llave = (xa, xb, y) => { const h = 18, xm = (xa + xb) / 2, q = Math.min(h / 2, (xb - xa) / 4); return xb - xa < 4 ? '' : `M${r1(xa)} ${y + h}q0 ${-h / 2} ${r1(q)} ${-h / 2}H${r1(xm - q)}q${r1(q)} 0 ${r1(q)} ${-h / 2}q0 ${h / 2} ${r1(q)} ${h / 2}H${r1(xb - q)}q${r1(q)} 0 ${r1(q)} ${h / 2}`; };
+  const pintarCentro = v => {
+    const { c, w, cl } = v.C, off = v.e[3], k = v.e[4];
+    JUEGOS.forEach(q => {
+      const x = off + q.v * k, d = x >= x0 - .6 && x <= x0 + AW + .6 ? 1 : 0;
+      q.l.forEach(l => { pon(l, 'x1', x); pon(l, 'x2', x); }); pon(q.t, 'x', x);
+      const o = d * v.e[5 + q.j]; op2(q.t, o); q.l.forEach(l => op2(l, o));
+    });
+    for (let i = 0; i < N; i++) {
+      const e = marcasEl[i];
+      ['media', 'mediana', 'moda', 'foco'].forEach(z => { const s = 'c-' + z, on = cl[i] === s; if (e.classList.contains(s) !== on) e.classList.toggle(s, on); });
+      if (valEl[i]) { pon(valEl[i], 'x', w[4 * i]); pon(valEl[i], 'y', w[4 * i + 1]); pone(valEl[i], M.fmt(w[4 * i + 3], decDato)); op2(valEl[i], w[4 * i + 2]); valEl[i].setAttribute('class', 'valor-dato ' + cl[i]); }
+    }
+    asas.forEach(a => { pon(a.g, 'cx', v.m[4 * a.i]); pon(a.g, 'cy', v.m[4 * a.i + 1]); });
+    P.forEach((p, g) => {
+      const q = j => c[NC * g + j], dentro = (x, t) => { const h = ancho(t, FS(28, 600)) / 2 + 2; return Math.max(h, Math.min(W - h, x)); };
+      pon(p.lMd, 'x1', q(1)); pon(p.lMd, 'x2', q(1)); pon(p.lMd, 'y1', q(2)); pon(p.lMd, 'y2', q(3)); op2(p.lMd, q(0));
+      const td = conRot('mediana', fmtMd(q(5))); pone(p.tMd, td); pon(p.tMd, 'x', dentro(q(1), td)); op2(p.tMd, q(4));
+      op2(p.lla, q(6));
+      p.llaves[0].setAttribute('d', llave(q(7), q(8), yLla(g))); p.llaves[1].setAttribute('d', llave(q(9), q(10), yLla(g)));
+      p.cuentas.forEach((t, j) => { pone(t, String(Math.round(q(11)))); pon(t, 'x', (q(7 + 2 * j) + q(8 + 2 * j)) / 2); });
+      p.apoyo.setAttribute('transform', `translate(${r1(q(13))} ${yB(g)})`); op2(p.apoyo, q(12));
+      pon(p.viga, 'x1', x0); pon(p.viga, 'x2', x0 + AW); pon(p.viga, 'y1', yB(g) + (x0 - q(13)) * q(14)); pon(p.viga, 'y2', yB(g) + (x0 + AW - q(13)) * q(14)); op2(p.viga, q(15));
+      pon(p.lMe, 'x1', q(19)); pon(p.lMe, 'x2', q(19)); pon(p.lMe, 'y1', yTope(g)); pon(p.lMe, 'y2', yB(g)); op2(p.lMe, q(18));
+      const tm = conRot('media', M.fmt(q(17), dec)), xt = q(13) + 28, vuelta = xt + ancho(tm, FS(28, 600)) > W; pone(p.tMe, tm);
+      pon(p.tMe, 'x', vuelta ? q(13) - 28 : xt); p.tMe.classList.toggle('fin', vuelta); p.tMe.classList.toggle('inicio', !vuelta); op2(p.tMe, q(16));
+      p.modas.forEach((o, j) => {
+        const z = 20 + 4 * j, x = q(z + 1); op2(o.g, q(z)); if (Number.isNaN(x)) return;
+        const y = q(z + 2), wm = ancho(rotC.moda, FS(28, 600)), der = x + 10 + wm > W;
+        pon(o.r, 'x', x - rC - 7); pon(o.r, 'width', 2 * rC + 14); pon(o.r, 'y', y); pon(o.r, 'height', Math.max(0, yB(g) - 1 - y));
+        pon(o.t, 'x', der ? x - 10 - wm : x + 10); pon(o.t, 'y', q(z + 3));
+      });
+    });
+  };
   const pintar = v => {
     actual = v;
+    for (let i = N; i < marcasEl.length; i++) op2(marcasEl[i], 0);                /* valores() con menos datos */
     for (let i = 0; i < N; i++) { const c = marcasEl[i]; pon(c, 'cx', v.m[4 * i]); pon(c, 'cy', v.m[4 * i + 1]); c.setAttribute('r', Math.round(v.m[4 * i + 2] * 100) / 100); op2(c, v.m[4 * i + 3]); }
     P.forEach((p, g) => {
       const b = NGV * g, q = k => v.g[b + k];
@@ -3733,6 +4090,7 @@ M.componente('figure.grupos', fig => {
     pon(lTramo, 'x1', ta); pon(lTramo, 'x2', tb); op2(gTramo, to);
     tics.forEach((l, k) => { const d = ee * (k + 1), cabe = ee > 2 && d <= largo + .05; pon(l, 'x1', cabe ? ta + sg * d : ta); pon(l, 'x2', cabe ? ta + sg * d : ta); op2(l, cabe ? 1 : 0); });
     op2(gEje, v.e[0]); op2(gFila, v.e[1]); op2(raiz, v.e[2]);
+    if (centro) pintarCentro(v);
   };
 
   /* ---------- los cambios ---------- */
@@ -3740,9 +4098,37 @@ M.componente('figure.grupos', fig => {
   const x = { libre: null };
   const avisarCambio = () => fig.dispatchEvent(new CustomEvent('grupos:cambio', { bubbles: true, detail: Object.assign(x.calculo(), { figura: fig }) }));
   const ponRotulo = t => { if (tRotulo) tRotulo.textContent = t ? M.t(t) : ''; };
+  /* lo que se arrastra (arrastrar=): cada dato lleva un aro. Va guiado mientras queden estados con valor= para él y después
+     queda libre; lo hecho a mano dura hasta el próximo paso. A los oyentes de escuchar() les llega calculo() en cada cuadro */
+  let mano = {};
+  const oyentes = new Set(), hayMano = () => Object.keys(mano).length > 0;
+  const conMano = s => hayMano() ? Object.assign({}, s, { valor: Object.assign({}, s.valor, mano) }) : s;
+  const emitir = (origen, final, A) => { if (oyentes.size && st) { const d = calculoDe(conMano(st), A); oyentes.forEach(f => f(d, { origen, final, figura: fig })); } };
+  const enDominio = v => { const d = limites.length === 2 ? limites : (st && st.dominio) || [d0, d1]; return Math.max(d[0], Math.min(d[1], +(Math.round(v / pasoArr) * pasoArr).toFixed(6))); };
+  const asa = usaArr ? asasDe(fig, x, {
+    valorEn(a, e) { const m = svg.getScreenCTM(); if (!m || !st) return null; const z = escalaDe(st); return enDominio(((e.clientX - m.e) / m.a - z.off) / z.k); },
+    poner(a, v, final) { mano[a.i] = enDominio(v); a.g.setAttribute('aria-valuenow', mano[a.i]); pintar(vistaDe(conMano(st))); emitir('mano', final); if (final) avisarCambio(); },
+    actual: a => conMano(st).valor[a.i] ?? vals[a.i], paso: () => pasoArr, extremos: () => [enDominio(-1e9), enDominio(1e9)],
+    cercana(e) { const d = a => { const q = a.g.getBoundingClientRect(); return Math.hypot(q.x + q.width / 2 - e.clientX, q.y + q.height / 2 - e.clientY); }; return asas.filter(a => a.libre).reduce((m, a) => !m || d(a) < d(m) ? a : m, null); },
+    soltar() {}, hayMano, volver() { mano = {}; const t = gsap.timeline(); correrA(st, t, .6, 'vuelta'); x.libre = t; if (M.instantaneo || M.lectura) t.progress(1); }, intento() {}
+  }) : null;
+  if (asa) todos.forEach(i => { asas.push(asa.nueva({ i, g: M.svg('circle', { class: 'aro-dato', r: r1(rC + 8), role: 'slider', 'aria-label': `${i + 1}` }, gAros) })); });
+  const quiereLibre = (s, i) => s.entra && s.vista === 'puntos' && s.puntos && (s.arrastrar === 'todas' || s.arrastrar.includes(i)) && !estados.slice(s.k || 0).some(e => e.valor && i in e.valor);
+  const soltarAsas = (s, latir) => asas.forEach(a => { const l = quiereLibre(s, a.i); if (l !== a.libre) asa.libre(a, l, latir); });
+  const correrA = (s1, tl, dur, origen) => { const v0 = actual, o = { t: 0 }; tl.fromTo(o, { t: 0 }, { t: 1, duration: dur, ease: MOV.cambio, onUpdate: () => { pintar(mezcla(v0, vistaDe(s1), o.t)); if (o.t >= 1) emitir(origen, true); } }); };
   const _ir = (s1, tl, at, dur = 1) => {
-    const s0 = st;
+    const s0 = st, V0 = centro ? datosEn(conMano(s0)).V : null;
+    mano = {};
     st = s1;
+    if (asa) { tl.call(() => asas.forEach(a => { if (a.libre && !quiereLibre(s1, a.i)) asa.libre(a, false); }), null, at); }
+    /* un apoyo nuevo en la media entra lejos de ella, la recta se inclina, y se desliza hasta que se nivela (data-apoyo-desde) */
+    let sm = null;
+    if (centro && s0.entra && s1.entra && s1.vista === 'puntos' && !/^no$/i.test(String(op('apoyoDesde') ?? ''))) {
+      const nuevos = claves.map((_, g) => g).filter(g => s1.apoyo[g] === 'media' && s0.apoyo[g] == null);
+      if (nuevos.length) { const D = s1.dominio || [d0, d1], ef = efecto(s1); sm = clon(s1); nuevos.forEach(g => { sm.apoyo[g] = num(op('apoyoDesde'), D[0] + (D[1] - D[0]) * (ef[g].m > (D[0] + D[1]) / 2 ? .2 : .8)); }); dur = 2.2; }
+    }
+    /* un dato que viaja: la media y la mediana se recalculan en cada cuadro con los valores de ese momento */
+    const V1 = centro ? datosEn(s1).V : null, viaja = centro && !sm && s0.entra && s0.vista === s1.vista && String(s0.dominio) === String(s1.dominio) && V0.length === V1.length && N <= 400 && V0.some((v, i) => v !== V1[i]);
     if (tRotulo && (s0.rotulo !== s1.rotulo || s0.entra !== s1.entra)) {
       const a = s0.entra && s0.rotulo ? 1 : 0, b = s1.entra && s1.rotulo ? 1 : 0;
       if (a) tl.fromTo(tRotulo, { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, at);
@@ -3755,11 +4141,22 @@ M.componente('figure.grupos', fig => {
        se veía y la tween anima desde ahí (al reconstruir, la tween ya terminó) */
     pintar(v1);
     queueMicrotask(() => { if (!empezo && previa && actual === v1) pintar(previa); });
-    tl.fromTo(o, { t: 0 }, { t: 1, duration: dur, ease: MOV.cambio, immediateRender: false, onUpdate: () => {
+    tl.fromTo(o, { t: 0 }, { t: 1, duration: dur, ease: sm ? 'none' : MOV.cambio, immediateRender: false, onUpdate: () => {
       empezo = true;
       if (!v0) v0 = actual || v1;
-      pintar(mezcla(v0, st === s1 ? vistaDe(s1) : v1, o.t));
+      if (sm) { const T1 = .42, vm = vistaDe(sm), u = o.t < T1 ? o.t / T1 : (o.t - T1) / (1 - T1), z = u >= 1 ? 1 : u * u * (3 - 2 * u), vt = o.t < T1 ? mezcla(v0, vm, z) : mezcla(vm, vistaDe(s1), z);
+        /* la cifra de la media se escribe al llegar */
+        if (o.t < 1) claves.forEach((_, g) => { if (s0.apoyo[g] == null && s1.apoyo[g] === 'media') vt.C.c[NC * g + 16] *= o.t < T1 ? 0 : Math.max(0, (z - .85) / .15); });
+        pintar(vt); return; }
+      const vt = mezcla(v0, st === s1 ? vistaDe(s1) : v1, o.t);
+      if (viaja && o.t < 1) {
+        const A = analizar(V1.map((v, i) => lerp(V0[i], v, o.t))), c = vistaEn(s1, s1.vista, A).C.c;
+        GR.forEach((_, g) => [1, 5, 7, 8, 9, 10, 17, 19].concat(s1.apoyo[g] === 'media' && s0.apoyo[g] === 'media' ? [13] : []).forEach(j => { vt.C.c[NC * g + j] = c[NC * g + j]; }));
+        if (oyentes.size) emitir('paso', false, A);
+      }
+      pintar(vt);
     } }, at);
+    if (centro) tl.call(() => { emitir('paso', true); if (asa) soltarAsas(s1, true); }, null, at + dur);
     tl.call(avisarCambio, null, at + dur);
   };
   if (usaPerilla) {
@@ -3781,37 +4178,72 @@ M.componente('figure.grupos', fig => {
     pintar(vistaDe(st));
     avisarCambio();
   };
+  const modasDe = (A, G) => { const c = new Map(); G.idx.forEach(i => { const v = +A.V[i].toFixed(6); c.set(v, (c.get(v) || 0) + 1); }); const mx = Math.max(...c.values()); return mx > 1 ? [...c.keys()].filter(v => c.get(v) === mx).sort((a, b) => a - b) : []; };
+  /* las cifras de lo que se ve (con el desplazamiento, la dispersión y los valores del estado), para una frase viva */
+  function calculoDe(s, A = datosEn(s)) {
+    const GR = A.GR, ef = efecto(s, A), o = { grupos: {}, vista: s.vista };
+    GR.forEach((G, g) => { const e = ef[g]; o.grupos[G.k] = { n: G.n, media: e.m, de: e.de, mediana: e.f(G.md), q1: e.f(G.q1), q3: e.f(G.q3), min: e.f(G.min), max: e.f(G.max), modas: modasDe(A, G) }; });
+    if (nG >= 2) {
+      const a = GR[0], b = GR[1], va = ef[0].de ** 2 / a.n, vb = ef[1].de ** 2 / b.n, ee = eeDe(ef), eeW = Math.sqrt(va + vb);
+      o.diferencia = ef[0].m - ef[1].m; o.ee = ee; o.gl = a.n + b.n - 2; o.t = ee ? o.diferencia / ee : NaN;
+      o.welch = { ee: eeW, t: eeW ? o.diferencia / eeW : NaN, gl: eeW ? (va + vb) ** 2 / (va ** 2 / (a.n - 1) + vb ** 2 / (b.n - 1)) : NaN };
+    }
+    return o;
+  }
   Object.assign(x, {
     reset() {
       pararLibre(x);
       st = Object.assign(clon(inicial), { entra: false });
+      mano = {};
+      if (asa) asas.forEach(a => asa.libre(a, false));
       ponRotulo(inicial.rotulo);
       if (tRotulo) gsap.set(tRotulo, { opacity: 0 });
       pintar(vistaDe(st));
     },
     /* el eje y los nombres aparecen y, si el estado inicial las muestra, las marcas entran de izquierda a derecha */
     entrada(tl, at) { _ir(clon(inicial), tl, at, 1.1); },
-    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(Object.assign(siguiente(st, e), centro ? { k: estados.indexOf(e) + 1 } : {}), tl, at)),
     detener() { revisarLetra(fig, svg, quien); },
     aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a) => _ir(siguiente(st, nn), t, a)); },
     vista(v, tl, at) { x.aplicar({ vista: v }, tl, at); },
     desplazar(g, d) { directo('desplazar', g, d, 0); },
     dispersar(g, k) { directo('dispersar', g, k, 1); },
     estado: () => clon(st),
-    /* las cifras de lo que se ve (con el desplazamiento y la dispersión del estado), para una frase viva */
-    calculo() {
-      const ef = efecto(st || inicial), o = { grupos: {}, vista: st ? st.vista : inicial.vista };
-      GR.forEach((G, g) => { const e = ef[g]; o.grupos[G.k] = { n: G.n, media: e.m, de: e.de, mediana: e.f(G.md), q1: e.f(G.q1), q3: e.f(G.q3), min: e.f(G.min), max: e.f(G.max) }; });
-      if (nG >= 2) {
-        const a = GR[0], b = GR[1], va = ef[0].de ** 2 / a.n, vb = ef[1].de ** 2 / b.n, ee = eeDe(ef), eeW = Math.sqrt(va + vb);
-        o.diferencia = ef[0].m - ef[1].m; o.ee = ee; o.gl = a.n + b.n - 2; o.t = ee ? o.diferencia / ee : NaN;
-        o.welch = { ee: eeW, t: eeW ? o.diferencia / eeW : NaN, gl: eeW ? (va + vb) ** 2 / (va ** 2 / (a.n - 1) + vb ** 2 / (b.n - 1)) : NaN };
+    calculo: () => calculoDe(conMano(st || inicial)),
+    /* los datos en vivo (22 dic): una lista (un solo grupo, o el primero), { E: […], C: […] } o una lista por grupo; puede traer
+       otra cantidad de datos. Sin línea de tiempo, al instante; las barras, la media y la mediana se recalculan. Dura al volver */
+    valores(v, tl, at) {
+      const nuevo = leer(v), porG = {};
+      if (nuevo && typeof nuevo === 'object' && !Array.isArray(nuevo)) for (const k in nuevo) porG[k] = numeros(nuevo[k]);
+      else if (Array.isArray(nuevo) && Array.isArray(nuevo[0])) nuevo.forEach((l, g) => { if (claves[g] != null) porG[claves[g]] = numeros(l); });
+      else porG[claves[0]] = numeros(nuevo);
+      for (const k in porG) if (!claves.includes(k) || !porG[k].length || porG[k].some(z => !Number.isFinite(z))) { avisar(`${quien}: valores(): «${k}» no es un grupo con números`); return; }
+      pararLibre(x);
+      const V = [], K = [];
+      claves.forEach(k => (porG[k] || GR[claves.indexOf(k)].idx.map(i => vals[i])).forEach(z => { V.push(z); K.push(k); }));
+      const igual = K.length === N && K.every((k, i) => k === gk[i]);
+      vals = V; gk = K; N = V.length; mano = {}; memo.clear();
+      if (!igual) { gi = gk.map(k => claves.indexOf(k)); todos = [...Array(N).keys()]; }
+      base0 = analizar(vals); GR = base0.GR;
+      if (!igual) {
+        desfase = todos.map(i => base0.pos[i] / Math.max(1, N - 1) * DESF);
+        todos.forEach(i => { if (!marcasEl[i]) marcasEl[i] = M.svg('circle', { r: rad }); if (marcasEl[i].parentNode !== P[gi[i]].pers) P[gi[i]].pers.appendChild(marcasEl[i]); if (usaRot && !valEl[i]) valEl[i] = texto(gVal, 0, 0, '', 'valor-dato'); });
+        valEl.slice(N).forEach(t => op2(t, 0));
       }
-      return o;
-    }
+      todos.forEach(i => marcasEl[i].setAttribute('class', claseMarca(i)));
+      if (!st) return;
+      if (tl) { _ir(clon(st), tl, at || 0); return; }
+      pintar(vistaDe(st));
+      emitir('valores', true);
+      avisarCambio();
+    },
+    /* escuchar(fn): fn(calculo, { origen: 'paso' | 'mano' | 'vuelta' | 'valores', final }) en cada cuadro; llama ya. Devuelve cómo dejar de oír */
+    escuchar(fn) { oyentes.add(fn); if (st) fn(calculoDe(conMano(st)), { origen: 'inicio', final: true, figura: fig }); return () => oyentes.delete(fn); },
+    /* dónde queda cada recta (en unidades del dibujo, y de 0 a 1 del alto), para poner algo a su altura */
+    medidas: () => ({ ancho: W, alto: H, x0, x1: x0 + AW, grupos: Object.fromEntries(claves.map((k, g) => [k, { arriba: yT(g), recta: yB(g), arribaRel: yT(g) / H, rectaRel: yB(g) / H }])) })
   });
   return x;
-});
+}));
 
 /* ---------- texto con <i>, <sub> y <b> partido en renglones que caben en un ancho (árbol N y cadena O) ---------- */
 function palabrasSVG(html) {
@@ -3820,7 +4252,8 @@ function palabrasSVG(html) {
     if (!p) return;
     const m = p.match(/^<(\/?)([a-zA-Z]+)[^<>]*>$/);
     if (m) { cls = m[1] ? '' : m[2] === 'i' ? 'sim' : m[2] === 'sub' ? 'sub' : m[2] === 'b' ? 'neg' : ''; return; }
-    p.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { cur = null; return; } if (!cur) { cur = []; out.push(cur); } cur.push({ t, cls }); });
+    /* 18 dic: el espacio duro (U+00A0, U+202F) no parte el renglón: «100\u00a0%» queda junto */
+    p.split(/([^\S\u00a0\u202f]+)/).forEach(t => { if (!t) return; if (/^[^\S\u00a0\u202f]+$/.test(t)) { cur = null; return; } if (!cur) { cur = []; out.push(cur); } cur.push({ t, cls }); });
   });
   return out;
 }
@@ -3849,10 +4282,14 @@ function escribirSVG(padre, x, y, l, cls) {
    de las bandejas que hay: al ponerlas o quitarlas, las mismas cajas se corren a su lugar (TRANSFORMAR). */
 function arbolVertical(fig, op, quien, E, lista, raizN) {
   const esSVG = fig instanceof SVGSVGElement;
-  const L = Math.max(LETRA_MIN, num(op('letra'), 28)), LR = Math.max(LETRA_MIN, L - 2), INT = 1.22, MG = 8, SEP = 14;
+  const L_ = letraDe(), L = Math.max(LETRA_MIN, num(op('letra'), 28), L_.p), LR = L_.p ? L : Math.max(LETRA_MIN, L - 2), INT = 1.22, MG = 8, SEP = 14;
   const F = SANS(L, 600), FR = SANS(LR);
-  const hueco = num(op('hueco'), 36), wMax = num(op('anchoNodo'), 300);
-  const altoB = num(op('altoBandeja'), 360), anchoB = num(op('anchoBandeja'), 420);
+  /* data-bandejas-en="renglones" (22 dic 2026; estilo «a los lados», fase 2): el mismo árbol como un índice, con una caja por
+     renglón (los hijos, corridos a la derecha bajo su padre) y la bandeja de cada caja al lado, a todo el ancho que queda.
+     Sirve cuando el texto que cae es largo. Los estados, los caminos, el recuadro y el arrastre son los mismos */
+  const enRen = /^(rengl|fila|vert)/i.test(String(op('bandejasEn') ?? '').trim());
+  const hueco = num(op('hueco'), enRen ? 18 : 36), wMax = num(op('anchoNodo'), 300);
+  const altoB = num(op('altoBandeja'), enRen ? 150 : 360), anchoB = num(op('anchoBandeja'), enRen ? 900 : 420);
   const term = n => !n.ramas.length;
   const llano = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -3895,7 +4332,24 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
   const yArbol = yFila[dMax] + hFila[dMax];
 
   /* ---------- la geometría, según las bandejas que hay: cada bandeja pide su ancho a las columnas que cubre ---------- */
+  /* en renglones: el orden del índice, la sangría de cada nivel (caben el codo y el rótulo de la rama) y dónde empieza la bandeja */
+  const indice = [];
+  (function baja(n) { indice.push(n); n.hijos.forEach(baja); })(raizN);
+  const SANGRIA = 58 + (nlRot ? Math.ceil(Math.max(...ramas.map(r => Math.max(0, ...r.ls.map(l => l.w))))) + 6 : 0), xBan = MG + dMax * SANGRIA + wBox + 22;
+  const geoRen = B => {
+    const cx = {}, y = {}, tr = {};
+    let yy = yFila[0];
+    indice.forEach((n, i) => {
+      const con = B.includes(n.id), h = hFila[n.d], alto = con ? Math.max(altoB, h) : h;
+      if (i) yy += hueco;
+      cx[n.id] = MG + n.d * SANGRIA + wBox / 2; y[n.id] = yy + (alto - h) / 2;
+      if (con) tr[n.id] = { x: xBan, y: yy, w: anchoB, h: alto };
+      yy += alto;
+    });
+    return { W: B.length ? xBan + anchoB + MG : MG + dMax * SANGRIA + wBox + MG, H: yy + MG, cx, y, tr };
+  };
   const geo = B => {
+    if (enRen) return geoRen(B);
     const w = columnas.map(() => wBox);
     B.forEach(id => {
       const cs = E[id].cols, total = cs.reduce((a, c) => a + w[c], 0) + hueco * (cs.length - 1);
@@ -3925,6 +4379,7 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
     if (t <= 0) return a;
     const g = { W: lerp(a.W, b.W, t), H: lerp(a.H, b.H, t), cx: {}, tr: {} };
     for (const k in b.cx) g.cx[k] = lerp(a.cx[k], b.cx[k], t);
+    if (b.y) { g.y = {}; for (const k in b.y) g.y[k] = lerp(a.y[k], b.y[k], t); }
     new Set([...Object.keys(a.tr), ...Object.keys(b.tr)]).forEach(k => {
       const p = a.tr[k] || b.tr[k], q = b.tr[k] || a.tr[k];
       g.tr[k] = { x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t), w: lerp(p.w, q.w, t), h: lerp(p.h, q.h, t) };
@@ -3933,25 +4388,34 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
   };
 
   /* ---------- el SVG y la capa HTML de las bandejas (encima, a la misma escala) ---------- */
-  const G0 = geo([]);
+  const G0 = geo([]), yN = (G, n) => G.y ? G.y[n.id] : yFila[n.d];
+  if (sonda) {                                        /* conLetra: cuenta el estado que más ocupa (con sus bandejas) */
+    sonda.tope = !!fig.closest('.escenario') && !/^libre$/i.test(String(op('escala') ?? '').trim());
+    [op('bandejas'), ...estadosDe(op).map(e => e.bandejas)].forEach(v => {
+      const s = String(v ?? '').trim(), ids = /^tod[oa]s?$/i.test(s) ? vivos.map(n => n.id) : s.split(/[\s,]+/).filter(t => E[t] && E[t].d != null);
+      if (ids.length) { if (!enRen) sonda.guarda = true;   /* las tarjetas chicas van a la escala del dibujo: crecer no puede encogerlas */ const g = geo(vivos.filter(n => ids.includes(n.id)).map(n => n.id)); G0.W = Math.max(G0.W, g.W); G0.H = Math.max(G0.H, g.H); }
+    });
+  }
   const svg = lienzoSVG(fig, G0.W, G0.H, 'd-arbol');
   svg.classList.add('vertical');
+  if (enRen) svg.classList.add('en-renglones');
   if (L !== 28) svg.style.setProperty('--d-letra', L + 'px');
   const raiz = M.svg('g', { class: 'd-raiz' }, svg);
-  const tTit = lsTit.map((l, i) => escribirSVG(raiz, 0, yFila[0] - 14 - (lsTit.length - 1 - i + .5) * L * 1.15, l, 'raiz-arbol'));
+  const tTit = lsTit.map((l, i) => escribirSVG(raiz, 0, yFila[0] - 14 - (lsTit.length - 1 - i + .5) * L * 1.15, l, 'raiz-arbol' + (enRen ? ' inicio' : '')));
   const gB = M.svg('g', { class: 'bandejas' }, raiz), gR = M.svg('g', { class: 'ramas' }, raiz), gN = M.svg('g', { class: 'nodos' }, raiz);
   let capa = null;
   if (!esSVG) {
     fig.querySelectorAll(':scope > .arbol-capa').forEach(c => c.remove());
     capa = document.createElement('div');
-    capa.className = 'arbol-capa';
+    capa.className = 'arbol-capa' + (enRen ? ' en-renglones' : '');
+    if (L_.p) capa.style.setProperty('--piso', L_.p + 'px');
     fig.insertBefore(capa, [...fig.children].find(c => c.matches('figcaption')) || null);
   }
   ramas.forEach(r => {
     r.g = M.svg('g', { class: `rama r-${nombreClase(r.de.id)}-${r.k + 1} a-${nombreClase(r.a.id)}` }, gR);
     r.linea = M.svg('path', { class: 'linea', pathLength: 1 }, r.g);
     r.viva = M.svg('path', { class: 'viva', pathLength: 1 }, r.g);
-    r.izq = G0.cx[r.a.id] < G0.cx[r.de.id] - 1;
+    r.izq = !enRen && G0.cx[r.a.id] < G0.cx[r.de.id] - 1;
     r.rot = r.ls.map(l => escribirSVG(r.g, 0, 0, l, 'rotulo-rama ' + (r.izq ? 'fin' : 'inicio')));
   });
   vivos.forEach(n => {
@@ -3995,9 +4459,15 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
     cur = G;
     svg.setAttribute('viewBox', `0 0 ${r1(G.W)} ${r1(G.H)}`);
     if (!esSVG) { svg.setAttribute('width', r1(G.W)); svg.setAttribute('height', r1(G.H)); }
-    vivos.forEach(n => n.g.setAttribute('transform', `translate(${r1(G.cx[n.id] - wBox / 2)} ${r1(yFila[n.d])})`));
-    tTit.forEach(t => t.setAttribute('x', r1(G.cx[raizN.id])));
-    ramas.forEach(r => {
+    vivos.forEach(n => n.g.setAttribute('transform', `translate(${r1(G.cx[n.id] - wBox / 2)} ${r1(yN(G, n))})`));
+    tTit.forEach(t => t.setAttribute('x', r1(enRen ? MG : G.cx[raizN.id])));
+    if (enRen) ramas.forEach(r => {                   /* un codo: baja bajo la caja del padre y entra por el lado a la del hijo */
+      const xa = G.cx[r.de.id] - wBox / 2 + 26, ya = yN(G, r.de) + hFila[r.de.d], yb = yN(G, r.a) + hFila[r.a.d] / 2, xb = G.cx[r.a.id] - wBox / 2, nl = r.ls.length;
+      const d = `M${r1(xa)} ${r1(ya)}V${r1(yb)}H${r1(xb)}`;
+      r.linea.setAttribute('d', d); r.viva.setAttribute('d', d);
+      r.rot.forEach((t, i) => { t.setAttribute('x', r1(xa + 12)); t.setAttribute('y', r1(yb - 8 - (nl - i - .5) * LR * 1.15)); });
+    });
+    else ramas.forEach(r => {
       const xa = G.cx[r.de.id], xb = G.cx[r.a.id], ya = yFila[r.de.d] + hFila[r.de.d], yb = yFila[r.a.d];
       const ym = ya + (nlRot ? TALLO : entreFilas / 2);
       const d = Math.abs(xa - xb) < .5 ? `M${r1(xa)} ${r1(ya)}V${r1(yb)}` : `M${r1(xa)} ${r1(ya)}V${r1(ym)}H${r1(xb)}V${r1(yb)}`;
@@ -4184,23 +4654,57 @@ function arbolVertical(fig, op, quien, E, lista, raizN) {
 /* figure.arbol (6 dic 2026; GAP B de la Clase 15). Un árbol horizontal de preguntas, ramas con su rótulo y hojas, que se
    escribe una vez en datos/esquemas.js y vuelve con el mismo dibujo en cada recorrido (data-esquema). Va en tinta y
    tenue; el camino de un caso se enciende en el principal y lo demás baja al 60 %. Una hoja puede tener varios caminos. */
-M.componente('figure.arbol', fig => {
+M.componente('figure.arbol', conLetra(fig => {
   const op = base(fig, 'arbol');
   if (!op) return null;
   const quien = quienEs('arbol', fig);
   const nodos0 = leer(op('nodos')), hojas0 = leer(op('hojas')) || [];
   if (!Array.isArray(nodos0) || !nodos0.length || !Array.isArray(hojas0)) { avisar(`${quien}: faltan los nodos y las hojas (data-esquema="DATOS.esquemas.arbol", con nodos: [{ id, texto, ramas: [{ rotulo, va }] }] y hojas: [{ id, texto }])`); return null; }
-  const L = Math.max(LETRA_MIN, num(op('letra'), 26)), LH = L + 2, INT = 1.22;
-  const wNodo = num(op('anchoNodo'), 220), wHojaMax = num(op('anchoHoja'), 210);
+  const L_ = letraDe(LADOS ? num(op('letra'), 0) : 0);
+  const L = Math.max(LETRA_MIN, num(op('letra'), 26), L_.p), LH = L_.p ? Math.max(28, L) : L + 2, INT = 1.22;
+  /* con la letra del estilo, la caja de una pregunta se ensancha si su palabra más larga no cabe */
+  const largaDe = l => Math.max(0, ...l.map(n => Math.max(0, ...palabrasSVG(M.t(String(n.texto ?? n.id))).map(p => ancho(p.map(s => s.t).join(''), SANS(L))))));
+  const wNodo0 = Math.max(num(op('anchoNodo'), 220), L_.p ? Math.ceil(largaDe(nodos0)) + 30 : 0), wHojaMax0 = num(op('anchoHoja'), 210);
   const F = px => SANS(px), FH = px => SANS(px, 600);
   /* texto con <i> y <sub> partido en renglones que caben en un ancho (renglonesSVG y escribirSVG, arriba) */
-  const renglones = renglonesSVG, escribir = escribirSVG;
+  const escribir = escribirSVG;
 
   /* ---------- la estructura ---------- */
   const E = {}, lista = [];
   nodos0.forEach(n => { const o = { id: String(n.id), hoja: false, html: n.texto ?? n.id, nota: n.nota ?? '', ramas: (n.ramas || []).map(r => ({ rotulo: r.rotulo ?? '', va: String(r.va) })) }; E[o.id] = o; lista.push(o); });
-  hojas0.forEach(h => { const o = { id: String(h.id), hoja: true, html: h.texto ?? h.id, ramas: [] }; if (E[o.id]) avisar(`${quien}: «${o.id}» está dos veces`); E[o.id] = o; lista.push(o); });
+  hojas0.forEach(h => { const o = { id: String(h.id), hoja: true, html: h.texto ?? h.id, detalle: h.detalle ?? '', ramas: [] }; if (E[o.id]) avisar(`${quien}: «${o.id}» está dos veces`); E[o.id] = o; lista.push(o); });
   for (const n of lista) for (const r of n.ramas) if (!E[r.va]) { avisar(`${quien}: la rama «${sinTags(r.rotulo)}» de «${n.id}» va a «${r.va}», que no es un nodo ni una hoja`); return null; }
+  /* visibles (17 dic; ronda 3 de la Clase 6 de Estadística PUJ 2027-1): el árbol que crece con las clases. Con
+     data-visibles="cuali cualiCuali" (o una referencia a DATOS) quedan solo esas hojas y lo que lleva a ellas, sin parte
+     atenuada. Las ramas conservan su número de siempre (k0), así los caminos por número no cambian; una pregunta que se
+     queda sin ramas sale. Solo en el árbol horizontal. */
+  {
+    const vis = leer(op('visibles'));
+    const lv = Array.isArray(vis) ? vis.map(String) : typeof vis === 'string' && vis.trim() ? vis.trim().split(/[\s,]+/) : null;
+    /* data-forma="final" (18 dic; ronda 4 de la Clase 6, decisión del docente: «la forma no cambia, solo lo que se ve»): el
+       árbol se arma entero, con la forma de la última clase, y lo que no está en data-visibles queda en su lugar pero
+       invisible (las hojas, las preguntas que solo llevan a ellas y sus ramas). Sin data-forma, el árbol crece como antes. */
+    const final = /^(final|completa|entera)$/i.test(String(op('forma') ?? '').trim());
+    if (lv && final) {
+      const ok = new Set(lv), memo = {};
+      lv.forEach(id => { if (!E[id] || !E[id].hoja) avisar(`${quien}: visibles: «${id}» no es una hoja`); });
+      const ve = (id, pila = []) => {
+        if (memo[id] != null) return memo[id];
+        if (pila.includes(id)) return false;
+        return (memo[id] = E[id].hoja ? ok.has(id) : E[id].ramas.some(r => ve(r.va, [...pila, id])));
+      };
+      lista.forEach(n => { n.oculto = !ve(n.id); });
+    } else if (lv) {
+      const ok = new Set(lv);
+      lv.forEach(id => { if (!E[id] || !E[id].hoja) avisar(`${quien}: visibles: «${id}» no es una hoja`); });
+      lista.forEach(n => { n.ramas = n.ramas.map((r, k) => Object.assign(r, { k0: r.k0 ?? k })); });
+      const vivo = id => E[id].hoja ? ok.has(id) : E[id].ramas.length > 0;
+      for (let cambio = true; cambio;) {
+        cambio = false;
+        lista.forEach(n => { if (n.hoja) return; const antes = n.ramas.length; n.ramas = n.ramas.filter(r => vivo(r.va)); if (n.ramas.length !== antes) cambio = true; });
+      }
+    }
+  }
   const raizN = lista[0];
   /* de arriba abajo, como una jerarquía que crece y lleva bandejas (11 dic): arbolVertical, arriba */
   if (/^vert/i.test(String(op('orientacion') ?? '').trim())) return arbolVertical(fig, op, quien, E, lista, raizN);
@@ -4218,18 +4722,39 @@ M.componente('figure.arbol', fig => {
   const hojas = []; (function ver(n) { if (n.hoja) { if (!hojas.includes(n)) hojas.push(n); return; } n.ramas.forEach(r => ver(E[r.va])); })(raizN);
   hojas.forEach(h => { h.col = colH; });
   const vivos = [...preguntas, ...hojas];
-  /* textos y cajas */
+  /* solo una pregunta (22 dic; Clase 6 «a los lados»): data-solo="cuantas" deja esa pregunta, sus ramas y las cajas a las que
+     llevan, con el mismo dibujo. La figura mide lo que ese pedazo, así que su letra se calcula con lo que se ve */
+  const solo = op('solo') != null && E[String(op('solo')).trim()] ? E[String(op('solo')).trim()] : null;
+  if (op('solo') != null && (!solo || solo.hoja)) avisar(`${quien}: solo=«${op('solo')}» no es una pregunta`);
+  const seVe = n => !solo || n === solo || solo.ramas.some(r => r.va === n.id);
+  /* el reparto (22 dic): con la letra del estilo, un árbol con análisis (hojas[].detalle) no usa los anchos escritos, pensados
+     para 26 px, sino los que dejan la letra más grande en su caja; cada fila mide lo suyo y un rótulo largo puede ir en dos
+     renglones. Si con los anchos escritos ya cabe a su tamaño, no se toca. Se arma siempre entero, así el dibujo es el mismo en todas las clases que comparten la caja */
+  let reparte = !!L_.p && !solo && hojas.some(h => String(h.detalle).trim());
+  const memoR = new Map();
+  const renglones = (h, w, f) => { const k = h + '|' + r1(w) + '|' + f; let v = memoR.get(k); if (!v) memoR.set(k, v = renglonesSVG(h, w, f)); return v; };
+  const armar = (wNodo, wHojaMax, wDetMax0, wRot) => {
   preguntas.forEach(n => { n.ls = renglones(n.html, wNodo - 28, F(L)); n.w = wNodo; n.h = n.ls.length * L * INT + 26; });
   /* la nota pequeña bajo una pregunta (7 dic): lo que no merece rama («Si es ordinal: U de Mann-Whitney») */
   preguntas.forEach(n => { n.lsNota = n.nota ? renglones(n.nota, wNodo + 40, F(L)) : []; });
   hojas.forEach(h => { h.ls = renglones(h.html, wHojaMax - 32, FH(LH)); });
   const wHoja = Math.ceil(Math.max(...hojas.map(h => Math.max(...h.ls.map(l => l.w)))) + 34);
   hojas.forEach(h => { h.w = wHoja; h.h = h.ls.length * LH * INT + 24; });
-  /* ramas: el rótulo en dos renglones si trae un paréntesis («Sí (p > 0,05)») */
+  /* el análisis de cada hoja (17 dic; Clase 6 de Estadística PUJ 2027-1): hojas: [{ id, texto, detalle }] dibuja una segunda
+     caja a la derecha de la hoja, unida por un tramo corto; vive en el mismo g.hoja y se enciende y se atenúa con ella */
+  const GAP_DET = 40, hayDet = hojas.some(h => String(h.detalle).trim());
+  const wDetMax = wDetMax0 ?? num(op('anchoDetalle'), wHojaMax);
+  hojas.forEach(h => { h.lsDet = String(h.detalle).trim() ? renglones(h.detalle, wDetMax - 32, F(LH)) : []; });
+  const wDet = hayDet ? Math.ceil(Math.max(...hojas.filter(h => h.lsDet.length).map(h => Math.max(...h.lsDet.map(l => l.w)))) + 34) : 0;
+  hojas.forEach(h => { h.hDet = h.lsDet.length ? h.lsDet.length * LH * INT + 24 : 0; });
+  /* ramas: el rótulo en dos renglones si trae un paréntesis («Sí (p > 0,05)») o dos puntos («Una: su distribución») */
   const ramas = [];
-  preguntas.forEach(n => n.ramas.forEach((r, k) => {
-    const html = M.t(String(r.rotulo)), i = html.indexOf(' ('), partes = i > 0 ? [html.slice(0, i), html.slice(i + 1)] : [html];
-    const ls = partes.map(p => renglones(p, Infinity, FH(L))[0]);
+  preguntas.forEach(n => n.ramas.forEach((r, k0) => {
+    const k = r.k0 ?? k0;
+    /* 18 dic: también con dos puntos («Una: su distribución» → «Una:» y «su distribución»), si no trae paréntesis */
+    const html = M.t(String(r.rotulo)), i = html.indexOf(' ('), j = html.indexOf(': ');
+    const partes = i > 0 ? [html.slice(0, i), html.slice(i + 1)] : j > 0 ? [html.slice(0, j + 1), html.slice(j + 2)] : [html];
+    const ls = wRot && partes.length === 1 ? renglones(partes[0], wRot, FH(L)) : partes.map(p => renglones(p, Infinity, FH(L))[0]);
     ramas.push({ de: n, a: E[r.va], k, clave: n.id + ':' + k, ls, w: Math.max(...ls.map(l => l.w)), llano: sinTags(html).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim() });
   }));
   const TALLO = 18, MG = 8;
@@ -4239,12 +4764,16 @@ M.componente('figure.arbol', fig => {
   vivos.forEach(n => { n.x = xCol[n.col]; });
   /* las filas: una por hoja, en el orden en que se llega a ellas; cada pregunta, en el medio de sus ramas */
   const altoRot = Math.max(...ramas.map(r => r.ls.length)) * L * 1.15;
-  const paso = num(op('fila'), Math.max(Math.max(...hojas.map(h => h.h)) + 26, altoRot + 36));
+  const paso = num(op('fila'), Math.max(Math.max(...hojas.map(h => Math.max(h.h, h.hDet))) + 26, altoRot + 36));
   const extra = hojas.map(() => 0);
+  const alto = h => Math.max(h.h, h.hDet), filaY = hojas.map(() => 0);
+  hojas.forEach((h, i) => { filaY[i] = !reparte ? i * paso : i ? filaY[i - 1] + Math.max((alto(hojas[i - 1]) + alto(h)) / 2 + 20, altoRot + 22) : 0; });
   const ubicar = () => {
-    hojas.forEach((h, i) => { h.y = i * paso + extra.slice(0, i + 1).reduce((a, b) => a + b, 0); });
+    hojas.forEach((h, i) => { h.y = filaY[i] + extra.slice(0, i + 1).reduce((a, b) => a + b, 0); });
     const yDe = n => { if (n.hoja) return n.y; if (n._y == null) { const ys = [...new Set(n.ramas.map(r => E[r.va]))].map(yDe); n._y = ys.reduce((a, b) => a + b, 0) / ys.length; } return n._y; };
     preguntas.forEach(n => { n._y = null; }); preguntas.forEach(n => { n.y = yDe(n); });
+    /* con filas de alto distinto, la rama del medio sigue derecha */
+    if (reparte) preguntas.forEach(n => { const c = n.ramas.map(r => E[r.va]).find(a => Math.abs(a.y - n.y) < 40); if (c) n.y = c.y; });
   };
   /* una rama larga (que salta columnas) no pasa por encima de una caja: su hoja baja lo que haga falta */
   for (let v = 0; v < 40; v++) {
@@ -4261,45 +4790,88 @@ M.componente('figure.arbol', fig => {
     }
     if (!movio) break;
   }
+  /* con data-solo, las cajas se separan por lo que miden ellas y no por las hojas, que no se ven */
+  if (solo) {
+    const c = [...new Set(solo.ramas.map(r => E[r.va]))]; let y = 0;
+    c.forEach((n, i) => { if (i) y += Math.max((Math.max(c[i - 1].h, c[i - 1].hDet || 0) + n.h) / 2 + L * 1.6, altoRot + 36, solo.h / (c.length - 1) * .8); n.y = y; });
+    solo.y = y / 2; { const m = c.find(n => Math.abs(n.y - solo.y) < 1); if (m) solo.y = m.y; }
+  }
   /* el trazo y el rótulo de cada rama (arriba del tramo si sube o sigue derecho; debajo si baja) */
   const titulo = op('raiz') != null && String(op('raiz')).trim() ? M.t(String(op('raiz'))) : '';
-  let yMin = Math.min(...vivos.map(n => n.y - n.h / 2)), yMax = Math.max(...vivos.map(n => n.y + n.h / 2));
+  const vivosV = vivos.filter(seVe);
+  let yMin = Math.min(...vivosV.map(n => n.y - n.h / 2)), yMax = Math.max(...vivosV.map(n => n.y + n.h / 2));
   ramas.forEach(r => {
     const xr = r.de.x + r.de.w, xt = xr + TALLO, baja = r.a.y > r.de.y + 1, recto = Math.abs(r.a.y - r.de.y) <= 1, lh = L * 1.15, nl = r.ls.length;
     r.d = recto ? `M${r1(xr)} ${r1(r.de.y)}H${r1(r.a.x)}` : `M${r1(xr)} ${r1(r.de.y)}H${r1(xt)}V${r1(r.a.y)}H${r1(r.a.x)}`;
-    r.xRot = (recto ? xr : xt) + 8;
+    r.xRot = (recto && !reparte ? xr : xt) + 8;
     r.yRot = r.ls.map((_, i) => baja ? r.a.y + 10 + (i + .5) * lh : r.a.y - 10 - (nl - i - .5) * lh);
+    if (solo && r.de !== solo) return;
     yMin = Math.min(yMin, r.yRot[0] - lh / 2); yMax = Math.max(yMax, r.yRot[nl - 1] + lh / 2);
   });
-  const lsTit = titulo ? renglones(titulo, wNodo, FH(LH)) : [], yTit = i => raizN.y - raizN.h / 2 - 24 - (lsTit.length - 1 - i) * LH * 1.15;
-  if (titulo) yMin = Math.min(yMin, yTit(0) - LH / 2);
-  preguntas.forEach(n => { if (n.lsNota.length) yMax = Math.max(yMax, n.y + n.h / 2 + 14 + n.lsNota.length * L * 1.15); });
-  const dy = MG - yMin, W = xCol[colH] + wHoja + MG, H = yMax + dy + MG;
+  const lsTit = titulo ? renglones(titulo, wNodo, FH(LH)) : [], yTit = i => raizN.y - raizN.h / 2 - ((reparte || solo) && L_.p ? LH * .85 : 24) - (lsTit.length - 1 - i) * LH * 1.15;
+  if (titulo && seVe(raizN)) yMin = Math.min(yMin, yTit(0) - LH / 2);
+  preguntas.forEach(n => { if (n.lsNota.length && seVe(n)) yMax = Math.max(yMax, n.y + n.h / 2 + 14 + n.lsNota.length * L * 1.15); });
+  hojas.forEach(h => { if (h.hDet && !solo) { yMin = Math.min(yMin, h.y - h.hDet / 2); yMax = Math.max(yMax, h.y + h.hDet / 2); } });
+  const x0 = solo ? solo.x - MG : 0, dy = MG - yMin, H = yMax + dy + MG;
+  const W = solo ? Math.max(...vivosV.map(n => n.x + n.w)) - x0 + MG : xCol[colH] + wHoja + (hayDet ? GAP_DET + wDet : 0) + MG;
+  return { ramas, lsTit, yTit, GAP_DET, wDet, x0, dy, W, H };
+  };
+  const reparto = () => {
+    const c = cajaDe(fig, 'd-arbol'), larga = (l, f) => Math.max(0, ...l.map(t => Math.max(0, ...palabrasSVG(M.t(String(t))).map(p => ancho(p.map(s => s.t).join(''), f)))));
+    reparte = false;
+    const g0 = armar(wNodo0, wHojaMax0);
+    if (!c || (g0.W <= c.w && g0.H <= c.h)) return [wNodo0, wHojaMax0];
+    reparte = true;
+    const n0 = Math.ceil(larga(preguntas.map(n => n.html), SANS(L))) + 30, h0 = Math.ceil(larga(hojas.map(h => h.html), SANS(LH, 600))) + 34, d0 = Math.ceil(larga(hojas.map(h => h.detalle), SANS(LH))) + 34;
+    const rot = Math.ceil(larga(preguntas.flatMap(n => n.ramas.map(r => r.rotulo)), SANS(L, 600))) + 2;
+    let m = null;
+    const prueba = a => {
+      if (a[0] < n0 || a[1] < h0 || a[2] < d0) return;
+      const g = armar(...a), s = Math.min(1, c.w / g.W, c.h / g.H), v = s - 1e-3 * g.H / c.h;
+      if (!m || v > m.v) m = { v, a };
+    };
+    [0, rot].forEach(r => { for (let n = n0; n <= n0 + 120; n += 40) for (let h = h0; h <= c.w * .5; h += 50) for (let d = d0; d <= c.w * .35; d += 45) if (2 * n + h + d < c.w * 1.15) prueba([n, h, d, r]); });
+    if (!m) { reparte = false; return [wNodo0, wHojaMax0]; }
+    [20, 8].forEach(e => { const [n, h, d, r] = m.a; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) prueba([n + i * e, h + j * e, d + k * e, r]); });
+    return m.a;
+  };
+  const { ramas, lsTit, yTit, GAP_DET, wDet, x0, dy, W, H } = armar(...(reparte ? reparto() : [wNodo0, wHojaMax0]));
 
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-arbol');
-  const raiz = M.svg('g', { class: 'd-raiz', transform: `translate(0 ${r1(dy)})` }, svg);
-  const tTitulo = lsTit.map((l, i) => escribir(raiz, raizN.x, yTit(i), l, 'raiz-arbol inicio'));
+  L_.poner(svg);
+  const raiz = M.svg('g', { class: 'd-raiz', transform: `translate(${r1(-x0) || 0} ${r1(dy)})` }, svg);
+  const tTitulo = (seVe(raizN) ? lsTit : []).map((l, i) => escribir(raiz, raizN.x, yTit(i), l, 'raiz-arbol inicio'));
   const gR = M.svg('g', { class: 'ramas' }, raiz), gN = M.svg('g', { class: 'nodos' }, raiz);
   ramas.forEach(r => {
     r.g = M.svg('g', { class: `rama r-${nombreClase(r.de.id)}-${r.k + 1} a-${nombreClase(r.a.id)}` }, gR);
     r.linea = M.svg('path', { class: 'linea', d: r.d, pathLength: 1 }, r.g);
     r.viva = M.svg('path', { class: 'viva', d: r.d, pathLength: 1 }, r.g);
     r.ls.forEach((l, i) => escribir(r.g, r.xRot, r.yRot[i], l, 'rotulo-rama inicio'));
+    if (solo && r.de !== solo) r.g.style.display = 'none';
+    if (r.a.oculto) r.g.setAttribute('visibility', 'hidden');          /* data-forma="final": ocupa su lugar, no se ve */
   });
   vivos.forEach(n => {
     n.g = M.svg('g', { class: n.hoja ? `hoja h-${nombreClase(n.id)}` : `nodo n-${nombreClase(n.id)}` }, gN);
+    if (!seVe(n)) n.g.style.display = 'none';
+    if (n.oculto) n.g.setAttribute('visibility', 'hidden');
     M.svg('rect', { x: r1(n.x), y: r1(n.y - n.h / 2), width: r1(n.w), height: r1(n.h), rx: 12 }, n.g);
     const lh = (n.hoja ? LH : L) * INT;
     n.ls.forEach((l, i) => escribir(n.g, n.x + n.w / 2, n.y + (i - (n.ls.length - 1) / 2) * lh, l, 'texto-nodo'));
     (n.lsNota || []).forEach((l, i) => escribir(n.g, n.x + n.w / 2, n.y + n.h / 2 + 14 + (i + .75) * L * 1.15, l, 'nota-nodo'));
+    if (n.hoja && n.hDet) {
+      const xd = n.x + n.w + GAP_DET;
+      M.svg('path', { class: 'tramo-detalle', d: `M${r1(n.x + n.w)} ${r1(n.y)}H${r1(xd)}` }, n.g);
+      M.svg('rect', { class: 'detalle-hoja', x: r1(xd), y: r1(n.y - n.hDet / 2), width: r1(wDet), height: r1(n.hDet), rx: 12 }, n.g);
+      n.lsDet.forEach((l, i) => escribir(n.g, xd + wDet / 2, n.y + (i - (n.lsDet.length - 1) / 2) * LH * INT, l, 'texto-nodo texto-detalle'));
+    }
   });
 
   /* ---------- caminos y estados ---------- */
   const CAM = (() => { const v = leer(op('caminos')); return v && typeof v === 'object' && !Array.isArray(v) ? v : typeof v === 'string' ? pares(v) : {}; })();
   const llano = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   /* todos los caminos de la raíz a una hoja */
-  const hasta = id => { const out = []; (function ir(n, c) { n.ramas.forEach((r, k) => { const a = E[r.va], c2 = [...c, n.id + ':' + k]; if (a.id === id) out.push(c2); else if (!a.hoja) ir(a, c2); }); })(raizN, []); return out.flat(); };
+  const hasta = id => { const out = []; (function ir(n, c) { n.ramas.forEach((r, k) => { const a = E[r.va], c2 = [...c, n.id + ':' + (r.k0 ?? k)]; if (a.id === id) out.push(c2); else if (!a.hoja) ir(a, c2); }); })(raizN, []); return out.flat(); };
   /* «student», «mw+mwOrdinal», una hoja (todos sus caminos) o «cuanti:Sí normal:No» (la rama, por su rótulo o su número) */
   const caminoDe = v => {
     const s = String(v ?? '').trim(), out = [];
@@ -4353,7 +4925,8 @@ M.componente('figure.arbol', fig => {
   const _ir = (s1, tl, at) => {
     const s0 = st;
     st = s1;
-    const at60 = ATEN_D(), v0 = vista(s0), v1 = vista(s1);
+    /* atenuado (17 dic): el nivel de lo que no se prende en esta figura; sin él, el 60 % de siempre. En la lectura, nada atenuado */
+    const atOp = op('atenuado'), at60 = atOp != null && String(atOp).trim() !== '' && !(M.lectura || M.leyendo) ? num(atOp, .6) : ATEN_D(), v0 = vista(s0), v1 = vista(s1);
     if (s0.ver !== s1.ver) fundir(raiz, s0.ver ? 1 : 0, s1.ver ? 1 : 0, tl, at);
     /* las ramas del camino se dibujan una tras otra, de la raíz a la hoja; cada caja se enciende cuando le llega la suya */
     const turno = {}, llega = {};
@@ -4405,7 +4978,7 @@ M.componente('figure.arbol', fig => {
     estado: () => { const s = clon(st || inicial), enc = new Set(s.camino); return Object.assign(s, { hojas: [...new Set(ramas.filter(r => enc.has(r.clave) && r.a.hoja).map(r => r.a.id))] }); }
   });
   return x;
-});
+}));
 /* ======================= O. cadena (esquema de la meta) ======================= */
 /* figure.cadena (11 dic 2026; GAP A de la Clase 2 de Estadística PUJ 2027-1). N cajas en fila unidas por flechas con su
    verbo (Hecho → Datos → Información → Evidencia, con «medir», «analizar» e «interpretar»; antecedente → conducta →
@@ -4679,15 +5252,18 @@ M.componente('figure.cadena', fig => {
    en uno o varios paneles con la misma escala (pequeños múltiplos): el nombre junto a cada barra (con su detalle entre
    paréntesis), la cifra al final, el eje con su escala y su nombre, y una línea de referencia con rótulo. Las barras que
    entran crecen desde 0 y su cifra cuenta (ESCALAR). Desde JavaScript, valores(v) las lleva al instante (datos en vivo,
-   como los que escribe el docente en un registro). */
-M.componente('figure.barras', fig => {
+   como los que escribe el docente en un registro).
+   17 dic 2026 (Clase 6 de Estadística PUJ 2027-1): apilar=si|100|no y orientacion=horizontal|vertical|perilla como
+   estados (la barra del todo, las apiladas al 100 % y la gráfica que gira); con ellos la dibuja barrasFlex (P2, abajo).
+   Sin esas opciones, todo igual. */
+M.componente('figure.barras', conLetra(fig => {
   const op = base(fig, 'barras');
   if (!op) return null;
   const quien = quienEs('barras', fig);
   const crecer = si(op('crecer'), false);
   const vertical = /^vert/i.test(String(op('orientacion') ?? '').trim());
   const campoDet = String(op('detalle') ?? 'detalle').trim() || 'detalle';
-  const TONOS = ['principal', 'secundario', 'tinta', 'tenue'];
+  const TONOS = ['principal', 'secundario', 'tinta', 'tenue', 'claro'];   /* claro: 18 dic, gris más claro que tenue */
   const tonoOk = (t, donde) => { t = String(t ?? '').trim().toLowerCase(); if (!t) return null; if (TONOS.includes(t)) return t; avisar(`${quien}: tono «${t}» en ${donde} (${TONOS.join(', ')})`); return null; };
   const clavesLista = v => { let c = leer(v); if (typeof c === 'string') c = c.includes('|') ? c.split('|') : c.trim().split(/\s+/); return Array.isArray(c) ? c.map(s => String(s).trim()) : []; };
   /* «clave=Título | clave=Título» (o con «;»); sin «=», la clave es el título */
@@ -4787,7 +5363,10 @@ M.componente('figure.barras', fig => {
   };
 
   /* ---------- estados ---------- */
-  const CLAVES_E = ['entra', 'sale', 'valores', 'foco', 'atenuar', 'titulo', 'ver', 'orden', 'media'];
+  const CLAVES_E = ['entra', 'sale', 'valores', 'foco', 'atenuar', 'titulo', 'ver', 'orden', 'media', 'apilar', 'orientacion', 'resalta', 'puntos'];
+  /* apilar= y orientacion= como estado (17 dic; Clase 6 de Estadística PUJ 2027-1): la figura la dibuja barrasFlex */
+  const apilarDe = v => { const t = String(v ?? '').trim().toLowerCase(); return /^100/.test(t) ? '100' : !t || /^(no|false|0)$/.test(t) ? 'no' : 'si'; };
+  const orientDe = v => { const t = String(v ?? '').trim().toLowerCase(); return t === 'perilla' ? 'perilla' : /^vert/.test(t) ? 'v' : 'h'; };
   /* la media sobre el eje de las categorías (11 dic; GAP C de la Clase 4): media=<paneles>|todas|no */
   const panelesDe = v => { const t = String(v ?? '').trim(); if (!t || /^no$/i.test(t)) return []; if (/^tod[oa]s?$/i.test(t)) return paneles.map(p => p.k);
     return [...new Set(t.split(/[\s,]+/).filter(Boolean).map(x => { const p = panelDe(x); if (!p) avisar(`${quien}: media=«${x}» no es un panel (${paneles.map(q => q.k).join(', ')})`); return p && p.k; }).filter(Boolean))]; };
@@ -4810,6 +5389,11 @@ M.componente('figure.barras', fig => {
       }
       else if (k === 'orden') { const t = ordenDeTexto(v); if (t) o.orden = t; else avisar(`${quien}: orden=«${v}» (original, desc, asc o perilla)`); }
       else if (k === 'media') o.med = panelesDe(v);
+      /* 22 dic (Clase 7 de Estadística PUJ): resalta=<barras>|no las pone en tinta; puntos=<ruta>|no, los valores de cada persona */
+      else if (k === 'resalta') o.resalta = lista(v).filter(id => id.startsWith('b:')).map(id => id.slice(2));
+      else if (k === 'puntos') o.puntos = /^(no|)$/i.test(v) ? '' : v;
+      else if (k === 'apilar') o.apilar = apilarDe(v);
+      else if (k === 'orientacion') o.orient = orientDe(v);
       else o.ver = si(v, true);
     }
     return o;
@@ -4826,16 +5410,18 @@ M.componente('figure.barras', fig => {
   const ref = op('referencia') != null ? num(op('referencia'), NaN) : NaN, hayRef = Number.isFinite(ref);
   const orden0 = op('orden') != null ? (ordenDeTexto(op('orden')) || (avisar(`${quien}: data-orden="${op('orden')}" (original, desc, asc o perilla)`), 'original')) : 'original';
   const inicialDe = () => ({
-    orden: orden0, ver: true, v: clon(B), vis: Object.fromEntries(barras.map(b => [b.id, !entran.has('b:' + b.id)])), ref: hayRef && !entran.has('ref'), med: [...med0],
+    orden: orden0, ver: true, v: clon(B), vis: Object.fromEntries(barras.map(b => [b.id, !entran.has('b:' + b.id)])), ref: hayRef && !entran.has('ref'), med: [...med0], res: [], pts: pts0,
     foco: lista(op('foco')), aten: lista(op('atenuar')), tit: Object.fromEntries(paneles.map(p => [p.k, p.titulo]))
   });
-  const llanoDe = () => ({ orden: orden0, ver: true, v: clon(B), vis: Object.fromEntries(barras.map(b => [b.id, false])), ref: false, med: [], foco: [], aten: [], tit: Object.fromEntries(paneles.map(p => [p.k, ''])) });
+  const llanoDe = () => ({ orden: orden0, ver: true, v: clon(B), vis: Object.fromEntries(barras.map(b => [b.id, false])), ref: false, med: [], res: [], pts: '', foco: [], aten: [], tit: Object.fromEntries(paneles.map(p => [p.k, ''])) });
   const siguiente = (s0, e) => {
     const s = clon(s0);
     (e.entra || []).forEach(id => { if (id === 'ref') s.ref = true; else s.vis[id.slice(2)] = true; });
     (e.sale || []).forEach(id => { if (id === 'ref') s.ref = false; else s.vis[id.slice(2)] = false; });
     if (e.valores) for (const pk in e.valores) { const p = panelDe(pk); if (p) e.valores[pk].forEach((v, j) => { if (p.barras[j]) s.v[p.barras[j].id] = v; }); }
     if (e.foco) s.foco = e.foco;
+    if (e.resalta) s.res = e.resalta;
+    if (e.puntos != null) s.pts = e.puntos;
     if (e.aten) s.aten = e.aten;
     if (e.titulo) s.tit[e.titulo[0]] = e.titulo[1];
     if (e.ver != null) s.ver = e.ver;
@@ -4871,7 +5457,15 @@ M.componente('figure.barras', fig => {
   const ordenVisto = s => s.orden !== 'perilla' ? s.orden : per.hay && per.modos ? per.modos[Math.max(0, Math.min(per.modos.length - 1, Math.round(per.pos)))] : 'original';
 
   /* ---------- la escala (común a todos los paneles) y las cifras ---------- */
-  const todosV = [...barras.map(b => b.v), ...estados.flatMap(e => Object.values(e.valores || {}).flat())].filter(Number.isFinite);
+  const PTS = {};                                       /* las listas de puntos=, por su ruta: { barra: [valores] } */
+  [op('puntos'), ...estados.map(e => e.puntos)].filter(v => v != null && !/^(no|)$/i.test(String(v))).forEach(v => {
+    const q = leer(v), o = {};
+    if (!vertical || !q || typeof q !== 'object') { avisar(`${quien}: puntos=«${String(v).slice(0, 40)}» pide data-orientacion="vertical" y una lista por barra ({ clave: […] })`); return; }
+    barras.forEach(b => { const l = Array.isArray(q) ? q[b.j] : q[b.k]; if (l) o[b.id] = numeros(l).filter(Number.isFinite); });
+    PTS[v] = o;
+  });
+  const pts0 = op('puntos') != null && PTS[op('puntos')] ? op('puntos') : '';
+  const todosV = [...barras.map(b => b.v), ...estados.flatMap(e => Object.values(e.valores || {}).flat()), ...Object.values(PTS).flatMap(o => Object.values(o).flat())].filter(Number.isFinite);
   const dom = numeros(op('dominio'));
   let lo = dom.length === 2 ? Math.min(dom[0], dom[1]) : Math.min(0, ...todosV), hi = dom.length === 2 ? Math.max(dom[0], dom[1]) : Math.max(lo + 1, ...todosV);
   let ticks;
@@ -4893,34 +5487,42 @@ M.componente('figure.barras', fig => {
   const fuente = op('fuente') != null ? M.t(String(op('fuente'))) : '';
   const refRot = op('referenciaRotulo') != null ? M.t(String(op('referenciaRotulo'))) : '';
   const hayTit = paneles.some(p => p.titulo) || estados.some(e => e.titulo && e.titulo[1]);
+  /* con apilar= u orientacion= como estado (o data-apilar, o data-orientacion="perilla"), otra figura: barrasFlex */
+  if (op('apilar') != null || orientDe(op('orientacion')) === 'perilla' || estados.some(e => e.apilar || e.orient))
+    return barrasFlex(fig, { op, quien, paneles, barras, estados, lista, normal, valoresDe, panelDe, B, orden0, unidad, decDe, conMiles, sinCifra, eje, fuente, todosV, apilarDe, orientDe, PALABRAS });
 
   /* ---------- geometría ---------- */
+  const L_ = letraDe(), { T, X: DL, S: SANS, MO: MONO } = L_;      /* DL(n): cuánto crece un texto de n px con el piso del estilo (0 sin él) */
   const MG = 8, FNB = SANS(28), FDT = SANS(26), FC = MONO(28), FNUM = MONO(26), FRF = 'italic ' + SANS(26);
   const det = b => b.detalle ? '(' + M.t(b.detalle) + ')' : '';
   const wCifra = sinCifra ? 0 : Math.max(...[hi, lo, ...todosV].map(v => ancho(cifraDe(v, decDe(v)), FC)));
   const G = {};
   let W, H;
+  /* con la letra del estilo, la fuente se parte en los renglones que haga falta */
+  const lineasF = w => L_.p ? renglonesSVG(String(op('fuente')), w - 2 * MG, SANS(26)) : [null];
   if (!vertical) {
-    const grosor = num(op('grosor'), 40), paso = Math.max(grosor + 14, 44);
+    const grosor = num(op('grosor'), 40), paso = Math.max(grosor + 14, 44, L_.p ? T(28) * 1.3 : 0);
     const wEsp = ancho(' ', FNB);
     barras.forEach(b => { b.wNom = b.nombre ? ancho(sinTags(M.t(b.nombre)), FNB) : 0; b.wDet = b.detalle ? ancho(sinTags(det(b)), FDT) : 0; });
     const wPal = Math.max(0, ...barras.map(b => b.wNom + (b.wNom && b.wDet ? wEsp : 0) + b.wDet));
     const x0 = num(op('margen'), MG + Math.ceil(wPal) + 18), Wd = num(op('ancho'), 1000);
+    if (x0 < wPal + 16) falla();
     G.X = v => x0 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * Wd;
-    let y = MG + (hayRef && refRot ? 44 : 0);
+    ticks.forEach((t, i) => { if (i && (ancho(conMiles(M.fmt(t.v, t.d)), FNUM) + ancho(conMiles(M.fmt(ticks[i - 1].v, ticks[i - 1].d)), FNUM)) / 2 + 10 > G.X(t.v) - G.X(ticks[i - 1].v)) falla(); });
+    let y = MG + (hayRef && refRot ? 44 + DL(26) : 0);
     paneles.forEach(p => {
       p.y0 = y;
-      if (hayTit) { p.yT = y + 18; y += 48; }
+      if (hayTit) { p.yT = y + 18 + DL(30) / 2; y += 48 + DL(30); }
       p.yB = y;
       p.barras.forEach((b, j) => { b.yc = y + j * paso + paso / 2; b.h = grosor; });
       y += p.barras.length * paso; p.y1 = y; y += 28;
     });
     y -= 28;
-    G.yEje = y + 4; G.yNum = G.yEje + 32; y = G.yNum + 18;
-    if (eje) { G.yNomEje = y + 26; y += 50; }
-    if (fuente) { G.yF = y + 22; y += 40; }
-    H = y + MG;
+    G.yEje = y + 4; G.yNum = G.yEje + 32 + DL(26) / 2; y = G.yNum + 18 + DL(26) / 2;
+    if (eje) { G.yNomEje = y + 26 + DL(28) / 2; y += 50 + DL(28); }
     W = x0 + Wd + Math.max(wCifra ? wCifra + 14 : 0, hayRef && refRot ? ancho(refRot, FRF) / 2 - (G.X(hi) - G.X(ref)) : 0) + MG;
+    if (fuente) { G.lF = lineasF(W); G.yF = y + 22 + DL(26) / 2; y += 40 + DL(26) + (G.lF.length - 1) * T(26) * 1.25; }
+    H = y + MG;
     Object.assign(G, { x0, Wd, grosor, puesto: paso });
   } else {
     const nMax = Math.max(...paneles.map(p => p.barras.length)), Hd = num(op('alto'), 420), Wd = num(op('ancho'), nMax * 160);
@@ -4928,27 +5530,38 @@ M.componente('figure.barras', fig => {
     const fmtTick = t => conMiles(M.fmt(t.v, t.d));
     const x0 = num(op('margen'), MG + Math.ceil(Math.max(0, ...ticks.map(t => ancho(fmtTick(t), FNUM)))) + 18);
     let y = MG;
-    if (eje) { G.yNomEje = y + 16; y += 48; }
-    if (hayTit) { G.yT = y + 18; y += 48; }
-    y += sinCifra ? 18 : 46;
+    if (eje) { G.yNomEje = y + 16 + DL(28) / 2; y += 48 + DL(28); }
+    if (hayTit) { G.yT = y + 18 + DL(30) / 2; y += 48 + DL(30); }
+    y += sinCifra ? 18 : 46 + DL(28);
     G.yTop = y; G.yBase = y + Hd;
     G.Y = v => G.yBase - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * Hd;
     paneles.forEach((p, i) => { p.x0 = x0 + i * (Wd + gapP); p.barras.forEach((b, j) => { b.xc = p.x0 + (j + .5) * slot; b.h = grosor; }); });
     y = G.yBase + 6;
     if (usaMedia) y += 30;                                /* el triángulo de la media, entre el eje y los nombres */
-    if (barras.some(b => b.nombre)) { G.yNom = y + 26; y += 46; }
-    if (barras.some(b => b.detalle)) { G.yDet = y + 16; y += 38; }
-    if (usaMedia) { G.yMed = y + 18; y += 40; }
-    if (fuente) { G.yF = y + 26; y += 44; }
-    H = y + MG;
+    const seguidos = p => { const l = p.barras.map(b => b.nombre ? ancho(sinTags(M.t(b.nombre)), FNB) : 0).sort((a, b) => b - a); return l.length > 1 ? (l[0] + l[1]) / 2 + 12 <= slot : true; };
+    /* con la letra del estilo, los nombres que no caben seguidos van en renglones, dentro de su columna (22 dic) */
+    if (L_.p && !paneles.every(seguidos)) barras.forEach(b => { if (b.nombre) b.lN = renglonesSVG(b.nombre, slot - 14, FNB); });
+    const nLN = Math.max(1, ...barras.map(b => b.lN ? b.lN.length : 1));
+    if (barras.some(b => b.nombre)) { G.yNom = y + 26 + DL(28) / 2; y += 46 + DL(28) + (nLN - 1) * T(28) * 1.2; }
+    if (barras.some(b => b.detalle)) { G.yDet = y + 16 + DL(26) / 2; y += 38 + DL(26); }
+    if (usaMedia) { G.yMed = y + 18 + DL(26) / 2; y += 40 + DL(26); }
     G.xFin = x0 + paneles.length * Wd + (paneles.length - 1) * gapP;
     W = G.xFin + (hayRef && refRot ? 14 + ancho(refRot, FRF) : 0) + MG;
+    if (fuente) { G.lF = lineasF(W); G.yF = y + 26 + DL(26) / 2; y += 44 + DL(26) + (G.lF.length - 1) * T(26) * 1.25; }
+    H = y + MG;
+    if (sonda) {                                        /* los nombres, las cifras y las marcas del eje no se pisan */
+      const w = (t, F) => ancho(sinTags(M.t(t)), F), hTick = Math.min(...ticks.slice(1).map((t, i) => Math.abs(G.Y(t.v) - G.Y(ticks[i].v))));
+      const pisan = (t, F) => paneles.some(p => { const l = p.barras.map(b => t(b) ? w(t(b), F) : 0).sort((a, b) => b - a); return l.length > 1 ? (l[0] + l[1]) / 2 + 12 > slot : l[0] > Wd; });   /* los dos más largos pueden quedar juntos al ordenar */
+      if ((nLN > 3 || (barras.some(b => b.lN) ? barras.some(b => b.lN && b.lN.some(l => l.w > slot - 10)) : pisan(b => b.nombre, FNB))) || pisan(b => b.detalle && det(b), FDT) || (!sinCifra && wCifra > slot - 4) || hTick < T(26) * 1.05
+        || x0 < Math.max(0, ...ticks.map(t => ancho(fmtTick(t), FNUM))) + 16 || paneles.some(p => p.titulo && w(p.titulo, SANS(30, 600)) > Wd + gapP - 10)) falla();
+    }
     Object.assign(G, { x0, Wd, grosor, fmtTick, puesto: slot });
   }
 
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-barras');
   svg.classList.add(vertical ? 'vertical' : 'horizontal');
+  L_.poner(svg);
   const raiz = M.svg('g', { class: 'd-raiz' }, svg);
   const gFijo = M.svg('g', { class: 'eje-barras' }, raiz);
   const fmtTick = G.fmtTick || (t => conMiles(M.fmt(t.v, t.d)));
@@ -4975,14 +5588,16 @@ M.componente('figure.barras', fig => {
     /* el nombre del eje, arriba y sobre los números de la escala */
     if (eje) { const wN = Math.max(0, ...ticks.map(t => ancho(fmtTick(t), FNUM))); const t = texto(gFijo, Math.max(MG, G.x0 - 16 - wN), G.yNomEje, '', 'nombre-eje inicio'); ricoSVG(t, eje); }
   }
-  if (fuente) { const t = texto(gFijo, MG, G.yF, '', 'fuente inicio'); ricoSVG(t, fuente); }
+  if (fuente && G.lF[0]) G.lF.forEach((l, i) => escribirSVG(gFijo, MG, G.yF + i * T(26) * 1.25, l, 'fuente inicio'));
+  else if (fuente) { const t = texto(gFijo, MG, G.yF, '', 'fuente inicio'); ricoSVG(t, fuente); }
   paneles.forEach(p => {
     p.g = M.svg('g', { class: `panel p-${p.cls} tono-${p.tono}` }, raiz);
     p.tT = vertical ? texto(p.g, p.x0 + G.Wd / 2, G.yT ?? 0, '', 'titulo-panel') : texto(p.g, MG, p.yT ?? 0, '', 'titulo-panel inicio');
     p.barras.forEach(b => {
       b.g = M.svg('g', { class: `barra b-${b.cls} tono-${b.tono}` }, p.g);
       b.rect = M.svg('rect', { class: 'barra' }, b.g);
-      if (b.nombre) {
+      if (b.lN) { b.tN = M.svg('g', { class: 'nombre-en-renglones' }, b.g); b.lN.forEach((l, i) => escribirSVG(b.tN, b.xc, G.yNom + i * T(28) * 1.2, l, 'nombre-barra')); }
+      else if (b.nombre) {
         b.tN = vertical ? texto(b.g, b.xc, G.yNom, '', 'nombre-barra') : texto(b.g, G.x0 - 16 - (b.wDet ? b.wDet + ancho(' ', FNB) : 0), b.yc, '', 'nombre-barra fin');
         ricoSVG(b.tN, M.t(b.nombre));
       }
@@ -5016,13 +5631,27 @@ M.componente('figure.barras', fig => {
     if (!vertical) {
       const xr = G.X(ref);
       M.svg('line', { class: 'linea-referencia', x1: r1(xr), y1: r1(paneles[0].yB - 10), x2: r1(xr), y2: r1(G.yEje) }, gRef);
-      if (refRot) texto(gRef, xr, MG + 20, refRot, 'rotulo-referencia');
+      if (refRot) texto(gRef, xr, MG + 20 + DL(26) / 2, refRot, 'rotulo-referencia');
     } else {
       const yr = G.Y(ref);
       M.svg('line', { class: 'linea-referencia', x1: r1(G.x0), y1: r1(yr), x2: r1(G.xFin), y2: r1(yr) }, gRef);
       if (refRot) texto(gRef, G.xFin + 14, yr, refRot, 'rotulo-referencia inicio');
     }
   }
+  /* puntos=: una marca por persona en la columna de su barra, en la escala del eje; la barra baja al 40 %, un tope marca su valor y
+     la cifra se pone al pie, dentro de la barra */
+  const rP = num(op('radioPuntos'), 7), capasP = {};
+  Object.entries(PTS).forEach(([k, o]) => {
+    const capa = M.svg('g', { class: 'puntos-barras' }, raiz);
+    capasP[k] = capa; gsap.set(capa, { opacity: 0 });
+    barras.forEach(b => {
+      const l = (o[b.id] || []).slice().sort((p, q) => p - q), filas = new Map(), gb = M.svg('g', { class: `puntos b-${b.cls}` }, capa);
+      if (Number.isFinite(b.v)) M.svg('line', { class: `tope-barra tono-${b.tono}`, x1: r1(b.xc - G.puesto * .46), x2: r1(b.xc + G.puesto * .46), y1: r1(G.Y(b.v)), y2: r1(G.Y(b.v)) }, gb);
+      l.forEach(v => { const f = Math.round(G.Y(v) / (rP * 1.4)); filas.set(f, [...(filas.get(f) || []), v]); });
+      filas.forEach(vs => { const p = Math.min(2 * rP + 2, G.puesto * .86 / Math.max(1, vs.length)); vs.forEach((v, i) => M.svg('circle', { class: 'punto-dato', cx: r1(b.xc + (i - (vs.length - 1) / 2) * p), cy: r1(G.Y(v)), r: rP }, gb)); });
+    });
+  });
+  const pieCifra = G.yBase - 14 - T(28) / 2;
   /* una barra con el valor v (su largo desde el cero y su cifra al final, con d decimales) */
   const pintarBarra = (b, v, d) => {
     const ok = Number.isFinite(v), val = ok ? Math.max(lo, Math.min(hi, v)) : cero;
@@ -5034,7 +5663,7 @@ M.componente('figure.barras', fig => {
     } else {
       const ya = G.Y(cero), yb = G.Y(val);
       Object.entries({ x: b.xc - b.h / 2, y: Math.min(ya, yb), width: b.h, height: Math.abs(yb - ya) }).forEach(([k, n]) => b.rect.setAttribute(k, r1(n)));
-      b.tC.setAttribute('x', r1(b.xc)); b.tC.setAttribute('y', r1(val >= cero ? yb - 22 : yb + 22));
+      b.tC.setAttribute('x', r1(b.xc)); b.tC.setAttribute('y', r1(val >= cero ? yb - 22 - DL(28) / 2 : yb + 22 + DL(28) / 2));
     }
     b.tC.textContent = cifraDe(v, d);
     b.pintado = val;
@@ -5054,7 +5683,7 @@ M.componente('figure.barras', fig => {
     barras.forEach(b => {
       const k = 'b:' + b.id, vis = !!s.vis[b.id], val = s.v[b.id], w = g => `w:${b.id}:${g}`;
       out.b[b.id] = { vis, val, v: vis && Number.isFinite(val) ? val : 0, d: Number.isFinite(val) ? decDe(val) : 0, cifra: vis && Number.isFinite(val) && !sinCifra,
-        rect: aten(k), nombres: aten(k, w('nombres')), detalles: aten(k, w('detalles')), cifras: aten(k, w('cifras')),
+        rect: aten(k), pts: !!s.pts, res: (s.res || []).includes(b.id), nombres: aten(k, w('nombres')), detalles: aten(k, w('detalles')), cifras: aten(k, w('cifras')),
         foco: Object.fromEntries(PALABRAS.map(g => [g, F.has(w(g))])) };
     });
     paneles.forEach(p => { out.p[p.k] = { t: s.tit[p.k] || '', aten: aten('p:' + p.k), med: usaMedia && (s.med || []).includes(p.k) ? mediaDe(s, p) : null }; });
@@ -5077,7 +5706,9 @@ M.componente('figure.barras', fig => {
       if (b.tN) fundir(b.tN, nivel(a.vis, a.nombres), nivel(c.vis, c.nombres), tl, t, .4);
       if (b.tD) fundir(b.tD, nivel(a.vis, a.detalles), nivel(c.vis, c.detalles), tl, t, .4);
       fundir(b.tC, nivel(a.cifra, a.cifras), nivel(c.cifra, c.cifras), tl, t + (c.vis && !a.vis ? .15 : 0), .3);
-      fundir(b.rect, a.rect ? n : 1, c.rect ? n : 1, tl, at);
+      fundir(b.rect, a.pts ? .4 : a.rect ? n : 1, c.pts ? .4 : c.rect ? n : 1, tl, at);
+      if (a.res !== c.res) tl.call(pone, [b.g, 'resaltada', c.res], at + .1);
+      if (a.pts !== c.pts) { const y0 = y => G.Y(Math.max(lo, Math.min(hi, y))) - 22 - DL(28) / 2; tl.call(() => pone(b.tC, 'al-pie', c.pts), null, at); moverDatos(tl, at, { y: a.pts ? pieCifra : y0(a.v) }, { y: c.pts ? pieCifra : y0(c.v) }, o => b.tC.setAttribute('y', r1(o.y)), .6); }
       PALABRAS.forEach(g => { if (b.pal[g] && a.foco[g] !== c.foco[g]) tl.call(pone, [b.pal[g], 'en-foco', c.foco[g]], at + .1); });
       /* ESCALAR: la barra crece (o cambia) desde su largo anterior y la cifra cuenta */
       if (a.v !== c.v || a.d !== c.d) moverDatos(tl, t + .05, { v: a.v }, { v: c.v }, o => pintarBarra(b, o.v, c.d), .8);
@@ -5097,6 +5728,7 @@ M.componente('figure.barras', fig => {
         else if (!c.med && !a.med) pintarMedia(p, ini);
       }
     });
+    if (s0.pts !== s1.pts) [[s0.pts, 1, 0], [s1.pts, 0, 1]].forEach(([q, p, z]) => { if (capasP[q]) { fundir(capasP[q], p, z, tl, at + (z ? .25 : 0), .5); } });
     const a = v0.ref, c = v1.ref;
     fundir(gRef, nivel(a.vis, a.aten), nivel(c.vis, c.aten), tl, at, .5);
     if (a.foco !== c.foco) tl.call(pone, [gRef, 'en-foco', c.foco], at + .1);
@@ -5112,11 +5744,12 @@ M.componente('figure.barras', fig => {
       barras.forEach(b => {
         const ws = [b.tN, b.tD, b.tC].filter(Boolean);
         gsap.set(ws, { opacity: 0 }); ws.forEach(w => w.classList.remove('en-foco'));
-        gsap.set(b.rect, { opacity: 1 });
+        gsap.set(b.rect, { opacity: 1 }); b.g.classList.remove('resaltada'); b.tC.classList.remove('al-pie');
         pintarBarra(b, 0, 0);
       });
       { const q = puestos(st); barras.forEach(b => ponerPuesto(b, q[b.id])); }
       paneles.forEach(p => { ricoSVG(p.tT, ''); gsap.set(p.tT, { opacity: 0 }); if (p.gMed) { gsap.set(p.gMed, { opacity: 0 }); pintarMedia(p, { x: p.barras[0].xc, m: p.barras[0].x }); } });
+      Object.values(capasP).forEach(q => gsap.set(q, { opacity: 0 }));
       gsap.set(gRef, { opacity: 0 }); gRef.classList.remove('en-foco');
     },
     /* el eje entra primero; después, las barras del estado inicial crecen desde 0 */
@@ -5166,7 +5799,437 @@ M.componente('figure.barras', fig => {
     });
   }
   return x;
+}));
+
+/* ======================= P2. barras que se apilan y giran ======================= */
+/* barrasFlex (17 dic 2026; Clase 6 de Estadística PUJ 2027-1: la barra del todo, las barras apiladas al 100 % y la
+   gráfica que gira). Es la figure.barras cuando lleva apilar= u orientacion= como estado (o data-apilar, o
+   data-orientacion="perilla"); sin esas opciones, figure.barras es la de siempre. Todo lo que se ve es una función del
+   estado: geom() da el lugar de cada barra, su nombre, su cifra, su guía y los ejes en una de seis disposiciones
+   (horizontal o vertical × no, si o 100) y cada cambio es una sola tween que mezcla la de antes con la nueva, así las
+   mismas barras viajan (TRANSFORMAR), crecen (ESCALAR) y se reordenan (ORDENAR), y el estado se reconstruye igual al ir
+   que al volver. Apiladas, cada panel es una sola barra (extremo con extremo); con 100, todas del mismo largo (data-todo,
+   100 por defecto; 1 para proporciones) y la cifra dentro del trozo si cabe. Cada categoría conserva su tono. */
+function barrasFlex(fig, c) {
+  const { op, quien, paneles, barras, estados, lista, valoresDe, panelDe, B, orden0, unidad, decDe, conMiles, sinCifra, eje, todosV, apilarDe, orientDe, PALABRAS } = c;
+  const ap0 = op('apilar') != null ? apilarDe(op('apilar')) : 'no', or0 = orientDe(op('orientacion'));
+  if (orden0 === 'perilla' || estados.some(e => e.orden === 'perilla')) avisar(`${quien}: orden=perilla no va con apilar= ni con orientacion= como estado (quedan en su orden)`);
+  if (op('referencia') != null || estados.some(e => e.med || e.titulo) || barras.some(b => b.detalle)) avisar(`${quien}: con apilar= u orientacion= no hay referencia, media=, titulo= ni detalles`);
+  const APS = new Set([ap0, ...estados.map(e => e.apilar).filter(Boolean)]);
+  const ORS = new Set([or0, ...estados.map(e => e.orient).filter(Boolean)]);
+  if (ORS.has('perilla')) { ORS.delete('perilla'); ORS.add('h'); ORS.add('v'); }
+  const LAY = []; ORS.forEach(o => APS.forEach(a => LAY.push(o + '-' + a)));
+  const apilado = [...APS].some(a => a !== 'no');
+
+  /* ---------- escalas: EV (los valores y, apiladas, sus sumas) y EC (el todo) ---------- */
+  const todo = num(op('todo'), 100), unidadTodo = op('unidadTodo') != null ? String(op('unidadTodo')) : (todo === 100 ? ' %' : '');
+  const decTodo = Math.max(0, Math.round(num(op('decimalesTodo'), todo >= 10 ? 1 : 2)));
+  const pos = v => Number.isFinite(v) ? Math.max(0, v) : 0;
+  let sumaMax = 0;
+  paneles.forEach(p => { sumaMax = Math.max(sumaMax, p.barras.reduce((a, b) => a + pos(B[b.id]), 0)); });
+  estados.forEach(e => { for (const k in (e.valores || {})) sumaMax = Math.max(sumaMax, e.valores[k].reduce((a, v) => a + pos(v), 0)); });
+  const escalaDe = (lo, hi, fijo, n, marcasOp) => {
+    const m = marcas(lo, hi, n);
+    if (!fijo) { lo = Math.min(lo, m.ini); hi = m.fin; }
+    if (!(hi > lo)) hi = lo + 1;
+    const ticks = marcasOp != null ? conDecimales(marcasOp).filter(t => t.v >= lo - 1e-9 && t.v <= hi + 1e-9)
+      : m.lista.filter(v => v >= lo - 1e-9 && v <= hi + 1e-9).map(v => ({ v, d: m.dec }));
+    return { lo, hi, ticks };
+  };
+  const dom = numeros(op('dominio'));
+  const EV = dom.length === 2 ? escalaDe(Math.min(...dom), Math.max(...dom), true, 6, op('marcas'))
+    : escalaDe(Math.min(0, ...todosV), Math.max(1e-9, ...todosV, APS.has('si') ? sumaMax : 0), false, 6, op('marcas'));
+  const EC = escalaDe(0, todo, true, 5, op('marcasTodo'));
+  if (op('marcasTodo') == null) { const d = Math.max(0, ...EC.ticks.map(t => M.decimales(String(t.v)))); EC.ticks.forEach(t => { t.d = d; }); }
+  const cifraV = (v, d) => Number.isFinite(v) ? conMiles(M.fmt(v, d)) + unidad : '';
+  const cifraC = p => { if (!Number.isFinite(p)) return ''; const r = +p.toFixed(decTodo); return conMiles(M.fmt(r, todo >= 10 ? Math.min(decTodo, M.decimales(String(r))) : decTodo)) + unidadTodo; };
+  const ejeTodo = op('ejeTodo') != null ? M.t(String(op('ejeTodo'))) : eje;
+
+  /* ---------- medidas ---------- */
+  const L_ = letraDe(), { T, X: DL, S: SANS, MO: MONO } = L_, MG = 8, FNB = SANS(28), FC = MONO(28), FNUM = MONO(26), FT = SANS(30, 600);
+  barras.forEach(b => { b.wN = b.nombre ? ancho(sinTags(M.t(b.nombre)), FNB) : 0; });
+  paneles.forEach(p => { p.wT = p.titulo ? ancho(sinTags(M.t(p.titulo)), FT) : 0; });
+  const wNom = Math.max(0, ...barras.map(b => b.wN)), wTit = Math.max(0, ...paneles.map(p => p.wT));
+  const wCif = sinCifra ? 0 : Math.max(ancho(cifraV(EV.hi, decDe(EV.hi)), FC), ...todosV.map(v => ancho(cifraV(v, decDe(v)), FC)), APS.has('100') ? ancho(cifraC(todo * .999), FC) : 0);
+  const fmtT = t => conMiles(M.fmt(t.v, t.d));
+  const wTick = E => Math.max(0, ...E.ticks.map(t => ancho(fmtT(t), FNUM)));
+  const nP = paneles.length, nB = Math.max(...paneles.map(p => p.barras.length));
+  const multi = nP > 1 && paneles.some(p => p.titulo), hayNom = barras.some(b => b.nombre);
+  /* horizontal: las barras sueltas (no) en filas; apiladas (st), una fila por panel con los nombres arriba, en dos renglones */
+  const Wd = num(op('ancho'), 1000), gH = num(op('grosor'), 40), pasoH = Math.max(gH + 14, 44, L_.p ? T(28) * 1.3 : 0), gT = num(op('grosorTodo'), 64), pasoT = gT + 34;
+  /* con data-leyenda y sin apilar=no en ningún estado, los nombres no van junto a las barras: no ocupan ancho (18 dic) */
+  const wNomL = si(op('leyenda'), false) && apilado && !APS.has('no') ? 0 : wNom;
+  const xH = MG + Math.ceil(Math.max(wNomL, apilado ? wTit : 0)) + 18;
+  /* data-leyenda="si" (18 dic 2026; cosecha de la Clase 6 de Estadística PUJ 2027-1): apiladas, la leyenda (un cuadrito del
+     tono de cada categoría y su nombre, en el orden de los tramos) va en la franja de arriba, desde el inicio de las barras,
+     en filas de 36 px; los nombres y sus guías ya no se dibujan sobre las barras. Sin apilar, la leyenda no se ve. */
+  const pideLey = si(op('leyenda'), false), conLey = pideLey && apilado, FL = SANS(26), leyCats = [], LF = 36 + DL(26);
+  if (pideLey && !apilado) avisar(`${quien}: data-leyenda va con apilar=si o 100 (sin apilar, los nombres van junto a cada barra)`);
+  let topeH = hayNom ? 84 + DL(28) : 0, legV = 0;
+  if (conLey) {
+    barras.forEach(b => {
+      let c = leyCats.find(q => q.k === b.k);
+      if (!c) leyCats.push(c = { k: b.k, cls: b.cls, tono: b.tono, nombre: '', bs: [] });
+      if (!c.nombre && b.nombre) c.nombre = M.t(b.nombre);
+      c.bs.push(b);
+    });
+    leyCats.forEach(c => { if (!c.nombre) { avisar(`${quien}: la categoría «${c.k}» no tiene nombre para la leyenda`); c.nombre = c.k; } c.w = 32 + ancho(sinTags(c.nombre), FL); });
+    let xx = xH, fila = 0;
+    leyCats.forEach(c => { if (xx > xH && xx + c.w > xH + Wd + 12) { xx = xH; fila++; } c.x = xx; c.y = MG + 20 + DL(26) / 2 + fila * LF; xx += c.w + 24; });
+    const legH = (fila + 1) * LF + 12;
+    topeH = Math.max(84, legH); legV = ORS.has('v') ? legH : 0;
+  }
+  const HN = { yb: {}, yt: {} }, HS = { yc: {}, filas: [MG + 56, MG + 20 + DL(28) / 2] };
+  { let y = MG; paneles.forEach(p => { if (multi) { HN.yt[p.k] = y + 18 + DL(30) / 2; y += 48 + DL(30); } HN.yb[p.k] = y; y += p.barras.length * pasoH + 28; }); HN.yEje = y - 28 + 4; }
+  { let y = MG + topeH; paneles.forEach(p => { HS.yc[p.k] = y + gT / 2; y += pasoT; }); HS.yEje = y - pasoT + gT + 14; }
+  const yNumH = 32 + DL(26) / 2, altoH = yEje => yEje + 32 + 18 + DL(26) + (eje ? 50 + DL(28) : 0) + MG;
+  /* vertical: sueltas en columnas por panel; apiladas, una columna por panel con los nombres a la derecha */
+  const Hd = num(op('alto'), 420), Wv = num(op('anchoVertical'), nB * 160), slot = Wv / nB, gV = num(op('grosorVertical'), Math.min(110, slot * .56));
+  /* data-ancho-panel (22 dic): el ancho de cada columna apilada, para muchas categorías angostas (una por edad); la barra ocupa el 72 % */
+  const wPan = num(op('anchoPanel'), 0), gTV = wPan ? num(op('grosorTodo'), wPan * .72) : Math.max(gT, wCif + 20, 96), slotP = wPan || Math.max(gTV + 80, wTit + 30);
+  /* data-cifra-total="si" (22 dic): apiladas, la suma de cada barra en su extremo, también con data-sin-cifra */
+  const conTot = si(op('cifraTotal'), false) && apilado, wTot = conTot ? ancho(cifraV(sumaMax, 0), SANS(28, 600)) + 14 : 0;
+  const xV = MG + Math.ceil(Math.max(wTick(EV), APS.has('100') ? wTick(EC) : 0)) + 18;
+  const yNomEjeV = MG + legV + 16 + DL(28) / 2, yTop = MG + legV + (eje ? 48 + DL(28) : 0) + 46 + DL(28), yBase = yTop + Hd;
+  const VN = { x0: {}, yNom: yBase + 32 + DL(28) / 2, yTit: yBase + (hayNom ? 78 + DL(28) + DL(30) / 2 : 32 + DL(30) / 2) }, VS = { xc: {}, xLab: xV + 24 + nP * slotP + 30, yTit: yBase + 32 + DL(30) / 2 };
+  paneles.forEach((p, i) => { VN.x0[p.k] = xV + i * (Wv + 48); VS.xc[p.k] = xV + 24 + (i + .5) * slotP; });
+  const caja = { 'h-no': [xH + Wd + (wCif ? wCif + 14 : 0) + MG, altoH(HN.yEje)], 'h-si': [xH + Wd + 12 + wTot + MG, altoH(HS.yEje)],
+    'v-no': [xV + nP * Wv + (nP - 1) * 48 + MG, (multi ? VN.yTit + DL(30) / 2 : VN.yNom + DL(28) / 2) + 20 + MG], 'v-si': [VS.xLab + wNomL + MG, VS.yTit + DL(30) / 2 + 20 + MG] };
+  caja['h-100'] = caja['h-si']; caja['v-100'] = caja['v-si'];
+  const W = Math.max(...LAY.map(l => caja[l][0])), H = Math.max(...LAY.map(l => caja[l][1]));
+  const XH = (E, v) => xH + (Math.max(E.lo, Math.min(E.hi, v)) - E.lo) / (E.hi - E.lo) * Wd;
+  const YV = (E, v) => yBase - (Math.max(E.lo, Math.min(E.hi, v)) - E.lo) / (E.hi - E.lo) * Hd;
+
+  if (sonda) {                                          /* con la letra del estilo: los nombres en columna, las marcas de los ejes y la fila de nombres no se pisan */
+    const junta = (E, F, sep) => E.ticks.some((t, i) => i && sep(E, E.ticks[i - 1], t) < F(t)), vNo = LAY.includes('v-no');
+    const sueltos = barras.filter(b => paneles[0].barras.includes(b)).reduce((a, b) => a + b.wN + 18, 0);
+    LAY.forEach(l => { const E = l.endsWith('100') ? EC : EV;
+      if (l[0] === 'h' ? junta(E, t => ancho(fmtT(t), FNUM) + 10, (e, a, b) => XH(e, b.v) - XH(e, a.v)) : junta(E, () => T(26) * 1.05, (e, a, b) => YV(e, a.v) - YV(e, b.v))) falla(); });
+    if ((vNo && (barras.some(b => b.wN > slot - 8) || wCif > slot - 4)) || (apilado && !conLey && ORS.has('h') && sueltos > W - 2 * MG)) falla();
+    if (wPan && paneles.some((p, i) => p.wT && paneles.slice(i + 1, i + 6).some((q, j) => q.wT && (p.wT + q.wT) / 2 + 8 > (j + 1) * slotP))) falla();   /* los títulos angostos no se pisan */
+  }
+
+  /* ---------- el SVG: un eje por disposición (se funden entre sí), los marcos del todo y las barras ---------- */
+  const svg = lienzoSVG(fig, W, H, 'd-barras');
+  svg.classList.add('flex');
+  L_.poner(svg);
+  const raiz = M.svg('g', { class: 'd-raiz' }, svg), rejilla = si(op('rejilla'), true);
+  const AX = {};
+  LAY.forEach(l => {
+    const g = M.svg('g', { class: 'eje-barras eje-' + l }, raiz), E = l.endsWith('100') ? EC : EV, nom = l.endsWith('100') ? ejeTodo : eje;
+    AX[l] = g;
+    if (l[0] === 'h') {
+      const yE = l === 'h-no' ? HN.yEje : HS.yEje, yA = (l === 'h-no' ? Math.min(...Object.values(HN.yb)) : MG + topeH) - 8;
+      E.ticks.forEach(t => {
+        const xx = XH(E, t.v);
+        if (rejilla && Math.abs(t.v) > 1e-9) M.svg('line', { class: 'rejilla', x1: r1(xx), y1: r1(yA), x2: r1(xx), y2: r1(yE) }, g);
+        M.svg('line', { class: 'marca-eje', x1: r1(xx), y1: r1(yE), x2: r1(xx), y2: r1(yE + 10) }, g);
+        texto(g, xx, yE + yNumH, fmtT(t), 'numero');
+      });
+      M.svg('line', { class: 'eje', x1: r1(xH), y1: r1(yE), x2: r1(xH + Wd), y2: r1(yE) }, g);
+      M.svg('line', { class: 'base-barras', x1: r1(XH(E, 0)), y1: r1(yA + 2), x2: r1(XH(E, 0)), y2: r1(yE) }, g);
+      if (nom) ricoSVG(texto(g, xH + Wd / 2, yE + 76 + DL(26) + DL(28) / 2, '', 'nombre-eje'), nom);
+    } else {
+      const xFin = l === 'v-no' ? xV + nP * Wv + (nP - 1) * 48 : VS.xLab - 30;
+      E.ticks.forEach(t => {
+        const yy = YV(E, t.v);
+        if (rejilla && Math.abs(t.v) > 1e-9) M.svg('line', { class: 'rejilla', x1: r1(xV), y1: r1(yy), x2: r1(xFin), y2: r1(yy) }, g);
+        M.svg('line', { class: 'marca-eje', x1: r1(xV - 10), y1: r1(yy), x2: r1(xV), y2: r1(yy) }, g);
+        texto(g, xV - 16, yy, fmtT(t), 'numero fin');
+      });
+      M.svg('line', { class: 'eje', x1: r1(xV), y1: r1(yTop - 8), x2: r1(xV), y2: r1(yBase) }, g);
+      M.svg('line', { class: 'base-barras', x1: r1(xV), y1: r1(YV(E, 0)), x2: r1(xFin), y2: r1(YV(E, 0)) }, g);
+      if (nom) ricoSVG(texto(g, MG, yNomEjeV, '', 'nombre-eje inicio'), nom);
+    }
+  });
+  const gMarcos = M.svg('g', { class: 'marcos-todo' }, raiz);
+  paneles.forEach(p => {
+    p.marco = M.svg('rect', { class: 'marco-todo' }, gMarcos);
+    p.g = M.svg('g', { class: `panel p-${p.cls} tono-${p.tono}` }, raiz);
+    p.tT = texto(p.g, 0, 0, '', 'titulo-panel');
+    if (p.titulo) ricoSVG(p.tT, M.t(p.titulo));
+    p.tS = conTot ? texto(p.g, 0, 0, '', 'cifra-total') : null;
+    p.barras.forEach(b => {
+      b.g = M.svg('g', { class: `barra b-${b.cls} tono-${b.tono}` }, p.g);
+      b.rect = M.svg('rect', { class: 'barra' }, b.g);
+      b.guia = M.svg('line', { class: 'guia-barra' }, b.g);
+      b.tN = b.nombre ? texto(b.g, 0, 0, '', 'nombre-barra') : null;
+      if (b.tN) ricoSVG(b.tN, M.t(b.nombre));
+      b.tC = texto(b.g, 0, 0, '', 'cifra-barra');
+      b.pal = { nombres: b.tN, detalles: null, cifras: b.tC };
+    });
+  });
+
+  /* la leyenda (data-leyenda): fija en su lugar; cada categoría se ve si alguna de sus barras se ve, y se atenúa con ellas */
+  if (conLey) {
+    const gLey = M.svg('g', { class: 'leyenda-barras' }, raiz);
+    leyCats.forEach(c => {
+      c.g = M.svg('g', { class: `ley-item b-${c.cls} tono-${c.tono}` }, gLey);
+      M.svg('rect', { class: 'ley-cuadro', x: r1(c.x), y: r1(c.y - 11), width: 22, height: 22, rx: 4 }, c.g);
+      ricoSVG(texto(c.g, c.x + 32, c.y, '', 'ley-nombre inicio'), c.nombre);
+    });
+  }
+
+  /* ---------- estados ---------- */
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const ordenOk = t => t === 'perilla' ? 'original' : t;
+  const entran = new Set(estados.flatMap(e => e.entra || []));
+  const base0 = () => ({ or: or0, ap: ap0, orden: ordenOk(orden0), ver: true, eje: true, v: clon(B), foco: [], aten: [], res: [] });
+  const inicialDe = () => Object.assign(base0(), { vis: Object.fromEntries(barras.map(b => [b.id, !entran.has('b:' + b.id)])), foco: lista(op('foco')), aten: lista(op('atenuar')) });
+  const llanoDe = () => Object.assign(base0(), { vis: Object.fromEntries(barras.map(b => [b.id, false])), eje: false });
+  const siguiente = (s0, e) => {
+    const s = clon(s0);
+    (e.entra || []).forEach(id => { if (id.startsWith('b:')) s.vis[id.slice(2)] = true; });
+    (e.sale || []).forEach(id => { if (id.startsWith('b:')) s.vis[id.slice(2)] = false; });
+    if (e.valores) for (const pk in e.valores) { const p = panelDe(pk); if (p) e.valores[pk].forEach((v, j) => { if (p.barras[j]) s.v[p.barras[j].id] = v; }); }
+    if (e.foco) s.foco = e.foco;
+    if (e.resalta) s.res = e.resalta;
+    if (e.puntos != null) s.pts = e.puntos;
+    if (e.aten) s.aten = e.aten;
+    if (e.ver != null) s.ver = e.ver;
+    if (e.orden) s.orden = ordenOk(e.orden);
+    if (e.apilar) s.ap = e.apilar;
+    if (e.orient) s.or = e.orient;
+    return s;
+  };
+
+  /* ---------- la geometría de un estado ---------- */
+  const ordDe = s => {
+    const o = {};
+    paneles.forEach(p => {
+      const l = [...p.barras];
+      if (s.orden === 'desc' || s.orden === 'asc') l.sort((a, b) => {
+        const va = s.v[a.id], vb = s.v[b.id], fa = Number.isFinite(va), fb = Number.isFinite(vb);
+        if (!fa || !fb) return fa === fb ? a.j - b.j : fa ? -1 : 1;
+        return (s.orden === 'desc' ? vb - va : va - vb) || a.j - b.j;
+      });
+      l.forEach((b, k) => { o[b.id] = k; });
+    });
+    return o;
+  };
+  const atenDe = s => {
+    const F = new Set(s.foco), A_ = new Set(s.aten), hay = F.size > 0, n = ATEN_D();
+    const at = (...ks) => (hay ? !ks.some(k => F.has(k)) : ks.some(k => A_.has(k))) ? n : 1, o = { b: {}, p: {} };
+    barras.forEach(b => { const k = 'b:' + b.id, w = g => `w:${b.id}:${g}`; o.b[b.id] = { r: at(k), n: at(k, w('nombres')), c: at(k, w('cifras')) }; });
+    paneles.forEach(p => { o.p[p.k] = at('p:' + p.k); });
+    return o;
+  };
+  const valsDe = s => Object.fromEntries(barras.map(b => [b.id, { v: pos(s.v[b.id]), vis: s.vis[b.id] ? 1 : 0, ok: Number.isFinite(s.v[b.id]) ? 1 : 0 }]));
+  const mezV = (A, C, t) => { const o = {}; for (const k in A) o[k] = { v: lerp(A[k].v, C[k].v, t), vis: lerp(A[k].vis, C[k].vis, t), ok: t < .5 ? A[k].ok : C[k].ok }; return o; };
+  /* los nombres de las apiladas, en una fila (horizontal) o una columna (vertical), separados sin cambiar su orden */
+  const repartir = (it, gap, lo, hi) => {
+    const n = it.length, x = it.map(i => i.c), d = i => (it[i - 1].w + it[i].w) / 2 + gap;
+    if (!n) return x;
+    for (let i = 1; i < n; i++) x[i] = Math.max(x[i], x[i - 1] + d(i));
+    x[n - 1] = Math.min(x[n - 1], hi - it[n - 1].w / 2);
+    for (let i = n - 2; i >= 0; i--) x[i] = Math.min(x[i], x[i + 1] - d(i + 1));
+    x[0] = Math.max(x[0], lo + it[0].w / 2);
+    for (let i = 1; i < n; i++) x[i] = Math.max(x[i], x[i - 1] + d(i));
+    return x;
+  };
+  const geomL = (lay, s, V) => {
+    const [o, a] = lay.split('-'), E = a === '100' ? EC : EV, ord = ordDe(s), A = atenDe(s), Vs = valsDe(s);
+    const G = { b: {}, p: {}, ax: {}, ley: {}, raiz: s.ver ? 1 : 0 };
+    LAY.forEach(l => { G.ax[l] = l === lay && s.eje ? 1 : 0; });
+    leyCats.forEach(c => { G.ley[c.k] = a === 'no' ? 0 : Math.max(0, ...c.bs.map(b => V[b.id].vis * A.b[b.id].n)); });
+    paneles.forEach(p => {
+      const enOrden = [...p.barras].sort((x1, x2) => ord[x1.id] - ord[x2.id]);
+      const suma = VV => p.barras.reduce((acc, b) => acc + VV[b.id].v, 0), tot = suma(V), totS = suma(Vs);
+      const esc = (VV, t, b) => { const val = VV[b.id].vis * VV[b.id].v; return a === '100' ? (t > 0 ? val / t * todo : 0) : val; };
+      const seg = {}, segS = {};
+      let u = 0, uS = 0;
+      enOrden.forEach(b => { const w = esc(V, tot, b), wS = esc(Vs, totS, b); seg[b.id] = [u, u + w]; segS[b.id] = [uS, uS + wS]; if (a !== 'no') { u += w; uS += wS; } });
+      /* los nombres: los del primer panel arriba (horizontal) o los del último a la derecha (vertical) */
+      const lab = {};
+      if (a !== 'no' && !conLey && (o === 'h' ? p.i === 0 : p.i === nP - 1)) {
+        const it = enOrden.filter(b => b.tN && Vs[b.id].vis && segS[b.id][1] - segS[b.id][0] > 0)
+          .map(b => ({ b, c: o === 'h' ? XH(E, (segS[b.id][0] + segS[b.id][1]) / 2) : YV(E, (segS[b.id][0] + segS[b.id][1]) / 2), w: o === 'h' ? b.wN : 34 + DL(28) }));
+        if (o === 'v') it.reverse();
+        const xs = o === 'h' ? repartir(it, 18, MG, W - MG) : repartir(it, 2, yTop - 30, yBase + 30);
+        it.forEach((q, i) => { lab[q.b.id] = xs[i]; });
+      }
+      const pt = A.p[p.k], fin = a === '100' ? todo : conTot ? p.barras.reduce((q, b) => q + V[b.id].vis * V[b.id].v, 0) : tot;   /* con el total, el marco va en lo que se ve */
+      if (o === 'h') {
+        if (a === 'no') G.p[p.k] = { t: [MG + p.wT / 2, HN.yt[p.k] ?? 0, multi ? pt : 0], m: [XH(E, 0), HN.yb[p.k], 0, 0, 0] };
+        else { const yc = HS.yc[p.k]; G.p[p.k] = { t: [xH - 16 - p.wT / 2, yc, p.titulo ? pt : 0], m: [XH(E, 0), yc - gT / 2, XH(E, fin) - XH(E, 0), gT, 1] }; }
+      } else {
+        if (a === 'no') G.p[p.k] = { t: [VN.x0[p.k] + Wv / 2, VN.yTit, multi ? pt : 0], m: [VN.x0[p.k], yBase, 0, 0, 0] };
+        else { const xc = VS.xc[p.k], yt = YV(E, fin); G.p[p.k] = { t: [xc, VS.yTit, p.titulo ? pt : 0], m: [xc - gTV / 2, yt, gTV, yBase - yt, 1] }; }
+      }
+      if (conTot) {
+        const vt = p.barras.reduce((q, b) => q + V[b.id].vis * V[b.id].v, 0), t = cifraV(vt, Math.max(0, ...p.barras.map(b => decDe(pos(s.v[b.id]))))), op_ = a === 'si' ? Math.max(0, ...p.barras.map(b => V[b.id].v > 0 ? V[b.id].vis * A.b[b.id].c : 0)) : 0;
+        G.p[p.k].s = o === 'h' ? [XH(E, vt) + 12 + ancho(t, SANS(28, 600)) / 2, HS.yc[p.k], op_] : [VS.xc[p.k], YV(E, vt) - 18 - DL(28) / 2, op_]; G.p[p.k].st = t;
+      }
+      p.barras.forEach(b => {
+        const vb = V[b.id], at_ = A.b[b.id], [u0, u1] = seg[b.id], vis = vb.vis, k = ord[b.id];
+        const ct = !vb.ok || sinCifra ? '' : a === '100' ? cifraC(u1 - u0) : cifraV(vis * vb.v, decDe(Number.isFinite(s.v[b.id]) ? s.v[b.id] : 0));
+        const wc = ct ? ancho(ct, FC) : 0, g = { ct, dentro: a !== 'no' }, conC = ct ? 1 : 0;
+        if (o === 'h') {
+          const xa = XH(E, u0), xb = XH(E, u1), xm = (xa + xb) / 2;
+          if (a === 'no') {
+            const yc = HN.yb[p.k] + k * pasoH + pasoH / 2;
+            Object.assign(g, { r: [xa, yc - gH / 2, xb - xa, gH, at_.r], n: [xH - 16 - b.wN / 2, yc, vis * at_.n], c: [xb + 12 + wc / 2, yc, vis * at_.c * conC], l: [xa, yc, xa, yc, 0] });
+          } else {
+            const yc = HS.yc[p.k], y0 = yc - gT / 2, cabe = wc + 16 <= xb - xa ? 1 : 0, lx = lab[b.id];
+            Object.assign(g, { r: [xa, y0, xb - xa, gT, at_.r], c: [xm, yc, vis * at_.c * conC * cabe] });
+            if (lx != null) Object.assign(g, { n: [lx, HS.filas[1], vis * at_.n], l: [lx, HS.filas[1] + 18 + DL(28) / 2, xm, y0 - 4, xb - xa > 1 ? vis * at_.n : 0] });
+            else Object.assign(g, { n: [xm, y0 - 34, 0], l: [xm, y0 - 4, xm, y0 - 4, 0] });
+          }
+        } else {
+          const ya = YV(E, u0), yb = YV(E, u1), ym = (ya + yb) / 2;
+          if (a === 'no') {
+            const xc = VN.x0[p.k] + (k + .5) * slot;
+            Object.assign(g, { r: [xc - gV / 2, yb, gV, ya - yb, at_.r], n: [xc, VN.yNom, vis * at_.n], c: [xc, yb - 22 - DL(28) / 2, vis * at_.c * conC], l: [xc, ya, xc, ya, 0] });
+          } else {
+            const xc = VS.xc[p.k], cabe = ya - yb >= 34 + DL(28) && wc + 10 <= gTV ? 1 : 0, ly = lab[b.id];
+            Object.assign(g, { r: [xc - gTV / 2, yb, gTV, ya - yb, at_.r], c: [xc, ym, vis * at_.c * conC * cabe] });
+            if (ly != null) Object.assign(g, { n: [VS.xLab + b.wN / 2, ly, vis * at_.n], l: [xc + gTV / 2 + 4, ym, VS.xLab - 8, ly, ya - yb > 1 ? vis * at_.n : 0] });
+            else Object.assign(g, { n: [xc, ym, 0], l: [xc, ym, xc, ym, 0] });
+          }
+        }
+        if (!b.tN) g.n = [0, 0, 0];
+        G.b[b.id] = g;
+      });
+    });
+    return G;
+  };
+  const mezA = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+  const mezclar = (A, C, t) => {
+    if (t <= 0) return A;
+    if (t >= 1) return C;
+    const G = { b: {}, p: {}, ax: {}, ley: {}, raiz: lerp(A.raiz, C.raiz, t) };
+    for (const k in A.ley) G.ley[k] = lerp(A.ley[k], C.ley[k], t);
+    for (const k in A.b) { const a = A.b[k], c = C.b[k]; G.b[k] = { r: mezA(a.r, c.r, t), n: mezA(a.n, c.n, t), c: mezA(a.c, c.c, t), l: mezA(a.l, c.l, t), ct: t < .5 ? a.ct : c.ct, dentro: t < .5 ? a.dentro : c.dentro }; }
+    for (const k in A.p) G.p[k] = { t: mezA(A.p[k].t, C.p[k].t, t), m: mezA(A.p[k].m, C.p[k].m, t), s: conTot && mezA(A.p[k].s, C.p[k].s, t), st: C.p[k].st };
+    for (const k in A.ax) G.ax[k] = lerp(A.ax[k], C.ax[k], t);
+    return G;
+  };
+  /* orientacion=perilla: entre dos posiciones del selector, la mezcla de las dos disposiciones */
+  const per = { hay: false, pos: 0, modos: null };
+  const geomS = (s, V) => {
+    if (s.or !== 'perilla') return geomL(s.or + '-' + s.ap, s, V);
+    const modos = per.hay && per.modos ? per.modos : ['h'], n = modos.length, q = Math.max(0, Math.min(n - 1, per.pos)), i = Math.floor(q), t = q - i;
+    const A = geomL(modos[i] + '-' + s.ap, s, V);
+    return t < 1e-6 || i + 1 >= n ? A : mezclar(A, geomL(modos[i + 1] + '-' + s.ap, s, V), t);
+  };
+
+  /* ---------- pintar ---------- */
+  const pon = (el, k, v) => el.setAttribute(k, r1(v));
+  const opa = (el, v) => { el.style.opacity = String(Math.round(v * 1000) / 1000); };
+  const pintar = G => {
+    opa(raiz, G.raiz);
+    raiz.classList.toggle('apilada', !!G.b[barras[0].id].dentro);
+    for (const l in AX) opa(AX[l], G.ax[l]);
+    leyCats.forEach(c => opa(c.g, G.ley[c.k] ?? 0));
+    barras.forEach(b => {
+      const g = G.b[b.id];
+      pon(b.rect, 'x', g.r[0]); pon(b.rect, 'y', g.r[1]); pon(b.rect, 'width', Math.max(0, g.r[2])); pon(b.rect, 'height', Math.max(0, g.r[3])); opa(b.rect, g.r[4]);
+      if (b.tN) { pon(b.tN, 'x', g.n[0]); pon(b.tN, 'y', g.n[1]); opa(b.tN, g.n[2]); }
+      pon(b.tC, 'x', g.c[0]); pon(b.tC, 'y', g.c[1]); opa(b.tC, g.c[2]);
+      if (b.tC.textContent !== g.ct) b.tC.textContent = g.ct;
+      b.tC.classList.toggle('dentro', g.dentro);
+      ['x1', 'y1', 'x2', 'y2'].forEach((k, i) => pon(b.guia, k, g.l[i])); opa(b.guia, g.l[4]);
+    });
+    paneles.forEach(p => {
+      const q = G.p[p.k];
+      pon(p.tT, 'x', q.t[0]); pon(p.tT, 'y', q.t[1]); opa(p.tT, q.t[2]);
+      if (p.tS) { pon(p.tS, 'x', q.s[0]); pon(p.tS, 'y', q.s[1]); opa(p.tS, q.s[2]); if (p.tS.textContent !== q.st) p.tS.textContent = q.st; }
+      ['x', 'y', 'width', 'height'].forEach((k, i) => pon(p.marco, k, i > 1 ? Math.max(0, q.m[i]) : q.m[i])); opa(p.marco, q.m[4]);
+    });
+  };
+  let st = null;
+  const pone = (el, cls, on) => el.classList.toggle(cls, on);
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const V0 = valsDe(s0), V1 = valsDe(s1);
+    moverDatos(tl, at, { t: 0 }, { t: 1 }, o => { const V = mezV(V0, V1, o.t); pintar(mezclar(geomS(s0, V), geomS(s1, V), o.t)); }, .9);
+    barras.forEach(b => { const z = s1.res.includes(b.id); if (z !== s0.res.includes(b.id)) tl.call(pone, [b.g, 'resaltada', z], at + .1); });
+    const F = new Set(s1.foco), F0 = new Set(s0.foco);
+    barras.forEach(b => PALABRAS.forEach(g => { const el = b.pal[g]; if (el && F0.has(`w:${b.id}:${g}`) !== F.has(`w:${b.id}:${g}`)) tl.call(pone, [el, 'en-foco', F.has(`w:${b.id}:${g}`)], at + .1); }));
+    tl.call(() => fig.dispatchEvent(new CustomEvent('barras:cambio', { bubbles: true, detail: Object.assign(x.calculo(), { figura: fig }) })), null, at + .9);
+  };
+  const x = { libre: null };
+  Object.assign(x, {
+    reset() {
+      pararLibre(x);
+      st = llanoDe();
+      pintar(geomS(st, valsDe(st)));
+      barras.forEach(b => b.g.classList.remove('resaltada'));
+      barras.forEach(b => [b.tN, b.tC].forEach(e => e && e.classList.remove('en-foco')));
+    },
+    /* el eje y las barras del estado inicial entran juntos (crecen desde 0) */
+    entrada(tl, at) { _ir(inicialDe(), tl, at); },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    detener() { revisarLetra(fig, svg, quien); },
+    aplicar(e, tl, at) { const nn = typeof e === 'string' ? c.normal(cambios(e)) : c.normal(e); correr(x, tl, at, (t, a) => _ir(siguiente(st, nn), t, a)); },
+    valores(v, tl, at) {
+      const V = valoresDe(v);
+      if (tl) { _ir(siguiente(st, { valores: V }), tl, at || 0); return; }
+      for (const pk in V) { const p = panelDe(pk); if (p) V[pk].forEach((val, j) => { if (p.barras[j]) B[p.barras[j].id] = val; }); }
+      if (!st) return;
+      pararLibre(x);
+      const t = gsap.timeline();
+      _ir(siguiente(st, { valores: V }), t, 0);
+      t.progress(1); t.kill();
+    },
+    calculo: () => {
+      const s = st || inicialDe(), q = ordDe(s);
+      const orient = s.or !== 'perilla' ? s.or : per.modos ? per.modos[Math.round(Math.max(0, Math.min(per.modos.length - 1, per.pos)))] : 'h';
+      return { paneles: Object.fromEntries(paneles.map(p => [p.k, p.barras.map(b => s.v[b.id])])), visibles: barras.filter(b => s.vis[b.id]).map(b => b.id),
+        orden: s.orden, apilar: s.ap, orientacion: orient === 'v' ? 'vertical' : 'horizontal',
+        puestos: Object.fromEntries(paneles.map(p => [p.k, [...p.barras].sort((a, b) => q[a.id] - q[b.id]).map(b => b.k)])),
+        porcentajes: Object.fromEntries(paneles.map(p => { const t = p.barras.reduce((a, b) => a + pos(s.v[b.id]), 0); return [p.k, p.barras.map(b => t > 0 ? +(pos(s.v[b.id]) / t * todo).toFixed(4) : null)]; })) };
+    }
+  });
+  /* orientacion=perilla: el selector (botones con data-valor="horizontal" y "vertical") gira las barras */
+  if (or0 === 'perilla' || estados.some(e => e.orient === 'perilla')) {
+    if (!M.perilla) avisar(`${quien}: orientacion=perilla necesita motor/interaccion.js`);
+    else M.perilla.escuchar(fig, (val, d) => {
+      const bs = [...d.perilla.querySelectorAll('button[data-valor]')].map(e => e.dataset.valor);
+      const l = (bs.length ? bs : String(d.perilla.dataset.valores || '').trim().split(/[;\s]+/)).filter(Boolean).map(orientDe);
+      if (!l.length || l.some(t => t === 'perilla')) { avisar(`${quien}: los valores de su perilla deben ser horizontal y vertical`); return; }
+      per.hay = true; per.pos = d.posicion; per.modos = l;
+      if (st && st.or === 'perilla') {
+        pintar(geomS(st, valsDe(st)));
+        if (d.final) fig.dispatchEvent(new CustomEvent('barras:cambio', { bubbles: true, detail: Object.assign(x.calculo(), { figura: fig }) }));
+      }
+    });
+  }
+  return x;
+}
+/* ======================= P3. la base en bruto ======================= */
+/* figure.base-bruto (22 dic 2026; Clase 7 de Estadística PUJ 2027-1; segunda vez: nació local en la Clase 6, .ap-base). La base
+   de datos antes de resumirla: una fila por persona, que entra en cascada, y al final «… 78 filas». data-filas (lista de
+   listas), data-columnas («Persona | Delito | Meses» o una lista), data-total, data-cuantas (8), data-rotulo-filas («filas»),
+   data-anchos («20 45 35», en %). Estado: columna=<nombre o número>|no (SEÑALAR: la columna en el principal, con su recuadro,
+   y lo demás atenuado). Va en HTML, con la letra de .tabla y línea entre filas. */
+M.componente('figure.base-bruto', fig => {
+  const op = opciones(fig), quien = quienEs('base-bruto', fig), F = leer(op('filas')), cols = listaBarra(op('columnas'));
+  if (!Array.isArray(F) || !F.length || !Array.isArray(F[0]) || !cols.length) { avisar(`${quien}: faltan data-filas (una lista por persona) y data-columnas`); return null; }
+  const filas = F.slice(0, Math.max(1, num(op('cuantas'), 8))), total = num(op('total'), F.length), anchos = numeros(op('anchos')), nC = cols.length;
+  const cel = v => typeof v === 'number' ? M.fmt(v, M.decimales(String(v))) : M.t(String(v ?? '')), esNum = cols.map((_, j) => F.every(f => typeof f[j] === 'number'));
+  const el = (t, padre, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.innerHTML = txt; padre.append(e); return e; };
+  const tabla = document.createElement('table'); tabla.className = 'tabla';
+  fig.insertBefore(tabla, [...fig.children].find(c => c.matches('figcaption')) || null);
+  const clase = j => `c-${j + 1}` + (esNum[j] ? ' num' : '');
+  const h = el('tr', el('thead', tabla)); cols.forEach((c, j) => { const t = el('th', h, clase(j), M.t(c)); if (anchos[j]) t.style.width = anchos[j] + '%'; });
+  const cuerpo = el('tbody', tabla), trs = [h, ...filas.map(f => { const r = el('tr', cuerpo); cols.forEach((_, j) => el('td', r, clase(j), cel(f[j]))); return r; })];
+  if (total > filas.length) { const r = el('tr', el('tfoot', tabla)); el('td', r, 'mas-filas', `… ${entero(total)} ${M.t(String(op('rotuloFilas') ?? 'filas'))}`).colSpan = nC; trs.push(r); }
+  const colDe = v => { const t = String(v ?? '').trim(); if (/^(no|)$/i.test(t)) return 0; const j = /^\d+$/.test(t) ? +t : cols.findIndex(c => nombreClase(c) === nombreClase(t)) + 1; if (j < 1 || j > nC) { avisar(`${quien}: columna=«${t}» no está en la base`); return 0; } return j; };
+  const estados = estadosDe(op).map(e => { for (const k in e) if (k !== 'columna') avisar(`${quien}: estado con «${k}» desconocido (columna)`); return { columna: colDe(e.columna) }; });
+  let st = { columna: 0 };
+  const x = { libre: null }, poner = c => { fig.classList.toggle('con-foco', c > 0); tabla.querySelectorAll('th, td').forEach(t => t.classList.toggle('en-foco', c > 0 && t.classList.contains('c-' + c))); };
+  const _ir = (s1, tl, at) => { st = s1; tl.call(poner, [s1.columna], at + .05); };
+  return Object.assign(x, {
+    reset() { pararLibre(x); st = { columna: 0 }; poner(0); gsap.set(trs, { opacity: 0 }); },
+    entrada(tl, at) { trs.forEach((r, i) => tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: .35, immediateRender: false }, at + i * .09)); _ir({ columna: colDe(op('columna')) }, tl, at + trs.length * .09); },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(Object.assign({}, st, e), tl, at)),
+    aplicar(e, tl, at) { const c = typeof e === 'string' ? cambios(e) : e; correr(x, tl, at, (t, a) => _ir({ columna: colDe(c.columna) }, t, a)); },
+    estado: () => Object.assign({}, st)
+  });
 });
+
 /* ======================= Q. escala de respuesta ======================= */
 /* figure.escala (11 dic 2026; GAP A de la Clase 3 de Estadística PUJ 2027-1). La escala de respuesta de un instrumento,
    con su rótulo y sus extremos: verbal (casillas con su palabra y un tinte que sube), numérica (casillas de «de» a «a») y
@@ -5174,7 +6237,7 @@ M.componente('figure.barras', fig => {
    una perilla con tutorial tácito; la casilla «Se registra» sigue a la marca. Todo lo que se ve es una función de los
    valores en vivo (pintar), así el estado se reconstruye igual al ir que al volver y el arrastre recalcula la cota, el
    tramo de la comparación y la resta. */
-M.componente('figure.escala', fig => {
+M.componente('figure.escala', conLetra(fig => {
   const op = base(fig, 'escala');
   if (!op) return null;
   const quien = quienEs('escala', fig);
@@ -5308,50 +6371,73 @@ M.componente('figure.escala', fig => {
   const usaRotulo = si(op('anotacion'), false) || todosS.some(e => e.comp || e.resta);
 
   /* ---------- geometría: fija para la escala (el mismo dibujo en cada recorrido) ---------- */
+  /* 22 dic 2026 (estilo «a los lados», fase 2): data-letra (el tamaño mínimo de toda su letra), data-disposicion="vertical"
+     (una opción por renglón: la casilla y, a su derecha, la palabra) y data-numeros="si" en la verbal (el número dentro de la
+     casilla, de 1 en adelante). Las tres están apagadas si no se piden */
+  const L_ = letraDe(num(op('letra'), 0)), { T, X: DL, S: SANS, MO: MONO } = L_;
   const W = num(op('ancho'), 1400), MG = 8;
+  const vert = /^vert/i.test(String(op('disposicion') ?? '').trim()) && (discreta || (avisar(`${quien}: disposicion=vertical va con una escala de casillas (verbal o numerica)`), false));
+  const conNum = tipo === 'verbal' ? si(op('numeros'), false) : si(op('numeros'), true);
   const nombre = String(op('nombre') ?? '').trim();
   const conReg = si(op('registra'), true);
   const rotReg0 = String(op('rotuloRegistra') ?? 'Se registra').trim(), rotReg = /^no$/i.test(rotReg0) ? '' : rotReg0;
-  const RW = conReg ? num(op('anchoRegistra'), 250) : 0, RG = conReg ? 40 : 0;
-  const nP = personas.length, hReg = Math.max(60, nP * 40 + 20);
-  const FE = SANS(28), LHE = 34;
-  const ext = discreta && tipo === 'verbal' ? [] : listaBarra(op('extremos'));
+  const wReg = L_.p && conReg ? Math.ceil(Math.max(rotReg ? ancho(sinTags(M.t(rotReg)), SANS(26)) : 0, ...(tipo === 'verbal' ? cats.map(c => sinTags(M.t(c.reg))) : [M.fmt(hasta, dec) + unidadT]).map(t => ancho(t, MONO(30)) + 28))) : 0;
+  const RW = conReg ? Math.max(num(op('anchoRegistra'), 250), wReg) : 0, RG = conReg ? 40 : 0;
+  const LR = 40 + DL(30), nP = personas.length, hReg = Math.max(60, nP * LR + 20);
+  const FE = SANS(28), LHE = 34 * T(28) / 28;
+  const ext0 = listaBarra(op('extremos')), ext = vert ? [] : discreta && tipo === 'verbal' ? [] : listaBarra(op('extremos'));
   const maxExt = num(op('anchoExtremos'), 210);
   const extL = ext[0] ? renglonesSVG(ext[0], maxExt, FE) : [], extR = ext[1] ? renglonesSVG(ext[1], maxExt, FE) : [];
   const wExt = l => l.length ? Math.ceil(Math.max(...l.map(r => r.w))) + 22 : 0;
   const x0 = MG + wExt(extL), x1 = W - MG - RW - RG - wExt(extR);
+  if (x1 - x0 < 240) falla();
   if (x1 - x0 < 240) avisar(`${quien}: la escala queda de ${Math.round(x1 - x0)} px; agrande data-ancho (${W})`);
   const cw = discreta ? (x1 - x0) / nCas : 0;
   const xa = x0 + 16, xb = x1 - 16;
   const X = v => discreta ? x0 + (idx(v) + .5) * cw : xa + (v - de) / (hasta - de) * (xb - xa);
-  const S = 64, wNum = discreta ? Math.min(84, cw - 10) : 0;
+  const S = 64, wNum = !discreta ? 0 : vert ? 84 : Math.min(84, cw - 10);
+  if (tipo === 'numerica' && conNum && Math.max(...cats.map(c => ancho(M.fmt(c.v, dec), MONO(30)))) > wNum - 6) falla();
+  /* vertical: la cota y la comparación van en una banda a la izquierda de las casillas; las palabras (o los extremos), a la derecha */
+  const bandaV = vert && (si(op('anotacion'), false) || todosS.some(e => e.cota || e.comp)) ? 56 : 0;
+  const wCas = tipo === 'verbal' ? S : wNum, xC = MG + 12 + bandaV + wCas / 2, xP = xC + wCas / 2 + 30;
   const conCifras = !discreta && si(op('cifras'), !conReg);
   const conLargo = !discreta && si(op('rotulosLargo'), true);
   let y = 4, yNom = 0;
-  if (nombre) { yNom = y + 18; y += 50; }
-  const filasCifra = conCifras ? Math.min(2, nP) : 0;
-  const medio = discreta ? 52 : 50 + filasCifra * 32;
-  const yT = y + Math.max(medio, conReg ? hReg / 2 + (rotReg ? 40 : 0) : 0);
-  y = yT + (discreta ? 52 : 34);
+  const lNom = nombre ? renglonesSVG(nombre, L_.p ? W - 2 * MG : Infinity, SANS(28, 600)) : [];
+  if (nombre) { yNom = y + 18 + DL(28) / 2; y += 50 + DL(28) + (lNom.length - 1) * LHE; }
+  const filasCifra = conCifras ? Math.min(2, nP) : 0, LC = 32 + DL(26);
+  /* vertical: el renglón de cada opción, con el alto de la palabra más larga (data-alto-fila lo agranda) */
+  const FV = SANS(28), textosV = !vert ? [] : tipo === 'verbal' ? cats.map(c => c.nombre) : cats.map((c, i) => i === 0 ? ext0[0] || '' : i === nCas - 1 ? ext0[1] || '' : '');
+  const palV = textosV.map(t => t ? renglonesSVG(t, x1 - xP, FV) : []);
+  if (palV.some(l => l.some(r => r.w > x1 - xP + 1))) falla();
+  const fh = vert ? Math.max(num(op('altoFila'), S + 20), Math.max(0, ...palV.map(l => l.length)) * LHE + 14) : 0, y0V = y;
+  const yF = i => y0V + (i + .5) * fh, Y = v => yF(idx(v));
+  const medio = vert ? nCas * fh / 2 : discreta ? 52 : 50 + filasCifra * LC;
+  const yT = y + Math.max(medio, conReg ? hReg / 2 + (rotReg ? 40 + DL(26) : 0) : 0);
+  y = vert ? y0V + nCas * fh : yT + (discreta ? 52 : 34);
   /* bajo la pista: las palabras de la verbal o los rótulos del largo de la analógica */
-  const FP = SANS(28), palabras = tipo === 'verbal' ? cats.map(c => renglonesSVG(c.nombre, cw - 16, FP)) : [];
+  const FP = SANS(28), palabras = tipo === 'verbal' && !vert ? cats.map(c => renglonesSVG(c.nombre, cw - 16, FP)) : [];
+  if (palabras.some(l => l.some(r => r.w > cw - 8))) falla();
   let yPal = 0, yLargo = 0;
-  if (tipo === 'verbal') { yPal = y + LHE / 2; y += Math.max(...palabras.map(l => l.length)) * LHE + 6; }
-  else if (conLargo) { yLargo = y + 14; y += 38; }
+  if (vert) { /* las palabras van en su renglón */ }
+  else if (tipo === 'verbal') { yPal = y + LHE / 2; y += Math.max(...palabras.map(l => l.length)) * LHE + 6; }
+  else if (conLargo) { yLargo = y + 14 + DL(26) / 2; y += 38 + DL(26); }
   y = Math.max(y, conReg ? yT + hReg / 2 + 6 : 0);
   let yTramo = 0, yRot = 0;
-  if (usaTramo) { yTramo = y + 14; y += 32; }
-  if (usaRotulo) { yRot = y + 20; y += 44; }
+  if (usaTramo && !vert) { yTramo = y + 14; y += 32; }
+  if (usaRotulo) { yRot = y + 20 + DL(28) / 2; y += 44 + DL(28); }
   const H = Math.ceil(y + 6);
   const bajoMarca = discreta ? yT + 50 : yT + 30;
 
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-escala');
   svg.classList.add('tipo-' + tipo);
-  const tinte = String(op('tinte') ?? (tipo === 'verbal' ? 'principal' : 'no')).trim().toLowerCase();
+  L_.poner(svg);
+  if (vert) svg.classList.add('en-vertical');
+  const tinte = String(op('tinte') ?? (tipo === 'verbal' && !conNum ? 'principal' : 'no')).trim().toLowerCase();
   const raiz = M.svg('g', { class: 'd-raiz' }, svg);
   const fijos = [];
-  if (nombre) fijos.push(escribirSVG(raiz, MG, yNom, renglonesSVG(nombre, Infinity, SANS(28, 600))[0], 'nombre-escala inicio'));
+  if (nombre) lNom.forEach((r, i) => fijos.push(escribirSVG(raiz, MG, yNom + i * LHE, r, 'nombre-escala inicio')));
   const escribirExt = (l, x) => l.forEach((r, i) => fijos.push(escribirSVG(raiz, x, yT + (i - (l.length - 1) / 2) * LHE, r, 'extremo inicio')));
   escribirExt(extL, MG); escribirExt(extR, x1 + 22);
   let linea = null;
@@ -5360,13 +6446,17 @@ M.componente('figure.escala', fig => {
     fijos.push(gCas);
     cats.forEach((c, i) => {
       c.g = M.svg('g', { class: `casilla c-${c.k}` }, gCas);
+      const cx = vert ? xC : X(tipo === 'verbal' ? i : c.v), cy = vert ? yF(i) : yT;
+      if (vert) palV[i].forEach((l, j) => escribirSVG(c.g, xP, cy + (j - (palV[i].length - 1) / 2) * LHE, l, 'palabra inicio'));
       if (tipo === 'verbal') {
-        const r = M.svg('rect', { class: 'cuadro' + (tinte !== 'no' ? ' tinte-' + (TONOS.includes(tinte) ? tinte : 'principal') : ''), x: r1(X(i) - S / 2), y: r1(yT - S / 2), width: S, height: S, rx: 6 }, c.g);
+        const r = M.svg('rect', { class: 'cuadro' + (tinte !== 'no' ? ' tinte-' + (TONOS.includes(tinte) ? tinte : 'principal') : ''), x: r1(cx - S / 2), y: r1(cy - S / 2), width: S, height: S, rx: 6 }, c.g);
         if (tinte !== 'no') r.style.setProperty('--k', String(r3(.1 + .8 * i / Math.max(1, nCas - 1))));
-        palabras[i].forEach((l, j) => escribirSVG(c.g, X(i), yPal + j * LHE, l, 'palabra'));
+        if (!vert) palabras[i].forEach((l, j) => escribirSVG(c.g, X(i), yPal + j * LHE, l, 'palabra'));
+        /* data-numeros="si": el número de la opción, dentro; sobre un tinte fuerte, en el color del fondo */
+        if (conNum) texto(c.g, cx, cy, String(i + 1), 'numero-casilla' + (tinte !== 'no' && i / Math.max(1, nCas - 1) > .5 ? ' sobre-tinte' : ''));
       } else {
-        M.svg('rect', { class: 'cuadro', x: r1(X(c.v) - wNum / 2), y: r1(yT - S / 2), width: r1(wNum), height: S, rx: 8 }, c.g);
-        if (si(op('numeros'), true)) texto(c.g, X(c.v), yT, M.fmt(c.v, dec), 'numero-casilla');   /* numeros=no: casillas vacías */
+        M.svg('rect', { class: 'cuadro', x: r1(cx - wNum / 2), y: r1(cy - S / 2), width: r1(wNum), height: S, rx: 8 }, c.g);
+        if (conNum) texto(c.g, cx, cy, M.fmt(c.v, dec), 'numero-casilla');   /* numeros=no: casillas vacías */
       }
     });
   } else {
@@ -5379,12 +6469,12 @@ M.componente('figure.escala', fig => {
   let gReg = null;
   if (conReg) {
     gReg = M.svg('g', { class: 'registra' }, raiz);
-    if (rotReg) escribirSVG(gReg, xR + RW / 2, yT - hReg / 2 - 22, renglonesSVG(rotReg, Infinity, SANS(26))[0], 'rotulo-registra');
+    if (rotReg) escribirSVG(gReg, xR + RW / 2, yT - hReg / 2 - 22 - DL(26) / 2, renglonesSVG(rotReg, Infinity, SANS(26))[0], 'rotulo-registra');
     M.svg('rect', { class: 'caja-registra', x: r1(xR), y: r1(yT - hReg / 2), width: r1(RW), height: r1(hReg), rx: 10 }, gReg);
     fijos.push(gReg);
   }
   /* la pista va encima de las casillas y de la línea: un toque lleva ahí la marca libre más cercana */
-  const pista = M.svg('rect', { class: 'pista', x: r1(x0), y: r1(yT - 46), width: r1(x1 - x0), height: 92, 'data-libre': 'no' }, raiz);
+  const pista = M.svg('rect', { class: 'pista', x: r1(vert ? xC - wCas / 2 - 10 : x0), y: r1(vert ? y0V : yT - 46), width: r1(vert ? x1 - xC + wCas / 2 + 10 : x1 - x0), height: vert ? r1(nCas * fh) : 92, 'data-libre': 'no' }, raiz);
   /* la cota, la comparación y la resta (debajo de la pista) */
   const gCota = M.svg('g', { class: 'cota' }, raiz), cotaL = M.svg('line', { class: 'cuerpo' }, gCota);
   const cotaT = [0, 1].map(() => M.svg('line', { class: 'tic' }, gCota));
@@ -5394,21 +6484,21 @@ M.componente('figure.escala', fig => {
   const compR = texto(gComp, 0, yRot, '', 'rotulo-comparar');
   const gResta = M.svg('g', { class: 'resta' }, raiz), restaR = texto(gResta, 0, yRot, '', 'rotulo-resta'), restaX = M.svg('line', { class: 'tachado' }, gResta);
   /* las marcas, una por persona */
-  const gM = M.svg('g', { class: 'marcas' }, raiz);
+  const gM = M.svg('g', { class: 'marcas' }, raiz), gx = vert ? xC : 0, gy = vert ? 0 : yT;   /* el centro del marco dentro de su grupo */
   personas.forEach(p => {
     p.g = M.svg('g', { class: `marca m-${p.cls} tono-${p.tono}`, role: 'slider', 'aria-label': sinTags(M.t(nombre || 'valor')) + ' (' + p.k + ')' }, gM);
     if (discreta) {
       const w = tipo === 'verbal' ? S : wNum;
-      p.marco = M.svg('rect', { class: 'marco', x: r1(-w / 2 - 9), y: r1(yT - S / 2 - 9), width: r1(w + 18), height: S + 18, rx: 12 }, p.g);
+      p.marco = M.svg('rect', { class: 'marco', x: r1(gx - w / 2 - 9), y: r1(gy - S / 2 - 9), width: r1(w + 18), height: S + 18, rx: 12 }, p.g);
       p.w = w;
     } else {
       p.aro = M.svg('circle', { class: 'aro', cy: r1(yT - 30), r: 17 }, p.g);
       M.svg('line', { class: 'trazo', x1: 0, x2: 0, y1: r1(yT - 26), y2: r1(yT + 26) }, p.g);
       M.svg('circle', { class: 'cabeza', cy: r1(yT - 30), r: 10 }, p.g);
-      if (conCifras) p.tC = texto(p.g, 0, yT - 68, '', 'cifra-marca');
+      if (conCifras) p.tC = texto(p.g, 0, yT - 68 - DL(26) / 2, '', 'cifra-marca');
     }
-    p.toque = M.svg('rect', { class: 'toque', x: discreta ? r1(-cw / 2) : -34, y: r1(yT - 46), width: discreta ? r1(cw) : 68, height: 92 }, p.g);
-    if (conReg) p.tR = texto(gReg, xR + RW / 2, yT + (p.j - (nP - 1) / 2) * 40, '', `valor-registra r-${p.cls} tono-${p.tono}`);
+    p.toque = vert ? M.svg('rect', { class: 'toque', x: r1(xC - wCas / 2 - 10), y: r1(-fh / 2), width: r1(x1 - xC + wCas / 2 + 10), height: r1(fh) }, p.g) : M.svg('rect', { class: 'toque', x: discreta ? r1(-cw / 2) : -34, y: r1(yT - 46), width: discreta ? r1(cw) : 68, height: 92 }, p.g);
+    if (conReg) p.tR = texto(gReg, xR + RW / 2, yT + (p.j - (nP - 1) / 2) * LR, '', `valor-registra r-${p.cls} tono-${p.tono}`);
   });
 
   /* ---------- pintar: todo lo que depende de los valores en vivo ---------- */
@@ -5422,19 +6512,19 @@ M.componente('figure.escala', fig => {
       const v = vivo.v[p.k];
       if (v == null) { if (p.tR) p.tR.textContent = ''; if (p.tC) p.tC.textContent = ''; p.g.removeAttribute('aria-valuenow'); p.g.removeAttribute('aria-valuetext'); return; }
       const x = X(v), rv = red(v), t = textoDe(v);
-      p.g.setAttribute('transform', `translate(${r1(x)} 0)`);
+      p.g.setAttribute('transform', vert ? `translate(0 ${r1(Y(v))})` : `translate(${r1(x)} 0)`);
       p.g.setAttribute('aria-valuenow', String(rv)); p.g.setAttribute('aria-valuetext', t);
       if (p.tR) p.tR.textContent = t;
       if (discreta) {
         /* dos personas en la misma casilla: el marco de la segunda va por fuera */
         const extra = vistos.filter(q => red(vivo.v[q.k]) === rv).length * 14;
-        p.marco.setAttribute('x', r1(-p.w / 2 - 9 - extra / 2)); p.marco.setAttribute('y', r1(yT - S / 2 - 9 - extra / 2));
+        p.marco.setAttribute('x', r1(gx - p.w / 2 - 9 - extra / 2)); p.marco.setAttribute('y', r1(gy - S / 2 - 9 - extra / 2));
         p.marco.setAttribute('width', r1(p.w + 18 + extra)); p.marco.setAttribute('height', r1(S + 18 + extra));
         marcadas.add(Math.round(idx(rv)));
       } else if (p.tC) {
         p.tC.textContent = t;
         const choca = vistos.some(q => Math.abs(X(vivo.v[q.k]) - x) < (ancho(t, MONO(26)) + 20));
-        p.tC.setAttribute('y', r1(yT - 68 - (choca ? 32 : 0)));
+        p.tC.setAttribute('y', r1(yT - 68 - DL(26) / 2 - (choca ? LC : 0)));
       }
       vistos.push(p);
     });
@@ -5442,7 +6532,10 @@ M.componente('figure.escala', fig => {
     /* la cota: del comienzo de la escala a la marca */
     const pc = vivo.cota && vivo.v[vivo.cota] != null ? P[vivo.cota.toLowerCase()] : null;
     gCota.setAttribute('class', pc ? 'cota tono-' + pc.tono : 'cota');
-    if (pc) {
+    if (pc && vert) {
+      const xv = MG + 20, yi = Y(de), yf = yi + (Y(vivo.v[pc.k]) - yi) * vivo.cotaF;
+      linea4(cotaL, xv, yi, xv, yf); linea4(cotaT[0], xv - 9, yi, xv + 9, yi); linea4(cotaT[1], xv - 9, yf, xv + 9, yf);
+    } else if (pc) {
       const xi = X(de), xf = xi + (X(vivo.v[pc.k]) - xi) * vivo.cotaF;
       linea4(cotaL, xi, yTramo, xf, yTramo); linea4(cotaT[0], xi, yTramo - 9, xi, yTramo + 9); linea4(cotaT[1], xf, yTramo - 9, xf, yTramo + 9);
     } else [cotaL, ...cotaT].forEach(l => linea4(l, 0, 0, 0, 0));   /* lo que no se ve queda igual al ir que al volver */
@@ -5450,19 +6543,26 @@ M.componente('figure.escala', fig => {
     if (vivo.comp && vivo.comp.every(k => vivo.v[k] != null)) {
       const [va, vb] = vivo.comp.map(k => red(vivo.v[k])), [xA, xB] = vivo.comp.map(k => X(vivo.v[k]));
       const mayor = Math.max(va, vb), menor = Math.min(va, vb), dif = +(mayor - menor).toFixed(6);
+      if (vert) {
+        const xv = MG + 20, yA = Y(vivo.v[vivo.comp[0]]), yB = Y(vivo.v[vivo.comp[1]]);
+        compG.forEach((g, i) => linea4(g, xC - wCas / 2 - 14, i ? yB : yA, xv, i ? yB : yA));
+        linea4(compL, xv, yA, xv, yB);
+        compT.forEach((g, i) => linea4(g, xv - 9, i ? yB : yA, xv + 9, i ? yB : yA));
+      } else {
       compG.forEach((g, i) => linea4(g, i ? xB : xA, bajoMarca, i ? xB : xA, yTramo));
       linea4(compL, xA, yTramo, xB, yTramo);
       compT.forEach((g, i) => linea4(g, i ? xB : xA, yTramo - 9, i ? xB : xA, yTramo + 9));
+      }
       const suf = String(op('sufijoComparar') ?? 'más').trim();
       const t = `${M.fmt(mayor, dec)} − ${M.fmt(menor, dec)} = ${M.fmt(dif, dec)}${unidadT}${dif && suf && !/^no$/i.test(suf) ? ' ' + sinTags(M.t(suf)) : ''}`;
       compR.textContent = t;
       const w = ancho(t, FR) / 2 + 4;
-      compR.setAttribute('x', r1(Math.max(MG + w, Math.min(W - MG - w, (xA + xB) / 2))));
+      compR.setAttribute('x', r1(Math.max(MG + w, Math.min(W - MG - w, vert ? 0 : (xA + xB) / 2))));
     } else { [...compG, compL, ...compT].forEach(l => linea4(l, 0, 0, 0, 0)); compR.textContent = ''; compR.setAttribute('x', 0); }
     /* la resta que no se puede hacer: «moderado − leve», y su tachado */
     if (vivo.resta && vivo.resta.every(k => vivo.v[k] != null)) {
       const t = `${textoDe(vivo.v[vivo.resta[0]])} − ${textoDe(vivo.v[vivo.resta[1]])}`, w = ancho(t, FR) / 2 + 4;
-      const xm = Math.max(MG + w, Math.min(W - MG - w, (X(vivo.v[vivo.resta[0]]) + X(vivo.v[vivo.resta[1]])) / 2));
+      const xm = Math.max(MG + w, Math.min(W - MG - w, vert ? 0 : (X(vivo.v[vivo.resta[0]]) + X(vivo.v[vivo.resta[1]])) / 2));
       restaR.textContent = t; restaR.setAttribute('x', r1(xm));
       linea4(restaX, xm - w - 6, yRot, xm - w - 6 + (2 * w + 12) * vivo.negF, yRot);
       opac(restaX, vivo.negF > 0 ? 1 : 0);
@@ -5524,7 +6624,7 @@ M.componente('figure.escala', fig => {
     arr.tween = gsap.to(o, { f: 1, duration: .6, ease: MOV.cambio, onUpdate: () => poner(o.f), onComplete: cerrar });
   };
   {
-    const aValor = e => { const m = svg.getScreenCTM(); if (!m || !m.a) return null; const x = (e.clientX - m.e) / m.a; return discreta ? de + ((x - x0) / cw - .5) * salto : de + (x - xa) / (xb - xa) * (hasta - de); };
+    const aValor = e => { const m = svg.getScreenCTM(); if (!m || !m.a) return null; if (vert) return de + (((e.clientY - m.f) / m.d - y0V) / fh - .5) * salto; const x = (e.clientX - m.e) / m.a; return discreta ? de + ((x - x0) / cw - .5) * salto : de + (x - xa) / (xb - xa) * (hasta - de); };
     const empezar = (p, el, e) => {
       e.preventDefault(); e.stopPropagation();
       soltarArr(); pararLibre(x_);
@@ -5554,7 +6654,7 @@ M.componente('figure.escala', fig => {
       /* con el teclado: las flechas mueven la marca un salto (con Mayús, cinco); Inicio y Fin, a los extremos */
       p.g.addEventListener('keydown', e => {
         if (!p.libre) return;
-        const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key], actual = arr.mano[p.k] ?? st.m[p.k];
+        const s = { ArrowRight: 1, ArrowUp: vert ? -1 : 1, ArrowLeft: -1, ArrowDown: vert ? 1 : -1 }[e.key], actual = arr.mano[p.k] ?? st.m[p.k];
         let v = null;
         if (s) v = actual + s * salto * (e.shiftKey ? 5 : 1);
         else if (e.key === 'Home') v = de;
@@ -5656,10 +6756,10 @@ M.componente('figure.escala', fig => {
     /* lleva una marca a un valor como si se arrastrara (dura hasta el próximo cambio de paso) */
     poner(k, v) { const p = persona(k); if (!p || !st || st.m[p.k] == null) return; const val = typeof v === 'number' ? v : valorDe(v); if (val != null) { soltarArr(); ponerMano(p, val, true); } },
     calculo,
-    medidas: () => ({ ancho: W, alto: H, pista: [r1(x0), r1(x1)], centro: r1(yT) })
+    medidas: () => ({ ancho: W, alto: H, pista: vert ? [r1(yF(0) - fh / 2), r1(yF(nCas - 1) + fh / 2)] : [r1(x0), r1(x1)], centro: r1(yT) })
   });
   return x_;
-});
+}));
 
 /* ======================= Q2. escala de respuesta con filas y perfil ======================= */
 /* figure.escala con data-filas (11 dic 2026; GAP A de la Clase 3b de Estadística PUJ 2027-1). Varias filas con la misma
@@ -5825,23 +6925,27 @@ function escalaFilas(fig, op, quien) {
   const textoDe = v => M.fmt(v, dec);
 
   /* ---------- geometría: fija (el mismo dibujo en cada recorrido); las casillas de todas las filas, en las mismas columnas ---------- */
+  const L_ = letraDe(num(op('letra'), 0)), { T, X: DL, S: SANS, MO: MONO } = L_;    /* data-letra y el piso del estilo (22 dic) */
+  if (op('disposicion') != null && /^vert/i.test(String(op('disposicion')))) avisar(`${quien}: disposicion=vertical no va con data-filas (cada fila es una escala horizontal)`);
   const W = num(op('ancho'), 1400), MG = 8;
   const concepto = String(leer(op('concepto') ?? op('nombre') ?? '') ?? '').trim();   /* también una ruta: DATOS.gaseosa.concepto */
   const conReg = si(op('registra'), true);
   const rotReg0 = String(op('rotuloRegistra') ?? 'Se registra').trim(), rotReg = conReg && !/^no$/i.test(rotReg0) ? rotReg0 : '';
-  const RW = conReg ? num(op('anchoRegistra'), Math.max(170, nP * 84 + 16)) : 0, RG = conReg ? 40 : 0;
+  const wReg = L_.p && conReg ? Math.ceil(Math.max(rotReg ? ancho(sinTags(M.t(rotReg)), SANS(26)) : 0, nP * (ancho(textoDe(hasta), MONO(30)) + 24))) : 0;
+  const RW = conReg ? Math.max(num(op('anchoRegistra'), Math.max(170, nP * 84 + 16)), wReg) : 0, RG = conReg ? 40 : 0;
   const n0 = String(op('numeros') ?? 'si').trim().toLowerCase(), numeros = /^arriba/.test(n0) ? 'arriba' : si(n0, true) ? 'si' : 'no';
-  const FE = SANS(28), LHE = 34, maxExt = num(op('anchoExtremos'), 260);
+  const FE = SANS(28), LHE = 34 * T(28) / 28, maxExt = num(op('anchoExtremos'), 260);
   filas.forEach(f => { f.rI = f.izq ? renglonesSVG(f.izq, maxExt, FE) : []; f.rD = f.der ? renglonesSVG(f.der, maxExt, FE) : []; f.wI = f.rI.length ? Math.max(...f.rI.map(r => r.w)) : 0; f.wD = f.rD.length ? Math.max(...f.rD.map(r => r.w)) : 0; });
   const wI = Math.ceil(Math.max(...filas.map(f => f.wI))), wD = Math.ceil(Math.max(...filas.map(f => f.wD)));
   const x0 = MG + (wI ? wI + 22 : 0), x1 = W - MG - RW - RG - (wD ? wD + 22 : 0);
+  if (x1 - x0 < 240 || (numeros !== 'no' && ancho(M.fmt(hasta, M.decimales(String(op('salto') ?? '1'))), MONO(30)) > (x1 - x0) / nCas - 16)) falla();
   if (x1 - x0 < 240) avisar(`${quien}: las casillas quedan en ${Math.round(x1 - x0)} px; agrande data-ancho (${W}) o reduzca data-ancho-extremos`);
   const cw = (x1 - x0) / nCas, S = 56, wNum = Math.min(84, cw - 10);
   const X = v => x0 + (idx(v) + .5) * cw;
   const FH = Math.max(num(op('altoFila'), 96), Math.max(...filas.map(f => Math.max(f.rI.length, f.rD.length))) * LHE + 16);
   let y = 4, yCon = 0, yCab = 0;
-  if (concepto) { yCon = y + 24; y += 64; }
-  if (rotReg || numeros === 'arriba') { yCab = y + 16; y += 40; }
+  if (concepto) { yCon = y + 24 + DL(34) / 2; y += 64 + DL(34); }
+  if (rotReg || numeros === 'arriba') { yCab = y + 16 + DL(26) / 2; y += 40 + DL(26); }
   const yTop = y;
   filas.forEach((f, i) => { f.y = yTop + FH / 2 + i * FH; });
   const H = Math.ceil(yTop + nF * FH + 6), xR = W - MG - RW;
@@ -5849,6 +6953,7 @@ function escalaFilas(fig, op, quien) {
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-escala');
   svg.classList.add('tipo-numerica', 'con-filas');
+  L_.poner(svg);
   const raiz = M.svg('g', { class: 'd-raiz' }, svg);
   /* cada pieza con su opacidad como función del estado: [{ el, op(s, n), tras(s0, s1) }] */
   const piezas = [];
@@ -6173,7 +7278,10 @@ function escalaFilas(fig, op, quien) {
    caso (la ficha de la variable, la tabla de operacionalización, la tabla de especificaciones). Es HTML, de solo lectura:
    el texto se parte solo en su celda y la letra no cambia con el ancho. Los estados ponen columnas en tenue, un recuadro
    en el principal sobre una columna, una fila o un campo (lo demás al 60 %), hacen entrar filas, columnas o campos y
-   llenan celdas. */
+   llenan celdas.
+   17 dic 2026 (Clase 6 de Estadística PUJ 2027-1, la tabla que gana columnas: categoría → f → f/N → %): orden=<columna>
+   desc|asc|original como estado (ORDENAR: las filas viajan a su puesto; la fila «total» y data-fijas se quedan) y
+   data-contar="si|<columnas>" (ESCALAR: las cifras cuentan al llenarse). Sin esas opciones, todo igual. */
 M.componente('figure.tabla-esquema', fig => {
   const op = base(fig, 'tabla-esquema');
   if (!op) return null;
@@ -6250,14 +7358,41 @@ M.componente('figure.tabla-esquema', fig => {
     return out;
   };
 
+  /* ---------- orden de las filas y cifras que cuentan (17 dic 2026; Clase 6 de Estadística PUJ 2027-1) ----------
+     orden=<columna> desc|asc (u original): las filas viajan a su puesto según la cifra de esa columna (ORDENAR); las filas
+     fijas (data-fijas; por defecto la que se llama «total») no se mueven. data-contar="si|<columnas>": al llenarse, una
+     celda con cifra cuenta desde 0 (o desde la cifra que tenía) hasta su valor, fila por fila (ESCALAR) */
+  const ordenTE = v => {
+    const t = String(v ?? '').trim();
+    if (!t || /^(original|no|natural)$/i.test(t)) return null;
+    const [c, d] = t.split(/\s+/), cid = ref(c);
+    if (!cid || cid[0] !== 'c') { avisar(`${quien}: orden=«${t}» va como «<columna> desc» o «original»`); return null; }
+    return { c: cid, dir: /^(asc|menor)/i.test(d || '') ? 'asc' : 'desc' };
+  };
+  const fijas = new Set(op('fijas') != null ? lista(op('fijas')).filter(id => id[0] === 'f') : filas.filter(f => /^total$/i.test(f.k) || /^total$/i.test(f.cls)).map(f => f.id));
+  const cifraTE = t => { const m = sinTags(String(t ?? '')).match(/^(\D*?)([−-]?\d+(?:[.,]\d+)?)(\D*)$/); return m ? { pre: m[1], v: M.numero(m[2]), d: M.decimales(m[2]), suf: m[3] } : null; };
+  const contarCols = (() => { const v = op('contar'); if (v == null || !si(v, true)) return new Set(); return /^(si|tod[oa]s?|true)$/i.test(String(v).trim()) ? new Set(cols.map(c => c.id)) : new Set(lista(v).filter(id => id[0] === 'c')); })();
+  /* el puesto (0, 1, …) de cada fila en el estado s */
+  const puestosTE = s => {
+    const out = {}, txt = s.txt || {};
+    filas.forEach(f => { out[f.id] = f.i; });
+    if (!s.orden) return out;
+    const mov = filas.filter(f => !fijas.has(f.id)), lugares = mov.map(f => f.i);
+    const val = f => { const c = cifraTE(txt[celdaId(f.id, s.orden.c)]); return c && Number.isFinite(c.v) ? c.v : null; };
+    mov.slice().sort((a, b) => { const va = val(a), vb = val(b); if (va == null || vb == null) return va == null && vb == null ? a.i - b.i : va == null ? 1 : -1; return (s.orden.dir === 'asc' ? va - vb : vb - va) || a.i - b.i; })
+      .forEach((f, k) => { out[f.id] = lugares[k]; });
+    return out;
+  };
+
   /* ---------- estados ---------- */
-  const CLAVES_E = ['tenue', 'foco', 'entra', 'sale', 'llenar', 'ver'];
+  const CLAVES_E = ['tenue', 'foco', 'entra', 'sale', 'llenar', 'ver', 'orden'];
   const normal = e => {
     const o = {};
     for (const k0 in e) {
       const k = k0.trim(), v = String(e[k0] ?? '').trim();
       if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
-      if (k === 'llenar') o.txt = textos(v);
+      if (k === 'orden') o.orden = ordenTE(v) || 'original';
+      else if (k === 'llenar') o.txt = textos(v);
       else if (k === 'ver') o.ver = si(v, true);
       else o[k] = lista(v);
     }
@@ -6266,8 +7401,10 @@ M.componente('figure.tabla-esquema', fig => {
   const estados = estadosDe(op).map(normal);
   const clon = s => JSON.parse(JSON.stringify(s));
   const inicial = { ver: true, tenue: lista(op('tenue')), foco: lista(op('foco')), ocultos: lista(op('ocultos')), txt: textos(op('llenar') ?? op('datos')) };
+  { const o0 = op('orden') != null ? ordenTE(op('orden')) : null; if (o0) inicial.orden = o0; }
   const siguiente = (s0, e) => {
     const s = clon(s0);
+    if (e.orden) { if (e.orden === 'original') delete s.orden; else s.orden = e.orden; }
     if (e.tenue) s.tenue = e.tenue;
     if (e.foco) { s.foco = e.foco; s.tenue = s.tenue.filter(id => !e.foco.includes(id)); }   /* lo que toma el foco deja de ser tenue */
     if (e.entra) s.ocultos = s.ocultos.filter(id => !e.entra.includes(id));
@@ -6301,12 +7438,28 @@ M.componente('figure.tabla-esquema', fig => {
     });
   }
   const tabla = nuevo('table', 'te-tabla', raiz);
+  /* data-traspuesta="si" (22 dic 2026; estilo «a los lados», fase 2): los mismos datos, girados. Cada columna pasa a ser un
+     renglón, con su nombre a la izquierda, y cada fila (cada caso), una columna, así un caso se lee de arriba abajo. Los
+     estados nombran lo mismo que antes; data-anchos trae entonces el ancho de los nombres y el de cada caso */
+  const tras = si(op('traspuesta'), false);
+  if (tras) tabla.classList.add('te-traspuesta');
   const anchos = numeros(op('anchos'));
-  if (anchos.length === cols.length) { const tot = anchos.reduce((a, b) => a + b, 0) || 1, cg = nuevo('colgroup', '', tabla); anchos.forEach(a => { nuevo('col', '', cg).style.width = r1(a / tot * 100) + '%'; }); }
+  if (anchos.length === (tras ? filas.length + 1 : cols.length)) { const tot = anchos.reduce((a, b) => a + b, 0) || 1, cg = nuevo('colgroup', '', tabla); anchos.forEach(a => { nuevo('col', '', cg).style.width = r1(a / tot * 100) + '%'; }); }
+  if (tras) {
+    const tb = nuevo('tbody', '', tabla);
+    filas.forEach(f => { f.els = []; });
+    cols.forEach(c => {
+      const tr = nuevo('tr', `c-${c.cls}`, tb), th = nuevo('th', `c-${c.cls}`, tr);
+      th.scope = 'row';
+      const u = unidad(th, { col: c.id, fila: null, gi: c.i, gj: 0, id: 'h|' + c.id }); u.txt.innerHTML = M.t(c.nombre); u.fijo = true;
+      filas.forEach(f => { const td = nuevo('td', `c-${c.cls} f-${f.cls}`, tr); f.els.push(td); unidad(td, { col: c.id, fila: f.id, gi: c.i, gj: f.i + 1, id: celdaId(f.id, c.id) }); });
+    });
+  } else {
   const trH = nuevo('tr', '', nuevo('thead', '', tabla));
   cols.forEach(c => { const th = nuevo('th', `c-${c.cls}`, trH); th.scope = 'col'; const u = unidad(th, { col: c.id, fila: null, gi: 0, gj: c.i, id: 'h|' + c.id }); u.txt.innerHTML = M.t(c.nombre); u.fijo = true; });
   const tbody = nuevo('tbody', '', tabla);
-  filas.forEach(f => { const tr = nuevo('tr', `f-${f.cls}`, tbody); cols.forEach(c => unidad(nuevo('td', `c-${c.cls}`, tr), { col: c.id, fila: f.id, gi: f.i + 1, gj: c.i, id: celdaId(f.id, c.id) })); });
+  filas.forEach(f => { const tr = nuevo('tr', `f-${f.cls}`, tbody); f.els = [tr]; cols.forEach(c => unidad(nuevo('td', `c-${c.cls}`, tr), { col: c.id, fila: f.id, gi: f.i + 1, gj: c.i, id: celdaId(f.id, c.id) })); });
+  }
   const rejilla = {};
   U.forEach(u => { if (u.col) rejilla[u.gi + ',' + u.gj] = u; });
 
@@ -6314,11 +7467,14 @@ M.componente('figure.tabla-esquema', fig => {
   const vista = s => {
     const F = new Set(s.foco), T = new Set(s.tenue), O = new Set(s.ocultos), hay = F.size > 0, v = {};
     const en = (u, C) => !!u && (u.campo ? C.has(u.campo) : C.has(u.col) || (u.fila != null && C.has(u.fila)));
+    /* con orden=, los vecinos de una celda son los de su puesto */
+    let rej = rejilla, gi = u => u.gi, gj = u => u.gj;
+    if (s.orden) { const q = puestosTE(s), g = u => u.fila ? q[u.fila] + 1 : tras ? u.gj : u.gi; if (tras) gj = g; else gi = g; rej = {}; U.forEach(u => { if (u.col) rej[gi(u) + ',' + gj(u)] = u; }); }
     U.forEach(u => {
       const foco = en(u, F);
       let borde = '';
       if (foco && u.campo) borde = 'abid';
-      else if (foco) borde = [['a', -1, 0], ['b', 1, 0], ['i', 0, -1], ['d', 0, 1]].filter(([, di, dj]) => !en(rejilla[(u.gi + di) + ',' + (u.gj + dj)], F)).map(l => l[0]).join('');
+      else if (foco) borde = [['a', -1, 0], ['b', 1, 0], ['i', 0, -1], ['d', 0, 1]].filter(([, di, dj]) => !en(rej[(gi(u) + di) + ',' + (gj(u) + dj)], F)).map(l => l[0]).join('');
       v[u.id] = { oculto: en(u, O), foco, aten: hay && !foco, tenue: en(u, T), borde, txt: u.fijo ? null : (s.txt[u.id] || '') };
     });
     return v;
@@ -6327,16 +7483,35 @@ M.componente('figure.tabla-esquema', fig => {
   const marcar = (u, b) => { u.el.dataset.tenue = b.tenue ? 'si' : 'no'; u.el.dataset.foco = b.foco ? 'si' : 'no'; u.el.dataset.borde = b.borde; };
   const escribir = (u, t) => { u.txt.innerHTML = t ? M.t(t) : ''; };
   const OP = (b, n) => b.oculto ? 0 : b.aten ? n : 1;
+  /* cuánto se corre cada fila (px) para quedar en su puesto del estado s */
+  const EJE = tras ? 'x' : 'y';                             /* traspuesta, los casos viajan a los lados */
+  const desplTE = s => {
+    const q = puestosTE(s), out = {};
+    const lug = tras ? 'offsetLeft' : 'offsetTop', tam = tras ? 'offsetWidth' : 'offsetHeight';
+    let y = Math.min(...filas.map(f => f.els[0][lug]));
+    filas.slice().sort((a, b) => q[a.id] - q[b.id]).forEach(f => { out[f.id] = y - f.els[0][lug]; y += f.els[0][tam]; });
+    return out;
+  };
   const _ir = (s1, tl, at) => {
     const s0 = st;
     st = s1;
     const n = ATEN_D(), v0 = vista(s0), v1 = vista(s1);
     if (s0.ver !== s1.ver) tl.fromTo(raiz, { opacity: s0.ver ? 1 : 0 }, { opacity: s1.ver ? 1 : 0, duration: .45, immediateRender: false }, at);
+    /* ORDENAR: cada fila viaja a su puesto (se mide al animar, con la tabla ya a la vista) */
+    const q0 = puestosTE(s0), q1 = puestosTE(s1);
+    filas.forEach(f => { if (q0[f.id] !== q1[f.id] || (s0.orden && s1.orden && s0.orden.c !== s1.orden.c)) tl.fromTo(f.els, { [EJE]: () => desplTE(s0)[f.id] }, { [EJE]: () => desplTE(s1)[f.id], duration: .8, ease: MOV.cambio, immediateRender: false }, at); });
+    /* ESCALAR: las celdas que cuentan, fila por fila en el orden en que se ven */
+    const cuentan = U.filter(u => !u.fijo && u.fila && contarCols.has(u.col) && v0[u.id].txt !== v1[u.id].txt && cifraTE(v1[u.id].txt));
+    const rangos = [...new Set(cuentan.map(u => q1[u.fila]))].sort((a, b) => a - b);
     U.forEach(u => {
       const a = v0[u.id], b = v1[u.id];
       if (a.tenue !== b.tenue || a.foco !== b.foco || a.borde !== b.borde) tl.call(marcar, [u, b], at + .05);
       if (OP(a, n) !== OP(b, n)) tl.fromTo(u.caja, { opacity: OP(a, n) }, { opacity: OP(b, n), duration: .45, immediateRender: false }, at);
-      if (!u.fijo && a.txt !== b.txt) {
+      if (cuentan.includes(u)) {
+        const c1 = cifraTE(b.txt), c0 = cifraTE(a.txt), desde = c0 && c0.pre === c1.pre && c0.suf === c1.suf ? c0.v : 0, dec = Math.max(c1.d, c0 ? c0.d : 0);
+        const pinta = o => { u.txt.innerHTML = o.v === c1.v ? M.t(b.txt) : c1.pre + M.fmt(o.v, dec) + c1.suf; };
+        moverDatos(tl, at + rangos.indexOf(q1[u.fila]) * .22, { v: desde }, { v: c1.v }, pinta, .7);
+      } else if (!u.fijo && a.txt !== b.txt) {
         if (a.txt) tl.fromTo(u.txt, { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, at);
         const t = at + (a.txt ? .25 : 0);
         tl.call(escribir, [u, b.txt], t);
@@ -6345,6 +7520,33 @@ M.componente('figure.tabla-esquema', fig => {
     });
     tl.call(() => fig.dispatchEvent(new CustomEvent('tabla:cambio', { bubbles: true, detail: Object.assign(x.estado(), { figura: fig }) })), null, at + .5);
   };
+  /* la letra con el estilo «a los lados»: 34 px o, si la tabla llena no cabe, la más grande que quepa (nunca menos que la suya).
+     Se mide con el texto más largo que cada celda llega a tener en sus estados */
+  if (LADOS && letra < PISO_LADOS) {
+    const largo = {};
+    let s = inicial;
+    [null, ...estados].forEach(e => { if (e) s = siguiente(s, e); for (const id in s.txt) if (String(s.txt[id] || '').length > String(largo[id] || '').length) largo[id] = s.txt[id]; });
+    U.forEach(u => { if (!u.fijo) u.txt.innerHTML = largo[u.id] ? M.t(largo[u.id]) : ''; });
+    const esc = fig.closest('.escenario'), diap = fig.closest('.diapositiva, .secuencia'), e = (diap ? diap.getBoundingClientRect().width / 1920 : 1) || 1;
+    const cabeEn = () => {
+      if (U.some(u => { const t = u.txt.getBoundingClientRect(), c = u.el.getBoundingClientRect(); return t.width && t.right > c.right + 1; })) return false;
+      const b = raiz.getBoundingClientRect();
+      if (!esc) return !diap || (b.bottom - diap.getBoundingClientRect().top) / e <= 1000;
+      const f = fig.getBoundingClientRect();
+      return b.bottom <= f.bottom + 1;
+    };
+    const cabe = () => {
+      if (!esc) return cabeEn();
+      const antes = esc.getAttribute('style');
+      const ok = cajasEsc(fig, esc).every(([w, h]) => { esc.style.width = w + 'px'; esc.style.height = h + 'px'; return cabeEn(); });
+      if (antes == null) esc.removeAttribute('style'); else esc.setAttribute('style', antes);
+      return ok;
+    };
+    let l = PISO_LADOS;
+    for (; l > letra; l--) { raiz.style.setProperty('--te-letra', l + 'px'); if (cabe()) break; }
+    raiz.style.setProperty('--te-letra', l + 'px');
+    U.forEach(u => { if (!u.fijo) u.txt.innerHTML = ''; });
+  }
   const nombreDe = id => { const o = [...campos, ...cols, ...filas].find(q => q.id === id); return o ? o.k : id; };
   const x = { libre: null };
   Object.assign(x, {
@@ -6355,15 +7557,187 @@ M.componente('figure.tabla-esquema', fig => {
       const n = ATEN_D(), v = vista(st);
       gsap.set(raiz, { opacity: 0, y: 0 });
       U.forEach(u => { const b = v[u.id]; marcar(u, b); gsap.set(u.caja, { opacity: OP(b, n) }); gsap.set(u.txt, { opacity: 1 }); if (!u.fijo) escribir(u, b.txt); });
+      if (inicial.orden) { const d = desplTE(st); filas.forEach(f => gsap.set(f.els, { [EJE]: d[f.id] })); }
+      else if (fijas.size || contarCols.size || estados.some(e => e.orden)) gsap.set(filas.flatMap(f => f.els), { clearProps: 'transform' });
     },
-    entrada(tl, at) { tl.fromTo(raiz, { opacity: 0, y: 14 }, { opacity: inicial.ver ? 1 : 0, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at); },
+    entrada(tl, at) {
+      tl.fromTo(raiz, { opacity: 0, y: 14 }, { opacity: inicial.ver ? 1 : 0, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at);
+      if (inicial.orden) filas.forEach(f => tl.set(f.els, { [EJE]: () => desplTE(inicial)[f.id] }, at));
+    },
     pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
     aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a2) => _ir(siguiente(st, nn), t, a2)); },
     estado: () => {
       const s = clon(st || inicial), celdas = {};
       for (const id in s.txt) { if (!s.txt[id]) continue; const [a, b] = id.split('|'); if (b) (celdas[nombreDe(a)] = celdas[nombreDe(a)] || {})[nombreDe(b)] = s.txt[id]; else celdas[nombreDe(a)] = s.txt[id]; }
-      return { tenue: s.tenue.map(nombreDe), foco: s.foco.map(nombreDe), ocultos: s.ocultos.map(nombreDe), textos: celdas, ver: s.ver };
+      const q = puestosTE(s);
+      return { tenue: s.tenue.map(nombreDe), foco: s.foco.map(nombreDe), ocultos: s.ocultos.map(nombreDe), textos: celdas, ver: s.ver,
+        orden: s.orden ? nombreDe(s.orden.c) + ' ' + s.orden.dir : 'original', filas: filas.slice().sort((a, b) => q[a.id] - q[b.id]).map(f => f.k) };
     }
+  });
+  return x;
+});
+
+/* ======================= R2. párrafo que se arma ======================= */
+/* figure.parrafo (17 dic 2026; Clase 6 de Estadística PUJ 2027-1). El párrafo que se arma (esquema de la meta): frases
+   con huecos «{hueco}» que se llenan con su cifra, escritas una vez en datos/esquemas.js y de vuelta con data-esquema.
+   Las frases van en bloques (cada uno con su título opcional y sus frases seguidas en un párrafo). Los estados hacen
+   entrar frases (entra=), llenan huecos (llenar=hueco:texto) y ponen el foco: la frase que entra o se llena queda al
+   100 % y las ya vistas bajan al 60 % (foco= lo fija a mano; foco=no, todas al 100 %). Es HTML, de solo lectura: el
+   texto se parte solo y la letra (data-letra, 34 por defecto) no baja de 26. Sirve para el reporte de cualquier
+   resultado (las Clases 7 a 10, el párrafo que suma frases). */
+M.componente('figure.parrafo', fig => {
+  const op = base(fig, 'parrafo');
+  if (!op) return null;
+  const quien = quienEs('parrafo', fig);
+  /* bloques: [{ clave, titulo, frases: [{ clave, texto } o texto] }]; o solo frases (un bloque, con data-titulo) */
+  let nF = 0;
+  const frasesDe = l => (Array.isArray(l) ? l : listaBarra(l)).filter(o => o != null && o !== '').map(o => {
+    nF++;
+    const obj = o && typeof o === 'object', k = obj && o.clave != null ? String(o.clave) : 'f' + nF;
+    return { k, cls: nombreClase(k), texto: String(obj ? o.texto ?? '' : o), i: nF - 1, id: 'f:' + k };
+  });
+  const bl = leer(op('bloques'));
+  const bloques = Array.isArray(bl) && bl.length
+    ? bl.map((b, i) => { const k = String(b.clave ?? 'b' + (i + 1)); return { k, cls: nombreClase(k), titulo: b.titulo != null ? String(b.titulo) : '', lineas: si(b.lineas, false), frases: frasesDe(leer(b.frases) ?? []) }; })
+    : [{ k: 'b1', cls: 'b1', titulo: op('titulo') != null ? String(op('titulo')) : '', lineas: si(op('lineas'), false), frases: frasesDe(leer(op('frases')) ?? []) }];
+  const F = bloques.flatMap(b => b.frases.map(f => Object.assign(f, { b })));
+  if (!F.length) { avisar(`${quien}: faltan las frases (data-frases, o frases o bloques en su esquema)`); return null; }
+  const HUECOS = new Set();
+  F.forEach(f => { f.huecos = [...f.texto.matchAll(/\{([\w-]+)\}/g)].map(m => m[1]); f.huecos.forEach(h => HUECOS.add(h)); });
+  /* a quién nombra un estado: una frase (su clave o su número), un bloque (sus frases) o todas */
+  const REF = new Map();
+  const anotar = (r, ids) => { r = String(r).toLowerCase(); if (r && !REF.has(r)) REF.set(r, ids); };
+  F.forEach((f, i) => [f.k, f.cls, String(i + 1), 'f' + (i + 1)].forEach(r => anotar(r, [f.id])));
+  bloques.forEach(b => [b.k, b.cls].forEach(r => anotar(r, b.frases.map(f => f.id))));
+  const lista = v => {
+    const s = String(v ?? '').trim();
+    if (!s || /^no$/i.test(s)) return [];
+    if (/^tod[oa]s?$/i.test(s)) return F.map(f => f.id);
+    const out = [];
+    s.split(/[\s,]+/).filter(Boolean).forEach(t => { const r = REF.get(t.toLowerCase()); if (r) out.push(...r); else avisar(`${quien}: «${t}» no es una frase (${F.map(f => f.k).join(', ')}) ni un bloque (${bloques.map(b => b.k).join(', ')})`); });
+    return [...new Set(out)];
+  };
+  /* los textos de los huecos: «hueco:texto; hueco:texto», una ruta a un objeto { hueco: texto } o el objeto; «no» los vacía */
+  const leerTexto = t => { t = String(t ?? '').trim(); if (/^no$/i.test(t)) return ''; if (RUTA.test(t)) { const r = leer(t); return r == null ? '' : String(r); } return t; };
+  const textos = v => {
+    const out = {};
+    if (v == null) return out;
+    let x = typeof v === 'string' ? v.trim() : v;
+    if (typeof x === 'string' && (RUTA.test(x) || /^[{[]/.test(x))) x = leer(x);
+    if (x && typeof x === 'object') { for (const h in x) { if (HUECOS.has(h)) out[h] = leerTexto(x[h]); else avisar(`${quien}: «${h}» no es un hueco (${[...HUECOS].join(', ')})`); } return out; }
+    const s = String(x ?? '').trim();
+    if (!s) return out;
+    if (/^no$/i.test(s)) { HUECOS.forEach(h => { out[h] = ''; }); return out; }
+    s.split(/;(?=\s*[\w-]+\s*:)/).forEach(parte => {
+      const i = parte.indexOf(':'), h = i > 0 ? parte.slice(0, i).trim() : '';
+      if (!HUECOS.has(h)) { avisar(`${quien}: «${parte.trim()}» va como «hueco:texto» (${[...HUECOS].join(', ')})`); return; }
+      out[h] = leerTexto(parte.slice(i + 1));
+    });
+    return out;
+  };
+
+  /* ---------- estados ---------- */
+  const CLAVES_E = ['entra', 'sale', 'llenar', 'foco', 'ver'];
+  const normal = e => {
+    const o = {};
+    for (const k0 in e) {
+      const k = k0.trim(), v = String(e[k0] ?? '').trim();
+      if (!CLAVES_E.includes(k)) { avisar(`${quien}: estado con «${k}» desconocido (${CLAVES_E.join(', ')})`); continue; }
+      if (k === 'llenar') o.txt = textos(v);
+      else if (k === 'ver') o.ver = si(v, true);
+      else o[k] = lista(v);
+    }
+    return o;
+  };
+  const estados = estadosDe(op).map(normal);
+  const clon = s => JSON.parse(JSON.stringify(s));
+  const auto = si(op('focoAuto'), true);
+  const inicial = { ver: true, ocultas: lista(op('ocultas')), foco: lista(op('foco')), txt: textos(op('llenar')) };
+  /* lo que entra o se llena toma el foco (si el estado no dice foco=) */
+  const siguiente = (s0, e) => {
+    const s = clon(s0), cambia = new Set();
+    if (e.entra) { e.entra.forEach(id => { if (s.ocultas.includes(id)) cambia.add(id); }); s.ocultas = s.ocultas.filter(id => !e.entra.includes(id)); }
+    if (e.sale) s.ocultas = [...new Set([...s.ocultas, ...e.sale])];
+    if (e.txt) for (const h in e.txt) { if ((s.txt[h] || '') !== e.txt[h]) F.forEach(f => { if (f.huecos.includes(h)) cambia.add(f.id); }); s.txt[h] = e.txt[h]; }
+    if (e.ver != null) s.ver = e.ver;
+    if (e.foco) s.foco = e.foco;
+    else if (auto && cambia.size) s.foco = [...cambia];
+    return s;
+  };
+
+  /* ---------- el HTML ---------- */
+  const nuevo = (tag, cls, padre) => { const e = document.createElement(tag); if (cls) e.className = cls; padre.append(e); return e; };
+  [...fig.children].forEach(c => { if (!c.matches('script, figcaption')) c.remove(); });
+  fig.classList.add('d-parrafo');
+  const raiz = nuevo('div', 'pa-raiz', fig);
+  const figcap = fig.querySelector(':scope > figcaption');
+  if (figcap) fig.append(figcap);
+  const anchoOp = num(op('ancho'), 0);
+  if (anchoOp) raiz.style.maxWidth = anchoOp + 'px';
+  raiz.style.setProperty('--pa-letra', Math.max(LETRA_MIN, num(op('letra'), 34)) + 'px');
+  const HUE = {};
+  bloques.forEach(b => {
+    b.el = nuevo('div', `pa-bloque b-${b.cls}`, raiz);
+    if (b.titulo) { b.tit = nuevo('p', 'pa-titulo', b.el); b.tit.innerHTML = M.t(b.titulo); }
+    const p = nuevo('p', 'pa-texto' + (b.lineas ? ' lineas' : ''), b.el);
+    b.frases.forEach((f, j) => {
+      if (j) p.append(' ');
+      f.el = nuevo('span', `pa-frase f-${f.cls}`, p);
+      M.t(f.texto).split(/(\{[\w-]+\})/).filter(Boolean).forEach(t => {
+        const m = t.match(/^\{([\w-]+)\}$/);
+        if (!m) { nuevo('span', '', f.el).innerHTML = t; return; }
+        const h = nuevo('span', `pa-hueco h-${nombreClase(m[1])} vacio`, f.el);
+        h.dataset.hueco = m[1];
+        (HUE[m[1]] = HUE[m[1]] || []).push(h);
+      });
+    });
+  });
+
+  /* ---------- lo que se ve en cada estado ---------- */
+  let st = null;
+  const OPF = (s, f, n) => s.ocultas.includes(f.id) ? 0 : s.foco.length && !s.foco.includes(f.id) ? n : 1;
+  const OPB = (s, b, n) => Math.max(0, ...b.frases.map(f => s.ocultas.includes(f.id) ? 0 : 1)) * (s.foco.length && !b.frases.some(f => s.foco.includes(f.id)) ? n : 1);
+  const escribir = (h, t) => { h.innerHTML = t ? M.t(t) : ''; h.classList.toggle('vacio', !t); h.classList.toggle('lleno', !!t); };
+  const _ir = (s1, tl, at) => {
+    const s0 = st;
+    st = s1;
+    const n = ATEN_D();
+    if (s0.ver !== s1.ver) tl.fromTo(raiz, { opacity: s0.ver ? 1 : 0 }, { opacity: s1.ver ? 1 : 0, duration: .45, immediateRender: false }, at);
+    F.forEach(f => { const a = OPF(s0, f, n), b = OPF(s1, f, n); if (a !== b) tl.fromTo(f.el, { opacity: a }, { opacity: b, duration: .45, immediateRender: false }, at); });
+    bloques.forEach(b => { if (!b.tit) return; const a = OPB(s0, b, n), c = OPB(s1, b, n); if (a !== c) tl.fromTo(b.tit, { opacity: a }, { opacity: c, duration: .45, immediateRender: false }, at); });
+    /* APARECER: el hueco se llena (lo de antes se va primero) */
+    let k = 0;
+    HUECOS.forEach(h => {
+      const a = s0.txt[h] || '', b = s1.txt[h] || '';
+      if (a === b) return;
+      const t = at + (k++) * .15 + (a ? .25 : 0);
+      (HUE[h] || []).forEach(el => {
+        if (a) tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, t - .25);
+        tl.call(escribir, [el, b], t);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, t);
+      });
+    });
+    tl.call(() => fig.dispatchEvent(new CustomEvent('parrafo:cambio', { bubbles: true, detail: Object.assign(x.estado(), { figura: fig }) })), null, at + .5);
+  };
+  const nombreDe = id => id.slice(2);
+  const x = { libre: null };
+  Object.assign(x, {
+    /* queda ya en su estado inicial (sin verse): la entrada solo la muestra */
+    reset() {
+      pararLibre(x);
+      st = clon(inicial);
+      const n = ATEN_D();
+      gsap.set(raiz, { opacity: 0, y: 0 });
+      F.forEach(f => gsap.set(f.el, { opacity: OPF(st, f, n) }));
+      bloques.forEach(b => { if (b.tit) gsap.set(b.tit, { opacity: OPB(st, b, n) }); });
+      HUECOS.forEach(h => (HUE[h] || []).forEach(el => { escribir(el, st.txt[h] || ''); gsap.set(el, { opacity: 1 }); }));
+    },
+    entrada(tl, at) { tl.fromTo(raiz, { opacity: 0, y: 14 }, { opacity: inicial.ver ? 1 : 0, y: 0, duration: .6, ease: MOV.entrada, immediateRender: false }, at); },
+    pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at)),
+    aplicar(e, tl, at) { const nn = typeof e === 'string' ? normal(cambios(e)) : normal(e); correr(x, tl, at, (t, a2) => _ir(siguiente(st, nn), t, a2)); },
+    estado: () => { const s = clon(st || inicial); return { ocultas: s.ocultas.map(nombreDe), foco: s.foco.map(nombreDe), textos: Object.fromEntries(Object.entries(s.txt).filter(([, t]) => t)), ver: s.ver }; },
+    /* el párrafo tal como se lee (sin las frases ocultas), para copiarlo o comprobarlo */
+    texto: () => { const s = st || inicial; return F.filter(f => !s.ocultas.includes(f.id)).map(f => sinTags(f.texto.replace(/\{([\w-]+)\}/g, (m0, h) => s.txt[h] || '__'))).join(' '); }
   });
   return x;
 });
@@ -6908,8 +8282,8 @@ function asasDe(fig, x_, o) {
   const nueva = a => {
     const el = a.g;
     a.libre = false;
-    el.addEventListener('pointerdown', e => {
-      if (e.button > 0 || !a.libre) return;
+    const tomar = (a, e) => {
+      const el = a.g;
       e.preventDefault(); e.stopPropagation();
       if (a.fijo) { o.intento(a); return; }
       o.soltar(); pararLibre(x_);
@@ -6917,6 +8291,12 @@ function asasDe(fig, x_, o) {
       try { el.setPointerCapture(e.pointerId); } catch (err) { /* sin captura, sigue con los eventos del elemento */ }
       const v = o.valorEn(a, e);
       if (v != null) mano(a, v, false);
+    };
+    /* con asas encimadas (o.cercana), se toma la que está más cerca del toque y no la que quedó encima */
+    el.addEventListener('pointerdown', e => {
+      if (e.button > 0 || !a.libre) return;
+      const b = o.cercana ? o.cercana(e) : null;
+      tomar(b && b.libre ? b : a, e);
     });
     el.addEventListener('pointermove', e => { if (quien !== a) return; const v = o.valorEn(a, e); if (v != null) mano(a, v, false); });
     const fin = e => {
@@ -6960,8 +8340,16 @@ function asasDe(fig, x_, o) {
    estira: dominio=). El cero es un tirador que corre la numeración mientras las marcas se quedan (cero=<valor>), o está
    fijo, con candado (data-cero="fijo"). Sobre la regla se comparan diferencias (el tramo entre dos marcas, que no cambia al
    correr el cero) y proporciones (copias del tramo desde el cero, «× 2», que sí cambian). Todo lo que se ve es una función
-   de los valores en vivo (pintar): el estado se reconstruye igual al ir que al volver y el arrastre lo recalcula. */
-M.componente('figure.medida', fig => {
+   de los valores en vivo (pintar): el estado se reconstruye igual al ir que al volver y el arrastre lo recalcula.
+   13 dic 2026 (puerta 3 de la Clase 4 de Estadística PUJ 2027-1): el diagrama de puntos, puntos= (un punto pequeño por
+   valor, por encima de la marca, que se apila cuando el valor se repite: «puntos=4 4 6» los pone, «puntos=+6» suma uno,
+   que queda en el principal, y «puntos=no» los quita; en la continua, cada punto en su decimal), y dominio= más allá de
+   «de» y «a» (la discreta de 0 a 5 se estira a «dominio=0 6» y sus marcas llegan hasta ahí).
+   14 dic 2026 (puerta 3 de la Clase 4 de Estadística PUJ 2027-1, la D21): los rangos, rangos= (bandas bajo la regla, entre
+   los límites que se den, cada una con su rótulo y la cuenta de los puntos que caen en ella; los puntos del diagrama bajan
+   a su banda y se alinean en el centro: pierden su lugar exacto, TRANSFORMAR; «rangos=no» los devuelve). Sirve para agrupar
+   una variable en clases: histogramas y tablas de frecuencias. Y «puntos=DATOS.…» toma la lista de los datos. */
+M.componente('figure.medida', conLetra(fig => {
   const op = base(fig, 'medida');
   if (!op) return null;
   const quien = quienEs('medida', fig);
@@ -6975,12 +8363,15 @@ M.componente('figure.medida', fig => {
   /* el paso de las marcas numeradas: una potencia de 10 con diez tramos o menos (la mitad si quedan menos de cuatro) */
   const pasoDe = (de, a) => { let p = Math.pow(10, Math.ceil(Math.log10((a - de) / 10) - 1e-9)); if ((a - de) / p < 4) p /= 2; return p; };
   const reglas = (rOp || [{ clave: 'regla', de: op('de'), a: op('a'), decimales: op('decimales'), marcasCada: op('marcasCada') }]).map((o, i) => {
-    const de = num(o.de, 0), a = num(o.a, 10), k = String(o.clave ?? i + 1);
-    const paso = a > de ? Math.abs(num(o.marcasCada, 0)) || (discreta ? salto : pasoDe(de, a)) : 1;
-    const dec = Math.max(0, Math.round(num(o.decimales, discreta ? M.decimales(String(op('salto') ?? '1')) : 0)));
-    return { i, k, cls: nombreClase(k), rotulo: String(o.rotulo ?? ''), de, a, paso, dec, decPaso: M.decimales(String(+paso.toFixed(8))) };
+    /* (14 dic) una regla de letras en paralelo: «letras: "D I A S E"», de abajo arriba; va de 1 a n de a 1 y se lee con su letra */
+    const L = !paralelo || o.letras == null ? null : Array.isArray(o.letras) ? o.letras.map(String) : String(o.letras).trim().split(/\s+/).filter(Boolean);
+    const de = num(o.de, L ? 1 : 0), a = num(o.a, L ? de + L.length - 1 : 10), k = String(o.clave ?? i + 1);
+    const paso = L ? 1 : a > de ? Math.abs(num(o.marcasCada, 0)) || (discreta ? salto : pasoDe(de, a)) : 1;
+    const dec = L ? 0 : Math.max(0, Math.round(num(o.decimales, discreta ? M.decimales(String(op('salto') ?? '1')) : 0)));
+    return { i, k, cls: nombreClase(k), rotulo: String(o.rotulo ?? ''), de, a, paso, dec, decPaso: M.decimales(String(+paso.toFixed(8))), letras: L && L.length ? L : null };
   });
   if (reglas.some(r => !(r.a > r.de))) { avisar(`${quien}: cada regla va de «de» a «a», con «a» mayor (data-de, data-a o data-reglas)`); return null; }
+  reglas.forEach(r => { if (r.letras && r.letras.length !== r.a - r.de + 1) avisar(`${quien}: la regla «${r.k}» tiene ${r.letras.length} letras y va de ${r.de} a ${r.a}`); });
   const R0 = reglas[0];
   if (discreta && (R0.a - R0.de) / salto > 40) { avisar(`${quien}: ${Math.round((R0.a - R0.de) / salto) + 1} valores no caben en una regla discreta; agrande data-salto`); return null; }
   const reglaDe = t => reglas.find(r => r.k === String(t).trim() || r.cls === nombreClase(t));
@@ -6989,7 +8380,8 @@ M.componente('figure.medida', fig => {
   const menores = !discreta && si(op('menores'), true);
   /* un número con los decimales que necesita, entre min y dec («4,0», «4,15», «4,152») */
   const corto = (v, dec, min) => { v = +(+v).toFixed(dec); let d = Math.min(min, dec); while (d < dec && +v.toFixed(d) !== v) d++; return M.fmt(v, d); };
-  const lectura = (v, R) => paralelo ? M.fmt(v, R.dec) : corto(v, R.dec, decMin);
+  const leeR = (v, R) => R.letras ? (R.letras[Math.round(v - R.de)] ?? '') : M.fmt(v, R.dec);
+  const lectura = (v, R) => paralelo ? leeR(v, R) : corto(v, R.dec, decMin);
 
   /* ---------- el cero: tirador (data-cero="<valor>") o candado (data-cero="fijo") ---------- */
   const ceroOp = paralelo ? null : op('cero'), fijo = /^fijo$/i.test(String(ceroOp ?? '').trim());
@@ -7021,7 +8413,19 @@ M.componente('figure.medida', fig => {
   const C = Object.fromEntries(casos.map(c => [c.k.toLowerCase(), c]));
   const caso = (t, callar) => { const c = C[String(t).toLowerCase().trim()]; if (!c && !callar) avisar(`${quien}: «${t}» no es una de sus marcas (${casos.map(q => q.k).join(', ')})`); return c || null; };
   const grano = R => discreta ? salto : Math.pow(10, -R.dec);
-  const red = (v, R) => { const g = grano(R); return Math.max(R.de, Math.min(R.a, +(R.de + Math.round((v - R.de) / g) * g).toFixed(8))); };
+  /* hasta dónde llega una marca: la regla y, en una sola regla, lo que sus dominios estiren más allá (13 dic) */
+  const ext = { de: R0.de, a: R0.a };
+  if (!paralelo) [...estadosDe(op), cambios(String(op('inicial') ?? ''))].forEach(e => {
+    for (const k in e) if (k.trim() === 'dominio' && !/^no$/i.test(String(e[k] ?? '').trim())) { const l = numeros(String(e[k] ?? '')); if (l.length === 2 && l[1] > l[0]) { ext.de = Math.min(ext.de, l[0]); ext.a = Math.max(ext.a, l[1]); } }
+  });
+  const red = (v, R) => { const g = grano(R), L = R === R0 ? ext : R; return Math.max(L.de, Math.min(L.a, +(R.de + Math.round((v - R.de) / g) * g).toFixed(8))); };
+  /* (14 dic) las bandas de rangos de los datos: «rangos» = [{ de, a, rotulo }]; un estado «rangos=si» las pone todas */
+  const rgDatos = (() => {
+    const v = paralelo || op('rangos') == null ? null : leer(op('rangos'));
+    return Array.isArray(v) ? v.filter(o => o && typeof o === 'object' && num(o.a, NaN) > num(o.de, NaN)).map(o => ({ de: num(o.de, 0), a: num(o.a, 0), rotulo: String(o.rotulo ?? '') })) : [];
+  })();
+  /* un valor cae en la banda i si está entre sus límites (el de arriba queda fuera, salvo en la última) */
+  const enBanda = (p, l, i) => p >= l[i][0] - 1e-9 && (p < l[i][1] - 1e-9 || (i === l.length - 1 && p <= l[i][1] + 1e-9));
   const desOp = op('desempeno'), tonoDes = desOp && typeof desOp === 'object' && TONOS.includes(desOp.tono) ? desOp.tono : 'principal';
 
   /* ---------- estados ---------- */
@@ -7032,7 +8436,7 @@ M.componente('figure.medida', fig => {
     if (l.length !== 2 || l[0] === l[1]) { avisar(`${quien}: ${que}=«${v}» pide dos marcas (${que}=a b)`); return null; }
     return l;
   };
-  const CLAVES_E = ['marca', 'tono', 'cero', 'dominio', 'diferencia', 'veces', 'negar', 'resaltar', 'bajo-piso', 'piso', 'techo', 'desempeno', 'atenuar', 'foco', 'cifras', 'arrastrar', 'ver'];
+  const CLAVES_E = ['marca', 'tono', 'cero', 'dominio', 'diferencia', 'veces', 'negar', 'resaltar', 'bajo-piso', 'piso', 'techo', 'desempeno', 'atenuar', 'foco', 'cifras', 'arrastrar', 'ver', 'puntos', 'alinear', 'rangos', 'candado'];
   const soloUna = k => { if (paralelo) avisar(`${quien}: ${k}= es de una sola regla (sin data-reglas)`); return !paralelo; };
   const normal = e => {
     const o = {};
@@ -7069,7 +8473,27 @@ M.componente('figure.medida', fig => {
         v.split(/\s+/).forEach(t => { if (/^veces$/i.test(t)) o.negV = true; else if (Number.isFinite(num(t, NaN)) && soloUna(k)) o.negP = num(t, 0); else avisar(`${quien}: negar=«${t}» (un valor de la regla, veces o no)`); });
       }
       else if (k === 'resaltar') { if (!soloUna(k)) continue; const l = no ? [] : numeros(v); if (no) o.resal = null; else if (l.length === 2 && l[1] > l[0]) o.resal = l; else avisar(`${quien}: resaltar=«${v}» (resaltar=2 3, o no)`); }
+      else if (k === 'puntos') {                          /* el diagrama de puntos: la lista entera, «+v» (suma) o no */
+        if (!soloUna(k)) continue;
+        if (no) { o.pts = []; o.ptsU = false; continue; }
+        /* (14 dic) «puntos=DATOS.medidas.edad.personas»: la lista sale de los datos */
+        const mas = v[0] === '+', deRuta = RUTA.test(v.replace(/^\+/, '').trim());
+        const l = deRuta ? numeros(v.replace(/^\+/, '').trim()) : v.replace(/\+/g, ' ').trim().split(/\s+/).filter(Boolean).map(t => num(t, NaN));
+        if (!l.length || !l.every(Number.isFinite)) { avisar(`${quien}: puntos=«${v}» (puntos=4 4 6, puntos=+6 o no)`); continue; }
+        if (mas) o.ptsMas = l.map(x => red(x, R0)); else { o.pts = l.map(x => red(x, R0)); o.ptsU = false; }
+      }
+      /* (14 dic) los rangos: los límites en orden («18 30 50 80» da tres bandas), «si» (los de sus datos) o no */
+      else if (k === 'rangos') {
+        if (!soloUna(k)) continue;
+        if (no) { o.rg = null; continue; }
+        if (/^(s[ií]|tod[oa]s)$/i.test(v)) { if (rgDatos.length) o.rg = rgDatos.map(b => [b.de, b.a]); else avisar(`${quien}: rangos=si pide «rangos» en sus datos ([{ de, a, rotulo }])`); continue; }
+        const l = numeros(v);
+        if (l.length >= 2 && l.every((x, i) => Number.isFinite(x) && (!i || x > l[i - 1]))) o.rg = l.slice(1).map((x, i) => [l[i], x]);
+        else avisar(`${quien}: rangos=«${v}» (los límites en orden: rangos=18 30 50 80; si, con «rangos» en sus datos; o no)`);
+      }
       else if (k === 'bajo-piso' || k === 'piso' || k === 'techo') o[k === 'bajo-piso' ? 'bajo' : k] = si(v, true);
+      /* (14 dic; cosecha de la Clase 4) el dibujo del candado del cero fijo se va o vuelve con un fundido; la raya del cero se queda */
+      else if (k === 'candado') { if (fijo) o.cand = si(v, true); else avisar(`${quien}: candado= es para una regla con data-cero="fijo"`); }
       else if (k === 'desempeno') {
         if (!paralelo) { avisar(`${quien}: desempeno= es de las reglas en paralelo (data-reglas)`); continue; }
         if (no) { o.des = null; continue; }
@@ -7082,6 +8506,13 @@ M.componente('figure.medida', fig => {
       }
       else if (k === 'foco') { const t = v.toLowerCase(); if (no) o.foco = 'no'; else if (t === 'valores' || t === 'regla') o.foco = t; else avisar(`${quien}: foco=«${v}» (valores, regla o no)`); }
       else if (k === 'cifras') o.cifras = si(v, true);
+      /* (14 dic) en paralelo: «alinear=valores 0 12» pone cada regla en su rango sobre un eje de valores común (las que se
+         pasan del eje siguen con una flecha); «alinear=no» vuelve a piso con piso y techo con techo (TRANSFORMAR) */
+      else if (k === 'alinear') {
+        if (!paralelo) { avisar(`${quien}: alinear= es de varias reglas en paralelo (data-reglas)`); continue; }
+        const l = v.split(/\s+/).filter(t => !/^valores?$/i.test(t)).map(M.numero);
+        if (no || /^(recorrido|piso)/i.test(v)) o.alin = null; else if (l.length === 2 && l[1] > l[0]) o.alin = l; else avisar(`${quien}: alinear=«${v}» (alinear=valores 0 12, o no)`);
+      }
       else if (k === 'arrastrar') {
         o.arr = no ? [] : /^tod[oa]s?$/i.test(v) ? [...casos.map(c => c.id), 'cero', 'des'] : v.split(/[\s,]+/).filter(Boolean).map(t => { if (/^cero$/i.test(t)) return 'cero'; if (/^desempe/i.test(t)) return 'des'; const c = caso(t); return c && c.id; }).filter(Boolean);
       }
@@ -7093,14 +8524,15 @@ M.componente('figure.medida', fig => {
   const ultimo = { cero: -1, des: -1 };
   estados.forEach((e, i) => { if (e.m) for (const k in e.m) C[k.toLowerCase()].ultimo = i; if (e.cero != null) ultimo.cero = i; if (e.des !== undefined) ultimo.des = i; });
   const clon = s => JSON.parse(JSON.stringify(s));
-  const CAMPOS = ['cero', 'dom', 'dif', 'veces', 'negP', 'negV', 'resal', 'bajo', 'piso', 'techo', 'des', 'aten', 'foco', 'cifras', 'arr', 'ver', 'n'];
+  const CAMPOS = ['cero', 'dom', 'dif', 'veces', 'negP', 'negV', 'resal', 'bajo', 'piso', 'techo', 'des', 'aten', 'foco', 'cifras', 'arr', 'ver', 'n', 'pts', 'ptsU', 'alin', 'rg', 'cand'];
   const llanoS = { ver: true, n: 0, m: Object.fromEntries(casos.map(c => [c.k, null])), tono: Object.fromEntries(casos.map(c => [c.k, c.tono])), cero: c0, dom: null, dif: null, veces: [],
-    negP: null, negV: false, resal: null, bajo: false, piso: false, techo: false, des: null, aten: [], foco: 'no', cifras: si(op('cifras'), true), arr: [] };
+    negP: null, negV: false, resal: null, bajo: false, piso: false, techo: false, des: null, aten: [], foco: 'no', cifras: si(op('cifras'), true), arr: [], pts: [], ptsU: false, alin: null, rg: null, cand: true };
   const siguiente = (s0, e) => {
     const s = clon(s0);
     if (e.m) Object.assign(s.m, e.m);
     if (e.tono) Object.assign(s.tono, e.tono);
     CAMPOS.forEach(q => { if (e[q] !== undefined) s[q] = e[q]; });
+    if (e.ptsMas) { s.pts = s.pts.concat(e.ptsMas); s.ptsU = true; }
     return s;
   };
   /* el estado inicial va en data-inicial, con la gramática de un estado («marca=a b; diferencia=a b») */
@@ -7111,9 +8543,14 @@ M.componente('figure.medida', fig => {
   const usaVeces = Math.max(anot && !paralelo ? 1 : 0, ...todosS.map(e => (e.veces || []).length));
   const usaDif = anot || todosS.some(e => e.dif);
   const bajoOp = op('bajoPiso'), usaBajo = (bajoOp != null && si(bajoOp, true)) || todosS.some(e => e.bajo);
+  /* la pila más alta del diagrama de puntos en esta aparición (para guardarle su alto) */
+  const maxPila = (() => { let s = inicial, m = 0; const mira = () => { const n = {}; s.pts.forEach(p => { const k = String(p); n[k] = (n[k] || 0) + 1; m = Math.max(m, n[k]); }); }; mira(); estados.forEach(e => { s = siguiente(s, e); mira(); }); return m; })();
 
   /* ---------- geometría: fija para la figura (el mismo dibujo en cada recorrido) ---------- */
+  const L_ = letraDe(), { T, X: DL, S: SANS, MO: MONO } = L_, D26 = DL(26), D28 = DL(28);   /* cuánto crece cada texto con el piso del estilo (0 sin él) */
   const W = num(op('ancho'), 1400), MG = 8;
+  /* (14 dic) la distancia entre reglas en paralelo (data-fila; 106 por defecto, 80 como mínimo) */
+  const FILA = (paralelo ? Math.max(80, num(op('fila'), 106)) : 106) + D26 * 1.6;
   const nombre = String(op('nombre') ?? '').trim();
   const FR = SANS(28), FN = MONO(26), FU = SANS(26);
   const wRot = paralelo ? Math.ceil(Math.max(0, ...reglas.map(r => r.rotulo ? ancho(sinTags(M.t(r.rotulo)), FR) : 0))) : 0;
@@ -7122,26 +8559,46 @@ M.componente('figure.medida', fig => {
   const bajoU = Number.isFinite(num(bajoOp, NaN)) ? num(bajoOp, 0) : 0;
   const wBajo = !usaBajo ? 0 : paralelo ? 110 : bajoU > 0 ? (x1 - xIzq) * bajoU / (R0.a - R0.de + bajoU) : (x1 - xIzq) * .2;
   const x0 = xIzq + wBajo;
+  if (sonda) {                                          /* los números de la regla no se pisan ni se quitan para que quepan */
+    const anchoN = (de, a, paso, d) => { let m = 0; for (let v = de, i = 0; v <= a + 1e-9 && i < 400; v += paso, i++) m = Math.max(m, ancho(M.fmt(+v.toFixed(8), d), FN)); return m; };
+    if (x1 - x0 < 300 || (nombre && ancho(sinTags(M.t(nombre)), SANS(28, 600)) > W - 2 * MG)) falla();
+    if (paralelo) reglas.forEach(R => { const px = R.paso / (R.a - R.de) * (x1 - x0), w = R.letras ? Math.max(...R.letras.map(l => ancho(l, FN))) : anchoN(R.de, R.a, R.paso, R.decPaso); if (w + 8 > Math.max(1, Math.ceil(60 / px)) * px) falla(); });
+    else [[R0.de, R0.a], ...todosS.map(e => e.dom).filter(Boolean)].forEach(([de, a]) => { const px = R0.paso / (a - de) * (x1 - x0); if (anchoN(de, a, R0.paso, R0.decPaso) + 8 > Math.max(1, Math.ceil(56 / px)) * px) falla(); });
+  }
   if (x1 - x0 < 300) avisar(`${quien}: la regla queda de ${Math.round(x1 - x0)} px; agrande data-ancho (${W})`);
+  /* (14 dic) los rangos: los puntos de cada banda van en renglones, centrados; cuántos renglones pide la banda más llena */
+  const PASO_RG = 24;
+  const porRenglon = b => Math.max(1, Math.floor(((b[1] - b[0]) / (R0.a - R0.de) * (x1 - x0) - 22) / PASO_RG));
+  const filasRg = (() => {
+    if (paralelo) return 0;
+    let s = inicial, m = 0;
+    const mira = () => { if (s.rg) s.rg.forEach((b, i) => { m = Math.max(m, 1, Math.ceil(s.pts.filter(p => enBanda(p, s.rg, i)).length / porRenglon(b))); }); };
+    mira(); estados.forEach(e => { s = siguiente(s, e); mira(); });
+    return m;
+  })();
   let y = 4, yNom = 0;
-  if (nombre) { yNom = y + 18; y += 50; }
+  if (nombre) { yNom = y + 18 + D28 / 2; y += 50 + D28; }
   const G = {};
   if (!paralelo) {
     const dosFilas = casos.length > 1;
-    G.yT = y + (dosFilas ? 30 : 0) + 18 + 68; G.yL = G.yT + 46; y = G.yT + 64;
-    if (hayTir || fijo || pisoV != null || techoV != null) { G.yK = y + 20; y += 48; }
-    G.yV = Array.from({ length: usaVeces }, (_, i) => y + 18 + i * 42); y += usaVeces * 42;
-    if (usaDif) { G.yD = y + 16; G.yDR = y + 50; y += 70; }
+    /* los puntos van por encima de la cabeza de la marca (60 px sobre la línea, 19 px por punto): si no caben, la regla baja */
+    if (maxPila) y += Math.max(0, 70 + (maxPila - 1) * 19 - 86 - D26 - (dosFilas ? 30 + D26 : 0) - (nombre ? 0 : 4));
+    G.yT = y + (dosFilas ? 30 + D26 : 0) + 18 + 68 + D26; G.yL = G.yT + 46 + D26 / 2; y = G.yT + 64 + D26;
+    if (hayTir || fijo || pisoV != null || techoV != null) { G.yK = y + 20 + D26 / 2; y += 48 + D26; }
+    G.yV = Array.from({ length: usaVeces }, (_, i) => y + 18 + D28 / 2 + i * (42 + D28)); y += usaVeces * (42 + D28);
+    if (usaDif) { G.yD = y + 16; G.yDR = y + 50 + D28 / 2; y += 70 + D28; }
+    if (filasRg) { G.yR = y + 12; G.hR = 44 + (filasRg - 1) * 22; G.yRR = G.yR + G.hR + 26 + D26 / 2; G.yRC = G.yRR + 38 + (D26 + DL(30)) / 2; y = G.yRC + 20 + DL(30) / 2; }
   } else {
-    G.yTop = y + 14; y += 34; G.yFin = y + 40 + (reglas.length - 1) * 106;
-    reglas.forEach((r, i) => { r.y = y + 40 + i * 106; });
-    y = reglas[reglas.length - 1].y + 60;
+    G.yTop = y + 14; y += 34; G.yFin = y + 40 + D26 + (reglas.length - 1) * FILA;
+    reglas.forEach((r, i) => { r.y = y + 40 + D26 + i * FILA; });
+    y = reglas[reglas.length - 1].y + 60 + D26;
     if (usaDif) { G.yD = y + 12; y += 30; }
   }
   const H = Math.ceil(y + 6);
 
   /* ---------- el SVG ---------- */
   const svg = lienzoSVG(fig, W, H, 'd-medida');
+  L_.poner(svg);
   svg.classList.add(paralelo ? 'paralelo' : discreta ? 'discreta' : 'continua');
   const raiz = M.svg('g', { class: 'd-raiz' }, svg);
   const linea4 = (l, xA, yA, xB, yB) => { l.setAttribute('x1', r1(xA)); l.setAttribute('y1', r1(yA)); l.setAttribute('x2', r1(xB)); l.setAttribute('y2', r1(yB)); };
@@ -7162,7 +8619,7 @@ M.componente('figure.medida', fig => {
     M.svg('circle', { class: 'aro', cy: r1(G.yTop), r: 17 }, gDes);
     M.svg('line', { class: 'trazo', x1: 0, x2: 0, y1: r1(G.yTop + 4), y2: r1(yb) }, gDes);
     M.svg('circle', { class: 'cabeza', cy: r1(G.yTop), r: 10 }, gDes);
-    desT = reglas.map((R, i) => texto(gDes, 0, G.yTop + 20 + 40 + i * 106 - 26, '', 'lectura'));
+    desT = reglas.map((R, i) => texto(gDes, 0, R.y - 26 - D26 / 2, '', 'lectura'));
     M.svg('rect', { class: 'toque', x: -34, y: r1(G.yTop - 20), width: 68, height: r1(yb - G.yTop + 24) }, gDes);
   }
   /* las reglas */
@@ -7174,12 +8631,7 @@ M.componente('figure.medida', fig => {
     R.gT = M.svg('g', { class: 'ticks' }, R.g);
     if (paralelo) {
       if (R.rotulo) escribirSVG(R.g, MG, yy, renglonesSVG(R.rotulo, Infinity, FR)[0], 'rotulo-regla inicio');
-      const n = Math.round((R.a - R.de) / R.paso), px = (x1 - x0) / Math.max(1, n);
-      for (let k = 0; k <= n; k++) {
-        const v = Math.min(R.a, R.de + k * R.paso), xx = x0 + (v - R.de) / (R.a - R.de) * (x1 - x0), ext = k === 0 || k === n;
-        M.svg('line', { class: 'tic' + (ext ? ' tope' : ''), x1: r1(xx), x2: r1(xx), y1: r1(yy - (ext ? 16 : 0)), y2: r1(yy + (ext ? 16 : 12)) }, R.gT);
-        if (ext || px >= 60) texto(R.gT, xx, yy + 40, M.fmt(v, R.decPaso), 'numero' + (ext ? ' extremo' : ''));
-      }
+      /* sus marcas y números los dibuja pintarParalelo (14 dic: siguen a alinear=) */
       R.piso = M.svg('g', { class: 'piso' }, R.g); R.techo = M.svg('g', { class: 'techo' }, R.g);
     }
   });
@@ -7219,13 +8671,16 @@ M.componente('figure.medida', fig => {
   /* los recuadros del piso y del techo, el punto negado y las copias */
   const gRecP = M.svg('rect', { class: 'recuadro recuadro-piso', rx: 10 }, raiz), gRecT = M.svg('rect', { class: 'recuadro recuadro-techo', rx: 10 }, raiz);
   {
-    const ya = paralelo ? reglas[0].y - 46 : G.yT - 34, yb = paralelo ? reglas[reglas.length - 1].y + 58 : (G.yK ?? G.yL) + 22;
+    const ya = paralelo ? reglas[0].y - 46 - D26 : G.yT - 34, yb = paralelo ? reglas[reglas.length - 1].y + 58 + D26 : (G.yK ?? G.yL) + 22 + D26 / 2;
     const xp = paralelo || pisoV == null ? x0 : x0 + (pisoV - R0.de) / (R0.a - R0.de) * (x1 - x0), xt = paralelo || techoV == null ? x1 : x0 + (techoV - R0.de) / (R0.a - R0.de) * (x1 - x0);
     /* en paralelo el recuadro abarca también las lecturas del desempeño, que quedan del lado de adentro */
     [[gRecP, xp, 1], [gRecT, xt, -1]].forEach(([r, xx, lado]) => { const a = paralelo ? 38 : 34, b = paralelo ? 78 : 34; r.setAttribute('x', r1(lado > 0 ? xx - a : xx - b)); r.setAttribute('y', r1(ya)); r.setAttribute('width', a + b); r.setAttribute('height', r1(yb - ya)); });
   }
   const gNeg = M.svg('path', { class: 'negado' }, raiz);
   const gCop = M.svg('g', { class: 'copias' }, raiz);
+  /* el diagrama de puntos (13 dic): un punto por valor, apilado sobre la regla */
+  const gRg = M.svg('g', { class: 'rangos' }, raiz);   /* (14 dic) las bandas de los rangos, debajo de los puntos */
+  const gPts = M.svg('g', { class: 'apilados' }, raiz);
   /* las marcas, una por caso */
   const gM = M.svg('g', { class: 'marcas' }, raiz);
   casos.forEach(c => {
@@ -7234,17 +8689,49 @@ M.componente('figure.medida', fig => {
     M.svg('circle', { class: 'aro', cy: r1(yy - h - 4), r: 17 }, c.g);
     M.svg('line', { class: 'trazo', x1: 0, x2: 0, y1: r1(yy - h), y2: r1(yy + h) }, c.g);
     M.svg('circle', { class: 'cabeza', cy: r1(yy - h - 4), r: paralelo ? 9 : 10 }, c.g);
-    c.t = texto(c.g, 0, paralelo ? yy - 30 : yy - 68, '', 'cifra-marca');
+    c.t = texto(c.g, 0, paralelo ? yy - 30 - D26 / 2 : yy - 68 - D26 / 2, '', 'cifra-marca');
     c.yy = yy;
     M.svg('rect', { class: 'toque', x: -34, y: r1(yy - h - 24), width: 68, height: r1(2 * h + 34) }, c.g);
   });
 
   /* ---------- pintar: todo lo que depende de los valores en vivo ---------- */
   const nuevoVivo = () => ({ v: Object.fromEntries(casos.map(c => [c.k, null])), tono: Object.fromEntries(casos.map(c => [c.k, c.tono])), c: c0 ?? origen0, lo: R0.de, hi: R0.a, des: null,
-    dif: null, difF: 1, veces: [], vF: 1, negV: 0, negP: null, resal: null, bajo: 0, cifras: true, int: 1 });
+    dif: null, difF: 1, veces: [], vF: 1, negV: 0, negP: null, resal: null, bajo: 0, cifras: true, int: 1, pts: [], ptsN: 0, ptsF: 1, ptsG: 1, ptsU: false, al: 0, vlo: 0, vhi: 1, rg: null, rgF: 0 });
   let vivo = nuevoVivo(), st = null, llave = '';
   /* la posición de un valor: en una sola regla, sobre el dominio en vivo (se estira); en paralelo, entre el piso y el techo */
-  const X = (p, R) => paralelo ? x0 + (p - R.de) / (R.a - R.de) * (x1 - x0) : x0 + (p - vivo.lo) / (vivo.hi - vivo.lo) * (x1 - x0);
+  /* (14 dic) en paralelo, con alinear=valores, cada regla va hacia su rango en el eje común (vivo.al de 0 a 1); las de letras no */
+  const X = (p, R) => {
+    if (!paralelo) return x0 + (p - vivo.lo) / (vivo.hi - vivo.lo) * (x1 - x0);
+    const xr = x0 + (p - R.de) / (R.a - R.de) * (x1 - x0);
+    return !vivo.al || R.letras ? xr : xr + (x0 + (p - vivo.vlo) / (vivo.vhi - vivo.vlo) * (x1 - x0) - xr) * vivo.al;
+  };
+  /* las marcas y los números de cada regla en paralelo; lo que pasa del eje se corta con una flecha y su último valor */
+  const anchoNP = R => R.wN ?? (R.wN = Math.max(...(R.letras || [M.fmt(R.de, R.decPaso), M.fmt(R.a, R.decPaso)]).map(t => ancho(t, FN))));
+  let llaveP = '';
+  const pintarParalelo = () => {
+    const k = [vivo.al, vivo.vlo, vivo.vhi].join('|');
+    if (k === llaveP) return;
+    llaveP = k;
+    reglas.forEach(R => {
+      const yy = R.y, g = R.gT, xa = X(R.de, R), xr = X(R.a, R), corta = xr > x1 + .5, xb = Math.min(xr, x1), esc = (xb - xa) / (x1 - x0);
+      g.textContent = '';
+      /* la línea es el mismo trazo (se dibuja al entrar), llevado a su tramo */
+      if (Math.abs(esc - 1) < 1e-6 && Math.abs(xa - x0) < .05) R.linea.removeAttribute('transform');
+      else R.linea.setAttribute('transform', `translate(${r1(xa)} 0) scale(${esc.toFixed(5)} 1) translate(${r1(-x0)} 0)`);
+      const n = Math.round((R.a - R.de) / R.paso);
+      let ult = -Infinity;
+      for (let i = 0; i <= n; i++) {
+        const v = Math.min(R.a, R.de + i * R.paso), xx = X(v, R), ext = i === 0 || (i === n && !corta);
+        if (xx > x1 + .5) break;
+        M.svg('line', { class: 'tic' + (ext ? ' tope' : ''), x1: r1(xx), x2: r1(xx), y1: r1(yy - (ext ? 16 : 0)), y2: r1(yy + (ext ? 16 : 12)) }, g);
+        if ((ext || xx - ult >= (L_.p ? Math.max(60, anchoNP(R) + 8) : 60)) && !(corta && xx > x1 - 96)) { texto(g, xx, yy + 40 + D26 / 2, R.letras ? R.letras[i] : M.fmt(v, R.decPaso), 'numero' + (ext ? ' extremo' : '')); ult = xx; }
+      }
+      if (corta) {
+        M.svg('path', { class: 'punta-regla', d: `M${r1(x1 - 10)} ${r1(yy - 10)}l12 10l-12 10` }, g);
+        texto(g, W - MG, yy + 40 + D26 / 2, '… ' + M.fmt(R.a, R.decPaso), 'numero extremo fin');
+      }
+    });
+  };
   const origen = () => hayTir ? vivo.c : origen0;
   const lee = (p, R) => +(p - (hayTir && R === R0 ? vivo.c : 0)).toFixed(8);
   const dentro = p => p >= vivo.lo - 1e-9 && p <= vivo.hi + 1e-9;
@@ -7274,7 +8761,7 @@ M.componente('figure.medida', fig => {
   const FC = MONO(26), FT = SANS(28, 600);
   const pintar = () => {
     const n = ATEN_D();
-    if (!paralelo) pintarRegla();
+    if (!paralelo) pintarRegla(); else pintarParalelo();
     /* el tirador: tiembla cuando se intenta correr un cero fijo (vivo.int va de 0 a 1 y vuelve al reposo) */
     if (gTir) {
       const f = vivo.int, dx = f < 1 ? Math.sin(f * Math.PI * 6) * 11 * (1 - f) : 0, p = origen();
@@ -7289,7 +8776,7 @@ M.componente('figure.medida', fig => {
     casos.forEach(c => {
       const p = vivo.v[c.k];
       c.g.setAttribute('class', `marca m-${c.cls} tono-${vivo.tono[c.k]}` + ['libre', 'arrastrando', 'recien'].filter(q => c.g.classList.contains(q)).map(q => ' ' + q).join(''));
-      if (p == null) { c.t.textContent = ''; c.t.setAttribute('x', 0); c.t.setAttribute('class', 'cifra-marca'); if (!paralelo) c.t.setAttribute('y', r1(c.yy - 68)); c.g.style.display = ''; c.g.removeAttribute('transform'); c.g.removeAttribute('aria-valuenow'); c.g.removeAttribute('aria-valuetext'); return; }
+      if (p == null) { c.t.textContent = ''; c.t.setAttribute('x', 0); c.t.setAttribute('class', 'cifra-marca'); if (!paralelo) c.t.setAttribute('y', r1(c.yy - 68 - D26 / 2)); c.g.style.display = ''; c.g.removeAttribute('transform'); c.g.removeAttribute('aria-valuenow'); c.g.removeAttribute('aria-valuetext'); return; }
       let xx = X(p, c.R), dy = 0, pv = p;
       if (discreta) {                                    /* la marca salta: no hay lugares entre un valor y el siguiente */
         const u = (p - R0.de) / salto, i = Math.floor(u + 1e-9), f = u - i;
@@ -7306,7 +8793,7 @@ M.componente('figure.medida', fig => {
       if (paralelo) { const der = xx + 26 + w <= W - MG; c.t.setAttribute('x', der ? 26 : -26); c.t.setAttribute('class', 'cifra-marca ' + (der ? 'inicio' : 'fin')); }
       else {
         const choca = vistos.some(q => Math.abs(q.x - xx) < (q.w + w) / 2 + 16);
-        c.t.setAttribute('y', r1(c.yy - 68 - (choca ? 30 : 0)));
+        c.t.setAttribute('y', r1(c.yy - 68 - D26 / 2 - (choca ? 30 + D26 : 0)));
         c.t.setAttribute('x', r1(Math.max(MG + w / 2 - xx, Math.min(W - MG - w / 2 - xx, 0))));
       }
       vistos.push({ x: xx, w });
@@ -7316,7 +8803,7 @@ M.componente('figure.medida', fig => {
       const u = vivo.des ?? 0, xx = x0 + u * (x1 - x0);
       gDes.setAttribute('transform', `translate(${r1(xx)} 0)`);
       reglas.forEach((R, i) => {
-        const t = vivo.des == null ? '' : M.fmt(R.de + u * (R.a - R.de), R.dec), der = xx + 16 + ancho(t, FC) <= W - MG;
+        const t = vivo.des == null ? '' : leeR(R.de + u * (R.a - R.de), R), der = xx + 16 + ancho(t, FC) <= W - MG;
         desT[i].textContent = t; desT[i].setAttribute('x', der ? 16 : -16); desT[i].setAttribute('class', 'lectura ' + (der ? 'inicio' : 'fin'));
       });
       if (vivo.des != null) gDes.setAttribute('aria-valuenow', String(r3(u))); else gDes.removeAttribute('aria-valuenow');
@@ -7368,6 +8855,48 @@ M.componente('figure.medida', fig => {
         if (vivo.negV >= 1) M.svg('line', { class: 'tachado', x1: r1(xt - 5), y1: r1(yy), x2: r1(xt + w + 5), y2: r1(yy) }, g);
       }
     });
+    /* el diagrama de puntos: cada valor en su lugar y, si se repite, uno sobre otro; los que llegan (los ptsN últimos)
+       aparecen uno tras otro (ptsF) y el último que se sumó queda en el principal */
+    /* (14 dic) los rangos: cada punto que cae en una banda baja a ella y se alinea en su centro, uno tras otro (rgF de
+       0 a 1); la cuenta de la banda sube con cada punto que llega */
+    const hayRg = !!vivo.rg && G.yR != null, bajan = {}, cuentas = hayRg ? vivo.rg.map(() => 0) : [];
+    const xBanda = b => [X(Math.max(b[0], vivo.lo), R0), X(Math.min(b[1], vivo.hi), R0)];
+    if (hayRg) {
+      const grupos = vivo.rg.map(() => []);
+      vivo.pts.forEach((p, i) => { const b = vivo.rg.findIndex((q, j) => enBanda(p, vivo.rg, j)); if (b >= 0 && dentro(p)) grupos[b].push(i); });
+      const N = grupos.reduce((n, g) => n + g.length, 0);
+      let orden = 0;
+      grupos.forEach((g, b) => {
+        const [xa, xb] = xBanda(vivo.rg[b]), por = porRenglon(vivo.rg[b]);
+        g.forEach((i, q) => {
+          const ren = Math.floor(q / por), enRen = Math.min(por, g.length - ren * por), u = Math.max(0, Math.min(1, vivo.rgF * 1.6 - .6 * (N > 1 ? orden / (N - 1) : 0)));
+          bajan[i] = { b, x: (xa + xb) / 2 + (q - ren * por - (enRen - 1) / 2) * PASO_RG, y: G.yR + 22 + ren * 22, f: u * u * (3 - 2 * u) };
+          orden++;
+        });
+      });
+    }
+    gPts.textContent = '';
+    if (vivo.pts.length && vivo.ptsG > 0) {
+      const pila = {}, nP = vivo.pts.length, i0 = nP - vivo.ptsN;
+      vivo.pts.forEach((p, i) => {
+        const k = String(p), j = pila[k] = (pila[k] || 0) + 1;
+        if (!dentro(p)) return;
+        const d = bajan[i], xp = X(p, R0), yp = G.yT - 60 - (j - 1) * 19;
+        const c = M.svg('circle', { class: 'dato' + (vivo.ptsU && i === nP - 1 ? ' ultimo' : ''), cx: r1(d ? lerp(xp, d.x, d.f) : xp), cy: r1(d ? lerp(yp, d.y, d.f) : yp), r: 8 }, gPts);
+        const a = vivo.ptsG * (i >= i0 ? Math.max(0, Math.min(1, vivo.ptsF * vivo.ptsN - (i - i0))) : 1);
+        if (a < 1) opac(c, a);
+        if (d && d.f > .995 && a > .5) cuentas[d.b]++;
+      });
+    }
+    gRg.textContent = '';
+    if (hayRg) vivo.rg.forEach((b, j) => {
+      const [xa, xb] = xBanda(b);
+      if (xb - xa < 12) return;
+      const g = M.svg('g', { class: `rango b-${j + 1}` }, gRg), dato = rgDatos.find(q => q.de === b[0] && q.a === b[1]);
+      M.svg('rect', { class: 'caja-rango', x: r1(xa + 3), y: r1(G.yR), width: r1(xb - xa - 6), height: G.hR, rx: 10 }, g);
+      texto(g, (xa + xb) / 2, G.yRR, dato && dato.rotulo ? sinTags(M.t(dato.rotulo)) : corto(b[0], R0.dec, 0) + '–' + corto(b[1], R0.dec, 0), 'rotulo-rango');
+      texto(g, (xa + xb) / 2, G.yRC, M.fmt(cuentas[j], 0), 'cuenta-rango');
+    });
     /* un punto que no es un valor de la regla, tachado */
     gNeg.setAttribute('d', vivo.negP != null ? `M${r1(X(vivo.negP, R0) - 13)} ${r1(G.yT - 13)}l26 26m0 -26l-26 26` : '');
     /* un tramo de la regla, en un recuadro (en la continua, lleno) */
@@ -7397,6 +8926,7 @@ M.componente('figure.medida', fig => {
       posiciones: Object.fromEntries(casos.map(q => [q.k, s.m[q.k]])),
       diferencia: s.dif && s.dif.every(k => s.m[k] != null) ? +Math.abs(s.m[s.dif[0]] - s.m[s.dif[1]]).toFixed(8) : null,
       veces: vecesDe(s), desempeno: s.des,
+      rangos: s.rg ? s.rg.map((b, i) => ({ de: b[0], a: b[1], cuenta: s.pts.filter(p => enBanda(p, s.rg, i)).length })) : null,
       lecturas: paralelo && s.des != null ? Object.fromEntries(reglas.map(R => [R.k, +(R.de + s.des * (R.a - R.de)).toFixed(R.dec)])) : null };
   };
   const asaDe = id => id === 'cero' ? aTir : id === 'des' ? aDes : (C[id.slice(2).toLowerCase()] || {}).asa;
@@ -7493,7 +9023,7 @@ M.componente('figure.medida', fig => {
     if (hayMano()) { s0 = efectivo(); soltarArr(); arr.mano = {}; }
     st = s1;
     const n = ATEN_D(), N0 = niveles(s0, n), N1 = niveles(s1, n);
-    let fin = at + .85;
+    let fin = at + .85, finM = at;
     for (const k in N1) { const el = elDe(k); if (el) fundir(el, N0[k], N1[k], tl, at, N1[k] === 0 ? .3 : .4); }
     if (!igual(s0.tono, s1.tono) || s0.cifras !== s1.cifras) tl.call(() => { vivo.tono = clon(s1.tono); vivo.cifras = s1.cifras; pintar(); }, null, at);
     if (s0.foco !== s1.foco) tl.call(() => { svg.classList.toggle('foco-valores', s1.foco === 'valores'); svg.classList.toggle('foco-regla', s1.foco === 'regla'); }, null, at);
@@ -7503,11 +9033,29 @@ M.componente('figure.medida', fig => {
       if (b == null) { if (a != null) tl.call(() => { vivo.v[c.k] = null; pintar(); }, null, at + .3); return; }
       let t = at, desde = a;
       if (a == null) { desde = ruta[0]; tl.call(() => { vivo.v[c.k] = ruta[0]; pintar(); }, null, at); t = at + .5; }
-      fin = Math.max(fin, viajar(tl, t, desde, ruta, v => { vivo.v[c.k] = v; }, discreta));
+      const fv = viajar(tl, t, desde, ruta, v => { vivo.v[c.k] = v; }, discreta);
+      finM = Math.max(finM, fv); fin = Math.max(fin, fv);
     });
+    /* el diagrama de puntos (APARECER): los que se suman llegan cuando la marca termina su camino («deja su punto»);
+       si la lista cambia, salen los de antes y entran los nuevos */
+    if (!igual(s0.pts, s1.pts) || s0.ptsU !== s1.ptsU) {
+      const suma = s1.pts.length >= s0.pts.length && igual(s0.pts, s1.pts.slice(0, s0.pts.length));
+      let t = finM > at + .01 ? Math.max(at, finM - .3) : at;
+      if (!suma && s0.pts.length) {
+        const q = { f: 1 };
+        tl.fromTo(q, { f: 1 }, { f: 0, duration: .3, immediateRender: false, onUpdate: () => { vivo.ptsG = q.f; pintar(); } }, at);
+        t = Math.max(t, at + .3);
+      }
+      const nN = suma ? s1.pts.length - s0.pts.length : s1.pts.length, o = { f: 0 }, dur = Math.min(1.2, .45 + .12 * Math.max(0, nN - 1));
+      const pon = f => { vivo.pts = s1.pts.slice(); vivo.ptsU = s1.ptsU; vivo.ptsN = nN; vivo.ptsG = 1; vivo.ptsF = f; pintar(); };
+      if (nN) { tl.fromTo(o, { f: 0 }, { f: 1, duration: dur, ease: 'none', immediateRender: false, onStart: () => pon(0), onUpdate: () => pon(o.f) }, t); fin = Math.max(fin, t + dur + .05); }
+      else tl.call(() => pon(1), null, t);
+    }
     /* el cero: corre la numeración y las marcas se quedan (TRANSFORMAR) */
     if (hayTir && (s0.cero !== s1.cero || e.ceroRuta)) fin = Math.max(fin, viajar(tl, at, s0.cero, e.ceroRuta || [s1.cero], v => { vivo.c = v; }, false));
     if (e.intenta) { temblar(tl, at); fin = Math.max(fin, at + .95); }
+    /* (14 dic) candado=no|si: el dibujo del candado se funde */
+    if (tirCand && s0.cand !== s1.cand) fundir(tirCand, s0.cand ? 1 : 0, s1.cand ? 1 : 0, tl, at, .35);
     /* el desempeño */
     if (gDes && s1.des == null && s0.des != null) tl.call(() => { vivo.des = null; pintar(); }, null, at + .3);
     else if (gDes && s1.des != null) {
@@ -7526,6 +9074,29 @@ M.componente('figure.medida', fig => {
       };
       tl.fromTo(o, { f: 0 }, { f: 1, duration: 1, ease: MOV.cambio, immediateRender: false, onUpdate: pinta }, at);
       fin = Math.max(fin, at + 1.05);
+    }
+    /* (14 dic) las reglas en paralelo pasan de su rango en el eje común a piso con piso y techo con techo, o al revés */
+    if (paralelo && !igual(s0.alin, s1.alin)) {
+      const A0 = s0.alin || s1.alin, B0 = s1.alin || s0.alin, a0 = s0.alin ? 1 : 0, a1 = s1.alin ? 1 : 0, o = { f: 0 };
+      tl.fromTo(o, { f: 0 }, { f: 1, duration: 1.2, ease: MOV.cambio, immediateRender: false, onUpdate: () => {
+        vivo.al = a0 + (a1 - a0) * o.f; vivo.vlo = A0[0] + (B0[0] - A0[0]) * o.f; vivo.vhi = A0[1] + (B0[1] - A0[1]) * o.f; pintar();
+      } }, at);
+      fin = Math.max(fin, at + 1.25);
+    }
+    /* (14 dic) los rangos (TRANSFORMAR): entran las bandas y los puntos bajan a la suya, uno tras otro; al quitarlos, los
+       puntos vuelven a su lugar sobre la regla y las bandas se van; si cambian los límites, vuelven y bajan de nuevo */
+    if (!igual(s0.rg, s1.rg)) {
+      if (G.yR == null) avisar(`${quien}: rangos= necesita estar en sus estados o en data-inicial (ahí se guarda su espacio)`);
+      const o = { f: 0 }, baja = (t, a, b, dur) => tl.fromTo(o, { f: a }, { f: b, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => { vivo.rgF = o.f; pintar(); } }, t);
+      let t = at;
+      if (s0.rg) { baja(at, 1, 0, s1.rg ? .5 : .9); t = at + (s1.rg ? .5 : .9); fundir(gRg, 1, 0, tl, t - .3, .3); }
+      tl.call(() => { vivo.rg = s1.rg ? clon(s1.rg) : null; vivo.rgF = 0; pintar(); }, null, t);
+      if (s1.rg) {
+        tl.fromTo(gRg, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, t);
+        const q = { f: 0 }, dur = Math.max(.9, Math.min(1.8, .5 + .12 * s1.pts.length));
+        tl.fromTo(q, { f: 0 }, { f: 1, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => { vivo.rgF = q.f; pintar(); } }, t + .4);
+        fin = Math.max(fin, t + .4 + dur + .05);
+      } else fin = Math.max(fin, t + .05);
     }
     /* una pieza que cambia: se va la anterior y entra la nueva */
     const pieza = (g, a, b, poner, entrar) => {
@@ -7586,13 +9157,14 @@ M.componente('figure.medida', fig => {
       pararLibre(x_);
       soltarArr(); arr.mano = {};
       st = clon(llanoS);
-      vivo = nuevoVivo(); llave = '';
+      vivo = nuevoVivo(); llave = ''; llaveP = '';
       svg.classList.remove('foco-valores', 'foco-regla');
       casos.forEach(c => { c.g.classList.remove('arrastrando', 'recien'); asas.libre(c.asa, false, false); gsap.set(c.g, { opacity: 0 }); });
       [aTir, aDes].forEach(a => { if (a) { a.g.classList.remove('arrastrando', 'recien'); asas.libre(a, false, false); } });
       gsap.set([raiz, ...gReglas], { opacity: 1 });
       gsap.set([...fijos, ...reglas.flatMap(R => [...R.g.children].filter(c => c !== R.linea))], { opacity: 0 });
-      gsap.set([gDif, gResal, gNeg, gBajo, gRecP, gRecT, gCop, gDes].filter(Boolean), { opacity: 0 });
+      gsap.set([gDif, gResal, gNeg, gBajo, gRecP, gRecT, gCop, gDes, gRg].filter(Boolean), { opacity: 0 });
+      if (tirCand) gsap.set(tirCand, { opacity: 1 });
       reglas.forEach(R => { gsap.set(R.linea, { opacity: 1 }); A.ocultarTrazo(R.linea); });
       pintar();
     },
@@ -7603,6 +9175,13 @@ M.componente('figure.medida', fig => {
         tl.fromTo([...R.g.children].filter(c => c !== R.linea), { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, at + .25 + i * .12);
       });
       if (fijos.length) tl.fromTo(fijos, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, at);
+      /* (14 dic) con alinear= en data-inicial, las reglas entran ya en su rango (sin transformarse al entrar) */
+      if (paralelo && inicial.alin) {
+        st = Object.assign(clon(st), { alin: inicial.alin });
+        tl.call(() => { vivo.al = 1; vivo.vlo = inicial.alin[0]; vivo.vhi = inicial.alin[1]; pintar(); }, null, at);
+      }
+      /* (14 dic) con candado=no en data-inicial, la regla entra ya sin el dibujo del candado */
+      if (tirCand && !inicial.cand) { st = Object.assign(clon(st), { cand: false }); tl.set(tirCand, { opacity: 0, immediateRender: false }, at); }
       _ir(clon(inicial), tl, at + .5 + (reglas.length - 1) * .12, eIni);
     },
     pasos: pasosDe(fig, estados, (e, tl, at) => _ir(siguiente(st, e), tl, at, e)),
@@ -7622,7 +9201,7 @@ M.componente('figure.medida', fig => {
     medidas: () => ({ ancho: W, alto: H, regla: [r1(x0), r1(x1)], centro: paralelo ? null : r1(G.yT), filas: paralelo ? reglas.map(R => r1(R.y)) : null })
   });
   return x_;
-});
+}));
 
 /* ======================= U. escalera acumulativa (esquema de la meta) ======================= */
 /* figure.escalera (11 dic 2026; GAP B de la Clase 4 de Estadística PUJ 2027-1). N peldaños de abajo arriba, alineados a la

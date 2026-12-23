@@ -1,8 +1,8 @@
 <!-- 01-apertura: D2 a D5 del Word, cuatro diapositivas sueltas (guion del 11 dic).
      D2 · C10: la pregunta de la clase y la cita de Wells (1903) con sus dos pasajes subrayados (receta cita-subrayado);
           debajo, en el secundario, la paráfrasis de Wilks (1951).
-     D3 · C6: Lamina3 a página completa; al primer clic se encoge a una franja a la izquierda y se queda (GAP-local,
-          01-apertura.js). Las empresas más valiosas de 2006 y 2026 en dos paneles con la misma escala (figure.barras,
+     D3 · C6: Lamina3 a página completa; al primer clic se encoge a una franja a la izquierda y se queda (lámina del
+          motor, data-modo="franja"). Las empresas más valiosas de 2006 y 2026 en dos paneles con la misma escala (figure.barras,
           DATOS.empresas); cada viñeta junto a su panel y la cita de The Economist al final.
      D4 · C4: Lamina4 → franja; las tres barras de tokens (DATOS.tokens), sin cifra; viñetas a la derecha.
      D5 · C3: Lamina5 → franja; la escalera de los «me gusta» (GAP-local: cada peldaño con su número, DATOS.megusta).
@@ -12,7 +12,7 @@
 <!-- D2 · La pregunta de hoy -->
 <section class="diapositiva apertura" id="apertura-d2" data-composicion="C10">
   <!-- Lámina L2 (puerta 3, 11 dic, aprobada por el docente): Wells y La máquina del tiempo, a la derecha desde el primer paso -->
-  <figure class="ap-wells">
+  <figure class="lamina ap-wells" data-modo="panel">
     <img src="medios/laminas/L2-wells-maquina.jpg" width="1440" height="1920"
          alt="Ilustración de H. G. Wells hacia 1895, con bigote y traje victoriano, escribiendo a mano junto a una lámpara de aceite; de las páginas sale, translúcida y dorada, la máquina del tiempo de su novela, con hojas sueltas volando">
   </figure>
@@ -26,7 +26,7 @@
 
 <!-- D3 · Lo que más vale hoy -->
 <section class="diapositiva arriba apertura" id="apertura-d3" data-composicion="C6">
-  <figure class="medio lamina ap-lamina">
+  <figure class="medio lamina ancha ap-lamina" data-modo="franja" data-lado="derecha">
     <img src="medios/laminas/L3-petroleo-datos.jpg" width="1920" height="1080"
          alt="Un balancín de petróleo quieto, en sombra, delante de la pared lisa de un centro de datos nuevo que recibe el sol de la tarde; junto al balancín, un pequeño estanque seco y agrietado">
   </figure>
@@ -35,7 +35,7 @@
   <div class="ap-fig" data-paso="1">
     <figure class="barras" id="apertura-empresas" data-barras="a2006=DATOS.empresas.a2006; a2026=DATOS.empresas.a2026"
             data-detalle="sector" data-paneles="a2006=2006 | a2026=2026" data-tonos="a2006=secundario; a2026=principal"
-            data-dominio="0 6000" data-marcas="0 2000 4000 6000" data-ancho="330" data-grosor="24"
+            data-dominio="0 6000" data-marcas="0 2000 4000 6000" data-ancho="520" data-grosor="30"
             data-estados="entra=a2006 | foco=a2006.detalles | entra=a2026; atenuar=a2006; foco=no | foco=a2026.nombres | foco=no" data-pasos-en="2 3 4 5 6"
             aria-label="Barras del valor en bolsa de las cinco empresas más valiosas en 2006 y en 2026, en la misma escala"></figure>
     <p class="ap-fuente">Valor en bolsa a finales de septiembre de cada año, en miles de millones de dólares, sin ajustar por inflación. Financial Times (2006) y CompaniesMarketCap (2026).</p>
@@ -49,7 +49,7 @@
 
 <!-- D4 · La IA está hecha de datos -->
 <section class="diapositiva arriba apertura" id="apertura-d4" data-composicion="C4">
-  <figure class="medio lamina ap-lamina">
+  <figure class="medio lamina ancha ap-lamina" data-modo="franja" data-lado="derecha">
     <img src="medios/laminas/L4-libros-datos.jpg" width="1920" height="1080"
          alt="Una operadora, de espaldas, pasa las páginas de un libro en un escáner de cámaras, con carros y estantes llenos de libros detrás, en la sala de digitalización de una biblioteca">
   </figure>
@@ -57,13 +57,13 @@
   <p class="ap-pregunta">¿De dónde aprende una inteligencia artificial como ChatGPT?</p>
   <div class="ap-fig" data-paso="1">
     <figure class="barras" id="apertura-tokens" data-barras="DATOS.tokens.barras" data-detalle="anio" data-sin-cifra
-            data-tonos-barras="publico=tinta" data-dominio="0 300" data-marcas="0 100 200 300" data-ancho="330" data-grosor="70"
+            data-tonos-barras="publico=tinta" data-dominio="0 300" data-marcas="0 100 200 300" data-ancho="560" data-grosor="112"
             data-eje="Billones de tokens"
             data-estados="entra=gpt3 | entra=llama3 | entra=publico" data-pasos-en="2 3 4"
             aria-label="Tres barras en la misma escala, de 0 a 300 billones de tokens: GPT-3, Llama 3 y todo el texto público"></figure>
   </div>
   <i data-paso="2" data-verbo="señalar" data-de="#apertura-tokens .b-gpt3 rect.barra" data-recinto="circulo" data-nota="casi no se ve" data-lado="derecha" data-atenuar="no"></i>
-  <i data-paso="3" data-verbo="señalar" data-como="soltar" data-de="#apertura-tokens .b-gpt3 rect.barra"></i>
+  <!-- la nota se queda hasta el final (23 dic): sin ella, la fila de GPT-3 parece sin dato -->
   <div class="ap-texto">
     <ul class="lista">
       <li class="ap-t1" data-paso="2">GPT-3 aprendió de unos 300 mil millones de fragmentos de texto (<b>tokens</b>) de internet y de libros (Brown et al., 2020).</li>
@@ -76,7 +76,7 @@
 
 <!-- D5 · Tus datos dicen quién eres -->
 <section class="diapositiva arriba apertura" id="apertura-d5" data-composicion="C3">
-  <figure class="medio lamina ap-lamina">
+  <figure class="medio lamina ancha ap-lamina" data-modo="franja" data-lado="derecha">
     <img src="medios/laminas/L5-pareja-celular.jpg" width="1920" height="1080"
          alt="Una pareja joven en la sala de su apartamento al anochecer: él mira el celular, con la luz de la pantalla en la cara, y ella lo mira a él con media sonrisa">
   </figure>

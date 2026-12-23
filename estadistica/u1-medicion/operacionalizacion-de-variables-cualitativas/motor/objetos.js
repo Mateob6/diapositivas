@@ -524,7 +524,12 @@ M.componente('figure.lamina[data-modo="franja"]', f => {
   };
   const k = /^\d+$/.test(f.dataset.franjaEn || '') ? +f.dataset.franjaEn : 1;
   return {
-    reset() { gsap.set(f, { clearProps: 'left,top,width,height,borderRadius,--lamina-velo' }); },
+    /* al rearmar la diapositiva la lámina vuelve ya a página completa (17 dic): si quedaba en la franja del CSS hasta la
+       entrada, se veía pequeña un instante y después se encogía. En la lectura (PDF y celular) se queda en la franja. */
+    reset() {
+      gsap.set(f, { clearProps: 'left,top,width,height,borderRadius,--lamina-velo' });
+      if (!(M.lectura || M.leyendo)) gsap.set(f, PAGINA);
+    },
     entrada(tl, at) { tl.set(f, PAGINA, at); },
     pasos: () => [{ paso: k, entrar(tl, at) {
       tl.fromTo(f, PAGINA, Object.assign(franja(), { duration: .9, ease: 'power2.inOut', immediateRender: false }), at);

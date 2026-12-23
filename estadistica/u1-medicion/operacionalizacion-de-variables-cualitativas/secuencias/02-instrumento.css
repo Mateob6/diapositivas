@@ -1,16 +1,11 @@
-/* 02-instrumento (D8): la línea arriba, la Ruta en una franja (el mismo dibujo de 01-ruta, 1640 × 240), los cuatro pasos
-   a la izquierda (columna lateral, 32 px) y la Ficha a la derecha, con la línea del documento de Google al pie.
-   Todo en px del lienzo de 1920 × 1080; lo absoluto va con margin: 0 (el motor pone 40 px arriba a «* + *»). */
+/* 02-instrumento (D9), en el estilo «a los lados» (23 dic): la Ruta en una franja, solo con sus nombres; debajo, los cuatro
+   pasos a la izquierda y la ficha a la derecha, con la línea del documento a su pie. En px del lienzo de 1920 × 1080. */
 #instrumento-d8 > h2 { margin-bottom: 0; }
-#instrumento-d8 .in-linea { position: absolute; left: 140px; top: 192px; width: 1640px; max-width: none; margin: 0; }
-
-#instrumento-d8 > figure.in-ruta { position: absolute; left: 140px; top: 256px; width: 1640px; height: 240px; margin: 0; }
-
-#instrumento-d8 .in-pasos { position: absolute; left: 140px; top: 528px; width: 680px; max-width: none; margin: 0; }
-#instrumento-d8 .in-pasos > li { font-size: 32px; line-height: 1.36; padding-left: 56px; }
-#instrumento-d8 .in-pasos > li::before { font-size: 32px; line-height: 1.36; }
-#instrumento-d8 .in-pasos > li + li { margin-top: 20px; }
-
-#instrumento-d8 > figure.in-ficha { position: absolute; left: 860px; top: 528px; width: 920px; margin: 0; }
-#instrumento-d8 .in-doc { position: absolute; left: 860px; top: 880px; width: 920px; max-width: none; margin: 0;
-  font-size: 30px; line-height: 1.35; }
+#instrumento-d8 .in-linea { position: absolute; left: 140px; top: 184px; width: 1640px; max-width: none; margin: 0; font-size: 38px; line-height: 1.25; }
+#instrumento-d8 > figure.in-ruta { position: absolute; left: 140px; top: 250px; width: 1640px; height: 132px; margin: 0; }
+#instrumento-d8 .in-pasos { position: absolute; left: 140px; top: 414px; width: 640px; max-width: none; margin: 0; }
+#instrumento-d8 .in-pasos > li { padding-left: 64px; font-size: 36px; line-height: 1.26; }
+#instrumento-d8 .in-pasos > li::before { top: -9px; font-size: 56px; }
+#instrumento-d8 .in-pasos > li + li { margin-top: 26px; }
+#instrumento-d8 > figure.in-ficha { position: absolute; left: 850px; top: 404px; width: 930px; margin: 0; }
+#instrumento-d8 .in-doc { position: absolute; left: 850px; top: 818px; width: 930px; max-width: none; margin: 0; font-size: 34px; line-height: 1.28; }

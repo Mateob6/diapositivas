@@ -6,15 +6,15 @@
   const M = window.Motor, gsap = window.gsap;
   if (!M || !gsap) return;
   /* left, top, width, height en cada diapositiva de la secuencia (1 = D20, 2 = D21 nueva, sin árbol, … 6 = D25) */
-  const ARBOL = {
-    1: { left: 840, top: 0, width: 800, height: 300 },
+  const ARBOL = {   // 23 dic: estilo «a los lados»
+    1: { left: 780, top: -48, width: 860, height: 390 },
     3: { left: 0, top: 0, width: 1640, height: 800 },
-    4: { left: 720, top: 0, width: 920, height: 812 },
-    5: { left: 300, top: 0, width: 1340, height: 812 },
-    6: { left: 0, top: 300, width: 780, height: 400 }
+    4: { left: 680, top: -22, width: 960, height: 790 },
+    5: { left: 370, top: 46, width: 1270, height: 732 },
+    6: { left: 0, top: 262, width: 850, height: 420 }
   };
   /* Formacion (13 dic, ronda 2): solo en la D23 del pie, abajo y a todo el ancho, para que las cinco cajas quepan en un renglón */
-  const FORMACION = { 1: { left: 0, top: 367, width: 1640, height: 448 } };   // su tamaño natural a todo el ancho (letra de 28 px)
+  const FORMACION = { 1: { left: 0, top: 322, width: 1640, height: 470 } };   // su tamaño natural a todo el ancho (letra de 34 px)
   const fig = (sec, s) => sec.querySelector(s);
   const mover = (de, a) => (sec, tl, at) => {
     const f = fig(sec, '#ordinal-tipos');

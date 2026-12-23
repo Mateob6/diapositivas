@@ -1,56 +1,58 @@
-/* S3-cualicuanti (D9 a D13): una caja fija del escenario (140 185 1640 815); el diagrama se mueve desde el .js */
+/* S3-cualicuanti (D11 a D15), en el estilo «a los lados» (23 dic): una caja fija del escenario (140 185 1640 815); el
+   diagrama se mueve desde el .js. La medida de base del diagrama es la menor de sus cajas: con ella el motor calcula la letra. */
 #cualicuanti > .escenario { pointer-events: none; }
-/* la marca de B se arrastra desde D10.5 (el motor no pone data-activa: se usa data-clase-en en la figura) */
+/* la marca de B se arrastra desde el paso 5 de la D12 (el motor no pone data-activa: se usa data-clase-en en la figura) */
 #cualicuanti figure.escala.cc-toque { pointer-events: auto; }
-#cualicuanti > .escenario > figure.arbol { position: absolute; inset: auto; margin: 0; }
+#cualicuanti > .escenario > figure.arbol { position: absolute; inset: auto; width: 640px; height: 330px; margin: 0; }
+#cualicuanti-tipos svg text { font-size: calc(var(--piso, 34px) * 1.07) !important; }
+#cualicuanti > .diapositiva > h2 { margin-bottom: 0; }
+#cualicuanti .cc-linea { position: absolute; left: 140px; top: 184px; width: 1640px; max-width: none; margin: 0; font: 400 38px/1.3 var(--sans); text-wrap: balance; }
 
-/* la línea bajo el título (D9, D11 y D13) */
-#cualicuanti .cc-linea { font: 400 36px/1.35 var(--sans); max-width: 1640px; margin: 0; }
-#cualicuanti > .diapositiva > h2 { margin-bottom: 22px; }
-
-/* D9: las dos viñetas a la izquierda; el diagrama a la derecha (columna lateral: 32 px) */
-#cualicuanti-d9 .cc-def { position: absolute; left: 140px; top: 330px; width: 780px; margin: 0; }
+/* D11: el cuadro a la izquierda y el diagrama, grande, a la derecha */
+#cualicuanti-d9 .cc-def { position: absolute; left: 140px; top: 330px; width: 780px; box-sizing: border-box; margin: 0; }
 #cualicuanti-d9 .cc-d9 { margin: 0; }
-#cualicuanti .cc-lado > li { font-size: 32px; line-height: 1.38; }
-#cualicuanti .cc-lado > li + li { margin-top: 26px; }
+#lienzo #cualicuanti-d9 .cc-lado > li { font-size: 38px; line-height: 1.32; }
+#lienzo #cualicuanti-d9 .cc-lado > li + li { margin-top: 30px; }
 
-/* D10: cada viñeta bajo su escala (13 dic: sin la pregunta; las flechas llevan cada escala a su tipo) */
-#cualicuanti-d10 .cc-bajo { position: absolute; top: 850px; width: 790px; margin: 0; font: 400 32px/1.36 var(--sans); }
+/* D12: cada frase bajo su escala */
+#cualicuanti-d10 .cc-bajo { position: absolute; top: 838px; width: 780px; max-width: none; margin: 0; font: 400 38px/1.3 var(--sans); }
 #cualicuanti-d10 .cc-bajo-izq { left: 140px; }
-#cualicuanti-d10 .cc-bajo-der { left: 990px; }
+#cualicuanti-d10 .cc-bajo-der { left: 1000px; }
 
-/* D11: la línea de la edad, en la columna de las tarjetas */
-#cualicuanti-d11 .cc-edad { position: absolute; left: 140px; top: 700px; width: 640px; margin: 0; font: 400 32px/1.36 var(--sans); }   /* 13 dic: en el lugar de la mesa, ya vacía */
+/* D13: la línea de la edad, en el lugar de la mesa, ya vacía */
+#cualicuanti-d11 .cc-edad { position: absolute; left: 140px; top: 440px; width: 600px; max-width: none; margin: 0; font: 400 42px/1.3 var(--sans); }
+#cualicuanti-ej .tarjeta .t-titulo { font-size: 34px; line-height: 1.16; font-weight: 600; }
+#cualicuanti-ej.en-mesa .tarjeta { padding: 12px 16px; }
 
-/* D12: reglas a la izquierda (32 px, columna junto al diagrama) y el recuadro debajo */
-#cualicuanti-d12 .cc-reglas { position: absolute; left: 140px; top: 185px; width: 820px; margin: 0; }
-#cualicuanti-d12 .cc-reglas > li { font-size: 32px; line-height: 1.36; }
-#cualicuanti-d12 .cc-reglas > li + li { margin-top: 18px; }
-#cualicuanti-d12 .cc-recuadro { position: absolute; left: 140px; top: 720px; width: 820px; max-width: none; margin: 0; box-sizing: border-box;
-  border: 6px solid var(--principal); border-radius: 10px; font-size: 32px; line-height: 1.36; }
-
-/* D13: la línea y las dos viñetas arriba; el diagrama a la izquierda y la ficha a la derecha */
-#cualicuanti-d13 .cc-d13 { margin: 14px 0 0; max-width: 1640px; }
-#cualicuanti-d13 .cc-d13 > li { font-size: 34px; line-height: 1.34; }
-
-/* D12 (pie: D14), 13 dic: las dos cédulas y la suma, a la derecha, donde estaba el diagrama (sale en el paso del recuadro).
-   La cédula es un esquema: una foto con silueta, el tipo, el número en mono y dos barras en lugar del nombre */
-#cualicuanti-d12 .cc-cedula { position: absolute; left: 1060px; width: 660px; height: 150px; margin: 0; box-sizing: border-box; padding: 16px 24px;
-  display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto auto 1fr; column-gap: 24px; align-items: center;
+/* D14: las reglas a la izquierda, con el recuadro debajo; a la derecha, el diagrama y después las dos cédulas */
+#cualicuanti-d12 .cc-reglas { position: absolute; left: 140px; top: 226px; width: 850px; max-width: none; margin: 0; }
+#cualicuanti-d12 .cc-reglas > li { padding-left: 0; font-size: 36px; line-height: 1.28; }
+#cualicuanti-d12 .cc-reglas > li::before { content: none; }
+#cualicuanti-d12 .cc-reglas > li + li { margin-top: 20px; }
+#lienzo #cualicuanti-d12 .cc-recuadro { position: absolute; left: 140px; top: 694px; width: 850px; max-width: none; margin: 0; box-sizing: border-box; padding: 22px 28px 24px;
+  border: 5px solid var(--principal); border-radius: 14px; font-size: 36px; font-weight: 500; line-height: 1.28; }
+/* las dos cédulas y la suma. La cédula es un esquema: una foto con silueta, el tipo, el número y dos barras en lugar del nombre */
+#cualicuanti-d12 .cc-cedula { position: absolute; left: 1090px; width: 690px; height: 164px; margin: 0; box-sizing: border-box; padding: 18px 26px;
+  display: grid; grid-template-columns: 112px 1fr; grid-template-rows: auto auto 1fr; column-gap: 26px; align-items: center;
   border: 3px solid var(--tinta-2); border-radius: 14px; background: var(--fondo); }
-#cualicuanti-d12 .cc-ced-a { top: 200px; }
-#cualicuanti-d12 .cc-ced-b { top: 372px; }
-#cualicuanti-d12 .cc-ced-foto { grid-row: 1 / span 3; width: 104px; height: 112px; border-radius: 8px; overflow: hidden;
+#cualicuanti-d12 .cc-ced-a { top: 226px; }
+#cualicuanti-d12 .cc-ced-b { top: 408px; }
+#cualicuanti-d12 .cc-ced-foto { grid-row: 1 / span 3; width: 112px; height: 124px; border-radius: 8px; overflow: hidden;
   background: color-mix(in srgb, var(--tinta-2) 16%, var(--fondo)); }
 #cualicuanti-d12 .cc-ced-foto svg { display: block; width: 100%; height: 100%; fill: color-mix(in srgb, var(--tinta-2) 55%, var(--fondo)); }
-#cualicuanti-d12 .cc-ced-tipo { margin: 0; font: 600 26px/1.15 var(--sans); color: var(--tinta-2); }
-#cualicuanti-d12 .cc-ced-num { margin: 0; font: 500 40px/1.2 var(--mono); color: var(--tinta); }
-#cualicuanti-d12 .cc-ced-barras { display: flex; flex-direction: column; gap: 8px; align-self: start; padding-top: 6px; }
-#cualicuanti-d12 .cc-ced-barras > span { display: block; height: 10px; border-radius: 5px; background: var(--linea); width: 72%; }
+#cualicuanti-d12 .cc-ced-tipo { margin: 0; font: 600 34px/1.1 var(--sans); color: var(--tinta-2); }
+#cualicuanti-d12 .cc-ced-num { margin: 0; font: 700 50px/1.1 var(--sans); letter-spacing: -.01em; color: var(--tinta); }
+#cualicuanti-d12 .cc-ced-barras { display: flex; flex-direction: column; gap: 7px; align-self: start; padding-top: 6px; }
+#cualicuanti-d12 .cc-ced-barras > span { display: block; height: 9px; border-radius: 5px; background: var(--linea); width: 72%; }
 #cualicuanti-d12 .cc-ced-barras > span + span { width: 46%; }
 /* la suma en líneas, alineada a la derecha, con el signo a la izquierda y la raya del total */
-#cualicuanti-d12 .cc-suma { position: absolute; left: 1060px; top: 568px; width: 660px; margin: 0; font: 500 44px/1.3 var(--mono); color: var(--tinta); }
-#cualicuanti-d12 .cc-sum-l { display: flex; justify-content: space-between; margin: 0; max-width: none; font: 500 44px/1.3 var(--mono); color: var(--tinta); }
+#cualicuanti-d12 .cc-suma { position: absolute; left: 1090px; top: 596px; width: 690px; margin: 0; }
+#cualicuanti-d12 .cc-sum-l { display: flex; justify-content: space-between; margin: 0; max-width: none; font: 600 54px/1.2 var(--sans); color: var(--tinta); }
 #cualicuanti-d12 .cc-sum-l > span { display: inline-block; }
-#cualicuanti-d12 .cc-sum-tot { margin-top: 8px; padding-top: 8px; border-top: 4px solid var(--tinta); }
-#cualicuanti-d12 .cc-ced-preg { position: absolute; left: 1060px; top: 812px; width: 660px; margin: 0; font: 400 32px/1.36 var(--sans); }
+#cualicuanti-d12 .cc-sum-tot { margin-top: 6px; padding-top: 6px; border-top: 4px solid var(--tinta); }
+#cualicuanti-d12 .cc-ced-preg { position: absolute; left: 1090px; top: 834px; width: 690px; max-width: none; margin: 0; font: 400 38px/1.3 var(--sans); }
+
+/* D15: lo que se hace, arriba; el diagrama a la izquierda y la ficha a la derecha */
+#cualicuanti-d13 .cc-d13 { position: absolute; left: 140px; top: 242px; width: 1640px; max-width: none; margin: 0; }
+#cualicuanti-d13 .cc-d13 > li { font-size: 38px; line-height: 1.3; }
+#cualicuanti-d13 .cc-d13 > li + li { margin-top: 6px; }

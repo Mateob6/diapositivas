@@ -5,7 +5,10 @@
 (() => {
   const V = window.DATOS && window.DATOS.vapeo, lk = document.getElementById('sintesis-lk');
   const item = V && V.items.find(it => it.clave === 'molesta');
-  if (lk && item) lk.dataset.nombre = item.nombre;
+  if (lk && item) {
+    lk.dataset.nombre = item.nombre;
+    lk.dataset.categorias = window.DATOS.esquemas.likert.categorias.replace(/\d+ /g, '');   /* el número va dentro de la casilla (data-numeros) */
+  }
   const M = window.Motor;
   if (!M) return;
   const velo = (el, n) => { el.classList.toggle('sn-v3', n === 3 && !M.lectura); el.classList.toggle('sn-v4', n === 4 && !M.lectura); };   /* en la lectura (PDF, celular) nada queda atenuado */

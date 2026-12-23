@@ -1,32 +1,31 @@
-/* 06-cierre (D26 a D28 y referencias): sueltas con la clase .cr (no .cierre, que el motor reserva para la fija del final).
-   Lo absoluto va con margin: 0 (el motor pone 40 px arriba a «* + *»). */
-
-/* D26: la línea y la guía, solas y centradas */
-#cierre-d26 > h2 { text-align: center; max-width: none; }
-#cierre-d26 .cr-forms-linea { max-width: 1300px; margin-inline: auto; text-align: center; font-size: 44px; line-height: 1.3; }
-#cierre-d26 .cr-forms-guia { max-width: 1300px; margin: 48px auto 0; text-align: center; font-size: 36px; color: var(--tinta-2); }
-#cierre-d26 .cr-forms-guia b { color: var(--tinta); }
-
-/* D27: los dos paneles (dos figuras con la misma escala), el selector debajo y cada viñeta bajo su panel (30 px) */
-#cierre-d27 > h2 { margin-bottom: 0; }
-#cierre-d27 .cr-paneles { position: absolute; left: 140px; top: 262px; width: 1640px; margin: 0;
-  display: flex; justify-content: flex-start; gap: 20px; align-items: flex-start; }
-#cierre-d27 .cr-paneles > figure.cr-barras { margin: 0; flex: none; }
-#cierre-d27 .cr-paneles svg { overflow: visible; }
-#cierre-d27 .cr-orden { position: absolute; left: 140px; top: 784px; width: 1640px; margin: 0; justify-content: center; }
-#cierre-d27 .cr-vinetas { position: absolute; left: 140px; top: 860px; width: 1640px; margin: 0;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; }
-#cierre-d27 .cr-vinetas .lista { margin: 0; max-width: none; }
-#cierre-d27 .cr-vinetas .lista > li { font-size: 30px; line-height: 1.32; }
-
-/* D28: la línea arriba; la tabla a la izquierda y el diagrama a la derecha; la Ruta abajo (el mismo dibujo, 1640 × 240) */
+/* 06-cierre (D29 y D30), en el estilo «a los lados» (23 dic).
+   D29: la Ruta llena, en la misma columna de la D8; a su izquierda, la tabla y el diagrama de los tipos con el dolor. */
 #cierre-d28 > h2 { margin-bottom: 0; }
-#cierre-d28 .cr-linea { position: absolute; left: 140px; top: 186px; width: 1640px; max-width: none; margin: 0; font-size: 34px; line-height: 1.3; }
-#cierre-d28 .cr-tabla { position: absolute; left: 140px; top: 284px; width: 820px; margin: 0; font-size: 26px; line-height: 1.25; }
-#cierre-d28 .cr-tabla th { padding: 8px 14px; }
-#cierre-d28 .cr-tabla td { padding: 8px 14px; }
-#cierre-d28 .cr-tabla td:first-child { width: 270px; font-weight: 600; }
-#cierre-d28 > figure.cr-tipos { position: absolute; left: 1000px; top: 284px; width: 780px; height: 460px; margin: 0; }
+#cierre-d28 .cr-linea { position: absolute; left: 140px; top: 180px; width: 1150px; max-width: none; margin: 0; font-size: 36px; line-height: 1.26; }
+#cierre-d28 .cr-tabla { position: absolute; left: 140px; top: 288px; width: 1150px; margin: 0; table-layout: fixed; font-size: 35px; line-height: 1.22; }
+#cierre-d28 .cr-tabla :is(th, td) { padding: 9px 14px; vertical-align: top; }
+#cierre-d28 .cr-tabla :is(th, td):first-child { width: 400px; padding-left: 0; }
+#cierre-d28 .cr-tabla td:first-child { font-weight: 700; }
+/* las líneas son de cada fila (bordes separados), así entran y salen con ella y no quedan solas */
+#cierre-d28 .cr-tabla { border-collapse: separate; border-spacing: 0; border-bottom: 0; }
+#cierre-d28 .cr-tabla :is(th, tr:last-child td) { border-bottom: 3px solid var(--tinta); }
+#cierre-d28 .cr-tabla:not(.cr-tabla-b) td { padding-block: 20px; }
+#cierre-d28 .cr-tabla-b { top: 350px; border-top: 0; }
+#cierre-d28 > figure.cr-tipos { position: absolute; left: 140px; top: 578px; width: 1152px; height: 372px; margin: 0; }
+#cierre-d28 .cr-tipos .tarjeta-chica .t-titulo { font-size: 34px; line-height: 1.16; }
 #cierre-d28 .cr-dolor { position: absolute; left: 0; top: 0; width: 0; height: 0; margin: 0; overflow: hidden; }
-#cierre-d28 > figure.cr-ruta { position: absolute; left: 140px; top: 756px; width: 1640px; height: 240px; margin: 0; }
-#cierre-d27 .cr-setenta { position: absolute; left: 1382px; top: 726px; width: 320px; text-align: center; max-width: none; margin: 0; font: 600 30px/1.2 var(--sans); color: var(--secundario); }
+#lienzo #cierre-d28 > figure.cr-ruta { position: absolute; left: 1334px; top: 84px; width: 446px; height: 866px; margin: 0; display: block; }
+
+/* las referencias, a todo el ancho */
+#lienzo section.referencias { max-width: none; }
+#lienzo #cierre-refs ul.referencias { max-width: 1640px; }
+#lienzo #cierre-refs ul.referencias > li { font-size: 36px; line-height: 1.4; }
+
+/* en el PDF y el celular se leen las cinco filas a la vez: letra de lectura, y el diagrama debajo */
+:is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla { font-size: 26px; }
+:is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla tbody tr { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla :is(th, td):first-child { width: 330px; }
+:is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla :is(th, td), :is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla:not(.cr-tabla-b) td { padding-block: 5px; }
+:is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla:not(.cr-tabla-b) tr:last-child td { border-bottom: 2px solid var(--linea-fila); }
+:is(body.imprimir, body.desplazar) #cierre-d28 .cr-tabla-b { top: 498px; }
+:is(body.imprimir, body.desplazar) #cierre-d28 > figure.cr-tipos { left: 275px; top: 616px; width: 880px; height: 340px; }

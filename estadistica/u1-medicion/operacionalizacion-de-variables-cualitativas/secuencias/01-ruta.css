@@ -1,31 +1,26 @@
-/* S1-ruta (D2 a D7): una caja fija del escenario (140 185 1640 815) y cada figura en px */
+/* S1-ruta (D2 a D8), en el estilo «a los lados» (23 dic): la Ruta va en una columna fija a la derecha (clase.css) y el
+   contenido, en los 1160 px de la izquierda. El escenario es una caja fija (140 185 1640 815) y cada figura va en px. */
 #ruta > .escenario { pointer-events: none; }
 #ruta[data-activa="ruta-d5"] #ruta-cuerpo { pointer-events: auto; }
 #ruta[data-activa="ruta-d6"] figure.ruta-esc { pointer-events: auto; }
-
-/* la Ruta, en una franja abajo (140 785 1640 215), igual en D2, D4 y D7 */
-#ruta > .escenario > figure.cadena { position: absolute; left: 0; top: 575px; right: auto; bottom: auto; width: 1640px; height: 240px; margin: 0; }
-#ruta .ruta-nota { position: absolute; top: 540px; width: 264px; margin: 0; text-align: center; font: 600 30px/1.2 var(--sans); color: var(--principal); }
-#ruta .ruta-n1 { left: 0; }
-#ruta .ruta-n4 { left: 1032px; }
-
-/* láminas del motor (figure.lamina data-modo, 12 dic): L1 en franja (D2) y L2 en panel (D3) */
-/* D2: la franja a la izquierda, entre la pregunta y la ruta (250 a 700); el recorte muestra a la pasajera con el celular */
-#ruta-d2 .ruta-franja { --lamina-y: 250px; --lamina-alto: 450px; --lamina-ancho: 240px; }
-#lienzo #ruta-d2 figure.ruta-franja img { object-position: 42% 50%; }
-/* D3: el panel a la derecha (920 px, para que quepan el paciente con la mano en la espalda y la fisioterapeuta con la hoja) */
-#ruta-d3 .ruta-panel { --lamina-ancho: 920px; }
-#lienzo #ruta-d3 figure.ruta-panel img { object-position: 68% 100%; }   /* más específico que el del motor */
 #ruta > .diapositiva > h2 { position: relative; z-index: 1; margin-top: 0; }
 
-/* D2: el gancho sobre la pared libre de la lámina (hasta el 34 % de la altura) y la pregunta de la meta */
-#ruta-d2 .ruta-gancho { position: absolute; left: 140px; top: 186px; width: 1640px; margin: 0; z-index: 1; }
-#ruta-d2 .ruta-g { font-size: 48px; line-height: 1.22; margin: 0; }
-#ruta-d2 .ruta-meta { position: absolute; left: 430px; top: 250px; width: 1350px; margin: 0; font-size: 70px; line-height: 1.2; }
+/* D2: «un concepto» y «una variable», dentro de su caja vacía */
+#ruta .ruta-nota { position: absolute; left: 1202px; width: 430px; margin: 0; text-align: center; font: 700 40px/1.2 var(--sans); letter-spacing: -.012em; color: var(--principal); }
+#ruta .ruta-n1 { top: -66px; }
+#ruta .ruta-n4 { top: 435px; }
 
-/* D3: la pregunta, grande sobre la lámina, y la cita (receta cita-subrayado) */
+/* D2: la lámina se encoge a la izquierda y se queda; la pregunta, en el medio, y la Ruta, a la derecha */
+#lienzo #ruta-d2 figure.ruta-franja.ancha { --lamina-ancho: 450px; --lamina-y: 226px; --lamina-alto: 724px; --encuadre: 41% 50%; }
+#ruta-d2 .ruta-gancho { position: absolute; left: 140px; top: 186px; width: 1640px; margin: 0; z-index: 1; }
+#ruta-d2 .ruta-g { font-size: 48px; line-height: 1.22; margin: 0; letter-spacing: -.02em; }
+#ruta-d2 .ruta-meta { position: absolute; left: 634px; top: 430px; width: 650px; margin: 0; font-size: 64px; line-height: 1.2; }
+
+/* D4: el panel a la derecha y la cita a la izquierda, sin tocar el borde difuminado */
+#ruta-d3 .ruta-panel { --lamina-ancho: 880px; }
+#lienzo #ruta-d3 figure.ruta-panel img { object-position: 68% 100%; }   /* más específico que el del motor */
 #ruta-d3 .ruta-preg { transform-origin: 0 0; }
-#ruta-d3 .ruta-cita { position: absolute; left: 140px; top: 270px; width: 860px; margin: 0; }
+#ruta-d3 .ruta-cita { position: absolute; left: 140px; top: 226px; width: 850px; margin: 0; }
 #ruta-d3 .ruta-cita p { font: 400 40px/1.4 var(--serif); color: var(--tinta); transition: color .45s; max-width: none; }
 #ruta-d3 .ruta-cita[data-fase] p { color: color-mix(in srgb, var(--tinta) 60%, var(--fondo)); }
 #ruta-d3 .ruta-cita[data-fase="2"] p { color: var(--tinta); }
@@ -35,50 +30,56 @@
 #ruta-d3 .ruta-cita[data-fase] .ruta-p1, #ruta-d3 .ruta-cita[data-fase="2"] .ruta-p2 { background-size: 100% 4px; color: var(--tinta); }
 :is(body.imprimir, body.desplazar) #ruta-d3 :is(.ruta-pas, .ruta-cita p) { transition: none !important; }
 
-/* D4: la definición conceptual (C8), sobre la franja de la Ruta */
-#ruta-d4 .ruta-linea, #ruta-d4 .ruta-caso { font: 400 36px/1.4 var(--sans); max-width: 1640px; }
-#ruta-d4 .ruta-def { max-width: 1640px; }
-#ruta-d4 .ruta-def .lista { margin-top: 18px; }
-#ruta-d4 .ruta-caso { margin-top: 30px; }
+/* D5: la definición conceptual y el dolor, a la izquierda de la Ruta */
+#ruta-d4 > h2 { max-width: 1150px; }
+#ruta-d4 .ruta-def { position: absolute; left: 140px; top: 226px; width: 1150px; box-sizing: border-box; margin: 0; }
+#ruta-d4 .ruta-linea { margin: 0; font: 400 38px/1.3 var(--sans); }
+#ruta-d4 .ruta-def .lista { margin-top: 22px; }
+#lienzo #ruta-d4 .ruta-def .lista > li { font-size: 38px; line-height: 1.3; }
+#ruta-d4 .ruta-caso { position: absolute; left: 140px; top: 722px; width: 1150px; max-width: none; margin: 0; font: 400 38px/1.34 var(--sans); }
 
-/* D5 y D6: la pregunta bajo el título */
-#ruta .ruta-sub { font: 400 44px/1.25 var(--serif); color: var(--tinta); max-width: 1640px; }
-#ruta-d5 > h2 { margin-bottom: 26px; }
-#ruta-d6 > h2 { margin-bottom: 14px; }
+/* D6: a la izquierda, la pregunta y lo que se hace; a la derecha, el cuerpo */
+#ruta-d5 .ruta-sub { position: absolute; left: 140px; top: 226px; width: 760px; margin: 0; font: 700 44px/1.2 var(--sans); letter-spacing: -.018em; color: var(--tinta); }
+#ruta-d5 .ruta-lado { position: absolute; left: 140px; top: 470px; width: 760px; max-width: none; margin: 0; }
+#ruta-d5 .ruta-lado > li { font-size: 38px; line-height: 1.32; }
+#ruta-d5 .ruta-lado > li + li { margin-top: 26px; }
+#ruta > .escenario > figure.ruta-cuerpo { position: absolute; left: 800px; top: -95px; right: auto; bottom: auto; width: 760px; height: 860px; margin: 0; display: block; }
+/* la línea de «Abdomen» llega hasta el abdomen: sin ella parecía señalar el brazo */
+#ruta .ruta-abd { position: absolute; left: 990px; top: 230px; width: 200px; height: 50px; margin: 0; overflow: visible; pointer-events: none; }
+#ruta .ruta-abd line { stroke: var(--tinta); stroke-width: 4; }
+#ruta .ruta-abd circle { fill: var(--tinta); }
+#ruta .ruta-cuerpo { --registra-x: 590px; --registra-y: 560px; }   /* la casilla «Se registra», junto al cuerpo (lo demás, en el motor) */
 
-/* D5: el cuerpo a la izquierda, la casilla junto a él y las viñetas a la derecha (columna lateral: 32 px) */
-#ruta > .escenario > figure.ruta-cuerpo { position: absolute; left: 0; top: 150px; right: auto; bottom: auto; width: 640px; height: 665px; margin: 0; display: block; }
-#ruta .ruta-cuerpo { --registra-x: 640px; --registra-y: 440px; }   /* la casilla «Se registra», junto al cuerpo (lo demás, en el motor) */
-#ruta-d5 .ruta-lado { position: absolute; left: 1080px; top: 400px; width: 700px; margin: 0; }
-#ruta-d5 .ruta-lado > li { font-size: 32px; line-height: 1.36; }
-#ruta-d5 .ruta-lado > li + li { margin-top: 18px; }
-/* D6: cada viñeta encima de su escala, como su rótulo (26 px o más) */
-#ruta-d6 .ruta-fuente { font: 400 28px/1.3 var(--sans); color: var(--tinta-2); max-width: 1640px; margin-top: 5px; }
-#ruta-d6 .ruta-v, #ruta-d6 .ruta-final { position: absolute; left: 140px; width: 1100px; max-width: none; margin: 0; font: 400 27px/1.26 var(--sans); color: var(--tinta); }
-#ruta-d6 .ruta-v1 { top: 296px; }
-#ruta-d6 .ruta-v2 { top: 530px; }
-#ruta-d6 .ruta-v3 { top: 704px; }
-#ruta-d6 .ruta-final { top: 958px; width: 1640px; font-size: 30px; font-weight: 500; }
-#ruta > .escenario > figure.ruta-esc { position: absolute; left: 0; right: auto; bottom: auto; width: 1400px; margin: 0; }
-#ruta > .escenario > #ruta-ev { top: 167px; }
-#ruta > .escenario > #ruta-en { top: 411px; }
-#ruta > .escenario > #ruta-ea { top: 619px; }
+/* D7: tres renglones; en cada uno, la escala dicha a la izquierda y la escala dibujada a la derecha */
+#ruta-d6 .ruta-sub { position: absolute; left: 950px; top: 80px; width: 830px; margin: 0; font: 700 40px/1.2 var(--sans); letter-spacing: -.018em; color: var(--tinta); }
+#ruta-d6 .ruta-fuente { position: absolute; left: 950px; top: 134px; width: 830px; max-width: none; margin: 0; font: 400 34px/1.24 var(--sans); color: var(--tinta-2); }
+#ruta-d6 .ruta-v { position: absolute; left: 140px; width: 488px; max-width: none; margin: 0; font: 400 34px/1.18 var(--sans); color: var(--tinta); }
+#ruta-d6 .ruta-v > b:first-child { display: block; margin-bottom: 2px; font-size: 36px; letter-spacing: -.012em; }
+#ruta-d6 .ruta-v1 { top: 230px; }
+#ruta-d6 .ruta-v2 { top: 463px; }
+#ruta-d6 .ruta-v3 { top: 667px; }
+#ruta-d6 .ruta-final { position: absolute; left: 648px; top: 906px; width: 1140px; max-width: none; margin: 0; font: 400 34px/1.2 var(--sans); }
+#ruta > .escenario > figure.ruta-esc { position: absolute; left: 500px; right: auto; bottom: auto; width: 1140px; margin: 0; }
+#ruta > .escenario > #ruta-ev { top: 56px; }
+#ruta > .escenario > #ruta-en { top: 290px; }
+#ruta > .escenario > #ruta-ea { top: 536px; }
+/* la numérica: sus once casillas no dejan que el motor suba la letra, pero a 34 px sí caben */
+#ruta-en svg text { font-size: 34px !important; }
+/* el último paso: las tres casillas «Se registra» con el borde en el principal (guía de mirada) */
+#ruta figure.escala.reg-foco rect.caja-registra { stroke: var(--principal); stroke-width: 5; transition: stroke .4s; }
 
-/* D7: dos columnas (32 px) sobre la franja de la Ruta */
-#ruta-d7 > h2 { margin-bottom: 36px; }
-#ruta-d7 .ruta-dos { --plantilla: 1fr 1fr; --hueco-col: 70px; row-gap: 0; }   /* 13 dic: .separadas, la línea en el hueco */
-#ruta-d7 .ruta-col h3 { font-size: 36px; margin: 0 0 16px; }
-#ruta-d7 .ruta-col .lista { margin-top: 0; }
-#ruta-d7 .ruta-col .lista > li { font-size: 30px; line-height: 1.32; padding-left: 34px; }
-#ruta-d7 .ruta-col .lista > li + li { margin-top: 12px; }
+/* D8: los dos conceptos a los lados, y la Ruta que se va llenando */
+#ruta-d7 > h2 { max-width: 1160px; }
+#ruta-d7 .ruta-dos { position: absolute; left: 140px; top: 250px; width: 1156px; margin: 0; --plantilla: 1fr 1fr; --hueco-col: 40px; row-gap: 0; }
 #ruta-d7 .ruta-col .def-caja { padding: 18px 24px 20px; }
-#ruta-d7 .ruta-col .def-caja h3 { margin: 0 0 10px; }
-#ruta-d7 .ruta-col .ruta-ej { margin: 16px 0 0; padding-left: 24px; }
-
-/* El nombre largo de la caja («Definición operacional») lo parte el motor en dos renglones (12 dic). */
-
-/* D6: el rótulo «Se registra» sube para que el recinto de las tres casillas (CONTENER) no lo cruce */
-#ruta-ev text.rotulo-registra { transform: translateY(-24px); }
-
-/* D6.7: las tres casillas «Se registra» con el borde en el principal (guía de mirada; antes, un recinto de CONTENER) */
-#ruta figure.escala.reg-foco rect.caja-registra { stroke: var(--principal); stroke-width: 4; transition: stroke .4s; }
+#ruta-d7 .ruta-col .def-caja h3 { font-size: 40px; margin: 0 0 10px; color: var(--principal); }
+#ruta-d7 .ruta-col .lista { margin-top: 0; max-width: none; }
+#lienzo #ruta-d7 .ruta-col .lista > li { font-size: 34px; line-height: 1.25; }
+#lienzo #ruta-d7 .ruta-col .lista > li + li { margin-top: 14px; }
+#ruta-d7 .ruta-col .ruta-ej { margin: 18px 0 0; padding-left: 26px; }
+#ruta-d7 .ruta-col .ruta-ej > li { padding-left: 0; }
+#ruta-d7 .ruta-col .ruta-ej > li::before { content: none; }
+#ruta .ruta-cuerpo :is(.rotulos text, svg.c3-plano text.c3-nom, .c3-rot) { font-size: 36px; }
+#ruta .ruta-cuerpo .c3-valor { font-size: 40px; font-weight: 600; }
+/* en inglés el título es más largo y llegaría a la pregunta de la derecha */
+html[lang="en"] #ruta-d6 > h2 { font-size: 74px; }

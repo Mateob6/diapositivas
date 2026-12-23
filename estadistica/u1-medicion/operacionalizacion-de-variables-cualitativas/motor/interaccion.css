@@ -146,6 +146,29 @@ svg .ficha.m-arrastrando { cursor: grabbing; }
 .tarjeta .t-cuerpo { display: grid; }
 .tarjeta .t-cuerpo > * { grid-area: 1 / 1; }
 .tarjeta .t-detalle { font: 400 30px/1.3 var(--sans); color: var(--tinta); }
+.tarjeta .t-cuerpo > .t-item { grid-area: auto; }   /* debajo del detalle (lo demás del cuerpo comparte la celda 1 / 1) */
+/* el ítem literal (item en los datos de la tarjeta; 13 dic, cosecha de la Clase 3b de Estadística PUJ 2027-1): el mismo
+   dibujo de figure.escala, casillas redondeadas con trazo de 2 px en tinta-2 sobre el fondo, y letra de 26 px */
+.tarjeta .t-item { display: flex; margin-top: 6px; font: 400 26px/1.2 var(--sans); color: var(--tinta); }
+.t-item .ti-cas { display: inline-block; flex: none; box-sizing: border-box; width: 42px; height: 42px; border: 2px solid var(--tinta-2);
+  border-radius: 8px; background: var(--fondo); }
+.t-item.ti-likert { display: grid; grid-template-columns: repeat(var(--ti-n, 5), minmax(0, 1fr)); gap: 8px; }
+.t-item .ti-op { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.t-item .ti-n { font-family: var(--mono); font-weight: 500; }
+.t-item.ti-pares { flex-direction: column; gap: 14px; }
+.t-item .ti-par { display: grid; grid-template-columns: 210px auto 210px; align-items: center; gap: 14px; }
+.t-item .ti-izq { text-align: right; }
+.t-item .ti-casillas { display: flex; gap: 8px; }
+.t-item .ti-casillas .ti-cas { width: 36px; height: 36px; }
+.t-item.ti-linea { flex-direction: column; gap: 10px; padding: 14px 6px 0; }
+.t-item .ti-raya { position: relative; display: block; height: 4px; background: var(--tinta); border-radius: 2px; }
+.t-item .ti-raya::before, .t-item .ti-raya::after { content: ""; position: absolute; top: -14px; width: 4px; height: 32px; background: var(--tinta); border-radius: 2px; }
+.t-item .ti-raya::before { left: 0; }
+.t-item .ti-raya::after { right: 0; }
+.t-item .ti-anclas { display: flex; justify-content: space-between; gap: 24px; }
+.t-item .ti-anclas > :last-child { text-align: right; }
+.t-item.ti-cantidad { align-items: flex-end; gap: 12px; }
+.t-item .ti-blanco { display: inline-block; width: 160px; border-bottom: 3px solid var(--tinta); height: 1.1em; }
 /* la revelación (la anima interaccion.js): el detalle pasa al corregido en su lugar; con dos partes, se separan */
 .tarjeta .t-correccion { display: flex; flex-direction: column; gap: 12px; opacity: 0; }
 .tarjeta .t-parte { font: 400 30px/1.3 var(--sans); color: var(--tinta); }
@@ -183,6 +206,17 @@ svg .ficha.m-arrastrando { cursor: grabbing; }
 /* lectura (PDF y celular): el estado final, sin transiciones, y los botones no responden */
 :is(body.imprimir, body.desplazar) :is(.tarjeta, .tarjeta *, .tarjeta-chica, .tarjeta-chica *) { transition: none !important; }
 :is(body.imprimir, body.desplazar) .t-boton { pointer-events: none; cursor: default; }
+/* .arrastre con data-comprobar (22 dic): verde con ✓ o rojo con ✕, también en las fichas de un SVG */
+.ficha.m-acierto:not(svg *) { border-color: var(--acierto); background-color: var(--acierto-tinte); cursor: default; }
+.ficha.m-fallo:not(svg *) { border-color: var(--fallo); background-color: var(--fallo-tinte); }
+.ficha:is(.m-acierto, .m-fallo):not(svg *)::after { position: absolute; top: -20px; right: -20px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 28px/1 var(--sans); color: var(--fondo); }
+.ficha.m-acierto:not(svg *)::after { content: "✓"; background: var(--acierto); }
+.ficha.m-fallo:not(svg *)::after { content: "✕"; background: var(--fallo); }
+#lienzo svg .ficha.m-acierto :is(rect, ellipse, path) { stroke: var(--acierto); fill: var(--acierto-tinte); }
+#lienzo svg .ficha.m-fallo :is(rect, ellipse, path) { stroke: var(--fallo); fill: var(--fallo-tinte); }
+#lienzo svg text.m-signo { font: 700 36px var(--sans); text-anchor: middle; pointer-events: none; fill: var(--acierto); paint-order: stroke; stroke: var(--fondo); stroke-width: 8px; }
+#lienzo svg text.m-signo.fallo { fill: var(--fallo); }
 /* arrastrar a la bandeja (data-arrastrar="si"; 13 dic): la grande se toma con el ratón o el dedo; al soltar, ✓ en verde o ✕ en
    rojo (paleta.css: --acierto y --fallo, siempre con su signo) y el color se apaga al caer o al volver */
 .m-tarjetas.m-arrastrable .tarjeta { position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -210,3 +244,51 @@ svg [data-explica] { cursor: help; pointer-events: visible; text-decoration: non
 .m-burbuja { position: fixed; z-index: 50; pointer-events: none; padding: .45em .7em; border-radius: .4em; line-height: 1.3;
   font-family: var(--sans); background: var(--tinta); color: var(--fondo); }   /* sin sombra (STYLE §1) */
 .m-burbuja[hidden] { display: none; }
+
+/* guías de mirada medidas (data-guia, 13 dic; cosecha de la Clase 3b de Estadística PUJ 2027-1): las ubica interaccion.js;
+   estas dos clases dan el estilo de siempre a quien las quiera */
+.guia-recuadro { position: absolute; margin: 0; box-sizing: border-box; border: 4px solid var(--principal); border-radius: 10px; pointer-events: none; }
+.guia-nota { position: absolute; margin: 0; white-space: nowrap; font: 600 29px/1.2 var(--sans); color: var(--principal); }
+
+/* ══════ F · registro que comprueba (17 dic; Clase 6 de Estadística PUJ 2027-1) ══════
+   data-correctos: al pasar el estado comprobar=<fila>, la casilla bien escrita se pone verde con ✓; la mal escrita (o vacía),
+   roja con ✕, tiembla y pasa al valor correcto. Las columnas de data-fijas se leen y no se escriben. */
+.registro-tabla td.comprobada { position: relative; }
+.registro-tabla td.comprobada .casilla-entrada { color: var(--tinta); }
+.registro-tabla td.acierto { background: var(--acierto-tinte); }
+.registro-tabla td.acierto .casilla-entrada { border-bottom-color: var(--acierto); }
+.registro-tabla td.fallo { background: var(--fallo-tinte); }
+.registro-tabla td.fallo .casilla-entrada { border-bottom-color: var(--fallo); }
+.registro-tabla td .marca-comprobar { position: absolute; right: 4px; top: 4px; font: 700 26px/1 var(--sans); pointer-events: none; }
+.registro-tabla td.acierto .marca-comprobar { color: var(--acierto); }
+.registro-tabla td.fallo .marca-comprobar { color: var(--fallo); }
+.registro-tabla td.fija .casilla-entrada { border-bottom-color: transparent; color: var(--tinta); }
+.registro-tabla td.vacia .casilla-entrada { border-bottom-style: dashed; }
+
+/* ══════ I · variantes con botón (17 dic; Clase 6 de Estadística PUJ 2027-1) ══════
+   Pestañas pequeñas (26 px) sobre las variantes; la elegida va en el principal con su raya. Una variante a la vez: las demás
+   con el atributo hidden (no ocupan lugar, no cuentan en el área útil ni en las palabras). */
+.m-variantes { min-width: 0; }
+.m-variantes > [data-variante][hidden] { display: none !important; }
+:where(.m-variantes) > :where(* + *) { margin-top: 0; }
+:where(.m-variantes > [data-variante]) > :where(* + *) { margin-top: 18px; }   /* Pedir y Leer, uno bajo el otro */
+.variantes-pestanas { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 22px; border-bottom: 2px solid var(--linea); }
+.variantes-pestana { padding: 8px 20px 10px; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; cursor: pointer;
+  font: 500 26px/1.1 var(--sans); color: var(--tinta-2); transition: color .25s, border-color .25s; }
+.variantes-pestana:hover { color: var(--tinta); }
+.variantes-pestana.activa { color: var(--principal); border-bottom-color: var(--principal); font-weight: 600; }
+.variantes-pestana:focus-visible { outline: 2px solid var(--tinta-2); outline-offset: 2px; }
+:is(body.imprimir, body.desplazar) .variantes-pestana { cursor: default; }
+/* variantes dentro de variantes (dos preferencias): las de adentro, sin raya de fondo */
+.m-variantes .m-variantes > .variantes-pestanas { border-bottom-color: transparent; margin-bottom: 14px; }
+
+/* bloques de código y de salida: Plex Mono, 28 px (nunca menos de 26), colores solo de paleta.css. El código va con
+   translate="no" (lo pone el motor); los comentarios en <span class="comentario"> sí se traducen. En la salida, <mark>
+   resalta la cifra que se lee */
+:where(.diapositiva, .escenario) :is(pre.codigo, pre.salida) { margin: 0; max-width: 100%; box-sizing: border-box; padding: 18px 26px; border-radius: 12px;
+  font: 500 28px/1.4 var(--mono); letter-spacing: -.01em; color: var(--tinta); white-space: pre; tab-size: 2; overflow: visible; }
+:where(.diapositiva, .escenario) pre.codigo { border: 2px solid var(--linea); background: var(--fondo); }
+:where(.diapositiva, .escenario) pre.salida { border-left: 6px solid var(--tinta-2); background: none; border-radius: 0; }
+:is(pre.codigo, pre.salida) .comentario { color: var(--tinta-2); font-style: italic; font-weight: 400; }
+:is(pre.codigo, pre.salida, .m-variantes) mark { padding: 0 .12em; border-radius: 4px; background: var(--principal-relleno); color: var(--tinta); font-weight: 700; }
+:is(pre.salida, .m-variantes) mark.secundario { background: var(--secundario-relleno); }

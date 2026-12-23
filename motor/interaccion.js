@@ -73,6 +73,7 @@
      vuelve a la bandeja. Las fichas de la zona que deja se reacomodan.
    - Bandeja: el lugar de cada ficha en el HTML (su caja sin mover). Si las fichas viven en otro lado (en un diagrama),
      data-bandeja="#molde" las apila sueltas dentro de ese elemento, en su orden.
+   - data-comprobar="si" (22 dic): verde con ✓ si cae en su zona; rojo con ✕ y vuelve si cae en otra.
    - Botones «Ver propuesta» y «Empezar de nuevo»: en el .botones-arrastre del contenedor (o el primero libre de su
      diapositiva o secuencia) o, si no hay, al final del contenedor; data-botones="no" los quita. Un contenedor vacío
      (<i class="arrastre" data-fichas=".indicador" data-zonas="#F1, #F2"></i>) sirve de marcador junto a otra figura.
@@ -638,6 +639,18 @@ function arrastre(cont) {
   const fijo = num(cont.dataset.propuesta, null);
   const enBandeja = () => !conPaso && (leyendo() || ESTATICO);     // sin paso: la lectura muestra la propuesta
   const colorear = cont.dataset.colorZona !== 'no';
+  /* data-comprobar="si" (22 dic 2026; Clase 7 de Estadística PUJ): al soltar a mano, la zona de su data-va deja la ficha en verde
+     con ✓ y quieta; otra zona la pone en rojo con ✕ y la devuelve a su lugar. Fuera de las zonas vuelve sin color */
+  const comprobar = cont.hasAttribute('data-comprobar') && !/^(no|false|0)$/i.test(cont.dataset.comprobar);
+  function signo(f, v) {
+    f.el.classList.toggle('m-acierto', v === 'acierto'); f.el.classList.toggle('m-fallo', v === 'fallo');
+    if (!f.svg) return;
+    if (f.signo) { f.signo.remove(); f.signo = null; }
+    if (!v) return;
+    const b = f.el.getBBox();
+    f.signo = M.svg('text', { x: b.x + b.width - 2, y: b.y + 4, class: 'm-signo ' + v }, f.mueve); f.signo.textContent = v === 'acierto' ? '✓' : '✕';
+  }
+  const olvidar = f => { if (f.vuelve) { f.vuelve.kill(); f.vuelve = null; } };
   let fs = [], zs = [], programado = 'sueltas', botones = null;
   const conexiones = new Map();    // svg → <g class="m-conexiones">
 
@@ -718,6 +731,7 @@ function arrastre(cont) {
   function asignar(modo) {
     zs.forEach(z => { z.lista = []; });
     fs.forEach(f => {
+      olvidar(f);
       f.mano = false;
       f.enMolde = false;
       f.lugar = null;
@@ -813,6 +827,7 @@ function arrastre(cont) {
     f.el.classList.toggle('m-en-secundario', colorear && !!z && z.papel === 'secundario');
     f.el.classList.toggle('m-ambigua', f.lugar === 'entre');
     f.el.classList.toggle('m-en-zona', !!f.lugar);
+    if (comprobar) signo(f, f.mano && z && f.va.includes(z) ? 'acierto' : null);
   }
   function llevar(tl, at, { dur = DUR, cascada = .05, ease = MOV.cambio, origen = 'propuesta', animarFlechas = false } = {}) {
     const destinos = disponer();
@@ -824,6 +839,7 @@ function arrastre(cont) {
         tl.to(f, { x: o.x, y: o.y, duration: dur, ease, onUpdate: () => aplicar(f), onComplete: () => aplicar(f) }, at + cascada * n++);
       } else { f.x = o.x; f.y = o.y; tl.call(aplicar, [f], at); }
       const d = { ficha: f.el, zona: f.lugar && f.lugar !== 'entre' ? f.lugar.el : null, zonas: f.lugar === 'entre' ? f.va.map(z => z.el) : [], origen };
+      if (comprobar && origen === 'mano') d.acierto = f.mano && f.va.includes(f.lugar);
       tl.call(() => f.el.dispatchEvent(new CustomEvent('motor:ficha', { detail: Object.assign({ instantaneo: !!M.instantaneo }, d), bubbles: true })), null, at + dur);
     });
     tl.call(flechas, [destinos, animarFlechas], at);
@@ -881,6 +897,8 @@ function arrastre(cont) {
     e.addEventListener('pointerdown', ev => {
       if (leyendo() || ev.button > 0 || !aLaVista(cont) || arr) return;
       ev.preventDefault(); ev.stopPropagation();
+      /* la que ya acertó no se mueve, y arrastrarla no avanza la clase */
+      if (comprobar && (f.vuelve || (f.mano && f.va.includes(f.lugar)))) { addEventListener('pointerup', () => { tragarHasta = performance.now() + 400; }, { once: true, capture: true }); return; }
       /* encima de las demás desde que se toca (moverla después de capturar el puntero soltaría la captura) */
       if (f.svg && f.mueve.parentNode.lastChild !== f.mueve) f.mueve.parentNode.appendChild(f.mueve);
       arr = { f, id: ev.pointerId, x: ev.clientX, y: ev.clientY, x0: f.x, y0: f.y, movido: false };
@@ -911,6 +929,13 @@ function arrastre(cont) {
       e.classList.remove('m-arrastrando');
       resaltar(null);
       const z = ev.type === 'pointercancel' ? null : zonaBajo(ev.clientX, ev.clientY);
+      if (comprobar && z && f.va.length && !f.va.includes(z)) {
+        signo(f, 'fallo');
+        ensuciar(pieza);
+        e.dispatchEvent(new CustomEvent('motor:ficha', { bubbles: true, detail: { ficha: e, zona: z.el, zonas: [], origen: 'mano', instantaneo: false, acierto: false } }));
+        f.vuelve = gsap.delayedCall(.9, () => { f.vuelve = null; restaurarOrden(f); llevarMano({ dur: .45, cascada: 0, ease: 'power3.out', origen: 'regreso' }); });
+        return;
+      }
       zs.forEach(x => { x.lista = x.lista.filter(g => g !== f); });
       f.enMolde = false;
       f.lugar = z; f.mano = !!z;
@@ -971,7 +996,7 @@ function arrastre(cont) {
     },
     /* lo que tenga adentro (un svg.diagrama) entra con él: motor.js llama la entrada de los componentes anidados */
     entrada(tl, at) { if (entraSola(cont)) A.sube(cont, tl, at); },
-    detener() { fs.forEach(f => gsap.killTweensOf(f)); }
+    detener() { fs.forEach(f => { gsap.killTweensOf(f); olvidar(f); }); }
   };
   if (conPaso) c.pasos = () => [{
     paso: fijo > 0 ? fijo : null,

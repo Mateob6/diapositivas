@@ -381,6 +381,8 @@ window.TRADUCCION_EN = {
  "Si es cualitativa, nominal u ordinal.": "If qualitative, nominal or ordinal.",
  "moderado": "moderate",
  "leve": "mild",
+ "no dolor": "no pain",
+ "intenso": "severe",
  "más": "more",
  "la misma persona": "the same person"
 };

@@ -6,12 +6,12 @@
   const M = window.Motor, gsap = window.gsap;
   if (!M || !gsap) return;
   /* left, top, width, height en cada diapositiva de la secuencia (1 = D9 … 5 = D13) */
-  const CAJA = {
-    1: { left: 860, top: 120, width: 780, height: 400 },
-    2: { left: 0, top: 0, width: 1640, height: 330 },
-    3: { left: 700, top: 75, width: 940, height: 740 },   // 13 dic: más angosto, para la mesa de 656 px
-    4: { left: 870, top: 0, width: 770, height: 815 },
-    5: { left: 0, top: 300, width: 780, height: 400 }
+  const CAJA = {   // 23 dic: estilo «a los lados»
+    1: { left: 730, top: 145, width: 910, height: 460 },
+    2: { left: 0, top: -8, width: 1640, height: 330 },
+    3: { left: 690, top: 72, width: 950, height: 700 },
+    4: { left: 870, top: 41, width: 770, height: 720 },
+    5: { left: -120, top: 250, width: 810, height: 400 }
   };
   const arbol = sec => sec.querySelector('#cualicuanti-tipos');
   const mover = (de, a) => (sec, tl, at) => {
@@ -22,6 +22,11 @@
   /* al preparar o reconstruir, la suma de la D14 vuelve a como está en el HTML (lo que dejó el paso 4 no se arrastra hacia atrás) */
   const poner = sec => {
     const f = arbol(sec); if (f) gsap.set(f, CAJA[1]);
+    /* el motor sube la cifra de una marca cuando choca con la otra («32 mm» sobre «57 mm») y no la baja al quitar la marca:
+       aquí vuelve a su altura al reconstruir, para que ir y volver den lo mismo (23 dic) */
+    sec.querySelectorAll('#cualicuanti-analogica text.cifra-marca').forEach(t => {
+      if (t.dataset.y0 == null) t.dataset.y0 = t.getAttribute('y'); else t.setAttribute('y', t.dataset.y0);
+    });
     const suma = sec.querySelectorAll('.cc-sa, .cc-sb, .cc-tot');
     gsap.killTweensOf(suma); gsap.set(suma, { clearProps: 'all' });
     const tot = sec.querySelector('.cc-tot'); if (tot) tot.textContent = '1.175.979.989';

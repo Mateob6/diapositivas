@@ -3,6 +3,7 @@
   "nombre": "Estadística",
   "perfil": "Estadística",
   "paleta": {"color": "naranja", "fondo": "crema"},
+  "paleta_lados": {"color": "naranja", "fondo": "blanco"},
   "dominio": 0,
   "descripcion": {
    "es": "Estadística descriptiva e inferencial aplicada a la investigación en psicología.",

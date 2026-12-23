@@ -13,20 +13,20 @@
 <!-- D8 · Actividad: escribir ítems -->
 <section class="diapositiva arriba" id="practica-d8" data-composicion="C12">
   <h2>Actividad: escribir ítems</h2>
-  <ol class="lista pr-instr">
+  <ol class="instrucciones pr-instr">
     <li>En parejas, elijan un concepto (por ejemplo, las redes sociales, el café o la universidad).</li>
     <li data-paso="1">Escriban <b>tres afirmaciones Likert</b> con sus opciones de respuesta, unas <b>a favor</b> y otras <b>en contra</b>.</li>
     <li data-paso="2">Escriban <b>tres pares de adjetivos opuestos</b> para el mismo concepto en formato <b>diferencial semántico</b>.</li>
   </ol>
 
   <div class="pr-molde pr-m1" data-paso="1">
-    <figure class="escala" id="practica-ml" data-esquema="DATOS.esquemas.likert" data-nombre="«…»" data-registra="no" data-ancho="940"
+    <figure class="escala" id="practica-ml" data-esquema="DATOS.esquemas.likert" data-nombre="«…»" data-registra="no" data-numeros="si" data-ancho="960"
             data-estados="atenuar=todo" data-pasos-en="2"
             aria-label="Molde de un ítem Likert: una afirmación por escribir y cinco opciones de acuerdo numeradas de 1 a 5"></figure>
   </div>
   <div class="pr-molde pr-m2" data-paso="2">
     <figure class="escala" id="practica-md" data-esquema="DATOS.esquemas.diferencial" data-concepto="«…»" data-filas="… | …"
-            data-registra="no" data-ancho="940" data-foco="extremos"
+            data-registra="no" data-ancho="944" data-foco="extremos"
             aria-label="Molde de un par del diferencial semántico: un concepto por escribir y dos adjetivos opuestos con siete casillas sin nombre entre ellos"></figure>
   </div>
 
@@ -44,11 +44,11 @@
   <figure class="arbol" id="practica-arbol" data-orientacion="vertical" data-hojas="DATOS.tarjetas.d9.cajas"
           data-nodos='[{"id": "formato", "texto": "Formato", "ramas": [{"rotulo": "", "va": "likert"}, {"rotulo": "", "va": "diferencial"}, {"rotulo": "", "va": "ninguno"}]}]' data-bandejas="likert diferencial ninguno"
           data-estados="recuadro=ninguno" data-pasos-en="8"
-          data-ancho-bandeja="230" data-alto-bandeja="420" data-hueco="16"
+          data-bandejas-en="renglones" data-ancho-nodo="225" data-ancho-bandeja="690" data-alto-bandeja="226"
           aria-label="Las tres cajas del formato: Likert, Diferencial semántico y Ninguno de los dos, cada una con su bandeja"></figure>
   <div class="tarjetas" id="practica-tarjetas" data-tarjetas="DATOS.tarjetas.d9" data-arbol="#practica-arbol" data-ritmo="entra-arrastra"
        data-arrastrar="si" data-pasos-en="1 2 3 4 5 6 7"></div>
 
   <p class="pr-linea pr-abajo">El curso dice la caja y la tarjeta se arrastra hasta ella.</p>
-  <p class="pr-nota" data-paso="8" data-guia="#practica-arbol | [data-bandeja='ninguno']" data-lado="abajo" data-alinear="fin" data-separa="8">sin opciones de acuerdo ni pares</p>
+  <p class="pr-nota" data-paso="8" data-guia="#practica-arbol | [data-bandeja='ninguno']" data-lado="izquierda" data-separa="350">sin opciones de acuerdo ni pares</p>
 </section>
