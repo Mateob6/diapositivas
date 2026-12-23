@@ -271,7 +271,7 @@ window.TRADUCCION_EN = {
  "2. ¿A más años de práctica, menos ansiedad precompetitiva?": "2. Do more years of practice correlate with lower precompetitive anxiety?",
  "3. ¿Hay relación entre la frecuencia de entrenamiento y el nivel de experiencia?": "3. Is there an association between training frequency and experience level?",
  "4. ¿Hay relación entre el deporte que se practica y haber tenido una lesión en el último año?": "4. Is there an association between sport played and past-year injury?",
- "Los equipos que lo entreguen por correo antes de las 10:00 a. m. reciben 0,2 <b>décimas</b> en la E4.": "Teams submitting by email before 10:00 a.m. receive 0.2 <b>bonus points</b> on E4.",
+ "Entréguenlo por equipos, por correo.": "Submit it as a team, by email.",
  "Referencias": "References",
  "Navarro, D. J., Foxcroft, D. R., Gervilla, E. y Leguizamo, F. (2025). <i>Aprendiendo estadística con jamovi. Un tutorial para estudiantes de psicología y las ciencias de la salud y el comportamiento</i> (versión 0.75).": "Navarro, D. J., Foxcroft, D. R., Gervilla, E., &amp; Leguizamo, F. (2025). <i>Aprendiendo estadística con jamovi. Un tutorial para estudiantes de psicología y las ciencias de la salud y el comportamiento</i> (versión 0.75).",
  "Vigen, T. (2015). <i>Spurious correlations</i>. Hachette Books.": "Vigen, T. (2015). <i>Spurious correlations</i>. Hachette Books.",

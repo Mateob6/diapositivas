@@ -73,6 +73,25 @@
     } else tl.to(m, Object.assign({ duration: .6, ease: 'power2.inOut' }, c), at);
   }
 
+  /* PDF y celular (23 dic): la D5 queda en r = 0,50 y el texto habla también del área de r = 0,10. Ahí se dibujan las
+     dos colas de 0,10 bajo la misma curva, con su cifra (la de DATOS por la misma cuenta del motor). */
+  function colasDe010(sec) {
+    const svg = sec.querySelector('#valorp-azar svg'), linea = svg && svg.querySelector('.k-h0 path.linea');
+    if (!linea || svg.querySelector('.colas-010')) return;
+    const n = t => parseFloat(t.replace('−', '-').replace(',', '.')), eje = [...svg.querySelectorAll('text')].filter(t => /^[−-]?0[,.]\d$/.test(t.textContent.trim()));
+    const de = v => { const t = eje.find(e => Math.abs(n(e.textContent.trim()) - v) < 1e-6), b = t && t.getBBox(); return b && b.x + b.width / 2; };
+    const a = de(.2), b = de(.4); if (a == null || b == null) return;
+    const x = v => a + (v - .2) * (b - a) / .2, L = linea.getTotalLength(), P = [];
+    for (let i = 0; i <= 600; i++) P.push(linea.getPointAtLength(L * i / 600));
+    const base = Math.max(...P.map(p => p.y)), g = M.svg('g', { class: 'colas-010' });
+    [P.filter(p => p.x <= x(-.1)), P.filter(p => p.x >= x(.1))].forEach(c => M.svg('path', { d: `M${c[0].x} ${base} ` + c.map(p => `L${p.x} ${p.y}`).join(' ') + ` L${c[c.length - 1].x} ${base} Z` }, g));
+    [['r', ' = ' + M.fmt(.1, 2)], ['p', ' = ' + M.fmt(.18, 2)]].forEach(([s, v], i) => {
+      const t = M.svg('text', { x: x(-.27), y: base - 62 + i * 40, style: 'text-anchor: end' }, g), e = M.svg('tspan', { 'font-style': 'italic' }, t);
+      e.textContent = s; t.appendChild(document.createTextNode(v));
+    });
+    linea.closest('svg').insertBefore(g, linea.closest('svg').firstChild);
+  }
+
   M.secuencia('valorp', {
     reiniciar(sec) {
       const m = sec.querySelector('#valorp-d3 > .valorp-caja');
@@ -92,6 +111,7 @@
         tl.fromTo(o, { v: 0 }, { v: r, duration: .9, ease: 'power2.out', immediateRender: false,
           onUpdate: () => { t.textContent = ' = ' + M.fmt(o.v, 2); } }, at + .3);
       },
+      '4.3': sec => { if (M.lectura) colasDe010(sec); },
       '2.1': (sec, tl, at = 0) => marcoA(sec, tl, at + .2, '.valorp-h0', true),
       '2.2': (sec, tl, at = 0) => marcoA(sec, tl, at, '.valorp-h1', false),
       '2.3': (sec, tl, at = 0) => marcoA(sec, tl, at, '.valorp-h0', false)

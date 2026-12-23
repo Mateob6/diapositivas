@@ -36,6 +36,9 @@ html[lang="en"] #lienzo #valorp-d3 > h2 { font-size: 60px; max-width: none; whit
 #valorp #valorp-d5 > .lista > li { line-height: 1.27; }
 #valorp-d5 > .lista > li + li { margin-top: 15px; }
 
+#valorp-azar .colas-010 path { fill: var(--tinta-2); opacity: .35; }
+#valorp-azar .colas-010 text { font: 600 34px var(--sans); fill: var(--tinta); }
+
 /* D7: la frase de entrada y el flujo de tres chevrones (el primero, más ancho: lleva los tres estadísticos) */
 #valorp-d7 > .valorp-flujo { grid-template-columns: 1.85fr 1fr 1.06fr; margin-top: 36px; }
 #valorp-d7 > .valorp-flujo .forma { height: 116px; padding-right: 50px; }

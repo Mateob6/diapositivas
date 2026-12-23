@@ -136,7 +136,7 @@ window.TRADUCCION_EN = {
  "<b>Diagnóstico principal.</b> Ansiedad generalizada, episodio depresivo, trastorno adaptativo, otro": "<b>Primary diagnosis.</b> Generalized anxiety, depressive episode, adjustment disorder, other",
  "<b>Modalidad de la terapia.</b> Presencial, virtual, híbrida": "<b>Therapy modality.</b> In-person, virtual, hybrid",
  "<b>Lateralidad.</b> Diestro, zurdo, ambidiestro": "<b>Handedness.</b> Right-handed, left-handed, ambidextrous",
- "<b>¿Consume café?.</b> Sí, no (dicotómica)": "<b>Do you drink coffee?</b> Yes, no (dichotomous)",
+ "<b>¿Consume café?</b> Sí, no (dicotómica)": "<b>Do you drink coffee?</b> Yes, no (dichotomous)",
  "<b>Programa académico.</b> Psicología, Medicina, Derecho, otro": "<b>Academic program.</b> Psychology, Medicine, Law, other",
  "<b>Emoción que reconoce en un rostro.</b> Alegría, tristeza, ira, miedo, asco, sorpresa": "<b>Emotion recognized in a face.</b> Joy, sadness, anger, fear, disgust, surprise",
  "¿Qué variables nominales pueden proponerse frente al salón de clase? Quien proponga más en 1 minuto y las escriba con su tipo, escala y motivo, se lleva décimas extra.": "What nominal variables can be proposed in class? Whoever proposes the most in 1 minute with type, scale, and reason earns extra credit.",

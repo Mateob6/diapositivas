@@ -20,6 +20,9 @@
     if (f) tl.fromTo(f, Object.assign({}, CAJA[de]), Object.assign({ duration: .8, ease: 'power2.inOut', immediateRender: false }, CAJA[a]), at);
   };
   const apagar = (sec, tl, at) => tl.call(() => sec.querySelectorAll('[data-v-creado]:not(svg.v-capa)').forEach(e => gsap.set(e, { opacity: 0 })), null, at);
+  /* PDF y celular (23 dic): la recta del CI queda en 60 y 120, las cifras del texto, sin correr el cero */
+  if (/[?&](imprimir|movil)\b/.test(location.search) || matchMedia('(orientation: portrait) and (max-width: 760px)').matches)
+    document.querySelectorAll('#intervalo-ci').forEach(f => { f.removeAttribute('data-estados'); f.removeAttribute('data-pasos-en'); f.removeAttribute('data-clase-en'); });
   const poner = sec => {
     const t = sec.querySelector('#intervalo-tipos'), a = sec.querySelector('#intervalo-anio');
     if (t) gsap.set(t, TIPOS[2]);

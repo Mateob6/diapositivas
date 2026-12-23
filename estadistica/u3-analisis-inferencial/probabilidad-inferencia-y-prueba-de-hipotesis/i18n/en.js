@@ -208,7 +208,7 @@ window.TRADUCCION_EN = {
  "Escriban su <b>hipótesis de investigación</b>.": "Write your <b>research hypothesis</b>.",
  "Escriban <b>H<sub>0</sub> y H<sub>1</sub></b> con la regla.": "Write <b>H<sub>0</sub> and H<sub>1</sub></b> following the rule.",
  "Llenen la <b>tabla resumen</b> de la E3.": "Fill in the <b>summary table</b> for assignment E3.",
- "Lo terminan y lo entregan el <b>domingo 29</b>.": "Finish it and submit it on <b>Sunday the 29th</b>.",
+ "Al terminar, lo entregan.": "Submit it when you finish.",
  "Tipo de análisis": "Type of analysis",
  "Paramétrica": "Parametric",
  "No paramétrica": "Nonparametric",

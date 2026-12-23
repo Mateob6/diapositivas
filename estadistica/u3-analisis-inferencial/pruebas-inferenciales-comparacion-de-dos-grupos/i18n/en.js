@@ -167,7 +167,7 @@ window.TRADUCCION_EN = {
  "Por equipos. Para cada pregunta, hagan los <b>5 pasos</b> en JAMOVI y escriban el <b>párrafo de resultados</b>.": "In teams. For each question, run the <b>5 steps</b> in JAMOVI and write the <b>results paragraph</b>.",
  "¿Titulares y suplentes difieren en autoconfianza?": "Do starters and subs differ in self-confidence?",
  "¿Titulares y suplentes difieren en horas de entrenamiento semanal?": "Do starters and substitutes differ in weekly training hours?",
- "Entreguen un documento por equipo, por correo, hasta el <b>viernes 11 de diciembre</b>. Sus integrantes reciben <b>dos décimas</b> en la E4.": "Submit one document per team by email by <b>Friday, December 11</b>. Team members receive <b>two tenths</b> on E4.",
+ "Entreguen un documento por equipo, por correo.": "Submit one document per team by email.",
  "Referencias": "References",
  "Navarro, D. J., Foxcroft, D. R., Gervilla, E. y Leguizamo, F. (2025). <i>Aprendiendo estadística con jamovi. Un tutorial para estudiantes de psicología y las ciencias de la salud y el comportamiento</i> (versión 0.75).": "Navarro, D. J., Foxcroft, D. R., Gervilla, E., &amp; Leguizamo, F. (2025). <i>Learning statistics with jamovi: A tutorial for psychology students and other beginners</i> (version 0.75).",
  "Puntos": "Points",
