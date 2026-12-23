@@ -12,7 +12,7 @@
 
     <!-- la nube: 100 puntos simulados; X fija y una columna de Y por cada r -->
     <figure class="nube" id="fuerza-nube" data-clase-en="2.0:abajo" data-puntos="DATOS.nubesim.puntos" data-claves="DATOS.nubesim.claves"
-            data-x="x" data-y="p000" data-eje-x="X" data-eje-y="Y" data-ancho="520" data-alto="420" data-radio="6"
+            data-x="x" data-y="p000" data-eje-x="X" data-eje-y="Y" data-ancho="590" data-alto="410" data-radio="6"
             role="img" aria-label="Nube de 100 puntos simulados cuya correlación se elige de −1 a 1"></figure>
     <p class="fuerza-rotulo" data-clase-en="2.0:abajo">Simulación</p>
 
@@ -50,13 +50,16 @@
   <div class="diapositiva arriba" id="fuerza-d11" data-composicion="C4" data-escenario="140 230 1640 750">
     <h2>¿Qué mide la correlación?</h2>
     <div class="pila panel">
-      <p class="definicion" data-paso="4">La <b>correlación</b> resume en un valor la <b>dirección</b> y la <b>fuerza</b> de la relación lineal entre dos variables cuantitativas.</p>
       <ul class="lista">
         <li data-paso="1" data-sale="atenuar"><b>Positiva.</b> Cuando una aumenta, la otra tiende a aumentar. Horas y autoconfianza, <i class="sim">r</i> = 0,50.</li>
         <li data-paso="2" data-sale="atenuar"><b>Negativa.</b> Cuando una aumenta, la otra tiende a disminuir. Ansiedad y autoconfianza, <i class="sim">r</i> = −0,57.</li>
         <li data-paso="3"><b>Cercana a cero.</b> Los puntos no siguen un patrón. Edad y años de práctica, <i class="sim">r</i> = −0,06.</li>
       </ul>
-      <p class="definicion" data-paso="4">El <b>diagrama de dispersión</b> muestra esa relación.</p>
+      <!-- la definición, en su contorno y después de los tres casos (23 dic): sale en el paso 4 -->
+      <div class="def-caja fuerza-def" data-paso="4">
+        <p class="definicion">La <b>correlación</b> resume en un valor la <b>dirección</b> y la <b>fuerza</b> de la relación lineal entre dos variables cuantitativas.</p>
+        <p class="definicion" data-paso="4">El <b>diagrama de dispersión</b> muestra esa relación.</p>
+      </div>
     </div>
   </div>
 
@@ -68,7 +71,7 @@
       <div class="fuerza-col">
       <h3>Fuerza</h3>
       <table class="tabla" id="fuerza-tabla">
-        <colgroup><col style="width: 56%"><col></colgroup>
+        <colgroup><col style="width: 54%"><col></colgroup>
         <thead><tr><th>Valor de <i class="sim">r</i> (sin el signo)</th><th>Fuerza</th></tr></thead>
         <tbody>
           <tr><td>Menos de 0,10</td><td>Prácticamente nula</td></tr>

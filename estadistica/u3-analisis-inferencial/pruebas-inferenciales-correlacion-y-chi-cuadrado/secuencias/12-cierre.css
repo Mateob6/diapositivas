@@ -1,16 +1,25 @@
-/* 12-cierre.css: D27 a D29 (sueltas). Todo bajo .cierre14 y solo con la paleta. */
+/* 12-cierre.css: D28 a D30 (sueltas), en el estilo «a los lados» (23 dic). Todo bajo .cierre14 y solo con la paleta. */
 .cierre14 .sim { font-style: italic; }
-#cierre14-t27 { width: 1640px; }
-#cierre14-t27 td { padding-block: 16px; }
-#cierre14-t27 td:first-child { width: 430px; font-weight: 600; }
-#cierre14-d28 .cierre14-consigna { font: 400 36px/1.4 var(--sans); max-width: 1500px; margin: 0 0 32px; }
-#cierre14-d28 .cierre14-preguntas > li { padding-left: 0; }
+#lienzo #cierre14-d27 > h2 { margin-bottom: 26px; }
+#cierre14-t27 { width: 1640px; font-size: 36px; line-height: 1.25; }
+#cierre14-t27 :is(th, td) { padding: 13px 20px; }
+#cierre14-t27 td { text-wrap-style: balance; }
+#cierre14-t27 thead th { font-size: 42px; }
+#cierre14-t27 :is(th, td):first-child { width: 490px; padding-left: 0; }
+#cierre14-t27 th:nth-child(2) { width: 570px; }
+#cierre14-t27 td:first-child { font-weight: 700; }
+
+/* D29: la consigna a la izquierda y las cuatro preguntas a la derecha */
+#cierre14-d28 .cierre14-consigna { position: absolute; left: 140px; top: 236px; width: 500px; margin: 0; max-width: none; font: 400 40px/1.36 var(--sans); }
+#cierre14-d28 .cierre14-preguntas { position: absolute; left: 760px; top: 236px; width: 1020px; margin: 0; max-width: none; }
+#cierre14-d28 .cierre14-preguntas::before { content: ""; position: absolute; left: -61px; top: 4px; bottom: 0; width: 3px; background: var(--apagado); }
+#lienzo #cierre14-d28 .cierre14-preguntas > li { padding-left: 0; font-size: 44px; line-height: 1.28; letter-spacing: -.01em; }
 #cierre14-d28 .cierre14-preguntas > li::before { display: none; }
-#cierre14-d28 .cierre14-preguntas { max-width: 1500px; }
-#cierre14-d28 .cierre14-decimas { font: 400 36px/1.4 var(--sans); max-width: 1500px; margin: 40px 0 0; }
-#cierre14-d29 .cierre14-refs > li { font: 400 30px/1.4 var(--sans); padding-left: 1.6em; text-indent: -1.6em; max-width: 1600px; }
-#cierre14-d29 .cierre14-refs > li + li { margin-top: 24px; }
-/* la tabla del resumen cabe sobre 1000 px: 32 px y celdas más bajas */
-#cierre14-t27 { font-size: 32px; }
-#cierre14-t27 th, #cierre14-t27 td { padding: 12px 20px; }
-#cierre14-t27 td:first-child { width: 440px; }
+#cierre14-d28 .cierre14-preguntas > li + li { margin-top: 34px; }
+#cierre14-d28 .cierre14-decimas { position: absolute; left: 154px; top: 826px; width: 1500px; margin: 0; max-width: none; font: 400 40px/1.36 var(--sans); }
+
+/* D30 */
+#cierre14-d29 { max-width: none; }
+#lienzo #cierre14-d29 .cierre14-refs { max-width: 1640px; }
+#lienzo #cierre14-d29 .cierre14-refs > li { font: 400 38px/1.4 var(--sans); padding-left: 1.6em; text-indent: -1.6em; max-width: 1640px; }
+#cierre14-d29 .cierre14-refs > li + li { margin-top: 30px; }

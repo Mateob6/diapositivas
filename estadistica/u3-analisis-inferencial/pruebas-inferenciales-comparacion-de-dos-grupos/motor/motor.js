@@ -56,7 +56,12 @@ const MOTOR_EN = {
   'Bermellón y azul': 'Vermilion and blue', 'Ámbar y azul marino': 'Amber and navy', 'Rosa e índigo': 'Rose and indigo',
   'Azul pálido': 'Pale blue', 'Magenta y azul': 'Magenta and blue', 'Naranja y violeta': 'Orange and violet',
   'Esmeralda y fucsia': 'Emerald and fuchsia', 'Rojo y celeste': 'Red and sky blue', 'Índigo y ámbar': 'Indigo and amber',
-  'Frambuesa y turquesa': 'Raspberry and teal', 'Para daltonismo': 'For color blindness'
+  'Frambuesa y turquesa': 'Raspberry and teal', 'Para daltonismo': 'For color blindness',
+  'Programa': 'Software',   /* la fila de la preferencia «programa» (variantes con botón, 17 dic) */
+  /* el registro en vivo (interaccion.js) */
+  'Borrar': 'Clear', '¿Borrar todo?': 'Clear all?', 'Datos de ejemplo': 'Example data',
+  /* los botones de figure.categorias (datos.js) */
+  'Barajar': 'Shuffle', 'Cambiar los códigos': 'Change the codes'
 };
 /* los rótulos propios del motor: se traducen sin pasar a i18n/en.js de la clase */
 const tm = s => EN ? (MOTOR_EN[s] || s) : s;
@@ -71,15 +76,19 @@ M.t = s => {
 };
 const BLOQUES = 'h1,h2,h3,h4,h5,h6,p,li,td,th,figcaption,caption,dt,dd,.cifra,.rotulo-control,text';
 const ATRIBUTOS = ['data-explica', 'aria-label', 'alt', 'title', 'data-rotulos', 'data-rotulo', 'data-centro', 'data-titulo', 'placeholder'];
+/* 17 dic: el código y su salida (pre.codigo, pre.salida o lo marcado translate="no") no se traducen, salvo sus
+   comentarios (<span class="comentario">, o translate="yes") */
+const NO_TRADUCIR = 'pre.codigo, pre.salida, [translate="no"]';
+const sinTraducir = n => { const no = n.closest(NO_TRADUCIR); if (!no) return false; const si = n.closest('.comentario, [translate="yes"]'); return !(si && no.contains(si)); };
 function traducirDOM() {
   const d = window.TRADUCCION_EN || {};
-  const hojas = new Set([...lienzo.querySelectorAll(BLOQUES)].filter(e => !e.querySelector(BLOQUES)));
+  const hojas = new Set([...lienzo.querySelectorAll(BLOQUES)].filter(e => !e.querySelector(BLOQUES) && !sinTraducir(e)));
   /* el texto que no está dentro de un bloque (por ejemplo, un span suelto en un control) se traduce aparte */
   const sueltos = [];
   const w = document.createTreeWalker(lienzo, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) {
     const n = w.currentNode;
-    if (!norm(n.textContent) || n.parentElement.closest('script,style')) continue;
+    if (!norm(n.textContent) || n.parentElement.closest('script,style') || sinTraducir(n.parentElement)) continue;
     if (!hojas.has(n.parentElement.closest(BLOQUES))) sueltos.push(n);
   }
   hojas.forEach(e => {
@@ -373,6 +382,12 @@ const momentosLeidos = nodo => (lec.get(nodo) || []).flatMap(c => c.momentos?.()
 
 function preparar() {
   slides = $$(DIAPOSITIVAS, lienzo).filter(el => !el.classList.contains('m-oculta'));
+  /* estilo «a los lados»: un título que no cabe en un renglón a 96 px (más de 31 letras) va a 84, y el de más de 40, a 72 (estilo-lados.css) */
+  if (document.documentElement.dataset.estilo) slides.forEach(el => $$('h2', el).forEach(h => {
+    if (h.parentElement !== el) return;
+    const n = h.textContent.trim().length;
+    h.classList.toggle('titulo-medio', n > 31 && n <= 40); h.classList.toggle('titulo-largo', n > 40);
+  }));
   /* secuencias: primero su preparar() (puede construir el SVG del escenario) y después los objetos del escenario */
   $$(':scope > section.secuencia', lienzo).forEach(sec => {
     const S = { el: sec, id: sec.id, esc: $(':scope > .escenario', sec), capas: $$(':scope > .diapositiva', sec),
@@ -517,6 +532,14 @@ function conVerbo(nodo, tl, at, raices = []) {
     try { actores = [...new Set(raices.filter(Boolean).flatMap(r => $$(nodo.dataset.de, r)))]; } catch (e) { actores = []; }
     if (!actores.length) avisar(`Verbo «${nombre}»: data-de="${nodo.dataset.de}" no encuentra actores (${lugar(nodo)})`);
   }
+  /* 17 dic (variantes con botón, interaccion.js): lo que está en una variante oculta no se mide ni se dibuja. Si todos los
+     actores están ahí, el verbo no hace nada; al elegir esa variante, la diapositiva se reconstruye y el verbo corre */
+  const oculto = a => !!(a && a.closest && a.closest('[data-variante][hidden]'));
+  if (actores.some(oculto)) {
+    const vis = actores.filter(a => !oculto(a));
+    if (!vis.length) { mostrarNodo(nodo, tl, at); return true; }
+    actores = vis;
+  }
   const op = Object.assign({}, nodo.dataset, { actores, raiz: raices[0] || nodo.parentElement });
   mostrarNodo(nodo, tl, at);
   f(nodo, tl, at, op);
@@ -605,7 +628,11 @@ function planearSecuencia(S) {
     /* un objeto con pasos propios en el escenario (una recta, un bloque con foco, una figura 3D): cada paso va en el
        momento que diga data-pasos-en="1.1 1.2 2.1"; sin él, en los pasos de la primera diapositiva */
     $$('[data-m-pasos]', esc).forEach(nodo => {
-      const lista = (nodo.dataset.pasosEn || '').trim().split(/\s+/).filter(Boolean);
+      /* «3.1-16» vale por «3.1 3.2 … 3.16» (11 dic): las piezas de muchos pasos, como las tarjetas */
+      const lista = (nodo.dataset.pasosEn || '').trim().split(/\s+/).filter(Boolean).flatMap(t => {
+        const r = t.match(/^(\d+)\.(\d+)-(\d+)$/);
+        return r && +r[3] >= +r[2] ? Array.from({ length: +r[3] - +r[2] + 1 }, (_, i) => r[1] + '.' + (+r[2] + i)) : [t];
+      });
       let k = 0;
       ctl.get(nodo).pasos().forEach((p, i) => {
         k = p.paso ?? k + 1;
@@ -747,6 +774,8 @@ function entrada(el) {
     momentos(S, d, 0, tl, at);
   }
   p.def.entrada?.(el, tl);
+  /* las guías de mirada medidas (data-guia, interaccion.js, 13 dic): se ubican sobre su figura en cada entrada */
+  M.guias?.(el);
   return tl;
 }
 
@@ -1076,7 +1105,8 @@ function arrancar() {
 /* ---------- ?prueba: revisión automática (la usa herramientas/clase.py revisar) ----------
    Recorre todos los estados hacia adelante y hacia atrás (en una secuencia, cada estado de ida
    debe quedar igual al de vuelta). Después muestra cada diapositiva en su último paso y mide si algo
-   se sale del área útil (140 px a los lados, nada por debajo de 1000 px) y cuántas palabras tiene.
+   se sale del área útil (140 px a los lados, nada por debajo de 1000 px) y cuántas palabras tiene. Las láminas a
+   sangre (figure.lamina con data-modo pagina o panel) no cuentan: van fuera del área útil a propósito (14 dic).
    El resultado queda en <pre id="motor-prueba"> como JSON. */
 /* la firma de un estado de la secuencia (escenario y capa a la vista): clases, estilos y atributos de cada elemento,
    ordenados. Avanzar y reconstruir deben dar la misma (SISTEMA.md §2: estado = función de diapositiva y paso). */
@@ -1094,8 +1124,138 @@ function firma(S, capa) {
   return [S.esc, capa].filter(Boolean).flatMap(r => [r, ...r.querySelectorAll('*')]).filter(x => !x.parentElement?.closest('.tres'))
     .map(x => describir(x) + ' ' + uno(x));
 }
+/* 18 dic: las cajas de lo que se ve de una diapositiva (su capa y, si está en una secuencia, el escenario), en px de la
+   diapositiva: cada línea de texto visible (con su bloque, para no comparar un párrafo consigo mismo) y lo que tiene
+   tinta propia (imágenes, svg, canvas y cajas con fondo o borde). Lo transparente (opacity 0, visibility hidden,
+   display none, también por un padre) no cuenta; lo atenuado sí. Las láminas a sangre no cuentan. */
+function tintaVisible(raices) {
+  const L = lienzo.getBoundingClientRect(), e = L.width / 1920;
+  const caja = r => ({ x: (r.left - L.left) / e, y: (r.top - L.top) / e, w: r.width / e, h: r.height / e });
+  const ve = x => x.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const sangre = x => x.closest('figure.lamina[data-modo="pagina"], figure.lamina[data-modo="panel"]');
+  const bloque = q => { const t = q.closest('svg') && q.closest('text'); if (t) return t;
+    let b = q; while (b.parentElement && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement; return b; };
+  const textos = [], cosas = [], tapas = [], marcos = [];
+  /* una caja sin borde y del color del fondo no se ve como caja: no es un marco que un texto pueda cruzar */
+  const fondoPagina = getComputedStyle(document.body).backgroundColor;
+  let marcoVisible = false;
+  /* lo que un contenedor recorta (overflow hidden o clip; un svg anidado) no se ve: la caja se corta a la del contenedor
+     (una tarjeta plegada esconde así su razón). Devuelve null si queda menos del 40 % a la vista. */
+  const cortes = new Map();
+  const corte = q => {
+    if (cortes.has(q)) return cortes.get(q);
+    let c = null;
+    for (let x = q.parentElement; x && x !== document.body; x = x.parentElement) {
+      const cs = getComputedStyle(x);
+      if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      const r = x.getBoundingClientRect();
+      c = c ? { l: Math.max(c.l, r.left), t: Math.max(c.t, r.top), r: Math.min(c.r, r.right), b: Math.min(c.b, r.bottom) }
+            : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    }
+    cortes.set(q, c);
+    return c;
+  };
+  const recortar = (q, r) => {
+    const c = corte(q);
+    if (!c) return r;
+    const l = Math.max(r.left, c.l), t = Math.max(r.top, c.t), w = Math.min(r.right, c.r) - l, h = Math.min(r.bottom, c.b) - t;
+    if (w <= 0 || h <= 0 || w * h < .4 * r.width * r.height) return null;
+    return { left: l, top: t, width: w, height: h };
+  };
+  for (const raiz of raices) {
+    const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode, q = n.parentElement;
+      if (!q || !n.textContent.trim() || q.closest('script, style, .m-rotulo-fondo') || sangre(q) || !ve(q)) continue;
+      /* la puntuación sola (una comilla grande de adorno) no es texto que se lea */
+      if (!/[\p{L}\p{N}]/u.test(n.textContent)) continue;
+      let rs;
+      if (q.closest('svg')) {
+        /* un rótulo girado: su caja derecha pisa a los vecinos aunque las letras no se toquen; no se compara */
+        const m = q.getCTM?.();
+        if (m && (Math.abs(m.b) > .01 || Math.abs(m.c) > .01)) continue;
+        rs = [q.getBoundingClientRect()];
+      }
+      else { const rg = document.createRange(); rg.selectNodeContents(n); rs = [...rg.getClientRects()]; }
+      for (const r0 of rs) { const r = r0.width > 2 && r0.height > 2 && recortar(q, r0); if (r) textos.push({ ...caja(r), q, b: bloque(q), t: n.textContent.trim() }); }
+    }
+    for (const x of raiz.querySelectorAll('img, svg, canvas, video, iframe, *')) {
+      if (x.closest('svg') && x.tagName.toLowerCase() !== 'svg') continue;
+      if (x.tagName.toLowerCase() === 'svg' && x.ownerSVGElement) continue;
+      if (sangre(x) || !ve(x)) continue;
+      const tag = x.tagName.toLowerCase();
+      if (!/^(img|svg|canvas|video|iframe)$/.test(tag)) {
+        const cs = getComputedStyle(x);
+        const fondo = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent';
+        const borde = ['Top', 'Right', 'Bottom', 'Left'].some(l => parseFloat(cs['border' + l + 'Width']) > 0 && cs['border' + l + 'Style'] !== 'none');
+        if (!fondo && !borde && cs.backgroundImage === 'none') continue;
+        marcoVisible = borde || (fondo && cs.backgroundColor !== fondoPagina);
+        /* una caja de fondo opaco y posicionada tapa lo que va antes que ella en el documento (un panel que entra encima) */
+        if (fondo && !/(rgba\([^)]*,\s*0?\.\d+\)|\/\s*0?\.\d+\s*\))/.test(cs.backgroundColor) && cs.position !== 'static') {
+          const r = x.getBoundingClientRect();
+          tapas.push({ ...caja(r), q: x });
+        }
+      }
+      const r0 = x.getBoundingClientRect(), r = r0.width > 2 && r0.height > 2 && recortar(x, r0);
+      if (r) {
+        cosas.push({ ...caja(r), q: x });
+        if (!/^(img|svg|canvas|video|iframe)$/.test(tag) && marcoVisible) marcos.push({ ...caja(r), q: x });
+      }
+    }
+    /* las cajas dibujadas en SVG (rect, círculo, elipse, polígono) con trazo o relleno, para ver si un texto las cruza */
+    for (const f of raiz.querySelectorAll('svg rect, svg circle, svg ellipse, svg polygon')) {
+      if (f.closest('defs, clipPath, mask, pattern, marker') || sangre(f) || !ve(f)) continue;
+      const cs = getComputedStyle(f);
+      /* un color con alfa 0 es como «none» (las áreas de toque son transparentes); un relleno cuenta solo si es sólido
+         (una barra), no una región translúcida (Venn, bandas), que lleva rótulos encima a propósito */
+      const alfa = c => { const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c) || /\/\s*([\d.]+)\s*\)/.exec(c); return m ? parseFloat(m[1]) : 1; };
+      const op = parseFloat(cs.opacity);
+      const trazo = cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0 && parseFloat(cs.strokeOpacity) * alfa(cs.stroke) * op > .3;
+      const relleno = cs.fill !== 'none' && parseFloat(cs.fillOpacity) * alfa(cs.fill) * op >= .9 && cs.fill !== fondoPagina;
+      if (!trazo && !relleno) continue;
+      const r0 = f.getBoundingClientRect(), r = r0.width > 8 && r0.height > 8 && recortar(f, r0);
+      if (r) marcos.push({ ...caja(r), q: f });
+    }
+  }
+  return { textos, cosas, tapas, marcos };
+}
+/* dos líneas de texto de bloques distintos que se pisan (más de 4 px de ancho y un tercio del alto de la más baja) */
+function textosMontados(textos, tapas = [], marcos = []) {
+  const dentro = t => t.x > -4 && t.y > -4 && t.x + t.w < 1924 && t.y + t.h < 1084;
+  const cruce = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  /* lo que queda bajo una caja opaca que se pinta encima (va después en el documento y no lo contiene) no se ve */
+  const tapado = t => tapas.some(c => !c.q.contains(t.q) && (t.q.compareDocumentPosition(c.q) & Node.DOCUMENT_POSITION_FOLLOWING)
+    && cruce(t, c) > .9 * t.w * t.h);
+  const ts = textos.filter(t => dentro(t) && !tapado(t)), pares = [];
+  for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) {
+    const a = ts[i], b = ts[j];
+    if (a.b === b.b || a.b.contains(b.b) || b.b.contains(a.b)) continue;
+    const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    if (w <= 4 || h <= Math.min(a.h, b.h) / 3) continue;
+    if (a.t === b.t && w > .8 * Math.min(a.w, b.w)) continue;          /* el mismo texto dos veces (halo, sombra) */
+    pares.push([a.t, b.t]);
+  }
+  /* un texto que cruza el borde de una caja que no es suya: entre el 15 y el 85 % de su línea cae dentro (entero dentro
+     es su rótulo; entero fuera no la toca). Así se vio la nota de la D5 sobre la caja «Dos» (18 dic). */
+  const ms = marcos.filter(m => dentro(m) && !tapado(m));
+  /* un relleno dentro de la caja del rótulo (la comunalidad como barra de avance) es parte de esa caja: no se cruza */
+  const contiene = (A, B) => A.x <= B.x + 2 && A.y <= B.y + 2 && A.x + A.w >= B.x + B.w - 2 && A.y + A.h >= B.y + B.h - 2;
+  /* lo que va entre dos zonas a propósito (la ficha ambigua del arrastre, o lo marcado con data-cruza) no se avisa */
+  const aProposito = q => q.closest('.m-ambigua, [data-cruza]');
+  for (const t of ts) for (const m of ms) {
+    if (m.q.contains(t.q) || t.q.contains(m.q) || aProposito(t.q) || aProposito(m.q)) continue;
+    /* la nota de un verbo (SEÑALAR, CONTENER…) lleva un borde del color del fondo justo para poder cruzar líneas y cajas
+       (verbos.css); contra otro texto sí cuenta */
+    if (t.q.closest('.v-nota, .v-rotulo')) continue;
+    if (ms.some(M => M !== m && contiene(M, t) && contiene(M, m))) continue;
+    const i = cruce(t, m), area = t.w * t.h;
+    const w = Math.min(t.x + t.w, m.x + m.w) - Math.max(t.x, m.x), h = Math.min(t.y + t.h, m.y + m.h) - Math.max(t.y, m.y);
+    if (w > 4 && h > 4 && i > .15 * area && i < .85 * area) pares.push([t.t, '(borde de ' + describir(m.q) + ')']);
+  }
+  return pares;
+}
 function prueba() {
-  const res = { diapositivas: slides.length, pasos: [], ida: 0, vuelta: 0, fuera: [], palabras: [], repetidas: [], errores };
+  const res = { diapositivas: slides.length, pasos: [], ida: 0, vuelta: 0, fuera: [], palabras: [], repetidas: [], montados: [], alto: [], errores };
   try {
     /* primero el recorrido, con la clase recién cargada: en cada estado de una secuencia, lo que deja avanzar (ida)
        debe ser lo mismo que reconstruirlo (vuelta). Así se nota también lo que un momento propio no devuelve al reiniciar. */
@@ -1116,7 +1276,23 @@ function prueba() {
         if (x) { avisar(`D${cur + 1}: se ven elementos de otra diapositiva (${o.id || o.className} → <${x.tagName.toLowerCase()}${x.id ? '#' + x.id : ''}>)`); break; }
       }
     };
-    const anotar = () => { fugas(); const S = secDe.get(slides[cur]); if (S) ida.set(cur + '.' + step, firma(S, slides[cur])); };
+    /* 18 dic: textos que se pisan, en cada estado (la D5 de la Clase 6 de Estadística PUJ montaba una nota sobre una caja
+       del árbol solo en un paso). Una vez por diapositiva y par de textos, con el primer paso donde pasa. */
+    const vistos = new Set();
+    const montados = () => {
+      lienzo.classList.add('sin-transicion');            /* se mide donde queda cada cosa, no a mitad de una transición */
+      const S = secDe.get(slides[cur]);
+      const raices = [slides[cur], ...(S && S.esc && getComputedStyle(S.esc).visibility !== 'hidden' ? [S.esc] : [])];
+      const tinta = tintaVisible(raices);
+      for (const [a, b] of textosMontados(tinta.textos, tinta.tapas, tinta.marcos)) {
+        const k = cur + '|' + [a, b].sort().join('|');
+        if (vistos.has(k)) continue;
+        vistos.add(k);
+        res.montados.push({ diapositiva: cur + 1, paso: step, a: a.slice(0, 60), b: b.slice(0, 60) });
+      }
+    };
+    const anotar = () => { fugas(); try { montados(); } catch (err) { errores.push('prueba (montados): ' + (err && err.stack || err)); }
+      const S = secDe.get(slides[cur]); if (S) ida.set(cur + '.' + step, firma(S, slides[cur])); };
     const comparar = () => {
       const S = secDe.get(slides[cur]), a = ida.get(cur + '.' + step);
       if (!S || !a) return;
@@ -1146,6 +1322,8 @@ function prueba() {
            da la caja de su contenido, no la de su marco (la cámara de camara.js es un svg anidado que recorta) */
         if (x.closest('svg') && (x.tagName.toLowerCase() !== 'svg' || x.ownerSVGElement)) return;
         if (getComputedStyle(x).position === 'absolute' && x.closest('.mascara')) return;
+        /* 14 dic: las láminas a sangre (página completa o panel) se salen a propósito; la franja sí se mide */
+        if (x.closest('figure.lamina[data-modo="pagina"], figure.lamina[data-modo="panel"]')) return;
         const r = x.getBoundingClientRect();
         if (!r.width || !r.height) return;
         abajo = Math.max(abajo, (r.bottom - L.top) / e);
@@ -1154,11 +1332,40 @@ function prueba() {
       });
       if (abajo > 1000 || derecha > 1800 || izquierda < 120)
         res.fuera.push({ diapositiva: i + 1, abajo: Math.round(abajo), derecha: Math.round(derecha), izquierda: Math.round(izquierda) });
+      /* 18 dic: dónde queda el contenido en el alto, en el último paso: el aire entre el título y el contenido (arriba) y entre
+         el contenido y el borde útil de 980 px (abajo). Al centrar, el motor deja abajo a lo sumo unos 56 px más que arriba
+         (motor.css, «centro óptico»); con .arriba o con posiciones fijas el contenido puede quedar pegado al título y
+         la mitad de abajo vacía. Se mide la tinta visible (textos, imágenes, figuras y cajas con fondo o borde). */
+      if (!el.matches('.portada, .titulo-seccion, .referencias, .cierre, .cita-final')) {
+        lienzo.classList.add('sin-transicion');
+        const { textos, cosas } = tintaVisible([el, ...(esc ? [esc] : [])]);
+        const tit = [...el.querySelectorAll(':scope > h2, :scope > .titulos, :scope > .bajada')];
+        let bajoTitulo = tit.length ? Math.max(...tit.map(t => { const r = t.getBoundingClientRect(); return (r.bottom - L.top) / e; })) : 96;
+        /* lo que va pegado al título (a 24 px o menos) y es de una línea (64 px o menos), como un contador de pastillas o
+           una bajada propia, es cabecera y no cuerpo */
+        for (const x of el.children) {
+          if (tit.includes(x) || !x.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          const r = x.getBoundingClientRect(), y = (r.top - L.top) / e, h = r.height / e;
+          if (h > 0 && h <= 64 && y >= bajoTitulo - 2 && y <= bajoTitulo + 24) { tit.push(x); bajoTitulo = y + h; }
+        }
+        const deTitulo = q => tit.some(t => t.contains(q)) || q.closest('.pie-izq, .pie-der, .mapa-secuencia');
+        const cuerpo = [...textos, ...cosas].filter(c => !deTitulo(c.q) && c.y < 1000 && c.y + c.h > 0);
+        if (cuerpo.length) {
+          const sube = Math.min(...cuerpo.map(c => c.y)), baja = Math.max(...cuerpo.map(c => c.y + c.h));
+          res.alto.push({ diapositiva: i + 1, arriba: Math.round(sube - bajoTitulo), abajo: Math.round(980 - baja) });
+        }
+      }
       const cuenta = t => (t || '').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
       /* las palabras que se leen: sin el título (29 nov: el tope de STYLE.md regla 9 es del cuerpo) ni los rótulos y
          números de las figuras SVG */
-      const fuera = [...el.querySelectorAll('svg'), ...el.querySelectorAll(':scope > h2, :scope > .titulos')];
-      res.palabras.push(cuenta(el.innerText) - fuera.reduce((n, s) => n + cuenta(s.textContent), 0));
+      /* 17 dic: lo de una variante oculta no se cuenta (innerText ya no lo trae), y el código y su salida tampoco, salvo sus
+         comentarios */
+      const fuera = [...el.querySelectorAll('svg'), ...el.querySelectorAll(':scope > h2, :scope > .titulos')]
+        .filter(s => !s.closest('[data-variante][hidden]'));
+      const codigo = [...el.querySelectorAll('pre.codigo, pre.salida')].filter(s => !s.closest('[data-variante][hidden]'));
+      const comentarios = codigo.flatMap(s => [...s.querySelectorAll('.comentario')]);
+      res.palabras.push(cuenta(el.innerText) - fuera.reduce((n, s) => n + cuenta(s.textContent), 0)
+        - codigo.reduce((n, s) => n + cuenta(s.textContent), 0) + comentarios.reduce((n, s) => n + cuenta(s.textContent), 0));
       /* 3 dic: las cifras repetidas (STYLE.md, «Cantidad de información», regla 6: cada cifra en un solo lugar). El mismo
          número con decimales o con % escrito dos veces o más en el texto que se ve de la capa, sin el título, las
          referencias ni las figuras SVG. Es un aviso: un umbral repetido («< 0,05» y «≥ 0,05») también sale. */
@@ -1176,6 +1383,14 @@ function prueba() {
   } catch (err) { errores.push('prueba: ' + (err && err.stack || err)); }
   res.textos = [...pedidos];
   res.idioma = M.idioma;
+  /* 17 dic: las variantes con botón (interaccion.js) que hay, con las diapositivas donde están, para que clase.py revisar
+     haga una pasada por cada valor que no es el de defecto (?variante=<clave>:<valor>) */
+  try {
+    const nums = x => { const d = x.closest('.diapositiva'); if (d) return [slides.indexOf(d) + 1].filter(i => i > 0);
+      const S = secuencias.find(s => s.el.contains(x)); return S ? S.capas.map(c => slides.indexOf(c) + 1).filter(i => i > 0) : []; };
+    res.variantes = (M.variantes?.inventario?.() || []).map(v => ({ clave: v.clave, preferencia: v.preferencia, defecto: v.defecto,
+      valores: v.valores, diapositivas: [...new Set(v.elementos.flatMap(nums))].sort((a, b) => a - b) }));
+  } catch (err) { errores.push('prueba (variantes): ' + (err && err.stack || err)); }
   const pre = document.createElement('pre');
   pre.id = 'motor-prueba'; pre.hidden = true; pre.textContent = JSON.stringify(res);
   document.body.append(pre);

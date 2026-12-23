@@ -22,21 +22,21 @@ const S = D.sueno, r1 = n => Math.round(n * 10) / 10, mez = (a, b, t) => r1(a + 
 const CELDAS = [[0, 0], [0, 1], [1, 0], [1, 1]];              // [fila, columna]
 const COL = ['bien', 'mal'];
 
-/* ---------- medidas (viewBox 940 × 600, a escala 1) ---------- */
-const BASE = 500, PX = 8, ANCHO = 120;                            // la línea de base, px por persona y el ancho de barra
+/* ---------- medidas (viewBox 1000 × 600, a escala 1; 23 dic: letra a 34 px y barras más altas) ---------- */
+const BASE = 510, PX = 9.6, ANCHO = 140;                            // la línea de base, px por persona y el ancho de barra
 const alto = v => v * PX;
-const barraX = (i, j, s = 0) => 86 + 484 * i + 164 * j + (j === 0 ? 82 * s : 0);   // s: 1 = solo «duerme bien», centrada
+const barraX = (i, j, s = 0) => 76 + 520 * i + 188 * j + (j === 0 ? 94 * s : 0);   // s: 1 = solo «duerme bien», centrada
 const T = {                                                       // la tabla
-  caja: (i, j) => ({ x: 310 + 200 * j, y: 200 + 100 * i, w: 180, h: 90 }),
-  dato: (i, j) => [400 + 200 * j, 245 + 100 * i],
-  col: j => [400 + 200 * j, 150], fila: i => 245 + 100 * i, total: 820
+  caja: (i, j) => ({ x: 326 + 222 * j, y: 176 + 116 * i, w: 204, h: 104 }),
+  dato: (i, j) => [428 + 222 * j, 228 + 116 * i],
+  col: j => [428 + 222 * j, 116], fila: i => 228 + 116 * i, total: 880
 };
 const B = {                                                       // las barras
   caja: (i, j, s) => ({ x: barraX(i, j, s), y: BASE - alto(S.observados[i][j]), w: ANCHO, h: alto(S.observados[i][j]) }),
-  dato: (i, j, s) => [barraX(i, j, s) + ANCHO / 2, BASE - alto(S.observados[i][j]) - 22],
-  col: j => [345 + 280 * j, 56], fila: i => [228 + 484 * i, 545]
+  dato: (i, j, s) => [barraX(i, j, s) + ANCHO / 2, BASE - alto(S.observados[i][j]) - 28],
+  col: j => [370 + 320 * j, 56], fila: i => [240 + 520 * i, 562]
 };
-const X_FIGURA = [690, 0];                                        // la figura en el escenario: D22 (a la derecha del texto, 1 dic) y D23
+const X_FIGURA = [640, 0];                                        // la figura en el escenario: D22 (a la derecha del texto, 1 dic) y D23
 
 const estados = new WeakMap();
 function construir(sec) {
@@ -49,17 +49,17 @@ function construir(sec) {
   /* lo que solo es de la tabla: las reglas y los totales */
   E.soloTabla = el('g');
   E.tabla = el('g', {}, E.soloTabla);
-  [[110, ''], [190, ' fina'], [490, '']].forEach(([y, c]) => el('path', { class: 'regla' + c, d: `M0 ${y} H940` }, E.tabla));
-  txt(T.total, 150, M.t('Total'), 'cab', E.tabla);
+  [[72, ''], [160, ' fina'], [508, '']].forEach(([y, c]) => el('path', { class: 'regla' + c, d: `M0 ${y} H1000` }, E.tabla));
+  txt(T.total, 116, M.t('Total'), 'cab', E.tabla);
   S.totales_fila.forEach((v, i) => txt(T.total, T.fila(i), M.fmt(v, 0), 'total', E.tabla));
-  txt(8, 440, M.t('Total'), 'cab izq', E.tabla);
-  S.totales_columna.forEach((v, j) => txt(T.col(j)[0], 440, M.fmt(v, 0), 'total', E.tabla));
-  txt(T.total, 440, M.fmt(S.total, 0), 'total', E.tabla);
+  txt(8, 456, M.t('Total'), 'cab izq', E.tabla);
+  S.totales_columna.forEach((v, j) => txt(T.col(j)[0], 456, M.fmt(v, 0), 'total', E.tabla));
+  txt(T.total, 456, M.fmt(S.total, 0), 'total', E.tabla);
 
   /* lo que solo es de las barras: la línea de base y la muestra de color de la leyenda */
   E.soloBarras = el('g');
-  el('path', { class: 'base', d: `M40 ${BASE} H900` }, E.soloBarras);
-  E.muestras = COL.map((c, j) => el('rect', { class: 'muestra ' + c, x: B.col(j)[0] - 128, y: B.col(j)[1] - 13, width: 26, height: 26, rx: 3 }, E.soloBarras));
+  el('path', { class: 'base', d: `M30 ${BASE} H970` }, E.soloBarras);
+  E.muestras = COL.map((c, j) => el('rect', { class: 'muestra ' + c, x: B.col(j)[0] - 146, y: B.col(j)[1] - 15, width: 30, height: 30, rx: 3 }, E.soloBarras));
 
   /* los encabezados: de columna (después, la leyenda) y de fila (después, el nombre de cada grupo) */
   E.cabeceras = el('g');
@@ -82,10 +82,10 @@ function construir(sec) {
   /* D22: lo esperado, una línea punteada a la altura de 25 que cruza los dos grupos, con su cifra y su nota */
   const yEsp = BASE - alto(S.esperados[0][0]);
   E.linea = el('g');
-  el('path', { class: 'esp-halo', d: `M40 ${yEsp} H900` }, E.linea);
-  el('path', { class: 'esp', d: `M40 ${yEsp} H900` }, E.linea);
-  txt(44, yEsp - 24, M.fmt(S.esperados[0][0], 0), 'esp-num', E.linea);
-  txt(900, yEsp - 26, M.t('lo que tendría que pasar'), 'nota der', E.linea);
+  el('path', { class: 'esp-halo', d: `M30 ${yEsp} H970` }, E.linea);
+  el('path', { class: 'esp', d: `M30 ${yEsp} H970` }, E.linea);
+  txt(34, yEsp - 28, M.fmt(S.esperados[0][0], 0), 'esp-num', E.linea);
+  txt(970, yEsp - 30, M.t('lo que tendría que pasar'), 'nota der', E.linea);
   /* lo que se va en la D22: las barras de «duerme mal» y su leyenda */
   E.mal = [...E.celdas.filter(c => c.j === 1).map(c => c.g), E.cols[1], E.muestras[1]];
   E.yEsp = yEsp;
@@ -125,13 +125,14 @@ const nivel = (tl, els, v, at) => tl.to(els, { opacity: v, duration: .35, ease: 
 const clase = (tl, els, c, on, at) => tl.call(() => els.forEach(e => e.classList.toggle(c, on)), null, at);
 const con = fn => (sec, tl, at = 0) => { const E = estados.get(sec); if (E) fn(E, tl, at); };
 /* SEÑALAR una celda de la tabla: su recinto y su cifra en el principal; lo demás, al 60 % */
-function senalar(E, tl, at, k) {
+function senalar(E, tl, at, k, junto = null) {   /* junto: la celda con la que se compara, que sigue encendida */
   const datos = E.celdas.map(c => c.dato), grupos = E.celdas.map(c => c.g);
   clase(tl, datos, 'foco', false, at);
   quitar(tl, E.recintos, at, .25);
   if (k == null) { nivel(tl, [E.tabla, E.cabeceras, ...grupos], 1, at); return; }
-  nivel(tl, [E.tabla, E.cabeceras, ...grupos.filter((_, n) => n !== k)], .6, at);
+  nivel(tl, [E.tabla, E.cabeceras, ...grupos.filter((_, n) => n !== k && n !== junto)], .6, at);
   nivel(tl, grupos[k], 1, at);
+  if (junto != null) nivel(tl, grupos[junto], 1, at);
   clase(tl, [datos[k]], 'foco', true, at + .15);
   ver(tl, E.recintos[E.celdas[k].i], at + .25);
 }
@@ -154,7 +155,7 @@ M.secuencia('sueno', {
       E.celdas.forEach((c, k) => tl.fromTo(c.dato, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .5, ease: M.mov.entrada, immediateRender: false }, at + k * .12));
     }),
     '1.2': con((E, tl, at) => senalar(E, tl, at, 0)),
-    '1.3': con((E, tl, at) => senalar(E, tl, at, 2)),
+    '1.3': con((E, tl, at) => senalar(E, tl, at, 2, 0)),
     '1.4': con((E, tl, at) => senalar(E, tl, at, null)),
     '2.0': con((E, tl, at) => {
       /* por si el selector quedó en «Tabla»: la figura vuelve a barras (si ya lo está, no cambia) */
@@ -168,7 +169,7 @@ M.secuencia('sueno', {
       ver(tl, E.linea, at, .6);
     }),
     '2.2': con((E, tl, at) => {
-      nivel(tl, E.linea, .6, at);
+      nivel(tl, E.linea, .8, at);   /* 23 dic: el 25 es la cifra con la que el texto compara */
       clase(tl, E.celdas.filter(c => c.j === 0).map(c => c.dato), 'foco', true, at + .1);
     })
   },

@@ -1,16 +1,20 @@
-/* 05-pearson.css: D15 y D16 (sueltas, C9). Todo bajo .pearson y solo con la paleta.
+/* 05-pearson.css: D15 y D16 (sueltas, C9), en el estilo «a los lados» (23 dic). Todo bajo .pearson y solo con la paleta.
    En la D15 la tabla deja libre la franja derecha del área útil para la nota de cada H1 señalada. */
-.pearson .pearson-tabla td:first-child { font-weight: 600; }
+.pearson .pearson-tabla { margin-inline: 0; line-height: 1.32; }
+.pearson .pearson-tabla td:first-child { font-weight: 700; }
 .pearson .sim { font-style: italic; }
-#pearson-t15 { width: 1340px; }
-#pearson-t15 td:first-child { width: 300px; }
+#pearson-t15 { width: 1430px; font-size: 40px; }
+#pearson-t15 :is(th, td) { padding: 26px 24px; }
+#pearson-t15 td:first-child { width: 360px; text-wrap: balance; }
 #pearson-t15 td.pearson-h { width: 330px; white-space: nowrap; }
 #pearson-t15 td.pearson-h > span { display: block; }
-#pearson-t15 td.pearson-h > span#pearson-h1-sin, #pearson-t15 td.pearson-h > span#pearson-h1-con { display: inline-block; margin-top: 14px; }
-.pearson .pearson-linea { font: 400 36px/1.35 var(--sans); max-width: 1340px; margin: 48px 0 0; }
-#pearson-t16 { width: 1640px; }
-#pearson-t16 td:first-child { width: 260px; white-space: nowrap; }
-#pearson-t16 td { padding-block: 16px; }
-.pearson .pearson-regla { font: 400 34px/1.4 var(--sans); margin: 44px 0 0; max-width: 1640px; padding: 22px 30px;
-  border: 3px solid var(--tinta); border-radius: 10px; }
+#pearson-t15 td.pearson-h > span#pearson-h1-sin, #pearson-t15 td.pearson-h > span#pearson-h1-con { display: inline-block; margin-top: 18px; }
+.pearson .pearson-linea { font: 400 40px/1.35 var(--sans); max-width: 1430px; margin: 56px 0 0; }
+#pearson-t16 { width: 1640px; font-size: 38px; }
+#pearson-t16 td:first-child { width: 280px; white-space: nowrap; }
+#pearson-t16 :is(th, td) { padding: 17px 24px; }
+#pearson-t16 thead th { font-size: 42px; }
+#pearson-t16 td { text-wrap: balance; }
+.pearson .pearson-regla { font: 400 36px/1.36 var(--sans); letter-spacing: -.012em; margin: 34px 0 0; max-width: 1640px; padding: 20px 32px 22px;
+  border: 3px solid var(--tinta); border-radius: 14px; }
 .pearson .pearson-regla .pearson-renglon { display: block; }

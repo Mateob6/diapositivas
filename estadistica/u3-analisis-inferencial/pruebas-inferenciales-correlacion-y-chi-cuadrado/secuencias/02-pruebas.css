@@ -1,18 +1,18 @@
-/* 02-pruebas.css: D9 y D10 (sueltas, C9). Todo bajo .pruebas y solo con la paleta.
-   La tabla deja libre la franja derecha del área útil para la nota de cada fila señalada. */
-.pruebas .pruebas-linea { font: 400 36px/1.35 var(--sans); max-width: 1300px; margin: 0 0 44px; }
-.pruebas ul.pruebas-linea { max-width: 1640px; }
-.pruebas ul.pruebas-linea > li { font-size: 36px; line-height: 1.35; }
-/* las tablas, centradas (regla del 1 dic, en el motor): angostas lo justo para que la nota de la derecha quepa */
-.pruebas .pruebas-tabla { width: 1240px; }
-/* la D10 (base de hoy): sus notas («para chi cuadrado») son largas, así que la tabla va a 1000 px y a 30 px para no pasar de 1000 px de alto */
-#pruebas-t10 { width: 1000px; font-size: 30px; }
-.pruebas .pruebas-tabla td:first-child { white-space: nowrap; font-weight: 600; }
+/* 02-pruebas.css: D8 y D9 (sueltas, C9), en el estilo «a los lados» (23 dic). Todo bajo .pruebas y solo con la paleta.
+   Las tablas van alineadas con el título, a la izquierda, y dejan libre la franja derecha para la nota de cada fila señalada. */
+.pruebas .pruebas-linea { font: 400 38px/1.34 var(--sans); max-width: 1640px; margin: 0 0 44px; }
+#lienzo .pruebas ul.pruebas-linea > li { font-size: 38px; line-height: 1.34; }
+.pruebas .pruebas-tabla { width: 1420px; margin-inline: 0; font-size: 38px; line-height: 1.32; }
+.pruebas .pruebas-tabla :is(th, td) { padding: 26px 24px; }
+.pruebas .pruebas-tabla td:first-child { white-space: nowrap; font-weight: 700; }
 .pruebas .pruebas-tabla td:nth-child(2) > span { display: block; }
-#pruebas-t9 td:nth-child(2) { width: 600px; }
-#pruebas-t10 td { padding-block: 14px; }
-.pruebas .pruebas-instruccion { font: 400 36px/1.35 var(--sans); max-width: 1300px; margin: 48px 0 0; }
-/* la D10: menos aire, para que el recuadro de la instrucción (paso 3) no toque el pie */
-#pruebas-d10 > .pruebas-linea { margin-bottom: 28px; }
-#pruebas-d10 > .pruebas-instruccion { margin-top: 28px; }
-/* el título de sección (D10) usa .titulo-seccion, de clase.css */
+#pruebas-t9 td:first-child { width: 390px; }
+#pruebas-t9 td:nth-child(2) { width: 640px; }
+/* la base de hoy: la consigna, la tabla y la instrucción, a todo el ancho; sus notas («para chi cuadrado») son largas */
+#pruebas-t10 { width: 1290px; font-size: 36px; }
+#pruebas-t10 td:first-child { width: 280px; }
+#pruebas-t10 :is(th, td) { padding: 13px 24px; }
+.pruebas .pruebas-instruccion { font: 400 38px/1.34 var(--sans); max-width: 1500px; margin: 40px 0 0; }
+#lienzo #pruebas-d10 > h2 { margin-bottom: 26px; }
+#pruebas-d10 > .pruebas-linea { margin-bottom: 26px; }
+#pruebas-d10 > .pruebas-instruccion { margin: 38px 0 0 14px; }

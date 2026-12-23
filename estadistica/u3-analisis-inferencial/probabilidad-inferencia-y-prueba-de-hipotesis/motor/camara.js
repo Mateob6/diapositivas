@@ -327,6 +327,14 @@ function armar(nodo, dameCam, base, op = {}) {
     notas = new Map(); porMomento = new Map();
     if (nodo.hasAttribute('data-velo')) velo = M.svg('path', { class: 'm-velo', 'fill-rule': 'evenodd', 'aria-hidden': 'true' }, svg);
     const capa = M.svg('g', { class: 'm-recuadros', 'aria-hidden': 'true' }, svg);
+    /* 22 dic (estilo «a los lados», fase 2): la nota de una pantalla llega a 34 px en el lienzo (--nf agranda solo la letra y su
+       pastilla). En un escenario cuenta la caja más angosta por la que pasa, así no cambia al ir ni al volver */
+    if (document.documentElement.dataset.estilo === 'lados' && nodo.matches('figure.pantalla')) {
+      const e = nodo.closest('.escenario'), dia = nodo.closest('.diapositiva, .secuencia'), lz = (dia ? dia.getBoundingClientRect().width / 1920 : 1) || 1;
+      const cj = e && M.datos && M.datos.cajasEsc ? M.datos.cajasEsc(nodo, e) : [];
+      const w = cj.length ? Math.min(...cj.map(([a, b]) => Math.min(a, b * base.w / base.h))) : nodo.getBoundingClientRect().width / lz;
+      if (w > 0) capa.style.setProperty('--nf', (Math.ceil(Math.max(1, 34 / Math.max(e ? 0 : 26, .028 * w)) * 1000) / 1000).toFixed(3));
+    }
     recEn.forEach((v, k) => {
       const ks = [];
       (v === '-' ? [] : v.split('+')).forEach(tok => {

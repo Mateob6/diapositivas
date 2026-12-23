@@ -16,3 +16,54 @@ figure.arbol .hoja.h-welch rect { stroke: var(--secundario); fill: var(--secunda
 figure.arbol .hoja.h-mw rect { stroke: var(--tinta); fill: var(--linea); }
 figure.arbol.ruta-welch .nodo.en-camino rect { stroke: var(--secundario); }
 figure.arbol.ruta-mw .nodo.en-camino rect { stroke: var(--tinta); }
+
+
+/* ════════ el estilo «a los lados» (23 dic 2026) ════════
+   Lo común a las 25; cada secuencia lleva lo suyo en su .css. Medidas en px del lienzo (1920 × 1080): contenido de x 140 a
+   1780 y nada indispensable bajo y = 950. Mismas soluciones que la Clase 14, para que se vean hermanas. */
+html[data-estilo="lados"] { --atenuado: .74; }   /* con .64, las palabras en color de lo ya visto bajaban de 3 de contraste */
+#lienzo .diapositiva :is(p, li, td) { text-wrap-style: pretty; }   /* sin una palabra sola al final */
+#lienzo .diapositiva .lista { max-width: none; }
+#lienzo .diapositiva .lista > li { font-size: 36px; line-height: 1.3; }
+#lienzo .paso-titulo { font-size: 38px; margin: 0; }
+#lienzo .portada > h1.largo { max-width: 1560px; font-size: 132px; text-wrap: balance; }
+
+/* la definición con contorno también cuando es una sola viñeta de la lista */
+#lienzo .lista > li.def-caja { padding: 18px 26px 20px; }
+#lienzo .lista > li.def-caja::before { content: none; }
+
+/* las notas de los verbos (SEÑALAR y CONTENER), a 34 px: el motor las escribe a 28 en la capa */
+#lienzo text.v-txt { font-size: 34px !important; }
+
+/* la pista de los deslizadores y el borde del selector se ven desde el fondo del salón */
+#lienzo .perilla input.deslizador::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--principal) var(--lleno, 0%), var(--apagado) var(--lleno, 0%)); }
+#lienzo .perilla .opciones { border: 3px solid var(--apagado); }
+#lienzo .perilla .opciones > button { font-size: 34px; padding: 12px 26px; }
+
+/* la recta del valor p se dibuja a su tamaño natural (data-ancho = su ancho en px): su letra, a 34, y la zona, visible */
+#lienzo .d-decision :is(text.nombre-zona, text.nombre-eje, text.valor, text.valor tspan.nom, text.subzona, text.numero) { font-size: 34px; }
+#lienzo .d-decision .zona.tono-tenue { --d-z: color-mix(in srgb, var(--tinta-2) 30%, var(--fondo)); }
+#lienzo .d-decision text.subzona { transform: translateY(8px); }
+#lienzo .d-decision text.numero { transform: translateY(4px); }
+
+/* el marco de H0 y H1: letra a 34 y borde visible */
+#lienzo .d-hip { gap: 0 32px; }
+#lienzo .d-hip .h-caja { border-color: var(--apagado); padding: 14px 24px 16px; }
+#lienzo .d-hip .h-caja.es-foco { border-color: var(--principal); }
+#lienzo .d-hip .h-enunciado { font-size: 34px; line-height: 1.24; }
+#lienzo .d-hip .h-simbolo { font-size: 34px; line-height: 1.2; margin-top: 6px; }
+#lienzo .d-hip .h-sello { font-size: 34px; line-height: 1.2; margin-top: 8px; }
+
+#lienzo .d-hip .h-enunciado { text-wrap: balance; }
+
+/* referencias y cómo citar */
+#lienzo .referencias > li { font-size: 38px; }
+
+/* el título del árbol no toca su primera caja */
+#lienzo .d-arbol text.raiz-arbol { transform: translateY(-12px); }
+
+/* los títulos de sección viven dentro de su secuencia (D5, D13 y D17): el pie y la barra de avance toman el color del pleno */
+#lienzo:has(.secuencia > .titulo-seccion.on) > :is(#pie-izq, #pie-der) { color: var(--pleno-texto); }
+#lienzo:has(.secuencia > .titulo-seccion.on) > #progreso { background: var(--pleno-texto); }
+html[data-tema="oscuro"] #lienzo:has(.secuencia > .titulo-seccion.on) > #progreso { background: var(--p-principal); }
+section.secuencia:has(> .titulo-seccion:not(.m-oculta)) > .pie-pagina > * { color: var(--pleno-texto); }

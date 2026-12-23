@@ -713,6 +713,14 @@ data.frame(table(d$mascota))</pre>
 ```
 `.proc-cab` es el rótulo en versalitas, `.proc-ruta` la ruta de menús (32 px), `.proc-capturas` pone las capturas una sobre otra (cada una sale en el paso siguiente); en la derecha, `.lista` a 32 px y `figure.decision`. El taller sigue con sus clases `afe-*`. Prueba: `muestrario-figuras`, D110 y D112.
 
+**El modelo para mostrar cómo se hace algo en un programa (23 dic, decisión del docente; sale de la Clase 6).** Con `data-estilo="lados"`, el motor lo arma solo:
+- **Los botones** (`.variantes` con `data-preferencia="programa"`), arriba a la izquierda, bajo el título. Si hay `.forma-contador`, debajo de él.
+- **jamovi:** Pedir y Leer a los lados, con sus capturas.
+- **R y Python con salida de texto:** `<div class="procedimiento en-codigo">`. El código va a todo el ancho y debajo, la frase y la salida.
+- **R y Python con salida gráfica:** `.procedimiento` sin `en-codigo`, con el código a la izquierda y la figura a la derecha.
+- **Ajustes:** `--prog-y` corre el bloque hacia abajo y `--proc-izq` cambia el ancho de Pedir. No se reubican los botones en el CSS de la clase.
+- **Prueba:** `muestrario-figuras`, D145 (`40-programa-lados`). **Ejemplos:** Clase 6 y Clase 7 (D14, D18 y D21).
+
 ## Guías de mirada medidas (`data-guia`; 13 dic, cosecha de la Clase 3b de Estadística PUJ 2027-1)
 
 Un recuadro o una nota en HTML que el motor ubica sobre las partes de una figura al entrar la diapositiva, en px de la diapositiva, así la guía sigue al dibujo también en inglés. Vive en `interaccion.js`.

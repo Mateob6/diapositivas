@@ -3,10 +3,10 @@
 
 /* ── figuras: lo común ── */
 .fig { display: block; width: 100%; height: auto; overflow: visible; }
-.fig text { font: 400 24px var(--mono); fill: var(--tinta-2); text-anchor: middle; dominant-baseline: central; }
+.fig text { font: 400 34px var(--mono); fill: var(--tinta-2); text-anchor: middle; dominant-baseline: central; }
 .fig text.inicio { text-anchor: start; }
 .fig text.fin { text-anchor: end; }
-.fig text.rot { font: 400 25px var(--sans); }
+.fig text.rot { font: 400 34px var(--sans); }
 .fig .eje { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
 .fig .tick { stroke: var(--tinta); stroke-width: 2; }
 
@@ -14,53 +14,41 @@
 .monedas .moneda circle { stroke-width: 5; }
 .monedas .cara circle { fill: var(--principal); stroke: var(--principal); }
 .monedas .sello circle { fill: var(--fondo); stroke: var(--secundario); }
-.monedas .letra { font: 600 56px var(--serif); }
+.monedas .letra { font: 700 68px var(--serif); }
 .monedas .cara .letra { fill: var(--fondo); }
 .monedas .sello .letra { fill: var(--secundario); }
-.monedas .conteo { font: 500 44px var(--mono); fill: var(--tinta); }
-
-/* ── D2 · la flecha de muestra a población ── */
-svg.de-muestra { width: 100%; height: auto; margin-top: 20px; }
-
-/* ── D8 · regla de Laplace ── */
-.cifra.laplace { font-size: 96px; }
+.monedas .conteo { font: 700 56px var(--mono); fill: var(--tinta); }
 
 /* ── D9 y D10 · máquina de Galton (monedas y test) ── */
-svg.galton { width: 900px; }
-#test svg.galton { width: 780px; }
 .galton .clavo { fill: var(--tinta-2); }
-.galton .divisor { stroke: var(--linea); stroke-width: 3; }
+.galton .divisor { stroke: var(--apagado); stroke-width: 3; }
 .galton .bola { fill: var(--principal); }
-.galton .barra { fill: var(--principal-tinte); stroke: var(--principal-medio); stroke-width: 1.5; }
+.galton .barra { fill: var(--principal-tinte); stroke: var(--principal); stroke-width: 2; }
 .galton .campana { fill: none; stroke: var(--principal); stroke-width: 5; stroke-linecap: round; }
-.galton .letra-gal { font: 600 22px var(--sans); }
+.galton .letra-gal { font: 700 34px var(--sans); stroke: var(--fondo); stroke-width: 9; paint-order: stroke; stroke-linejoin: round; }
 .galton .l-si { fill: var(--principal); }
 .galton .l-no { fill: var(--secundario); }
-.galton .res-gal { font: 600 26px var(--sans); fill: var(--tinta); }
+.galton .res-gal { font: 700 38px var(--sans); fill: var(--tinta); }
+#test .letra-gal { letter-spacing: -.09em; }   /* «+1» cabe entre un clavo y el siguiente */
 /* D10 · el deslizador de la probabilidad de acertar, debajo de la máquina */
 #test .prob-control { gap: 18px; }
-#test .prob-control .rotulo-control { max-width: 170px; }
-#test .prob-control .extremo { font: 400 24px var(--sans); color: var(--tinta-2); }
+#test .prob-control .extremo { font: 400 34px var(--sans); color: var(--tinta-2); }
 
 /* ── D12 · la curva normal ── */
-svg.normal { width: 1440px; margin-inline: auto; }
 .normal .punto { fill: var(--tinta-2); fill-opacity: .75; }
 .normal .campana { fill: none; stroke: var(--principal); stroke-width: 5; stroke-linecap: round; }
 .normal .banda-1 { fill: var(--principal-tinte); }
 .normal .banda-2 { fill: var(--principal-tinte); fill-opacity: .45; }
 .normal .media { stroke: var(--principal); stroke-width: 3; stroke-dasharray: 8 8; }
 .normal .linea-desvio { stroke: var(--tinta-2); stroke-width: 2.5; stroke-dasharray: 6 8; }
-.normal .rot-desvio { font: 500 24px var(--sans); fill: var(--tinta-2); }
+.normal .rot-desvio { font: 500 34px var(--sans); fill: var(--tinta-2); }
 .normal .guia { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
-.normal .rot-centro { font: 600 28px var(--sans); fill: var(--tinta); }
+.normal .rot-centro { font: 700 34px var(--sans); fill: var(--tinta); }
 .normal .rot-centro.x { fill: var(--principal); }
-.normal .rot-banda { font: 600 26px var(--sans); fill: var(--principal); }
-.normal .rot-media { font: 600 24px var(--sans); fill: var(--principal); }
-.normal .titulo-ej { font: 600 30px var(--sans); fill: var(--tinta); }
-.normal .nota-fig { font: italic 400 24px var(--sans); fill: var(--tinta-2); }
-
-/* ── D11 · origen de la normal: el recuadro en lista ocupa todo el ancho ── */
-#origen .recuadro { max-width: none; }
+.normal .rot-banda { font: 700 34px var(--sans); fill: var(--principal); }
+.normal .rot-media { font: 700 34px var(--sans); fill: var(--principal); }
+.normal .titulo-ej { font: 700 38px var(--sans); fill: var(--tinta); }
+.normal .nota-fig { font: italic 400 34px var(--sans); fill: var(--tinta-2); }
 
 /* ── D3 · población y muestra ── */
 .diagrama text.it { font-style: italic; font-size: 50px; }
@@ -75,23 +63,20 @@ svg.normal { width: 1440px; margin-inline: auto; }
 .fig .media-g { stroke-width: 3; stroke-dasharray: 8 8; }
 .fig .media-g.x { stroke: var(--principal); }
 .fig .media-g.y { stroke: var(--secundario); }
-.fig .nombre-g { font: 600 28px var(--sans); }
+.fig .nombre-g { font: 700 34px var(--sans); }
 .fig .nombre-g.x { fill: var(--principal); }
 .fig .nombre-g.y { fill: var(--secundario); }
-.fig .valor-g { font: 500 24px var(--mono); fill: var(--tinta); }
-.lado-control { --plantilla: minmax(0, 1fr) 480px; align-items: center; }
-.lado-control.ancho-lado { --plantilla: minmax(0, 1fr) 560px; }
+.fig .valor-g { font: 500 34px var(--mono); fill: var(--tinta); }
 /* el deslizador en una fila, debajo de la figura (D14) */
 .control.en-fila { flex-direction: row; align-items: center; gap: 28px; }
 .control.en-fila .deslizador { flex: 1; }
-/* en las columnas laterales la lista va a 32 px (no menos) */
-.lado-control .lista > li, .lado-texto .lista > li { font-size: 32px; }
 
 /* ── D23 · barras de 0 a 10 sellos ── */
-.binomial .barra { fill: var(--principal-tinte); stroke: var(--principal-medio); stroke-width: 1.5; transition: fill .35s; }
+/* sin relleno: el texto dice que el área sombreada es el valor p */
+.binomial .barra { fill: var(--fondo); stroke: var(--principal); stroke-width: 2; transition: fill .35s; }
 .binomial .barra.marcada { fill: var(--principal); stroke: var(--principal); }
 .binomial .flechita { fill: var(--tinta); }
-.binomial .rot-marcador { font: 600 28px var(--sans); fill: var(--tinta); }
+.binomial .rot-marcador { font: 700 34px var(--sans); fill: var(--tinta); }
 
 /* ── D24 · la curva del azar ── */
 .fig .area-azar { fill: var(--linea); }
@@ -99,28 +84,204 @@ svg.normal { width: 1440px; margin-inline: auto; }
 .fig .cola { fill: var(--principal); }
 .fig .marca-dif { stroke: var(--principal); stroke-width: 4; }
 .fig .marca-dif.espejo { stroke-dasharray: 8 8; stroke-opacity: .6; }
-.fig .valor-dif { font: 600 28px var(--mono); fill: var(--principal); }
-
-/* ── D18 · el recuadro del juicio, con lista (32 px, como todo recuadro) ── */
-.recuadro .lista { max-width: none; }
-.recuadro .lista > li { font-size: 32px; }
+.fig .valor-dif { font: 700 40px var(--mono); fill: var(--principal); }
 
 /* ── D19 · las reglas ── */
-.tabla.regla th:nth-child(1) { width: 31%; }
-.tabla.regla th:nth-child(2) { width: 25%; }
+.tabla.regla th:nth-child(1) { width: 33%; }
+.tabla.regla th:nth-child(2) { width: 23%; }
 .tabla.regla .signo { font-weight: 600; padding: 0 .15em; }
 
+/* ═══════════ la composición «a los lados» (23 dic) ═══════════
+   Nada se centra a lo alto: el contenido empieza siempre bajo el título, a la altura --arriba. */
+html[data-estilo="lados"] { --atenuado: .74; }   /* con .64, las palabras en color de lo ya visto bajaban de 3 de contraste */
+#lienzo .diapositiva:not(.portada, .cita-final)::after { content: none; }
+#lienzo .diapositiva:not(.portada, .cita-final) > h2 { margin-bottom: var(--bajo-titulo, 48px); }
+#lienzo .diapositiva:not(.portada, .cita-final) > h2 + * { margin-top: 0; }
+.lados { display: grid; grid-template-columns: var(--plantilla, minmax(0, 1fr) minmax(0, 1fr)); column-gap: var(--hueco, 64px); align-items: start; }
+.lados > * { min-width: 0; margin: 0; }
+.lados.con-linea > :last-child { position: relative; }
+.lados.con-linea > :last-child::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--hueco, 64px) / -2 - 1.5px); width: 3px; background: var(--linea); }
+#lienzo .diapositiva .lista { max-width: none; }
+#lienzo .diapositiva .lista > li { line-height: 1.32; }
+#lienzo .def-caja .lista > li { font-size: 36px; }
+#lienzo .def-caja .lista > li + li { margin-top: 18px; }
+#lienzo .diapositiva :is(p, li) { text-wrap: pretty; }   /* sin una palabra sola al final */
+#lienzo .diapositiva .recuadro { max-width: none; margin-inline: 0; }
+/* las cajas del foco: una línea arriba las alinea con el título; en foco, la línea y el nombre toman el principal */
+#lienzo .bloque.cajas { gap: 40px; }
+#lienzo .bloque.cajas > li { border: 0; border-top: 6px solid var(--apagado); border-radius: 0; padding: 24px 28px 30px; }
+#lienzo .bloque.cajas > li.es-foco { border-top-color: var(--c); }
+#lienzo .bloque.cajas > li h3 { font-size: 44px; color: var(--tinta); }
+#lienzo .bloque.cajas > li.es-foco h3 { color: var(--c); }
+#lienzo .bloque.cajas p { line-height: 1.34; }
+
+/* la pista de los deslizadores se ve desde el fondo del salón */
+#lienzo input.deslizador::-webkit-slider-runnable-track { background: var(--apagado); }
+#lienzo input.deslizador::-moz-range-track { background: var(--apagado); }
+
+/* ── D2 ── */
+#puente .lados { --plantilla: 480px minmax(0, 1fr); --hueco: 80px; }
+#puente .pila { gap: 28px; }
+#puente .bloque.flechas .forma { height: 112px; padding-right: 40px; }
+#puente .bloque.flechas .marca { font-size: 34px; }
+#puente .flechas > li > .lista { margin-top: 24px; padding: 0 12px 0 0; }
+svg.de-muestra text { font: 700 44px var(--sans); }
+
+/* ── D3 ── */
+#poblacion .columnas { --plantilla: 760px minmax(0, 1fr) !important; column-gap: 64px; }
+#poblacion .diagrama text { font: 600 44px var(--sans); }
+#poblacion .diagrama text.it { font: italic 700 64px var(--sans); }
+#poblacion .diagrama text.nota { font: italic 400 36px var(--sans); }
+#poblacion .pila { gap: 24px; }
+
+/* ── D4 ── */
+#inferencia .recuadro { margin-top: 36px; font-size: 40px; }
+
+/* ── D5 ── */
+#moneda .lados { --plantilla: 780px minmax(0, 1fr); align-items: center; }
+#moneda .lados > p { font-size: 44px; }
+#moneda .lados .lista > li { font-size: 60px; line-height: 1.2; letter-spacing: -.02em; padding-left: 56px; }
+#moneda .lados .lista > li::before { width: 18px; height: 18px; }
+#moneda svg.monedas { margin-top: 72px; }
+#lienzo #moneda .recuadro { margin-top: 56px; font-size: 48px; text-wrap: balance; }
+
+/* ── D6 ── */
+#definicion .recta { height: 190px; margin-bottom: 20px; }
+#definicion .recta > svg { transform: scaleY(1); }
+#definicion .recta .numero { font: 700 40px var(--sans); fill: var(--tinta); }
+#definicion .recta .zona { top: 98px; font-size: 36px; }
+#definicion .recta .activa-punto { r: 20px; }
+#definicion .columnas { --plantilla: 700px minmax(0, 1fr); --hueco-col: 96px; }
+#definicion .linea-lateral > li + li { margin-top: 22px; }
+
+/* ── D7, D8 y D12: el título en un renglón, para que «paso 1» no se parta y la figura gane alto ── */
+#lienzo :is(#paso-uno, #paso-dos, #normal) > h2 { font-size: 65px; line-height: 1.17; max-width: none; white-space: nowrap; }
+#paso-uno, #paso-dos { --bajo-titulo: 72px; }
+
+/* ── D7 y D15 ── */
+#paso-uno .lados { --plantilla: minmax(0, 1fr) 760px; }
+#paso-uno .bloque .mono { font: 700 58px/1.2 var(--sans); letter-spacing: -.025em; color: var(--tinta); white-space: nowrap; }
+#hipotesis-inv .lados { --plantilla: minmax(0, 1fr) 800px; }
+#hipotesis-inv .bloque p { font-size: 44px; line-height: 1.28; }
+
+/* ── D8 ── */
+#paso-dos .lados { --plantilla: 600px minmax(0, 1fr); --hueco: 96px; }
+#paso-dos .izquierda { gap: 48px; }
+#paso-dos .izquierda > p { font-size: 42px; }
+#paso-dos .laplace { font-size: 140px; white-space: nowrap; }
+#paso-dos .laplace .fraccion { font: 600 64px/1.2 var(--sans); }
+#paso-dos .cifra.mediana { font-size: 82px; letter-spacing: -.04em; white-space: nowrap; }
+#paso-dos .pila .pila { gap: 60px; margin-top: 76px; }
+
+/* ── D9 y D10 ── */
+#galton .columnas { --plantilla: minmax(0, 1fr) 880px !important; column-gap: 60px; align-items: start; }
+#galton { --bajo-titulo: 24px; }
+#test { --bajo-titulo: 32px; }
+#test .columnas { --plantilla: minmax(0, 1fr) 780px !important; column-gap: 60px; align-items: start; }
+#test .pila { gap: 22px; }
+#test .lista > li { line-height: 1.26; }
+#test .relevo > .recuadro { font-size: 36px; line-height: 1.28; }
+#test .prob-control { flex-wrap: wrap; row-gap: 0; }
+#test .prob-control .rotulo-control { flex: 0 0 100%; font-size: 34px; }
+
+/* ── D11 ── */
+#origen .rotulo { height: 60px; font: 700 56px/1 var(--sans); letter-spacing: -.03em; }
+#origen .linea-tiempo > .eje { top: 83px; }
+#origen .linea-tiempo h3 { font-size: 36px; white-space: nowrap; letter-spacing: -.02em; }
+#origen .bloque p { font-size: 38px; }
+#origen .recuadro { margin-top: 56px; font-weight: 400; }
+#origen .recuadro .lista > li { font-size: 36px; }
+#origen .linea-tiempo p { line-height: 1.32; }
+#origen .linea-tiempo > li:not(.es-foco) .rotulo { color: var(--tinta); }
+
+/* ── D12 ── */
+#normal { --bajo-titulo: 24px; }
+#normal .lista > li { font-size: 38px; }
+#normal .lados { --plantilla: minmax(0, 1fr) 980px; --hueco: 56px; }
+
+/* ── D13 ── */
+#caso-memoria .bloque { margin-top: 36px; }
+#caso-memoria .bloque p { font-size: 38px; }
+
+/* ── D14 ── */
+#memoria .columnas { --plantilla: 1000px minmax(0, 1fr) !important; column-gap: 72px; }
+#memoria .rotulo-control { font-size: 36px; }
+.lado-texto .lista > li + li { margin-top: 30px; }
+
+/* ── D16 y D19: las tablas ── */
+#tipos .tabla, #reglas .tabla { margin-top: 44px; font-size: 40px; }
+#tipos .tabla { font-size: 38px; }
+#tipos .tabla td { text-wrap: balance; }
+#tipos .tabla :is(th, td) { padding: 36px 20px; }
+#tipos .tabla th:first-child { width: 270px; }
+#reglas .tabla { margin-top: 32px; font-size: 38px; }
+#reglas .tabla :is(th, td) { padding: 20px 20px; }
+
+/* ── D17 · el QR va oscuro sobre blanco también en modo oscuro ── */
+#ejercicio .columnas { --plantilla: minmax(0, 1fr) 520px !important; align-items: start; column-gap: 96px; }
+#ejercicio .pila > p { font-size: 40px; }
+#ejercicio .instrucciones { margin-top: 20px; }
+#ejercicio .instrucciones > li { font-size: 42px; }
+.hoja-ejercicio { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.hoja-ejercicio .qr { width: 440px; height: 440px; background: #FFFFFF; padding: 14px; border-radius: 12px; border: 2px solid var(--linea); }
+#lienzo #ejercicio .rotulo-hoja { font: 700 36px/1.2 var(--sans); color: var(--tinta); text-align: center; text-wrap: balance; }
+.hoja-ejercicio .enlace-hoja { font: 400 30px/1.3 var(--sans); color: var(--principal); text-align: center; word-break: break-all; }
+
+/* ── D18 ── */
+#par-hipotesis .bloque { margin-top: 32px; }
+#par-hipotesis .recuadro { margin-top: 28px; font-weight: 400; }
+
+/* ── D20: el nombre de cada hipótesis a la izquierda, lo que dice a la derecha ── */
+#hipotesis-caso { --bajo-titulo: 72px; }
+#hipotesis-caso .linea-lateral { max-width: none; font-size: 50px; line-height: 1.28; letter-spacing: -.01em; }
+#hipotesis-caso .linea-lateral > li { padding: 12px 0 12px 480px; min-height: 150px; }
+#hipotesis-caso .linea-lateral > li + li { margin-top: 54px; padding-right: 130px; }   /* el renglón se parte después del punto */
+#hipotesis-caso .linea-lateral > li > b:first-of-type { position: absolute; left: 36px; top: 12px; width: 400px; }
+#hipotesis-caso .linea-lateral > li + li > b:first-of-type { top: 26px; font-size: 100px; line-height: 1; letter-spacing: -.03em; }
+
 /* ── D21 · resultado descriptivo y resultado inferencial ── */
-#resultados .tabla { font-size: 32px; margin: 6px 0 24px; }
-#resultados .tabla th, #resultados .tabla td { padding: 12px 18px; }
+#resultados .bloque { margin-top: 36px; }
+#resultados .tabla { font-size: 38px; margin: 10px 0 26px; }
+#resultados .tabla :is(th, td) { padding: 12px 18px; }
+#resultados .bloque p { font-size: 38px; }
 #resultados .significativa { color: var(--principal); }
 
-/* ── D25 · reporte 3 ── */
-#reporte .tabla { font-size: 30px; }
-#reporte .tabla th, #reporte .tabla td { padding: 16px 18px; }
+/* ── D22 ── */
+#valor-p .lados { --plantilla: 620px minmax(0, 1fr); --hueco: 80px; }
+#valor-p .def-caja p { font-size: 50px; line-height: 1.26; letter-spacing: -.015em; }
+#valor-p .linea-lateral { font-size: 45px; line-height: 1.32; }
+#valor-p .linea-lateral > li + li { margin-top: 44px; }
 
-/* ── D17 · la hoja del ejercicio: QR y enlace. El QR va oscuro sobre blanco también en modo oscuro ── */
-.hoja-ejercicio { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.hoja-ejercicio .qr { width: 340px; height: 340px; background: #FFFFFF; padding: 14px; border-radius: 12px; border: 2px solid var(--linea); }
-.hoja-ejercicio .rotulo-hoja { font: 600 26px/1.3 var(--sans); color: var(--tinta); text-align: center; }
-.hoja-ejercicio .enlace-hoja { font: 400 22px/1.35 var(--mono); color: var(--principal); text-align: center; word-break: break-all; }
+/* ── D23 ── */
+#binomial { --bajo-titulo: 28px; }
+#binomial .columnas { --plantilla: 940px minmax(0, 1fr); column-gap: 64px; margin-top: 28px; align-items: start; }
+.binomial .rot-area { font: 700 34px var(--sans); fill: var(--principal); }
+
+/* ── D24 ── */
+#azar { --bajo-titulo: 22px; }
+#lienzo #azar > h2 { font-size: 76px; }
+#azar .columnas > .pila:first-child .lista > li + li { margin-top: 8px; }
+#azar .columnas { --plantilla: 980px minmax(0, 1fr) !important; column-gap: 60px; }
+#azar .columnas > .pila:first-child { gap: 14px; }
+#azar .dos-controles { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; padding-top: 14px; }
+#azar .rotulo-control { font-size: 34px; line-height: 1.15; min-height: 2.3em; }
+
+/* ── D25 ── */
+#reporte .columnas { --plantilla: minmax(0, 1fr) 980px !important; align-items: start; }
+#reporte .tabla { font-size: 36px; }
+#reporte .tabla th:nth-child(1) { width: 37%; }
+#reporte .tabla th:nth-child(2) { width: 25%; }
+#reporte .tabla :is(th, td) { padding: 22px 18px; }
+#reporte .pila > p { font-size: 40px; }
+
+/* ── D26: el número, grande y al lado de su idea ── */
+#sintesis .cajas { row-gap: 56px; }
+#sintesis .cajas > li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
+#sintesis .cajas .marca { display: block; width: auto; height: auto; margin: 0; background: none; border-radius: 0; color: var(--tinta); font: 700 96px/.95 var(--sans); letter-spacing: -.04em; }
+#sintesis .cajas > li.es-foco .marca { color: var(--c); }
+#sintesis .cajas p { font-size: 40px; }
+#sintesis .nota { font-size: 36px; }
+
+/* ── D27 ── */
+#refs .referencias { max-width: 1640px; }
+#refs .referencias > li { font-size: 38px; }

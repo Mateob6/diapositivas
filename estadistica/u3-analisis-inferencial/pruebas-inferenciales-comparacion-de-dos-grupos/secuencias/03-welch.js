@@ -71,7 +71,7 @@
   /* las dos perillas de la secuencia (la del control lleva el tutorial) */
   const valor = (id, def) => { const el = typeof id === 'string' ? document.getElementById(id) : id, p = el && M.perilla && M.perilla.de(el); const v = p ? Number(p.valor) : NaN; return Number.isFinite(v) ? v : def; };
   /* 23 dic: en el PDF y el celular hay una copia de la secuencia por diapositiva, y getElementById leía las perillas de la
-     primera (4,96), así que la D14 decía 13,62 con el histograma, el p y los gl de 4,96. Allí va el estado final */
+     primera (4,96), así que la D14 decía 13,62 con los histogramas, el p y los gl de 4,96. Allí va el estado final */
   const ahora = () => (M.lectura || M.leyendo) ? calculo(4.96, 13.62) : calculo(valor('welch-perilla-e', 4.96), valor('welch-perilla', 4.96));
   if (M.vivo) {
     M.vivo('welchGl', () => ahora().gl);

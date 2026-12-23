@@ -2,6 +2,7 @@
    HTML o en clase.js (espacios colapsados); el valor, el mismo texto en inglés, con las mismas etiquetas.
    Lo arma clase.py traducir; las traducciones las escribe Claude al terminar la presentación. */
 window.TRADUCCION_EN = {
+ "área": "area",
  "Estadística": "Statistics",
  "Probabilidad, inferencia y prueba de hipótesis": "Probability, inference, and hypothesis testing",
  "Mateo Belalcazar": "Mateo Belalcazar",

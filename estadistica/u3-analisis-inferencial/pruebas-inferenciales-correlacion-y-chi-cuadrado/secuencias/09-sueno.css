@@ -1,47 +1,43 @@
-/* 09-sueno.css: la secuencia S9-sueno (D21 y D22; antes D22 y D23). Todo bajo #sueno y solo con la paleta.
-   El escenario mide 1640 × 720 (140 270 1640 720); la figura mide 940 × 600 a escala 1 (la letra es la del lienzo). */
+/* 09-sueno.css: la secuencia S9-sueno (D23 y D24), en el estilo «a los lados» (23 dic). Todo bajo #sueno y solo con la paleta.
+   El escenario mide 1640 × 720 (140 270 1640 720); la figura mide 1000 × 600 a escala 1 (la letra es la del lienzo). */
 
 #sueno .escenario > :is(svg, div) { position: absolute; margin: 0; }
-/* la x de la figura la pone 09-sueno.js (X_FIGURA): 690 en la D22 (1 dic: a la derecha del texto) y 0 en la D23 */
-#sueno .escenario > #sueno-figura { left: 690px; top: 0; width: 940px; height: 600px; overflow: visible; }
-#sueno .escenario > #sueno-selector { left: 690px; top: 632px; width: 940px; justify-content: center; }
+/* la x de la figura la pone 09-sueno.js (X_FIGURA): 640 en la D23 (1 dic: a la derecha del texto) y 0 en la D24 */
+#sueno .escenario > #sueno-figura { left: 640px; top: -30px; width: 1000px; height: 600px; overflow: visible; }
+#sueno .escenario > #sueno-selector { left: 640px; top: 596px; width: 1000px; justify-content: center; }
 
 /* ---------- la figura: tabla (selector en 0) ↔ barras (selector en 1) ---------- */
 #sueno-figura text { stroke: none; fill: var(--tinta); dominant-baseline: central; text-anchor: middle; }
 #sueno-figura .regla { stroke: var(--tinta); stroke-width: 3; fill: none; }
 #sueno-figura .regla.fina { stroke-width: 2; }
-#sueno-figura .cab { font: 600 30px var(--sans); }
+#sueno-figura .cab { font: 700 34px var(--sans); }
 #sueno-figura .cab.bien { fill: var(--principal); }
 #sueno-figura .cab.mal { fill: var(--secundario); }
 #sueno-figura .cab.izq { text-anchor: start; }
-#sueno-figura .total { font: 400 30px var(--mono); letter-spacing: -.02em; }
+#sueno-figura .total { font: 400 36px var(--mono); }
 #sueno-figura .caja { stroke: none; }
 #sueno-figura .caja.bien, #sueno-figura .muestra.bien { fill: var(--principal); }
 #sueno-figura .caja.mal, #sueno-figura .muestra.mal { fill: var(--secundario); }
-#sueno-figura .dato { font: 500 28px var(--mono); letter-spacing: -.02em; }
+#sueno-figura .dato { font: 600 36px var(--mono); }
 #sueno-figura .dato.foco { font-weight: 700; fill: var(--principal); }
 #sueno-figura.sin-pct .dato .pct { display: none; }
-#sueno-figura.sin-pct .dato { font-size: 32px; }
+#sueno-figura.sin-pct .dato { font-size: 48px; font-weight: 700; }
 #sueno-figura .base { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
 #sueno-figura .recinto { fill: none; stroke: var(--principal); stroke-width: 4; stroke-linejoin: round; }
 /* lo esperado: una línea punteada en tinta en 25 (con un halo del fondo para que se lea sobre la barra) */
 #sueno-figura .esp-halo { fill: none; stroke: var(--fondo); stroke-width: 8; }
 #sueno-figura .esp { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-dasharray: .1 10; stroke-linecap: round; }
-#sueno-figura .esp-num { font: 500 30px var(--mono); letter-spacing: -.02em; text-anchor: start; }
-#sueno-figura .nota { font: 600 30px var(--sans); fill: var(--tinta); }
+#sueno-figura .esp-num { font: 700 48px var(--mono); text-anchor: start; }
+#sueno-figura .nota { font: 700 36px var(--sans); fill: var(--tinta); }
 #sueno-figura .nota.der { text-anchor: end; }
 
-/* ---------- D22 (1 dic): la idea de la prueba, a la izquierda de la figura ---------- */
-#sueno-d22 .sueno-col22 { position: absolute; left: 140px; top: 330px; width: 620px; }
-#sueno-d22 .sueno-col22 .lista { max-width: none; }
-#sueno-d22 .sueno-col22 .lista > li { font-size: 32px; line-height: 1.36; }
-#sueno-d22 .sueno-col22 .lista > li + li { margin-top: 26px; }
+/* ---------- D23 (1 dic): la idea de la prueba, a la izquierda de la figura ---------- */
+#sueno-d22 .sueno-col22 { position: absolute; left: 140px; top: 312px; width: 560px; }
+#lienzo #sueno .diapositiva .lista > li { font-size: 40px; line-height: 1.32; }
+#sueno .diapositiva .lista > li + li { margin-top: 34px; }
 
-/* ---------- D22: la columna de texto, a la derecha de las barras ---------- */
-#sueno-d23 .sueno-col { position: absolute; left: 1120px; top: 300px; width: 660px; }
-#sueno-d23 .sueno-col .lista { max-width: none; }
-#sueno-d23 .sueno-col .lista > li { font-size: 32px; line-height: 1.36; }
-#sueno-d23 .sueno-col .lista > li + li { margin-top: 26px; }
-#sueno-d23 .sueno-chi { margin: 36px 0 0 42px; max-width: none; font: 500 44px/1.2 var(--mono); letter-spacing: -.02em; color: var(--tinta); white-space: nowrap; }
+/* ---------- D24: la columna de texto, a la derecha de las barras ---------- */
+#sueno-d23 .sueno-col { position: absolute; left: 1220px; top: 270px; width: 560px; }
+#sueno-d23 .sueno-chi { margin: 48px 0 0; max-width: none; font: 700 48px/1.2 var(--mono); letter-spacing: -.03em; color: var(--tinta); white-space: nowrap; }
 #sueno-d23 .sueno-chi .sim { font-size: 1.08em; letter-spacing: 0; }
 #sueno-d23 .sueno-chi sup { font-size: .6em; }

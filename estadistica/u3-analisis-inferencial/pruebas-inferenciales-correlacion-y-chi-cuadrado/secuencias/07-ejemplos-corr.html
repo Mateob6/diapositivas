@@ -32,8 +32,8 @@
       <p class="cifra ejcorr-cifra" id="ejcorr-c1" data-paso="2" data-contar><span class="sim">ρ</span> = 0,49</p>
       <p class="ejcorr-nota" data-paso="2"><span class="sim">p</span> &lt; 0,001: se rechaza H<sub>0</sub></p>
       <figure class="nube" id="ejcorr-n1" data-x="DATOS.deportes.horas" data-y="DATOS.deportes.autoconfianza"
-        data-eje-x="Horas de entrenamiento semanal" data-eje-y="Autoconfianza" data-dominio-x="0 26" data-dominio-y="8 38"
-        data-r="no" data-ancho="470" data-alto="280" data-radio="5"></figure>
+        data-eje-x="Horas de entrenamiento semanal" data-eje-y="Autoconfianza" data-dominio-x="0 25" data-dominio-y="10 40"
+        data-r="no" data-ancho="512" data-alto="258" data-radio="5"></figure>
     </div>
   </div>
   <h3 class="ejcorr-paso3" data-paso="5"><span class="paso-n">Paso 3.</span> Descripción</h3>
@@ -59,26 +59,29 @@
         </tbody>
       </table>
       <p class="ejcorr-linea" data-paso="1">Las dos <b>son normales</b>, así que se usa <b>Pearson</b>.</p>
-      <h3 class="paso-titulo" data-paso="2"><span class="paso-n">Paso 2.</span> Resultado</h3>
-      <ul class="lista">
-        <li data-paso="2"><b><span class="sim">r</span> = 0,24</b>, <span class="sim">p</span> &lt; 0,001.</li>
-        <li data-paso="2">Se <b>rechaza H<sub>0</sub></b>.</li>
-      </ul>
+      <!-- 23 dic: el aviso (paso 4), al lado del resultado que matiza -->
+      <div class="ejcorr-dos">
+        <h3 class="paso-titulo" data-paso="2"><span class="paso-n">Paso 2.</span> Resultado</h3>
+        <ul class="lista">
+          <li data-paso="2"><b><span class="sim">r</span> = 0,24</b>, <span class="sim">p</span> &lt; 0,001.</li>
+          <li data-paso="2">Se <b>rechaza H<sub>0</sub></b>.</li>
+        </ul>
+        <p class="recuadro secundario ejcorr-aviso" data-paso="4"><b>Significativa no quiere decir fuerte.</b> Con 180 personas, una relación débil puede salir significativa.</p>
+      </div>
     </div>
     <div class="ejcorr-figura">
-      <div class="ejcorr-arriba">
+      <div class="ejcorr-arriba" style="display: contents">
         <p class="cifra ejcorr-cifra" id="ejcorr-c2" data-paso="2" data-contar><span class="sim">r</span> = 0,24</p>
-        <p class="recuadro secundario ejcorr-aviso" data-paso="4"><b>Significativa no quiere decir fuerte.</b> Con 180 personas, una relación débil puede salir significativa.</p>
       </div>
       <p class="ejcorr-nota" data-paso="2">puntos muy dispersos</p>
       <figure class="nube" id="ejcorr-n2" data-x="DATOS.deportes.motivacion" data-y="DATOS.deportes.autoconfianza"
-        data-eje-x="Motivación deportiva" data-eje-y="Autoconfianza" data-dominio-x="40 200" data-dominio-y="8 38"
-        data-r="no" data-ancho="560" data-alto="240" data-radio="5"></figure>
+        data-eje-x="Motivación deportiva" data-eje-y="Autoconfianza" data-dominio-x="40 200" data-dominio-y="10 40"
+        data-r="no" data-ancho="512" data-alto="290" data-radio="5"></figure>
     </div>
   </div>
   <h3 class="paso-titulo ejcorr-paso3" data-paso="3"><span class="paso-n">Paso 3.</span> Descripción</h3>
   <p class="recuadro ejcorr-parrafo" id="ejcorr-r2" data-paso="3">Se encontró una correlación <b>positiva, débil</b> y <b>estadísticamente significativa</b> entre la <b class="x">motivación deportiva</b> y la <b class="y">autoconfianza</b>, <span class="sim">r</span>(178) = 0,24, <span class="sim">p</span> &lt; 0,001. Los deportistas más motivados tienden a confiar un poco más en sí mismos, aunque la relación es débil.</p>
-  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td" data-nota="las dos normales" data-lado="abajo"></i>
+  <i data-paso="1" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td" data-nota="las dos normales" data-lado="derecha"></i>
   <i data-paso="2" data-verbo="señalar" data-como="soltar" data-de="#ejcorr-t2-p1, #ejcorr-t2-p2" data-entre="#ejcorr-t2 th, #ejcorr-t2 td"></i>
   <i data-paso="3" data-verbo="señalar" data-color="tinta" data-de="#ejcorr-r2" data-entre="#ejcorr-t2"></i>
   <i data-paso="4" data-verbo="contener" data-color="principal" data-de="#ejcorr-c2" data-como="elipse" data-margen="4"></i>

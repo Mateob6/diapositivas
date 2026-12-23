@@ -1,63 +1,65 @@
-/* 01-valorp.css: la secuencia S1-valorp (D2 a D7). Todo bajo #valorp y solo con la paleta.
-   El escenario ocupa siempre la misma caja (140 230 1640 770) y cada figura va dentro, en px:
-   la nube real (D2 y D3) en 700 60 940 700; la curva de la D4 en 0 70 1640 700; las figuras de la D5, a su tamaño
-   natural (01-valorp.js les pone el ancho y el alto de su viewBox). Las notas (.valorp-nota) van en px dentro de la
-   caja de su figura. */
+/* 01-valorp.css: la secuencia S1-valorp (D2 a D7), en el estilo «a los lados» (23 dic). Todo bajo #valorp y solo con la paleta.
+   El escenario ocupa siempre la misma caja (140 230 1640 770) y cada figura va dentro, en px: la nube real (D2 y D3) en
+   760 20 880 700; la curva de la D4 en 560 0 1080 720; las tres figuras de la D5, en la columna derecha, a su tamaño natural
+   (01-valorp.js les pone el ancho y el alto de su viewBox). Las notas (.valorp-nota) van en px dentro de la caja de su figura. */
 
 /* ---------- los textos ---------- */
 #valorp .nq { white-space: nowrap; }
 #valorp .diapositiva > .lista { max-width: none; }
-#valorp .diapositiva > .lista > li { font-size: 32px; line-height: 1.36; }
 #valorp .diapositiva > i { margin: 0; }
 
-/* D2: la pregunta ancla y sus viñetas, en la columna de la izquierda */
-#valorp-d2 > .pregunta { width: 650px; max-width: none; font-size: 40px; line-height: 1.28; letter-spacing: -.01em; }
-#valorp-d2 > .pregunta .subraya > .trazo-sub { height: 5px; bottom: 1px; }
-#valorp-d2 > .lista { width: 640px; margin-top: 24px; }
+/* D2: la pregunta ancla, en un renglón bajo el título; las viñetas, a la izquierda de la nube */
+#valorp #valorp-d2 > .pregunta { max-width: none; margin: 22px 0 0; font: 700 41px/1.25 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
+#lienzo #valorp-d2 > h2 { margin-bottom: 0; }
+#valorp-d2 > .pregunta .subraya > .trazo-sub { height: 5px; bottom: -3px; }
+#valorp-d2 > .lista { width: 700px; margin-top: 60px; }
+#valorp-d2 > .lista > li + li { margin-top: 20px; }
 
 /* D3 */
-#valorp-d3 > .lista { width: 640px; }
-#valorp-d3 > .recuadro { width: 640px; max-width: none; font-size: 30px; margin-top: 34px; }
-
-/* D4: las dos viñetas en una franja a todo el ancho, bajo el título */
-#valorp-d4 > .valorp-franja { display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; width: 1640px; }
-#valorp-d4 > .valorp-franja > li { font-size: 34px; line-height: 1.36; margin-top: 0; }
-
-/* D5: la columna de texto a la izquierda de las figuras */
-#valorp-d5 > .lista { width: 600px; }
-
-/* D3: el marco que encierra las viñetas de H0 y se desplaza a las de H1 (1 dic; lo mueve 01-valorp.js) */
+html[lang="en"] #lienzo #valorp-d3 > h2 { font-size: 60px; max-width: none; white-space: nowrap; }
+#valorp-d3 > .lista { width: 690px; margin-left: 20px; margin-top: 12px; }
+#valorp #valorp-d3 > .lista > li { font-size: 38px; }
+#valorp-d3 > .lista > li + li { margin-top: 14px; }
+#valorp-d3 > .lista > li.valorp-h0 + li.valorp-h1 { margin-top: 48px; }
+#valorp-d3 > .recuadro { width: 700px; margin: 44px 0 0 20px; }
+/* el marco que encierra las viñetas de H0 y se desplaza a las de H1 (1 dic; lo mueve 01-valorp.js) */
 #valorp-d3 > .valorp-caja { position: absolute; left: 0; top: 0; width: 0; height: 0; box-sizing: border-box;
   border: 3px solid var(--principal); border-radius: 12px; pointer-events: none; visibility: hidden; }
 
+/* D4: las dos viñetas a la izquierda de la curva */
+#valorp-d4 > .valorp-franja { width: 520px; }
+#valorp #valorp-d4 > .valorp-franja > li { font-size: 38px; line-height: 1.32; }
+#valorp-d4 > .valorp-franja > li + li { margin-top: 44px; }
+
+/* D5: la columna de texto a la izquierda de las figuras */
+#valorp-d5 > .lista { width: 630px; margin-top: 0; }
+#valorp #valorp-d5 > .lista > li { line-height: 1.27; }
+#valorp-d5 > .lista > li + li { margin-top: 15px; }
+
 /* D7: la frase de entrada y el flujo de tres chevrones (el primero, más ancho: lleva los tres estadísticos) */
-#valorp-d7 > .lista { max-width: none; }
-#valorp-d7 > .lista > li { font-size: 32px; line-height: 1.36; }
-#valorp-d7 > .valorp-flujo { grid-template-columns: 1.55fr 1fr 1fr; margin-top: 40px; }
-#valorp-d7 > .valorp-flujo .forma h3 { font-size: 36px; }
-#valorp-d7 > .valorp-flujo > li > .cuerpo, #valorp-d7 > .valorp-flujo > li > p { font: 400 30px/1.36 var(--sans); }
-#valorp-d7 > .valorp-flujo .lista { margin-top: 14px; padding: 0; }
-#valorp-d7 > .valorp-flujo .lista > li { font: 400 30px/1.36 var(--sans); padding-left: 34px; }
-#valorp-d7 > .valorp-flujo .lista > li + li { margin-top: 8px; }
-#valorp-d7 > .recuadro { margin-top: 40px; }
+#valorp-d7 > .valorp-flujo { grid-template-columns: 1.85fr 1fr 1.06fr; margin-top: 36px; }
+#valorp-d7 > .valorp-flujo .forma { height: 116px; padding-right: 50px; }
+#valorp-d7 > .valorp-flujo .forma .marca { font: 700 36px/1 var(--sans); }
+#valorp-d7 > .valorp-flujo .forma h3 { font-size: 40px; white-space: nowrap; }
+#valorp-d7 > .valorp-flujo > li > .cuerpo, #valorp-d7 > .valorp-flujo > li > p { font: 400 36px/1.32 var(--sans); padding: 0 24px 0 36px; }
+#valorp-d7 > .valorp-flujo .lista { margin-top: 18px; padding: 0 0 0 36px; }
+#valorp-d7 > .valorp-flujo .lista > li + li { margin-top: 10px; }
+#valorp-d7 > .recuadro { margin-top: 48px; font-size: 40px; }
 
 /* ---------- el escenario: cada figura en su lugar ---------- */
 #valorp .escenario > figure { inset: auto; margin: 0; }
-#valorp .escenario > #valorp-nube { left: 700px; top: 60px; width: 940px; height: 700px; }
-#valorp .escenario > #valorp-curva { left: 0; top: 70px; width: 1640px; height: 700px; }
-/* H0 va al flanco izquierdo (aviso de Gemini, 30 nov: arriba tocaba el pico y el montón). Sin nombres arriba, el motor
-   quita 40 de margen superior y la curva crece; esta caja (más baja, con el mismo piso) deja la curva donde estaba,
-   así las notas siguen en su lugar y el pico de H1 no toca la viñeta de la D4.3 */
-#valorp .escenario > #valorp-curva { top: 132px; height: 638px; }
-#valorp .escenario > #valorp-sim { left: 880px; top: 0; }
-#valorp .escenario > #valorp-azar { left: 827px; top: 404px; }
-#valorp .escenario > .valorp-rotulo { position: absolute; left: 1456px; top: 150px; margin: 0; font: 400 26px/1.3 var(--sans); color: var(--tinta-2); }
-#valorp .escenario > .valorp-rotulo.valorp-simulados { left: 810px; top: 728px; }
-#valorp .escenario > #valorp-r { position: absolute; left: 800px; top: 336px; width: 740px; margin: 0; gap: 22px; }
+#valorp .escenario > #valorp-nube { left: 760px; top: 20px; width: 880px; height: 700px; }
+#valorp .escenario > #valorp-curva { left: 560px; top: 50px; width: 1080px; height: 660px; }
+#valorp .escenario > #valorp-sim { left: 690px; top: -22px; }
+#valorp .escenario > #valorp-r { position: absolute; left: 700px; top: 264px; width: 940px; margin: 0; gap: 24px; }
+#valorp .escenario > #valorp-azar { left: 716px; top: 336px; }
+#valorp .escenario > .valorp-rotulo { position: absolute; right: 0; top: -14px; margin: 0; font: 400 34px/1.3 var(--sans); color: var(--tinta-2); }
+#valorp .escenario > .valorp-rotulo.valorp-simulados { right: auto; left: 758px; top: 679px; white-space: nowrap; }
 /* fuera: la figura ya no está (después de su fundido de salida), también para las medidas */
 #valorp-nube.fuera, #valorp-curva.fuera { visibility: hidden; transition: visibility 0s .35s; }
 
 /* ---------- la nube real (D2 y D3) ---------- */
+#valorp-nube text.numero { font-size: 28.5px; }
 #valorp-nube .punto { transition: filter .3s, fill .45s, fill-opacity .45s; }
 #valorp-nube.sin-puntos .punto { filter: opacity(0); }
 #valorp-nube .punto.v-principal { fill-opacity: 1; }
@@ -66,62 +68,66 @@
 #valorp-nube .valor-r { transition: filter .4s; }
 #valorp-nube.sin-recta .valor-r { filter: opacity(0); }
 
-/* la nube simulada de la D5: sin números en los ejes (sus unidades no dicen nada) */
+/* la nube simulada de la D5: sin números en los ejes (sus unidades no dicen nada), con el nombre pegado al eje */
 #valorp-sim .ejes text.numero, #valorp-sim .ejes .marca-eje { display: none; }
+#valorp-sim :is(text.nombre-x, text.nombre-y) { font-size: 34px; }
+#valorp-sim text.nombre-x { transform: translateY(-40px); }
 
-/* ---------- la curva de la D4: la letra, un poco mayor ---------- */
-#valorp-curva text.numero { font-size: 29px; }
-#valorp-curva text.nombre-eje { font-size: 29px; }
+/* ---------- las curvas ---------- */
+#valorp-curva :is(text.numero, text.nombre-eje) { font-size: 25.5px; }
+#valorp-azar :is(text.numero, text.nombre-eje, text.valor-marca, text.cifra) { font-size: 34px; }
+/* la cifra del área no se monta en la línea de la r: un borde del color del fondo la separa */
+#valorp-azar text.cifra { stroke: var(--fondo); stroke-width: 12px; stroke-linejoin: round; paint-order: stroke; }
 
 /* ---------- las notas del escenario ---------- */
 #valorp .valorp-nota { position: absolute; left: 0; top: 0; width: 100%; height: 0; margin: 0; pointer-events: none; }
-#valorp .valorp-nota.en-nube { left: 700px; top: 60px; width: 940px; }
-#valorp .valorp-nota.en-curva { top: 70px; }
+#valorp .valorp-nota.en-nube { left: 760px; top: 20px; width: 880px; }
+#valorp .valorp-nota.en-curva { left: 560px; top: 50px; width: 1080px; }
 /* sin «ver» la nota no ocupa lugar; con «ver», aparece con un fundido (transición desde @starting-style; si el
    navegador no la tiene, aparece de una) */
 #valorp .valorp-nota:not(.ver) > * { display: none; }
 #valorp .valorp-nota.ver > * { opacity: 1; transition: opacity .25s ease-out var(--espera, .2s); }
 @starting-style { #valorp .valorp-nota.ver > * { opacity: 0; } }
 #valorp .valorp-nota > p { position: absolute; margin: 0; max-width: none; white-space: nowrap;
-  font: 600 28px/1.25 var(--sans); color: var(--principal); }
+  font: 700 34px/1.2 var(--sans); letter-spacing: -.01em; color: var(--principal); }
 #valorp .valorp-marco { position: absolute; display: block; box-sizing: border-box; border: 3px solid var(--principal); border-radius: 10px; }
 
-/* D2 y D3 (la nube a 1,215 en su caja de 940 × 700) */
-#valorp .n-180 > p { right: 66px; top: 537px; }
-#valorp .n-suben > p { right: 66px; top: 352px; }
-#valorp .n-suben > p::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 6px); width: 3px; height: 62px; margin-left: -1px; border-radius: 2px; background: currentColor; }
-#valorp .n-todos > p, #valorp .n-h0 > p, #valorp .n-h1 > p { right: 56px; top: -46px; }
-#valorp .n-todos > .valorp-marco { left: 703px; top: 8px; width: 193px; height: 52px; }
+/* D2 y D3: las notas de la r, en su mismo renglón, a la izquierda */
+#valorp .n-180 > p { right: 34px; top: 548px; }
+#valorp .n-suben > p { right: 28px; top: 340px; padding: 0 6px; background: var(--fondo); }
+#valorp .n-suben > p::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 6px); width: 4px; height: 62px; margin-left: -2px; border-radius: 2px; background: currentColor; }
+#valorp :is(.n-todos, .n-h0, .n-h1) > p { right: 222px; top: 14px; }
+#valorp .n-todos > p { width: 260px; top: -7px; white-space: normal; text-align: right; }
+#valorp .n-todos > .valorp-marco { right: 18px; top: 7px; width: 184px; height: 54px; }
 
-/* D4 (la curva a 1,53 en su caja de 1640 × 700) */
-#valorp .n-200 > p { right: 1034px; top: 390px; }
-#valorp .n-cerca > p { right: 913px; top: 236px; }
-#valorp .n-nocierta > p { left: 1266px; top: 364px; color: var(--secundario); }
+/* D4 */
+#valorp .n-200 > p { left: 46px; top: 300px; width: 270px; white-space: normal; }
+#valorp .n-cerca > p { left: 46px; top: 170px; width: 270px; white-space: normal; }
+#valorp .n-nocierta > p { right: 170px; top: -40px; color: var(--secundario); }
 
-/* D5: junto a la cola derecha de la curva del azar (la curva, en 827 400) */
-#valorp .n-area > p { left: 1300px; top: 610px; }
+/* D5: junto a la cola derecha de la curva del azar */
+#valorp .n-area > p { left: 1300px; top: 520px; }
 
 /* ---------- D6: la cifra de alfa, sus viñetas y la recta del valor p ---------- */
-#valorp-d6 .valorp-alfa { display: grid; grid-template-columns: 540px minmax(0, 1fr); column-gap: 70px; align-items: center; }
-#valorp-d6 .valorp-cifra { margin: 0; white-space: nowrap; }
-#valorp-d6 .valorp-alfa .lista { max-width: none; }
-#valorp-d6 .valorp-alfa .lista > li { font-size: 32px; line-height: 1.36; }
+#valorp-d6 .valorp-alfa { display: grid; grid-template-columns: 470px minmax(0, 1fr); column-gap: 60px; align-items: start; }
+#valorp-d6 .valorp-cifra { margin: 26px 0 0; white-space: nowrap; font-size: 116px; }
+#valorp #valorp-d6 .valorp-alfa .lista > li { line-height: 1.27; }
 #valorp-d6 .valorp-alfa .lista > li + li { margin-top: 10px; }
-#valorp-d6 .valorp-recta { display: block; width: 1640px; height: 250px; margin-top: 40px; overflow: visible; }
-#valorp-d6 .vr-zona { fill: var(--principal-tinte); stroke: none; }
+#valorp-d6 .valorp-recta { display: block; width: 1640px; height: 250px; margin-top: 14px; overflow: visible; }
+#valorp-d6 .vr-zona { fill: color-mix(in srgb, var(--principal) 38%, var(--fondo)); stroke: none; }
 #valorp-d6 .vr-zona.vr-no { fill: var(--linea); }
 #valorp-d6 .vr-eje, #valorp-d6 .vr-marca { stroke: var(--tinta); stroke-width: 4; fill: none; }
 #valorp-d6 .vr-marca.vr-alfa { stroke: var(--principal); }
-#valorp-d6 .valorp-recta text { font: 400 30px var(--mono); fill: var(--tinta); text-anchor: middle; letter-spacing: -.02em; stroke: none; }
-#valorp-d6 .vr-simb { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
-#valorp-d6 .vr-sub { font-size: 22px; }
-#valorp-d6 text.vr-num.vr-alfa { fill: var(--principal); font-weight: 500; }
-#valorp-d6 text.vr-nombre { font: 400 30px var(--sans); text-anchor: end; letter-spacing: 0; }
-#valorp-d6 text.vr-rotulo { font: 600 30px var(--sans); fill: var(--principal); letter-spacing: 0; }
+#valorp-d6 .valorp-recta text { font: 400 34px var(--mono); fill: var(--tinta); text-anchor: middle; stroke: none; }
+#valorp-d6 .vr-simb { font-family: var(--serif); font-style: italic; font-weight: 400; }
+#valorp-d6 .vr-sub { font-size: 26px; }
+#valorp-d6 text.vr-num.vr-alfa { fill: var(--principal); font-weight: 600; }
+#valorp-d6 text.vr-nombre { font: 400 34px var(--sans); text-anchor: end; }
+#valorp-d6 text.vr-rotulo { font: 700 36px var(--sans); fill: var(--principal); }
 #valorp-d6 text.vr-rotulo.vr-no { fill: var(--tinta); }
-#valorp-d6 text.vr-inicio { text-anchor: start; }
 #valorp-d6 .vr-punto { fill: var(--principal); stroke: var(--fondo); stroke-width: 3; }
 #valorp-d6 .vr-punto.vr-fuera { fill: var(--tinta); }
-#valorp-d6 text.vr-valor { fill: var(--principal); font-weight: 500; text-anchor: start; }
+#valorp-d6 text.vr-valor { fill: var(--principal); font-weight: 600; }
 #valorp-d6 text.vr-fuera { fill: var(--tinta); }
+#valorp-d6 text.vr-inicio, #valorp-d6 text.vr-valor { text-anchor: start; }
 #valorp-d6 text.vr-medio { text-anchor: middle; }

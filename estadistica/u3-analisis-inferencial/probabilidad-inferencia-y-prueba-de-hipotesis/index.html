@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-paleta="naranja crema">
+<html lang="es" data-estilo="lados" data-paleta="naranja blanco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,27 +34,31 @@
   </section>
 
   <!-- 2 Puente · flechas · foco por pasos · 3 (la flecha de muestra a población en el último) -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="puente">
     <h2>De la muestra a la población</h2>
-    <ul class="lista ancho">
+    <div class="lados con-linea">
+    <ul class="lista en-columna">
       <li>En la investigación científica buscamos <b>analizar datos</b> y obtener <b>conclusiones</b>.</li>
       <li>Casi siempre esas conclusiones se basan en un grupo de personas, pero buscamos generalizarlas a un grupo <b>más amplio</b>. Por eso en estadística se distinguen dos tipos de análisis.</li>
     </ul>
+    <div class="pila">
     <ol class="bloque flechas" data-foco>
       <li><h3>Análisis descriptivo</h3><ul class="lista"><li>Describe la <b>muestra</b>, es decir, las personas que respondieron el cuestionario, o la base de datos directamente.</li><li>Sus conclusiones se limitan a esas personas.</li><li>Se resume con <b>estadísticos</b> como la media, la desviación estándar o las frecuencias.</li></ul></li>
       <li><h3>Análisis inferencial</h3><ul class="lista"><li>Busca <b>generalizar</b> a personas que no participaron.</li><li>Por ejemplo, a todos los estudiantes de psicología.</li><li>Usa la muestra para <b>estimar</b> cómo es la <b>población</b>.</li></ul></li>
     </ol>
-    <svg class="diagrama de-muestra" viewBox="0 0 1640 56" aria-label="De la muestra a la población">
+    <svg class="diagrama de-muestra" viewBox="0 0 1100 56" aria-label="De la muestra a la población">
       <g data-paso>
-        <text class="principal" x="400" y="28">muestra</text>
-        <path class="flecha principal" d="M540 28 L1080 28"/>
-        <text class="principal" x="1240" y="28">población</text>
+        <text class="principal" x="220" y="28">muestra</text>
+        <path class="flecha principal" d="M322 28 L640 28"/>
+        <text class="principal" x="770" y="28">población</text>
       </g>
     </svg>
+    </div>
+    </div>
   </section>
 
   <!-- 3 Concepto · diagrama geométrico · trazo que se dibuja · 2 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="poblacion">
     <h2>Población y muestra</h2>
     <div class="columnas centradas" style="--plantilla: 700px 1fr">
       <svg class="diagrama poblacion" viewBox="0 0 700 560">
@@ -72,12 +76,14 @@
         </g>
       </svg>
       <div class="pila">
-        <ul class="lista">
+        <div class="def-caja"><ul class="lista">
           <li>La <b>población</b> es el conjunto completo de personas que nos interesa estudiar.</li>
           <li>Sus características son <b>parámetros</b> (μ) y casi nunca las conocemos, porque habría que medir a todos.</li>
+        </ul></div>
+        <div class="def-caja"><ul class="lista">
           <li>La <b>muestra</b> es la parte de la población que sí medimos.</li>
           <li>Sus características son <b>estadísticos</b> (<span class="sim">M</span>) y sirven para <b>estimar</b> los parámetros.</li>
-        </ul>
+        </ul></div>
         <p class="recuadro" data-paso="2">La <b>inferencia</b> usa lo que medimos en la <b>muestra</b> para hablar de toda la <b>población</b>.</p>
       </div>
     </div>
@@ -97,19 +103,23 @@
   <!-- 5 Actividad ancla · monedas (clase.js) · proceso por clic · 2 -->
   <section class="diapositiva" id="moneda">
     <h2>Ejemplo 1: lanzar una moneda 10 veces</h2>
+    <div class="lados pregunta-moneda">
     <p>Imaginen que lanzamos una moneda <b>10 veces</b>. ¿Qué es más probable?</p>
     <ul class="lista">
       <li>Obtener <b>6 sellos</b>.</li>
       <li>Obtener <b>1 solo sello</b>.</li>
     </ul>
-    <svg class="fig monedas" viewBox="0 0 1640 300" aria-label="Diez lanzamientos: nueve caras y un sello"></svg>
+    </div>
+    <svg class="fig monedas" viewBox="0 0 1640 270" aria-label="Diez lanzamientos: nueve caras y un sello"></svg>
     <p class="recuadro" data-paso="2">¿Qué probabilidad había de que ocurriera <b>esto</b>? Cada uno responde y dice <b>por qué</b>.</p>
   </section>
 
   <!-- 6 Concepto · recta numérica · los puntos cambian · 4 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="definicion">
     <h2>Definición de probabilidad</h2>
-    <div class="columnas centradas" style="--plantilla: minmax(0, 1fr) minmax(0, 1fr)">
+    <figure class="recta" data-de="0" data-a="1" data-marcas="0 0.5 1" data-activa="0; 0.5; 1" data-espera
+                data-rotulos="0=Imposible; 0.5=Puede o no ocurrir; 1=Seguro"></figure>
+    <div class="columnas separadas">
       <ul class="lista">
         <li>La <b>probabilidad</b> cuantifica qué tan posible es que ocurra un suceso <b>aleatorio</b> (no se aplica a los determinísticos).</li>
         <li>Se expresa con un número entre <b>0</b> y <b>1</b>.</li>
@@ -117,8 +127,6 @@
         <li>No elimina la <b>incertidumbre</b> sobre el resultado, pero permite cuantificarla.</li>
       </ul>
       <div class="pila">
-        <figure class="recta" data-de="0" data-a="1" data-marcas="0 0.5 1" data-activa="0; 0.5; 1" data-espera
-                data-rotulos="0=Imposible; 0.5=Puede o no ocurrir; 1=Seguro"></figure>
         <ul class="bloque linea-lateral" data-foco>
           <li data-paso="1">Pasar una materia de psicología con un 1 en la nota final. <b><span class="sim">P</span>&nbsp;=&nbsp;0</b></li>
           <li data-paso="2">Que el próximo bebé que nazca en Cali sea niña. <b><span class="sim">P</span>&nbsp;≈&nbsp;0,5</b></li>
@@ -130,30 +138,38 @@
   </section>
 
   <!-- 7 Concepto · cajas delineadas · foco por pasos · 2 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="paso-uno">
     <h2>Calcular la probabilidad, paso 1: experimento aleatorio</h2>
-    <ul class="lista ancho">
+    <div class="lados">
+    <div class="def-caja"><ul class="lista">
       <li>Un <b>experimento aleatorio</b> es la reproducción controlada de un fenómeno.</li>
       <li><b>Conocemos de antemano</b> los resultados posibles, pero no podemos predecir <b>cuál saldrá</b> en cada intento.</li>
       <li>El <b>espacio muestral</b> (Ω) es el conjunto de todos los resultados posibles.</li>
       <li>Es lo primero que se identifica para <b>calcular una probabilidad</b>.</li>
-    </ul>
-    <ol class="bloque cajas delineadas" data-foco data-columnas="2">
+    </ul></div>
+    <ol class="bloque cajas delineadas" data-foco data-columnas="1">
       <li><h3>Moneda</h3><p class="mono">Ω = {cara, sello}</p><p>Dos resultados posibles en cada lanzamiento.</p></li>
       <li><h3>Dado</h3><p class="mono">Ω = {1, 2, 3, 4, 5, 6}</p><p>Seis resultados posibles, todos igual de probables.</p></li>
     </ol>
+    </div>
   </section>
 
   <!-- 8 Concepto · cifra grande · contador · 2 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="paso-dos">
     <h2>Calcular la probabilidad, paso 2: regla de Laplace</h2>
+    <div class="lados">
+    <div class="pila izquierda">
     <p class="ancho">Si todos los resultados de un experimento son <b>igual de probables</b>, la probabilidad de un suceso es la proporción de casos que lo cumplen.</p>
+    <p class="recuadro" data-paso="2">La regla equivale a una <b>frecuencia relativa teórica</b>, porque divide los casos favorables entre el total de casos posibles <b>antes</b> de realizar el experimento.</p>
+    </div>
+    <div class="pila">
     <div class="cifra laplace"><span class="sim">P</span>(A) = <span class="fraccion"><span>casos favorables</span><span>casos posibles</span></span></div>
     <div class="pila" data-paso="1">
       <div class="cifra mediana" data-contar><span class="sim">P</span>(cara) = 1/2 = 0,50</div>
       <div class="cifra mediana" data-contar><span class="sim">P</span>(sacar un 6) = 1/6 ≈ 0,17</div>
     </div>
-    <p class="recuadro" data-paso="2">La regla equivale a una <b>frecuencia relativa teórica</b>, porque divide los casos favorables entre el total de casos posibles <b>antes</b> de realizar el experimento.</p>
+    </div>
+    </div>
   </section>
 
   <!-- 9 Concepto · máquina de Galton (clase.js) · proceso por clic · 5 (tres bolas una por una, 100 y 1.000) -->
@@ -168,7 +184,7 @@
         <li data-paso="5">Los <b>extremos</b> (0 o 10 caras) son muy poco frecuentes.</li>
         <li data-paso="5">Con muchas bolas, el histograma se aproxima a una curva en forma de <b>campana</b>.</li>
       </ul>
-      <svg class="fig galton" viewBox="380 0 880 670" aria-label="Máquina de Galton con el histograma de caras"></svg>
+      <svg class="fig galton" viewBox="380 0 880 750" aria-label="Máquina de Galton con el histograma de caras"></svg>
     </div>
   </section>
 
@@ -193,7 +209,7 @@
         </div>
       </div>
       <div class="pila">
-        <svg class="fig galton" viewBox="380 0 880 670" aria-label="Máquina de Galton con el histograma de puntajes"></svg>
+        <svg class="fig galton" viewBox="430 0 780 656" aria-label="Máquina de Galton con el histograma de puntajes"></svg>
         <div class="control en-fila prob-control" data-paso="6"><span class="rotulo-control">Probabilidad de acertar cada pregunta</span>
           <div class="cifra mediana prob-valor">0,50</div>
           <span class="extremo">Difícil</span>
@@ -223,17 +239,19 @@
   <!-- 12 Concepto · curva normal (clase.js) · la lista sale una a una y cada idea se marca en la figura · 4 -->
   <section class="diapositiva arriba" id="normal">
     <h2>Distribución normal: curva normal o campana de Gauss</h2>
-    <ul class="lista ancho">
+    <div class="lados">
+    <ul class="lista en-columna">
       <li data-paso="1">La <b>distribución normal</b> es una distribución de probabilidad continua, <b>simétrica</b> y con forma de <b>campana</b>.</li>
       <li data-paso="2">Queda definida por dos valores, la <b>media</b>, que marca el centro, y la <b>desviación estándar</b>, que marca qué tan ancha es.</li>
       <li data-paso="3">En ella, la <b>media</b>, la <b>mediana</b> y la <b>moda</b> coinciden.</li>
       <li data-paso="4">La mayoría de los datos queda cerca de la media y, mientras más nos alejamos, hay menos casos.</li>
     </ul>
-    <svg class="fig normal" viewBox="0 0 1640 410" aria-label="Histograma de datos con la curva normal"></svg>
+    <svg class="fig normal" viewBox="0 0 980 764" aria-label="Histograma de datos con la curva normal"></svg>
+    </div>
   </section>
 
   <!-- 13 Caso · cajas delineadas · foco por pasos · 3 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="caso-memoria">
     <h2>Ejemplo 2: memoria en jóvenes y adultos mayores</h2>
     <p class="ancho">Un grupo de investigación de <b>Cali</b> quiere saber si la memoria cambia con la edad.</p>
     <ol class="bloque cajas delineadas" data-foco data-columnas="3">
@@ -249,7 +267,7 @@
     <h2>Ejemplo 2: las curvas de los dos grupos</h2>
     <div class="columnas" style="--plantilla: 1000px minmax(0, 1fr)">
       <div class="pila">
-        <svg class="fig curvas" viewBox="0 0 1100 470" aria-label="Curvas de memoria de jóvenes y mayores"></svg>
+        <svg class="fig curvas" viewBox="0 0 1000 545" aria-label="Curvas de memoria de jóvenes y mayores"></svg>
         <div class="control en-fila"><span class="rotulo-control">Diferencia de medias</span>
           <div class="cifra mediana dif">9,3</div>
           <input type="range" class="deslizador" min="0" max="24" step="0.1" value="9.3" aria-label="Diferencia de medias"></div>
@@ -264,22 +282,24 @@
   </section>
 
   <!-- 15 Concepto · cajas con línea lateral · foco por pasos · 2 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="hipotesis-inv">
     <h2>La hipótesis de investigación</h2>
-    <ul class="lista ancho">
+    <div class="lados">
+    <div class="def-caja"><ul class="lista">
       <li>Es una <b>respuesta provisional</b> a la pregunta de investigación.</li>
       <li>Predice cómo se relacionan dos o más variables y se pone a <b>prueba</b> con datos.</li>
       <li>Guía el diseño del estudio, la recolección de los datos y la <b>elección de la prueba</b> estadística.</li>
       <li>Toda hipótesis tiene <b>dos o más variables</b>, <b>conectores lógicos</b> y una <b>unidad de análisis</b>.</li>
-    </ul>
+    </ul></div>
     <ul class="bloque cajas con-linea" data-foco data-columnas="1">
       <li><h3>Pregunta</h3><p>¿El rendimiento académico se relaciona con el nivel educativo de los padres?</p></li>
       <li><h3>Hipótesis</h3><p>A <b>mayor</b> nivel educativo de los padres, <b>mayor</b> rendimiento académico.</p></li>
     </ul>
+    </div>
   </section>
 
   <!-- 16 Concepto · tabla · foco por pasos · 2 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="tipos">
     <h2>Tipos de hipótesis</h2>
     <ul class="lista ancho">
       <li>Según la pregunta, una hipótesis <b>compara grupos</b> o <b>relaciona variables</b>.</li>
@@ -295,7 +315,7 @@
   </section>
 
   <!-- 17 Actividad · instrucciones, con el QR y el enlace de la hoja de Google (una pestaña por sala) · 0 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="ejercicio">
     <h2>Ejercicio: de la pregunta a la hipótesis</h2>
     <div class="columnas centradas" style="--plantilla: minmax(0, 1fr) 440px">
       <div class="pila">
@@ -315,7 +335,7 @@
   </section>
 
   <!-- 18 Concepto · cajas sólidas · foco por pasos · 3 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="par-hipotesis">
     <h2>Hipótesis estadísticas</h2>
     <p class="ancho">En estadística, las hipótesis se escriben como afirmaciones sobre la <b>población</b> y siempre se plantean en un <b>par complementario</b>.</p>
     <ol class="bloque cajas" data-foco data-columnas="2">
@@ -332,7 +352,7 @@
   </section>
 
   <!-- 19 Concepto · tabla · foco por pasos · 4 · burbuja en cada signo -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="reglas">
     <h2>Reglas para escribirlas</h2>
     <ul class="lista ancho">
       <li>H<sub>0</sub> siempre lleva el <b>=</b>, porque dice que no hay diferencia o no hay relación.</li>
@@ -354,7 +374,7 @@
   </section>
 
   <!-- 20 Caso · línea lateral con foco · foco por pasos · 3 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="hipotesis-caso">
     <h2>Hipótesis del ejemplo de memoria</h2>
     <ul class="bloque linea-lateral" data-foco>
       <li><b>Hipótesis de investigación.</b> La memoria de los <b class="x">jóvenes</b> es <b>distinta</b> de la de los <b class="y">mayores</b>.</li>
@@ -383,14 +403,16 @@
   </section>
 
   <!-- 22 Concepto · línea lateral con foco · foco por pasos · 3 · explicaciones sencillas -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="valor-p">
     <h2>El valor <span class="sim">p</span></h2>
-    <p class="ancho">El <b>valor <span class="sim">p</span></b> indica qué tan raro sería nuestro resultado <b>si H<sub>0</sub> fuera cierta</b>.</p>
+    <div class="lados">
+    <div class="def-caja"><p>El <b>valor <span class="sim">p</span></b> indica qué tan raro sería nuestro resultado <b>si H<sub>0</sub> fuera cierta</b>.</p></div>
     <ul class="bloque linea-lateral" data-foco>
       <li><b>Valor <span class="sim">p</span> pequeño.</b> El resultado sería un <b>«evento extraño»</b> si H<sub>0</sub> fuera cierta. Por eso <b>dudamos</b> de H<sub>0</sub>.</li>
       <li><b>Valor <span class="sim">p</span> grande.</b> El resultado es <b>común</b> si H<sub>0</sub> fuera cierta. No hay razones para dudar de H<sub>0</sub>.</li>
       <li>Va de <b>0 a 1</b>, como toda probabilidad.</li>
     </ul>
+    </div>
   </section>
 
   <!-- 23 Retorno · barras binomiales (clase.js) · los puntos cambian · 3 -->
@@ -401,7 +423,7 @@
       <li>El <b>área</b> sombreada es el <b>valor <span class="sim">p</span></b>, la probabilidad de un resultado igual de extremo o más.</li>
     </ul>
     <div class="columnas lado-control ancho-lado">
-      <svg class="fig binomial" viewBox="0 0 1060 470" aria-label="Probabilidad de 0 a 10 sellos"></svg>
+      <svg class="fig binomial" viewBox="0 0 940 560" aria-label="Probabilidad de 0 a 10 sellos"></svg>
       <ul class="lista">
         <li data-paso="2"><b>1 sello en 10 lanzamientos.</b> Un resultado así o más extremo aparece en 2 de cada 100 series (área = <b>0,02</b>). Es poco probable bajo H<sub>0</sub> y da razones para <b>dudar</b> de ella.</li>
         <li data-paso="3"><b>6 sellos en 10 lanzamientos.</b> Un resultado así o más extremo aparece en 75 de cada 100 series (área = <b>0,75</b>). Es esperable bajo H<sub>0</sub> y <b>no da razones</b> para dudar de ella.</li>
@@ -414,18 +436,19 @@
     <h2>La diferencia observada frente al azar</h2>
     <div class="columnas" style="--plantilla: 1000px minmax(0, 1fr)">
       <div class="pila">
-        <svg class="fig curvas-azar" viewBox="0 0 1100 520" aria-label="Curvas de los grupos y curva del azar"></svg>
+        <svg class="fig curvas-azar" viewBox="0 0 980 584" aria-label="Curvas de los grupos y curva del azar"></svg>
         <ul class="lista">
           <li>Si <b>H<sub>0</sub></b> fuera cierta, las diferencias que salen <b>por azar</b> se reparten así, alrededor de <b>0</b>.</li>
           <li>La diferencia real se compara con esa curva.</li>
         </ul>
       </div>
       <div class="pila lado-texto">
+        <div class="dos-controles">
         <div class="control"><span class="rotulo-control">Diferencia de medias</span>
           <div class="cifra mediana dif">9,3</div>
           <input type="range" class="deslizador" min="0" max="24" step="0.1" value="9.3" aria-label="Diferencia de medias"></div>
         <div class="control" data-paso="2"><span class="rotulo-control">Área de las dos colas</span>
-          <div class="cifra mediana principal area-valor">&lt; 0,001</div></div>
+          <div class="cifra mediana principal area-valor">&lt; 0,001</div></div></div>
         <ul class="lista">
           <li data-paso="2">La diferencia observada, <b>9,3 puntos</b>, queda lejos del centro de la curva.</li>
           <li data-paso="2">Si H<sub>0</sub> fuera cierta, una diferencia así de grande, o mayor, aparecería en <b>menos de 1 de cada 1.000</b> muestras (<span class="sim">p</span> &lt; 0,001).</li>
@@ -463,7 +486,7 @@
   </section>
 
   <!-- 26 Síntesis · cajas con número · foco por pasos · 5 -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="sintesis">
     <h2>Síntesis</h2>
     <ol class="bloque cajas numeradas" data-foco data-columnas="2">
       <li><p>La <b>inferencia</b> usa la <b>muestra</b> para hablar de la <b>población</b>.</p></li>
@@ -475,7 +498,7 @@
   </section>
 
   <!-- 27 Referencias -->
-  <section class="diapositiva">
+  <section class="diapositiva" id="refs">
     <h2>Referencias</h2>
     <ul class="referencias">
       <li>Bologna, E. (2011). <i>Estadística para psicología y educación</i>. Editorial Brujas.</li>

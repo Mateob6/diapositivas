@@ -1,30 +1,34 @@
-/* 08-chi: la intuición y la definición del chi cuadrado (D20 y D21). Todo bajo .chidef; los colores, de paleta.css. */
+/* 08-chi: la intuición y la definición del chi cuadrado (D21 y D22), en el estilo «a los lados» (23 dic). Todo bajo .chidef; los
+   colores, de paleta.css. */
 .chidef .chidef-nq { white-space: nowrap; }
 
-/* D20 (1 dic): las viñetas a 32 px y, al pie, el ejemplo de la carrera en una franja: el texto a la izquierda y las
-   barras al 100 % a la derecha, con una guía punteada en el 60 % que cruza las cuatro (el mismo porcentaje) */
-#chidef-intuicion > .lista > li { font-size: 32px; line-height: 1.36; }
+/* D21: las viñetas a la izquierda y, a la derecha, el ejemplo de la carrera (paso 5): el texto y las barras al 100 %, con una guía
+   punteada en el 60 % que cruza las cuatro (el mismo porcentaje). El nombre de cada barra va encima de ella */
+#chidef-intuicion > .lista { width: 770px; margin: -8px 0 0; }
+#lienzo #chidef-intuicion > .lista > li { font-size: 36px; line-height: 1.27; }
 #chidef-intuicion > .lista > li + li { margin-top: 16px; }
-#chidef-intuicion > .chidef-ejemplo { display: grid; grid-template-columns: 520px minmax(0, 1fr); column-gap: 56px; align-items: center;
-  margin-top: 44px; padding: 26px 0 0; border-top: 3px solid var(--linea); }
-#chidef-intuicion .chidef-ej-texto > p { margin: 0; max-width: none; font: 400 30px/1.4 var(--sans); }
-#chidef-intuicion .chidef-ej-texto > .chidef-ej-rotulo { font: 600 28px/1.2 var(--sans); color: var(--principal); margin-bottom: 10px; }
-#chidef-intuicion .chidef-barras { --rot: 290px; --hueco: 20px; position: relative; display: grid; row-gap: 12px; }
-#chidef-intuicion .chidef-fila { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); column-gap: var(--hueco); align-items: center; }
-#chidef-intuicion .chidef-rot { font: 400 28px/1.2 var(--sans); text-align: right; white-space: nowrap; }
-#chidef-intuicion .chidef-total .chidef-rot { font-weight: 600; }
-#chidef-intuicion .chidef-total { margin-bottom: 10px; }
-#chidef-intuicion .chidef-barra { display: flex; height: 46px; border-radius: 6px; overflow: hidden; font: 500 26px/46px var(--mono); letter-spacing: -.02em; white-space: nowrap; }
-#chidef-intuicion .chidef-barra > .m { flex: 0 0 60%; background: var(--principal); color: var(--sobre-principal); padding-left: 14px; }
-#chidef-intuicion .chidef-barra > .h { flex: 1 1 auto; background: var(--linea); color: var(--tinta); padding-left: 14px; }
-#chidef-intuicion .chidef-guia { position: absolute; top: -10px; bottom: -10px; width: 0;
-  left: calc(var(--rot) + var(--hueco) + (100% - var(--rot) - var(--hueco)) * .6 - 2px); border-left: 4px dotted var(--tinta); }
+#chidef-intuicion > .chidef-ejemplo { position: absolute; left: 1000px; top: 214px; width: 780px; margin: 0; }
+#chidef-intuicion > .chidef-ejemplo::before { content: ""; position: absolute; left: -51px; top: 0; bottom: 0; width: 3px; background: var(--apagado); }
+#chidef-intuicion .chidef-ej-texto > p { margin: 0; max-width: none; font: 400 37px/1.3 var(--sans); }
+#chidef-intuicion .chidef-ej-texto > .chidef-ej-rotulo { font: 700 40px/1.2 var(--sans); color: var(--principal); margin-bottom: 10px; }
+#chidef-intuicion .chidef-barras { position: relative; display: grid; row-gap: 14px; margin-top: 28px; }
+#chidef-intuicion .chidef-fila { display: grid; row-gap: 4px; }
+#chidef-intuicion .chidef-rot { font: 400 34px/1.2 var(--sans); white-space: nowrap; }
+#chidef-intuicion .chidef-total .chidef-rot { font-weight: 700; }
+#chidef-intuicion .chidef-barra { display: flex; height: 58px; border-radius: 6px; overflow: hidden; font: 600 34px/58px var(--mono); white-space: nowrap; }
+#chidef-intuicion .chidef-barra > .m { flex: 0 0 60%; background: var(--principal); color: var(--sobre-principal); padding-left: 18px; }
+#chidef-intuicion .chidef-barra > .h { flex: 1 1 auto; background: var(--linea); color: var(--tinta); padding-left: 22px; }
+#chidef-intuicion .chidef-guia { position: absolute; top: 34px; bottom: -12px; width: 0; left: calc(60% - 2px); border-left: 5px dotted var(--tinta); }
 
-/* D21: la definición, las dos hipótesis en columnas paralelas y la línea de la dirección */
-#chidef-definicion > .chidef-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; margin-top: 56px; }
-#chidef-definicion .chidef-col { border-top: 6px solid var(--tinta); padding-top: 26px; }
-#chidef-definicion .chidef-col > p { font: 400 36px/1.4 var(--sans); margin-top: 14px; }
-#chidef-definicion .chidef-col > .chidef-h { font: 600 64px/1.1 var(--serif); margin-top: 0; }
+/* D22: la definición, en su contorno, a la izquierda; las dos hipótesis, una sobre otra, y la línea de la dirección, a la derecha */
+#chidef-definicion > .chidef-caja { position: absolute; left: 140px; top: 226px; width: 620px; padding: 34px 38px 38px; }
+#lienzo #chidef-definicion .chidef-caja .lista > li { font-size: 46px; line-height: 1.26; letter-spacing: -.012em; }
+#chidef-definicion .chidef-caja .lista > li + li { margin-top: 30px; }
+#chidef-definicion > .chidef-dos { position: absolute; left: 850px; top: 226px; width: 930px; display: grid; row-gap: 40px; margin: 0; }
+#chidef-definicion .chidef-col { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; border-top: 6px solid var(--tinta); padding-top: 26px; }
+#chidef-definicion .chidef-col > p { font: 400 42px/1.3 var(--sans); margin: 0; }
+#chidef-definicion .chidef-col > .chidef-h { font: 700 96px/1.1 var(--serif); letter-spacing: -.03em; }
 #chidef-definicion .chidef-h1 { border-top-color: var(--principal); }
 #chidef-definicion .chidef-h1 :is(.chidef-h, b) { color: var(--principal); }
-#chidef-definicion > .chidef-dir { margin-top: 64px; }
+#chidef-definicion > .chidef-dir { position: absolute; left: 850px; top: 640px; width: 930px; margin: 0; }
+#lienzo #chidef-definicion > .chidef-dir > li { font-size: 40px; }

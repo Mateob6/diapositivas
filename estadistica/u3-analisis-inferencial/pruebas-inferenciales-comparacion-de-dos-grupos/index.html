@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-paleta="naranja crema">
+<html lang="es" data-estilo="lados" data-paleta="naranja blanco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,7 +61,7 @@
   </div>
   <figure class="grupos" id="apertura-gr" data-perilla="#apertura-vista"
           data-valores="DATOS.tratamiento.rendimiento" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
-          data-eje="Rendimiento académico" data-dominio="50 90" data-clase="5" data-ancho="1400" data-alto-franja="112"
+          data-eje="Rendimiento académico" data-dominio="50 90" data-clase="5" data-ancho="725" data-alto-franja="200"
           data-vista="perilla" data-puntos="no"
           data-estados="puntos=si; rotulo=Datos simulados | media=si" data-pasos-en="1 2"
           aria-label="El rendimiento académico de los grupos experimental y control, un punto por persona, con la media de cada grupo; un selector cambia entre puntos, cajas e histogramas"></figure>
@@ -99,30 +99,30 @@
   <h2>El estudio</h2>
   <div class="apertura-figura">
     <figure class="campo" id="apertura-campo" data-grupos="DATOS.tratamiento.grupo" data-nombres-grupos="E=Experimental|C=Control"
-            data-columnas="15" data-separacion="120" data-color="tinta"
+            data-columnas="15" data-separacion="170" data-color="tinta"
             data-estados="separar=si; encender=grupo E; contrastar=grupo C" data-pasos-en="1"
             aria-label="Los 60 participantes, una marca por persona, asignados al azar al grupo experimental o al control"></figure>
-    <svg class="apertura-azar" viewBox="0 0 840 340" aria-hidden="true">
+    <svg class="apertura-azar" viewBox="0 0 780 350" aria-hidden="true">
       <g data-paso="1">
-        <text class="ap-x" x="179" y="30">Experimental</text>
-        <text class="ap-y" x="607" y="30">Control</text>
-        <text x="394" y="206">al azar</text>
+        <text class="ap-x" x="166" y="26">Experimental</text>
+        <text class="ap-y" x="564" y="26">Control</text>
+        <text x="364" y="206">al azar</text>
       </g>
     </svg>
-    <svg class="apertura-vars" id="apertura-vars" viewBox="0 0 716 270" role="img" aria-label="Las seis variables del estudio; se resaltan las tres de hoy">
+    <svg class="apertura-vars" id="apertura-vars" viewBox="0 0 780 300" role="img" aria-label="Las seis variables del estudio; se resaltan las tres de hoy">
       <g data-paso="2" data-verbo="aparecer" data-cascada="0.08">
         <g class="var" id="apertura-v-rend" data-explica="Rendimiento académico: calificación promedio del periodo, de 0 a 100.">
-          <rect x="0" y="40" width="220" height="96"/><text x="110" y="74">Rendimiento</text><text x="110" y="106">académico</text></g>
+          <rect x="14" y="40" width="232" height="108"/><text x="130" y="74">Rendimiento</text><text x="130" y="114">académico</text></g>
         <g class="var" id="apertura-v-moti" data-explica="Motivación: puntaje total de una escala de motivación académica.">
-          <rect x="248" y="40" width="220" height="96"/><text x="358" y="90">Motivación</text></g>
+          <rect x="274" y="40" width="232" height="108"/><text x="390" y="94">Motivación</text></g>
         <g class="var" id="apertura-v-sati" data-explica="Satisfacción: puntaje de satisfacción con el curso.">
-          <rect x="496" y="40" width="220" height="96"/><text x="606" y="90">Satisfacción</text></g>
+          <rect x="534" y="40" width="232" height="108"/><text x="650" y="94">Satisfacción</text></g>
         <g class="var" id="apertura-v-auto" data-explica="Autoeficacia: puntaje total de una escala de autoeficacia.">
-          <rect x="0" y="166" width="220" height="96"/><text x="110" y="216">Autoeficacia</text></g>
+          <rect x="14" y="176" width="232" height="108"/><text x="130" y="230">Autoeficacia</text></g>
         <g class="var" id="apertura-v-estr" data-explica="Estrés percibido: puntaje total de una escala de estrés.">
-          <rect x="248" y="166" width="220" height="96"/><text x="358" y="200">Estrés</text><text x="358" y="232">percibido</text></g>
+          <rect x="274" y="176" width="232" height="108"/><text x="390" y="210">Estrés</text><text x="390" y="250">percibido</text></g>
         <g class="var" id="apertura-v-hora" data-explica="Horas de estudio: horas que la persona dice estudiar por semana.">
-          <rect x="496" y="166" width="220" height="96"/><text x="606" y="200">Horas de</text><text x="606" y="232">estudio</text></g>
+          <rect x="534" y="176" width="232" height="108"/><text x="650" y="210">Horas de</text><text x="650" y="250">estudio</text></g>
       </g>
     </svg>
   </div>
@@ -173,7 +173,7 @@
     <!-- GruposR: el rendimiento por grupo (60 personas). D6 (histogramas que se corren con el punto) y D8 (grandes) -->
     <figure class="grupos" id="casoguia-grupos" data-en="2.0"
             data-valores="DATOS.tratamiento.rendimiento" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
-            data-eje="Rendimiento académico" data-dominio="50 90" data-clase="5" data-ancho="549" data-alto-franja="72" data-ee="1,831" data-tope="12"
+            data-eje="Rendimiento académico" data-dominio="50 90" data-clase="5" data-ancho="580" data-alto-franja="88" data-ee="1,831" data-tope="12"
             data-vista="histograma" data-media="si" data-tramo="si" data-cifras="no" data-desplazar="E −5,157"
             data-estados="desplazar=no; tramo=no; ver=no | ver=si; atenuar=no; vista=histograma | ver=no"
             data-pasos-en="3.0 4.0 5.0"
@@ -187,7 +187,7 @@
 
     <!-- Recta: en la D6 su punto es la perilla (guiado a 0,05 y al caso guía; después, libre); en la D11, la prueba -->
     <figure class="decision" id="casoguia-recta" data-esquema="DATOS.esquemas.decision" data-en="2.0"
-            data-puntos="sim=0,5; pr=0,0009"
+            data-ancho="850" data-puntos="sim=0,5; pr=0,0009"
             data-arrastrar="sim" data-arrastrar-de="0,0005" data-arrastrar-a="0,9"
             data-tonos-puntos="sim=tinta; pr=tinta" data-sin-cifra="todos"
             data-estados="sim=0,05 | sim=0,000914 | sale=sim; ver=no | ver=si; zona=no; subzonas=DATOS.esquemas.subzonasPrueba | entra=pr; zona=auto | ver=no"
@@ -197,32 +197,32 @@
 
     <!-- Cajas verticales (D7 y D9), como las de JAMOVI: la variable independiente abajo y la dependiente en el eje.
          Cuartiles tipo 7 y bigotes de Tukey del rendimiento (control: 53,3 · 62,68 · 67,5 · 72,1 · 81,9, media 67,09;
-         experimental: 59,7 · 70,28 · 73,1 · 77,88 · 87,6, media 73,49). y = 340 − (v − 50) × 8 -->
-    <svg class="cg-cajasv" viewBox="0 0 780 400" data-clase-en="3.0:ver 4.0:-ver 5.0:ver 5.0:d9 6.0:-ver" role="img"
+         experimental: 59,7 · 70,28 · 73,1 · 77,88 · 87,6, media 73,49). y = 420 − (v − 50) × 10 (23 dic: más grandes, a los lados) -->
+    <svg class="cg-cajasv" viewBox="0 0 850 500" data-clase-en="3.0:ver 4.0:-ver 5.0:ver 5.0:d9 6.0:-ver" role="img"
          aria-label="Diagramas de cajas verticales del rendimiento académico: control a la izquierda y experimental a la derecha">
       <g class="cv-eje">
-        <line x1="170" y1="20" x2="170" y2="340"/>
-        <line x1="160" y1="340" x2="170" y2="340"/><line x1="160" y1="260" x2="170" y2="260"/><line x1="160" y1="180" x2="170" y2="180"/><line x1="160" y1="100" x2="170" y2="100"/><line x1="160" y1="20" x2="170" y2="20"/>
-        <text x="150" y="349">50</text><text x="150" y="269">60</text><text x="150" y="189">70</text><text x="150" y="109">80</text><text x="150" y="29">90</text>
-        <text class="cv-titulo" x="44" y="180" transform="rotate(-90 44 180)">Rendimiento académico</text>
+        <line x1="130" y1="20" x2="130" y2="420"/>
+        <line x1="118" y1="420" x2="130" y2="420"/><line x1="118" y1="320" x2="130" y2="320"/><line x1="118" y1="220" x2="130" y2="220"/><line x1="118" y1="120" x2="130" y2="120"/><line x1="118" y1="20" x2="130" y2="20"/>
+        <text x="106" y="432">50</text><text x="106" y="332">60</text><text x="106" y="232">70</text><text x="106" y="132">80</text><text x="106" y="32">90</text>
+        <text class="cv-titulo" x="22" y="220" transform="rotate(-90 22 220)">Rendimiento académico</text>
       </g>
       <g class="cv-caja cv-c">
-        <line x1="380" y1="84.8" x2="380" y2="163.2"/><line x1="380" y1="238.6" x2="380" y2="313.6"/>
-        <line x1="350" y1="84.8" x2="410" y2="84.8"/><line x1="350" y1="313.6" x2="410" y2="313.6"/>
-        <rect x="310" y="163.2" width="140" height="75.4"/>
-        <line class="cv-mediana" x1="310" y1="200" x2="450" y2="200"/>
-        <path class="cv-rombo" d="M380 195.3 L388 203.3 L380 211.3 L372 203.3 Z"/>
+        <line x1="340" y1="101.0" x2="340" y2="199.0"/><line x1="340" y1="293.2" x2="340" y2="387.0"/>
+        <line x1="298" y1="101.0" x2="382" y2="101.0"/><line x1="298" y1="387.0" x2="382" y2="387.0"/>
+        <rect x="240" y="199.0" width="200" height="94.2"/>
+        <line class="cv-mediana" x1="240" y1="245.0" x2="440" y2="245.0"/>
+        <path class="cv-rombo" d="M340 238.1 L351 249.1 L340 260.1 L329 249.1 Z"/>
       </g>
       <g class="cv-caja cv-e">
-        <line x1="620" y1="39.2" x2="620" y2="117"/><line x1="620" y1="177.8" x2="620" y2="262.4"/>
-        <line x1="590" y1="39.2" x2="650" y2="39.2"/><line x1="590" y1="262.4" x2="650" y2="262.4"/>
-        <rect x="550" y="117" width="140" height="60.8"/>
-        <line class="cv-mediana" x1="550" y1="155.2" x2="690" y2="155.2"/>
-        <path class="cv-rombo" d="M620 144.1 L628 152.1 L620 160.1 L612 152.1 Z"/>
+        <line x1="660" y1="44.0" x2="660" y2="141.2"/><line x1="660" y1="217.2" x2="660" y2="323.0"/>
+        <line x1="618" y1="44.0" x2="702" y2="44.0"/><line x1="618" y1="323.0" x2="702" y2="323.0"/>
+        <rect x="560" y="141.2" width="200" height="76.0"/>
+        <line class="cv-mediana" x1="560" y1="189.0" x2="760" y2="189.0"/>
+        <path class="cv-rombo" d="M660 174.1 L671 185.1 L660 196.1 L649 185.1 Z"/>
       </g>
-      <text class="cv-grupo cv-c" x="380" y="386">Control</text>
-      <text class="cv-grupo cv-e" x="620" y="386">Experimental</text>
-      <text class="cv-datos" x="776" y="22">Datos simulados</text>
+      <text class="cv-grupo cv-c" x="340" y="484">Control</text>
+      <text class="cv-grupo cv-e" x="660" y="484">Experimental</text>
+      <text class="cv-datos" x="850" y="1">Datos simulados</text>
     </svg>
 
     <!-- Marco de H0 y H1 (esquema de la meta), con el texto del caso (DATOS.esquemas.casos.rendimiento) -->
@@ -234,7 +234,7 @@
             data-clase-en="4.0:p12"></figure>
 
     <!-- Jamovi: cuatro recortes (píxeles de la captura). Los de la D8 y la D9 van arriba, a 897 px -->
-    <figure class="pantalla cg-r1" data-en="4.2" data-sale-en="5.0" data-sale="ocultar" data-recorte="1400 1322 866 280" data-velo
+    <figure class="pantalla cg-r1" data-en="4.2" data-sale-en="5.0" data-sale="ocultar" data-recorte="1400 1322 866 226" data-velo
             data-regiones="sw 1406 1332 840 206; pes 2158 1440 76 96" data-recuadro-en="4.2:sw 4.3:pes 5.0:-"
             aria-label="Descriptivas de JAMOVI por grupo: W de Shapiro-Wilk y su valor p, de 0,908 en control y 0,685 en experimental">
       <img src="medios/jamovi/comp-1-normalidad.png" width="2880" height="1658" alt="Filas de Shapiro-Wilk de las Descriptivas por grupo en JAMOVI">
@@ -256,7 +256,7 @@
     </figure>
 
     <!-- Árbol de elección (esquema de la meta): el camino del caso, rama por rama, con una nota sobre cada rama -->
-    <figure class="arbol ruta-student" id="casoguia-arbol" data-esquema="DATOS.esquemas.arbol" data-en="6.0"
+    <figure class="arbol ruta-student" id="casoguia-arbol" data-esquema="DATOS.esquemas.arbol" data-ancho-nodo="290" data-fila="175" data-en="6.0"
             data-estados="camino=cuanti:1 | camino=cuanti:1 normal:1 | camino=student; atenuar=no | atenuar=auto | ver=no"
             data-pasos-en="6.1 6.2 6.3 6.4 7.0"
             aria-label="Árbol de decisión para elegir entre la t de Student, la t de Welch y la U de Mann-Whitney"></figure>
@@ -311,7 +311,7 @@
   <div class="diapositiva arriba" id="casoguia-d6" data-composicion="C8" data-escenario="140 230 1640 770">
     <h2>La prueba <i class="sim">t</i> de Student</h2>
     <ul class="lista cg-col">
-      <li data-paso="0" data-sale="atenuar">Compara las <b>medias</b> de una variable cuantitativa entre <b>dos grupos independientes</b>.</li>
+      <li class="def-caja" data-paso="0" data-sale="atenuar">Compara las <b>medias</b> de una variable cuantitativa entre <b>dos grupos independientes</b>.</li>
       <li data-paso="1" data-sale="atenuar">Su H<sub>0</sub> dice que las medias en la población son <b>iguales</b>.</li>
       <li data-paso="2" data-sale="atenuar"><b>Supuestos.</b> Grupos independientes, normalidad en cada grupo y varianzas iguales.</li>
       <li data-paso="3"><b>Estadístico.</b> <span class="cg-formula"><i class="sim">t</i> = (<i class="sim">M</i><sub>1</sub> − <i class="sim">M</i><sub>2</sub>) / <i class="sim">EE</i></span>
@@ -405,12 +405,12 @@
     <figure class="grupos" id="welch-grupos"
             data-valores="DATOS.tratamiento.motivacion" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
             data-dominio="10 90" data-marcas="10 30 50 70 90" data-clase="5"
-            data-ancho="450" data-alto-franja="100" data-radio="6" data-tope="14"
+            data-ancho="590" data-alto-franja="92" data-radio="6" data-tope="14"
             data-vista="histograma" data-media="si" data-cifras="no" data-dispersar="C 0,3641" data-rotulo="Motivación · Simulación"
             data-estados="rotulo=Motivación · Datos simulados; dispersar=no | ver=no | dispersar=no; ver=si | vista=cajas | ver=no"
             data-pasos-en="2.3 3.0 3.1 3.2 3.4" data-clase-en="3.1:welch-pos-b"
             aria-label="La motivación de los dos grupos, en histogramas y en diagramas de caja: el experimental arriba y el control abajo"></figure>
-    <figure class="decision" id="welch-recta" data-esquema="DATOS.esquemas.decision" data-subzonas="no se cumple | se cumple"
+    <figure class="decision" id="welch-recta" data-esquema="DATOS.esquemas.decision" data-ancho="860" data-subzonas="no se cumple | se cumple"
             data-puntos="lev=0,6492; t=0,0213"
             data-tonos-puntos="lev=tinta; t=tinta" data-sin-cifra="todos"
             data-estados="ver=no | sale=lev; entra=t; subzonas=DATOS.esquemas.subzonasPrueba; ver=si"
@@ -422,7 +422,7 @@
             data-simbolos="μ<sub>E</sub> = μ<sub>C</sub> | μ<sub>E</sub> ≠ μ<sub>C</sub>"
             data-estados="ver=no | decision=rechaza; ver=si" data-pasos-en="3.1 4.2" data-clase-en="4.0:welch-pos-c 4.3:m-atenuado"
             aria-label="Las dos hipótesis sobre la motivación media y la decisión entre ellas"></figure>
-    <figure class="arbol ruta-welch" id="welch-arbol" data-esquema="DATOS.esquemas.arbol" data-camino="welch" data-en="3.4"
+    <figure class="arbol ruta-welch" id="welch-arbol" data-esquema="DATOS.esquemas.arbol" data-ancho-nodo="290" data-fila="100" data-camino="welch" data-en="3.4"
             data-estados="ver=no" data-pasos-en="4.0"
             aria-label="Árbol de elección de la prueba: variable cuantitativa, normal en los dos grupos y con varianzas distintas, t de Welch"></figure>
   </div>
@@ -436,7 +436,7 @@
   <div class="diapositiva" id="welch-d15" data-composicion="C8" data-escenario="140 60 1640 930">
     <h2>La prueba <i class="sim">t</i> de Welch</h2>
     <ul class="lista welch-def">
-      <li id="welch-v1">Compara las <b>medias</b> de dos grupos independientes cuando la variable es <b>normal</b> en los dos, pero las <b>varianzas no son iguales</b>.</li>
+      <li class="def-caja" id="welch-v1">Compara las <b>medias</b> de dos grupos independientes cuando la variable es <b>normal</b> en los dos, pero las <b>varianzas no son iguales</b>.</li>
       <li id="welch-v2" data-paso="2"><i class="sim">t</i> se calcula igual, pero el <b>error estándar</b> usa la varianza de <b>cada grupo por separado</b>.</li>
       <li id="welch-v3" data-paso="3">Los <b>grados de libertad</b> se ajustan y pueden tener <b>decimales</b>.</li>
       <li id="welch-v4" data-paso="4"><b>Supuestos.</b> Grupos independientes y normalidad en cada grupo.</li>
@@ -520,13 +520,13 @@
      D21 (4): 0 recorte de JAMOVI · 1 recta en papel de prueba · 2 marco, se rechaza · 3 la celda de U, «cuenta pares» · 4 reporte. -->
 <section class="secuencia" id="mannwhitney">
   <div class="escenario">
-    <figure class="arbol ruta-mw" id="mannwhitney-arbol" data-esquema="DATOS.esquemas.arbol" data-camino="mw"
+    <figure class="arbol ruta-mw" id="mannwhitney-arbol" data-esquema="DATOS.esquemas.arbol" data-ancho-nodo="290" data-fila="100" data-camino="mw"
             data-estados="ver=no | camino=mw; ver=si | ver=no" data-pasos-en="2.1 3.4 4.0"
             aria-label="Árbol de elección de la prueba: la U de Mann-Whitney, cuando la variable no tiene distribución normal (y, en la nota, cuando es ordinal)"></figure>
     <figure class="grupos" id="mannwhitney-grupos" data-en="2.1"
             data-valores="DATOS.tratamiento.satisfaccion" data-grupos="DATOS.tratamiento.grupo" data-nombres="DATOS.tratamiento.grupos"
             data-eje="Satisfacción" data-dominio="8 32" data-marcas="8 12 16 20 24 28 32" data-clase="2"
-            data-ancho="1380" data-alto-franja="110" data-posiciones="1 5 10 15 20 25 30 35 40 45 50 55 60"
+            data-ancho="1370" data-alto-franja="140" data-clase-en="2.2:mannwhitney-fila 3.1:-mannwhitney-fila" data-posiciones="1 5 10 15 20 25 30 35 40 45 50 55 60"
             data-rotulo="Datos simulados"
             data-estados="vista=rangos | numeros=si | mediana=si | atenuar=si | vista=histograma; mediana=no; numeros=no; atenuar=no | ver=no"
             data-pasos-en="2.2 2.3 2.6 3.0 3.1 3.4"
@@ -537,7 +537,7 @@
             data-estados="ver=no | decision=rechaza; ver=si" data-pasos-en="3.1 4.2" data-clase-en="4.0:mannwhitney-pos-c 4.4:m-atenuado"
             aria-label="Las dos hipótesis sobre la distribución de la satisfacción y la decisión entre ellas"></figure>
     <!-- 7 dic (docente): la recta ya no va en los supuestos (D20); entra en la decisión (D21) -->
-    <figure class="decision" id="mannwhitney-recta" data-esquema="DATOS.esquemas.decision" data-en="4.1"
+    <figure class="decision" id="mannwhitney-recta" data-esquema="DATOS.esquemas.decision" data-ancho="860" data-en="4.1"
             data-puntos="t=0,000000000285" data-tonos-puntos="t=tinta" data-sin-cifra="todos"
             data-clase-en="4.0:mannwhitney-pos-c 4.4:m-atenuado"
             aria-label="La recta del valor p con el corte en 0,05 y el p de la prueba en «es significativo»"></figure>
@@ -553,7 +553,7 @@
   <div class="diapositiva" id="mannwhitney-d19" data-composicion="C3" data-escenario="140 60 1640 930">
     <h2>La prueba <i class="sim">U</i> de Mann-Whitney</h2>
     <ul class="lista mannwhitney-def">
-      <li id="mannwhitney-v1">Se usa cuando la variable dependiente es <b>ordinal</b>, o cuantitativa <b>sin distribución normal</b>.</li>
+      <li class="def-caja" id="mannwhitney-v1">Se usa cuando la variable dependiente es <b>ordinal</b>, o cuantitativa <b>sin distribución normal</b>.</li>
       <li id="mannwhitney-v2" data-paso="2">Trabaja con <b>rangos</b>. Ordena todos los datos de menor a mayor y les da su posición.</li>
       <li id="mannwhitney-v3" data-paso="4">Compara las <b>posiciones</b> de los dos grupos. Si uno ocupa casi siempre las altas, los grupos se diferencian.</li>
       <li id="mannwhitney-v4" data-paso="5">Su H<sub>0</sub> dice que los dos grupos tienen la <b>misma distribución</b> (ninguno tiende a valores más altos).</li>
@@ -675,7 +675,7 @@
 <!-- D23 · Resumen (consulta) -->
 <section class="diapositiva arriba cierre15" id="cierre-d23" data-composicion="C9">
   <h2>Resumen</h2>
-  <figure class="arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.arbol"
+  <figure class="arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.arbol" data-ancho-nodo="290" data-fila="100"
           aria-label="Árbol de decisión para elegir entre la t de Student, la t de Welch y la U de Mann-Whitney"></figure>
   <table class="tabla cierre-tabla" id="cierre-t23">
     <thead><tr><th>Paso</th><th>Qué se hace</th><th>Qué se lee</th></tr></thead>

@@ -1,72 +1,73 @@
-/* 11-ejemplos-chi: los dos ejemplos de chi cuadrado (D25 y D26). Todo bajo .ejchi; los colores, de paleta.css. */
-.ejchi { --ej-letra: 28px; --ej-talon: 180px; --ej-col: 224px; --ej-fila: 90px; --ej-der: 470px; }
-#ejchi-lesion { --ej-letra: 26px; --ej-talon: 170px; --ej-col: 205px; --ej-fila: 70px; --ej-der: 520px; }
-.ejchi > h2 { margin-bottom: 44px; }
-.ejchi .ejchi-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) var(--ej-der); column-gap: 30px; align-items: start; }
-.ejchi .ejchi-izq > * + * { margin-top: 34px; }
-.ejchi .ejchi-marco { position: relative; width: calc(var(--ej-talon) + 3 * var(--ej-col)); }
+/* 11-ejemplos-chi: los dos ejemplos de chi cuadrado (D26 y D27), en el estilo «a los lados» (23 dic). Todo bajo .ejchi; los colores,
+   de paleta.css. */
+.ejchi { --ej-letra: 36px; --ej-talon: 214px; --ej-fila: 64px; --ej-col-a: 212px; --ej-col-b: 272px; --ej-col-c: 206px; }
+#lienzo .ejchi > h2 { font-size: 72px; line-height: 1.06; margin-bottom: 18px; }
+.ejchi .ejchi-cuerpo { display: grid; align-items: start; }
+.ejchi .ejchi-marco { position: relative; width: calc(var(--ej-talon) + var(--ej-col-a) + var(--ej-col-b) + var(--ej-col-c)); }
+#lienzo .ejchi .paso-titulo { font: 700 38px/1.2 var(--sans); margin: 0 0 10px; }
 
 /* la tabla de contingencia: medidas fijas, para que el recinto y las notas caigan siempre en el mismo sitio */
-.ejchi .ejchi-tabla { table-layout: fixed; width: 100%; font-size: var(--ej-letra); line-height: 1; }
-.ejchi .ejchi-tabla :is(th, td) { height: var(--ej-fila); padding: 0 12px; vertical-align: middle; white-space: nowrap; }
-.ejchi .ejchi-tabla tr > :first-child { width: var(--ej-talon); text-align: left; }
+.ejchi .ejchi-tabla { table-layout: fixed; width: 100%; margin: 0; font-size: var(--ej-letra); line-height: 1; }
+.ejchi .ejchi-tabla :is(th, td) { height: var(--ej-fila); padding: 0 8px; vertical-align: middle; white-space: nowrap; }
+.ejchi .ejchi-tabla tr > :first-child { width: var(--ej-talon); padding-left: 0; text-align: left; }
+.ejchi .ejchi-tabla thead th:nth-child(2) { width: var(--ej-col-a); }
+.ejchi .ejchi-tabla thead th:nth-child(3) { width: var(--ej-col-b); }
+.ejchi .ejchi-tabla thead th:nth-child(4) { width: var(--ej-col-c); }
 .ejchi .ejchi-tabla thead th:not(:first-child), .ejchi .ejchi-tabla td { text-align: center; }
-.ejchi .ejchi-tabla td { font-family: var(--mono); letter-spacing: -.02em; }
-.ejchi .ejchi-tabla tbody th { border-bottom: 0; font-weight: 600; }
-.ejchi .ejchi-tabla .ejchi-fila td { font-weight: 500; }
+.ejchi .ejchi-tabla td { font-family: var(--mono); }
+.ejchi .ejchi-tabla tbody th { border-bottom: 0; font-weight: 700; }
+.ejchi .ejchi-tabla .ejchi-fila td { font-weight: 600; }
 .ejchi .ejchi-tabla .ejchi-total :is(th, td) { border-top: 2px solid var(--tinta); font-weight: 400; }
 
-/* D25, paso 2: el recinto de las 2 filas × 3 columnas de datos, con su rótulo a la derecha */
-.ejchi .ejchi-recinto { position: absolute; left: calc(var(--ej-talon) + 6px); top: calc(var(--ej-fila) + 12px);
-  width: calc(3 * var(--ej-col) - 12px); height: calc(2 * var(--ej-fila) - 10px);
+/* D26, paso 2: el recinto de las 2 filas × 3 columnas de datos, con su rótulo a la derecha */
+.ejchi .ejchi-recinto { position: absolute; left: calc(var(--ej-talon) - 2px); top: calc(var(--ej-fila) + 7px);
+  width: calc(var(--ej-col-a) + var(--ej-col-b) + var(--ej-col-c) + 4px); height: calc(2 * var(--ej-fila) - 8px);
   border: 3px solid var(--principal); border-radius: 14px; pointer-events: none; }
-.ejchi .ejchi-recinto span { position: absolute; left: calc(100% + 26px); top: 50%; transform: translateY(-50%);
-  font: 600 28px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
+.ejchi .ejchi-recinto span { position: absolute; left: calc(100% + 20px); bottom: 8px;
+  font: 700 34px/1.2 var(--sans); color: var(--principal); white-space: nowrap; }
 
 /* la cifra y su p */
-.ejchi .ejchi-cifra, .ejchi .ejchi-grande { display: flex; align-items: baseline; gap: 36px; }
-.ejchi .ejchi-grande { flex-direction: column; gap: 18px; }
-.ejchi .ejchi-grande .cifra { font-size: 72px; white-space: nowrap; }
-.ejchi .ejchi-p { font: 500 40px/1 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+.ejchi .ejchi-cifra, .ejchi .ejchi-grande { display: flex; align-items: baseline; gap: 36px; margin: 0; }
+.ejchi .ejchi-p { font: 600 48px/1 var(--mono); white-space: nowrap; }
 .ejchi .ejchi-p em { font-family: var(--serif); font-style: italic; font-weight: 400; }
-.ejchi .lista { font-size: 32px; }
-.ejchi .ejchi-izq .lista { max-width: 900px; }
-.ejchi .recuadro { max-width: none; margin-top: auto; margin-bottom: 20px; }
+.ejchi .lista { margin: 0; }
+.ejchi .lista > li + li { margin-top: 8px; }
 .ejchi .ejchi-nq { white-space: nowrap; }
 .ejchi .recuadro b { white-space: nowrap; }
+.ejchi .ejchi-formula { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 12px; row-gap: 2px;
+  margin: 10px 0 0 36px; max-width: none; font: 400 37px/1.25 var(--serif); color: var(--tinta); white-space: nowrap; }
+.ejchi .ejchi-formula .f-lado { text-align: right; }
+#lienzo .ejchi > .recuadro { margin: 0; font-size: 38px; font-weight: 500; line-height: 1.32; }
 
-/* D26: la recta del valor p, a todo el ancho: eje de 4 px, números en mono de 30 px sobre el eje y alfa en su propia fila */
-.ejchi .ejchi-recta { display: block; width: 1640px; height: 210px; margin-top: 22px; overflow: visible; }
-.ejchi .ejchi-recta .zona { fill: var(--principal-tinte); }
+/* ---------- D26: arriba, la tabla con su cifra a la derecha; abajo, el resultado (Paso 2) y la descripción (Paso 3), a los lados ---------- */
+#ejchi-titular { --ej-fila: 72px; }
+#ejchi-titular .ejchi-cuerpo { display: block; position: relative; height: 380px; }
+#ejchi-titular .ejchi-cifra { position: absolute; left: 996px; top: 282px; gap: 30px; }
+#ejchi-titular .ejchi-cifra .cifra { font-size: 74px; line-height: 1; white-space: nowrap; }
+#ejchi-titular .ejchi-p { font-size: 44px; }
+#ejchi-titular > .recuadro b { white-space: normal; }
+#ejchi-titular .ejchi-panel { position: absolute; left: 0; top: 408px; width: 660px; }
+#ejchi-titular > .ejchi-paso3 { position: absolute; left: 880px; top: 578px; margin: 0; }
+#lienzo #ejchi-titular > .recuadro { position: absolute; left: 880px; top: 632px; width: 900px; font-size: 40px; }
+
+/* ---------- D27: la tabla y el resultado, a los lados; debajo, la recta del valor p a todo el ancho, y la descripción ---------- */
+#ejchi-lesion .ejchi-cuerpo { grid-template-columns: 1240px minmax(0, 1fr); }
+#ejchi-lesion .ejchi-grande { flex-direction: column; gap: 10px; }
+#ejchi-lesion .ejchi-grande .cifra { font-size: 66px; line-height: 1; white-space: nowrap; }
+#ejchi-lesion .ejchi-p { font-size: 44px; }
+#ejchi-lesion .ejchi-der .lista { margin-top: 14px; }
+#ejchi-lesion > .ejchi-paso3 { margin: 6px 0 4px; }
+#lienzo #ejchi-lesion > .recuadro { font-size: 37px; line-height: 1.28; }
+/* la recta del valor p: eje de 4 px, números sobre el eje y alfa en su propia fila */
+.ejchi .ejchi-recta { display: block; width: 1640px; height: 216px; margin-top: 14px; overflow: visible; }
+.ejchi .ejchi-recta .zona { fill: color-mix(in srgb, var(--principal) 30%, var(--fondo)); }
 .ejchi .ejchi-recta .eje { stroke: var(--tinta); stroke-width: 4; }
 .ejchi .ejchi-recta .marcas line { stroke: var(--tinta); stroke-width: 4; }
-.ejchi .ejchi-recta text { font: 400 30px var(--mono); fill: var(--tinta); text-anchor: middle; letter-spacing: -.02em; }
-.ejchi .ejchi-recta :is(.alfa, .valor) { fill: var(--principal); font-weight: 500; }
+.ejchi .ejchi-recta text { font: 400 34px var(--mono); fill: var(--tinta); text-anchor: middle; }
+.ejchi .ejchi-recta :is(.alfa, .valor) { fill: var(--principal); font-weight: 600; }
 .ejchi .ejchi-recta .simb { font-family: var(--serif); font-style: italic; }
-.ejchi .ejchi-recta text.eje-p { font: italic 400 34px var(--serif); }
+.ejchi .ejchi-recta text.eje-p { font: italic 400 38px var(--serif); }
 .ejchi .ejchi-recta .punto { fill: var(--principal); stroke: var(--fondo); stroke-width: 3; }
-.ejchi .ejchi-recta .guia { stroke: var(--principal); stroke-width: 3; }
-.ejchi .ejchi-recta text.aviso { font: 600 32px var(--sans); fill: var(--principal); text-anchor: start; letter-spacing: 0; }
+.ejchi .ejchi-recta .guia { stroke: var(--principal); stroke-width: 4; }
+.ejchi .ejchi-recta text.aviso { font: 700 36px var(--sans); fill: var(--principal); text-anchor: start; }
 .ejchi .ejchi-recta .sub { font-size: 26px; }
-.ejchi .ejchi-der .lista { margin-top: 30px; }
-
-/* Puerta 3 (30 nov): D24, los grados de libertad en líneas (fórmula, sustitución y resultado), con los = alineados.
-   El panel se ensancha y la tabla se angosta para que el rótulo del recinto no lo toque. */
-#ejchi-titular { --ej-letra: 26px; --ej-talon: 170px; --ej-col: 205px; --ej-der: 540px; }
-#ejchi-titular .ejchi-recinto span { left: calc(100% + 16px); }
-.ejchi .ejchi-formula { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 12px; row-gap: 2px;
-  margin: 18px 0 0 42px; max-width: none; font: 400 32px/1.25 var(--serif); color: var(--tinta); white-space: nowrap; }
-.ejchi .ejchi-formula .f-lado { text-align: right; }
-#ejchi-titular .ejchi-recinto span { top: auto; bottom: 2px; transform: none; }
-
-/* Segunda mirada (1 dic): los pasos de cada ejemplo. El Paso 3 se pega al pie con su párrafo; en la D26 se aprietan
-   el título, las filas de la tabla y el párrafo para que todo quede sobre los 1000 px. */
-.ejchi .ejchi-izq > .paso-titulo + * { margin-top: 0; }
-.ejchi .ejchi-panel > .paso-titulo, .ejchi .ejchi-der > .paso-titulo { margin-bottom: 14px; }
-.ejchi .ejchi-der > .paso-titulo + .ejchi-grande { margin-top: 0; }
-.ejchi > .ejchi-paso3 { margin: auto 0 10px; }
-.ejchi > .ejchi-paso3 + .recuadro { margin-top: 0; }
-#ejchi-lesion > h2 { margin-bottom: 26px; }
-#ejchi-lesion { --ej-fila: 62px; }
-#ejchi-lesion .recuadro { font-size: 30px; padding: 16px 28px; }
-
