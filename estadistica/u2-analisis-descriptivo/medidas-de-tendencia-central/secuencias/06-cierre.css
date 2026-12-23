@@ -1,0 +1,103 @@
+/* 06-cierre.css: D24 a D28 y las referencias. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura. */
+.ci-parrafo { max-width: none; margin: 0; font: 400 38px/1.36 var(--sans); }
+.ci-hueco { display: inline-block; width: 78px; height: 32px; margin: 0 4px; border-bottom: 4px solid var(--principal); vertical-align: baseline; }
+.ci-junto { white-space: nowrap; }
+.ci-tenue { opacity: var(--atenuado) !important; }
+
+/* ---------- D24: el párrafo arriba, a todo el ancho; las preguntas debajo, lado a lado ---------- */
+#cierre-d24 .ci-bloque { position: absolute; left: 140px; top: 192px; width: 1640px; margin: 0; }
+#cierre-d24 .ci-bloque > h3 { margin: 0 0 14px; line-height: 56px; }
+#cierre-d24 .ci-plantilla .ci-parrafo + .ci-parrafo { margin-top: 26px; }
+#cierre-d24 .ci-plantilla .ci-parrafo { font-size: 42px; }
+#cierre-d24 .ci-estilos { margin: 0; }
+#cierre-d24 .variantes-pestanas { position: absolute; right: 0; top: 0; margin: 0; gap: 12px; border-bottom-color: transparent; }
+#cierre-d24 .variantes-pestana { font-size: 34px; line-height: 1.1; padding: 6px 16px 8px; }
+#cierre-d24 .ci-ejemplo .ci-parrafo { min-height: 156px; }
+#cierre-d24 .ci-cita { margin: 14px 0 0; max-width: none; font: 400 34px/1.25 var(--sans); color: var(--tinta-2); }
+#cierre-d24 .ci-parecidas { white-space: nowrap; margin: 0 6px; border-radius: 8px; }
+#cierre-d24 .ci-parecidas.ci-vista { font-weight: 700; color: var(--principal); box-shadow: 0 0 0 5px var(--fondo), 0 0 0 9px var(--principal); }
+#cierre-d24 .ci-nota { position: absolute; left: 140px; top: 482px; margin: 0; font: 700 38px/1.2 var(--sans); color: var(--principal); }
+#cierre-d24 .ci-tit { position: absolute; left: 140px; top: 540px; width: 1640px; margin: 0; padding-top: 12px; border-top: 3px solid var(--apagado); color: var(--secundario); }
+#cierre-d24 .ci-guia { position: absolute; top: 608px; margin: 0; }
+#cierre-d24 .ci-una { left: 140px; width: 760px; } #cierre-d24 .ci-grupos { left: 960px; width: 820px; }
+#cierre-d24 .ci-rot { margin: 0 0 6px; max-width: none; font: 700 36px/1.2 var(--sans); color: var(--secundario); }
+#cierre-d24 .ci-guia .lista { margin: 0; }
+#cierre-d24 .ci-guia .lista > li { font-size: 36px; line-height: 1.2; }
+#cierre-d24 .ci-guia .lista > li + li { margin-top: 9px; }
+
+/* ---------- D25: los histogramas en 1/2; en la otra mitad, un texto a la vez ---------- */
+#cierre-d25 .ci-hist { position: absolute; left: 140px; width: 780px; margin: 0; }
+#cierre-d25 .ci-ha { top: 226px; } #cierre-d25 .ci-hb { top: 602px; }
+#cierre-d25 .ci-hist > figure { width: 780px; margin: 0; }
+#cierre-d25 .ci-curso { position: absolute; left: 24px; top: 40px; z-index: 1; margin: 0; font: 700 40px/1.2 var(--sans); }
+#cierre-d25 .ci-caso, #cierre-d25 .ci-vinetas, #cierre-d25 .ci-modelo { position: absolute; left: 1000px; width: 780px; max-width: none; margin: 0; }
+#cierre-d25 .ci-caso { top: 214px; font: 400 40px/1.36 var(--sans); }
+#cierre-d25 #cierre-tabla { position: absolute; left: 1000px; top: 214px; width: 780px; margin: 0; }
+#cierre-d25 #cierre-tabla .te-tabla :is(th, td) { padding: 9px 10px; }
+#cierre-d25 .ci-vinetas { top: 560px; }
+#cierre-d25 .ci-vinetas > p { margin: 0; max-width: none; font: 400 38px/1.34 var(--sans); }
+#cierre-d25 .ci-vinetas > p + p { margin-top: 28px; }
+#cierre-d25 .ci-modelo { top: 560px; }
+#cierre-d25 .ci-modelo h3 { margin: 0 0 16px; }
+#cierre-d25 .ci-modelo .ci-parrafo { font-size: 40px; }
+
+/* ---------- D26: la lista en 2/3, su esquema en 1/3; el árbol, como en la D2 ---------- */
+#cierre-d26 .ci-sintesis { position: absolute; left: 140px; top: 196px; width: 1020px; margin: 0; }
+#cierre-d26 .ci-sintesis h3 { margin: 0 0 24px; color: var(--principal); }
+#cierre-d26 .ci-sintesis .lista { margin: 0; }
+#cierre-d26 .ci-sintesis .lista > li { font-size: 36px; line-height: 1.28; }
+#cierre-d26 .ci-sintesis .lista > li + li { margin-top: 20px; }
+#cierre-d26 .ci-esq { position: absolute; left: 1240px; width: 540px; margin: 0; }
+#cierre-d26 .ci-esq > figure { width: 540px; margin: 0; }
+#cierre-d26 .ci-e1 { top: 270px; } #cierre-d26 .ci-e2 { top: 250px; } #cierre-d26 .ci-e3 { left: 1190px; width: 590px; top: 320px; } #cierre-d26 .ci-e3 > figure { width: 590px; } #cierre-d26 .ci-e4 { top: 380px; }
+#cierre-d26 .ci-e2 > figure + figure { margin-top: 30px; }
+#cierre-d26 .ci-e4 .ci-parrafo { font-size: 42px; line-height: 1.5; }
+#cierre-d26 .ci-arbol { position: absolute; left: 140px; top: 120px; width: 1640px; height: 800px; margin: 0; display: flex; align-items: center; }
+#cierre-d26 .ci-arbol > svg { width: 1640px; max-height: 800px; margin: 0; }
+
+/* ---------- D27 y D28: las actividades ---------- */
+.ci-entrada { max-width: none; margin: 0; font: 400 42px/1.32 var(--sans); }
+#cierre-d27 .ci-entrada { position: absolute; left: 140px; top: 200px; width: 1640px; }
+#cierre-d27 .ci-valores { position: absolute; left: 140px; top: 276px; width: 1640px; max-width: none; margin: 0; font: 700 100px/1.24 var(--sans); letter-spacing: -.025em; word-spacing: .06em; white-space: nowrap; }
+#cierre-d27 .ci-inst { position: absolute; left: 140px; top: 572px; width: 1640px; max-width: none; margin: 0; }
+#cierre-d27 .ci-inst > li { font-size: 42px; }
+#cierre-d27 .ci-inst > li + li { margin-top: 34px; }
+#cierre-d28 .ci-izq { position: absolute; left: 140px; top: 240px; width: 580px; margin: 0; }
+#cierre-d28 .ci-descarga { margin: 44px 0 0; font: 700 42px/1.2 var(--sans); }
+#cierre-d28 .ci-inst { position: absolute; left: 860px; top: 246px; width: 920px; max-width: none; margin: 0; }
+#cierre-d28 .ci-inst > li { font-size: 44px; line-height: 1.28; padding-left: 96px; }
+#cierre-d28 .ci-inst > li + li { margin-top: 56px; }
+#cierre-refs .referencias { max-width: 1640px; }
+
+/* ========== la lectura (PDF y celular): vuelve lo que en vivo sale por relevo; nada queda atenuado ========== */
+:is(body.imprimir, body.desplazar) .ci-tenue { opacity: 1 !important; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-plantilla { top: 184px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-bloque > h3 { margin: 0 0 4px; font-size: 32px; line-height: 40px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-bloque .ci-parrafo { font-size: 28px; line-height: 1.3; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-plantilla .ci-parrafo + .ci-parrafo { margin-top: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-hueco { height: 24px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-ejemplo { top: 372px !important; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .variantes-pestana { font-size: 28px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-ejemplo .ci-parrafo { min-height: 0; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-cita { margin-top: 6px; font-size: 26px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-nota { left: auto; right: 140px; top: 536px; font-size: 32px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-tit { top: 592px; }
+:is(body.imprimir, body.desplazar) #cierre-d24 .ci-guia { top: 658px; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-caso { top: 206px; font-size: 28px; line-height: 1.28; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d25 #cierre-tabla { top: 332px; }
+:is(body.imprimir, body.desplazar) #cierre-d25 #cierre-tabla .te-tabla :is(th, td) { padding: 4px 10px; font-size: 32px; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-vinetas { top: 606px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-vinetas > p { font-size: 28px; line-height: 1.28; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-vinetas > p + p { margin-top: 12px; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-modelo { top: 788px; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-modelo h3 { margin: 0 0 4px; font-size: 32px; }
+:is(body.imprimir, body.desplazar) #cierre-d25 .ci-modelo .ci-parrafo { font-size: 28px; line-height: 1.28; }
+:is(body.imprimir, body.desplazar) #cierre-d26 > h2 { font-size: 72px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis { top: 152px; width: 1640px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis h3 { margin: 0 0 8px; font-size: 30px; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis .lista { max-width: none; columns: 2; column-gap: 50px; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis .lista > li { font-size: 26px; line-height: 1.26; break-inside: avoid; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis .lista > li + li { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-esq { display: none; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-arbol { top: 388px; height: 594px; }
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-arbol > svg { max-height: 594px; }

@@ -14,7 +14,7 @@
 <section class="secuencia" id="razon">
   <div class="escenario">
     <!-- D16, D18 y D19: el diagrama de los tipos -->
-    <figure class="arbol" id="razon-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="310" data-alto-bandeja="490" data-en="1.0"
+    <figure class="arbol" id="razon-tipos" data-esquema="DATOS.esquemas.tipos" data-escala="libre" data-fila="84" data-hueco="12" data-en="1.0"
             data-estados="foco=razon | ver=no"
             data-pasos-en="1.0 2.0"
             aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas, que se divide en Intervalo y Razón"></figure>
@@ -29,11 +29,12 @@
 
     <!-- D17: la ruta, llena con el tiempo de reacción, y la recta en milisegundos (a, b y c son DATOS.medidas.reaccion.casos;
          d es la marca de la prueba en vivo) -->
-    <figure class="cadena rz-ruta" id="razon-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.reaccion"
+    <figure class="cadena rz-ruta en-columna" id="razon-ruta" data-esquema="DATOS.esquemas.ruta" data-letra="34" data-ancho="2406" data-hueco="60"
+            data-col-caja="430" data-col-altos="108 192 150 108 108" data-col-huecos="47" data-llenar="DATOS.esquemas.ruta.reaccion"
             data-en="2.0" data-sale-en="3.0" data-sale="ocultar" data-estados="atenuar=todo" data-pasos-en="2.1"
             aria-label="La ruta: Concepto, la velocidad de respuesta; Definición conceptual, cuánto tarda una persona en responder a un estímulo; Definición operacional, presionar un botón al ver una luz; Variable, el tiempo de reacción; Valores, en milisegundos"></figure>
     <!-- 14 dic (puerta 3): la recta solo con los intentos de la prueba (cada uno deja su punto; «Reiniciar» los borra) -->
-    <figure class="medida rz-ms" id="razon-ms" data-esquema="DATOS.medidas.reaccion" data-casos="d=principal" data-ancho="1300" data-inicial="cifras=no"
+    <figure class="medida rz-ms" id="razon-ms" data-esquema="DATOS.medidas.reaccion" data-casos="d=principal" data-ancho="1000" data-inicial="cifras=no"
             data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
             aria-label="Recta del tiempo de reacción, en milisegundos, con el cero fijo; cada intento de la prueba deja su punto"></figure>
     <i data-en="2.1" data-verbo="contener" data-de="#razon-ms .tirador" data-margen="14"></i>
@@ -43,7 +44,7 @@
   <div class="diapositiva arriba" id="razon-d16" data-composicion="C4" data-escenario="140 185 1640 815">
     <h2>La escala de razón</h2>
     <div class="rz-col">
-      <p class="rz-def">Es la escala de una variable cuantitativa en la que el <b>cero</b> significa <b>ausencia</b> de la propiedad (Stevens, 1946).</p>
+      <div class="def-caja"><p class="rz-def">Es la escala de una variable cuantitativa en la que el <b>cero</b> significa <b>ausencia</b> de la propiedad (Stevens, 1946).</p></div>
       <ul class="lista">
         <li data-paso="1" data-sale="atenuar"><b>Cero absoluto.</b> El 0 indica que no hay nada de la propiedad medida.</li>
         <li data-paso="2" data-sale="atenuar"><b>Intervalos iguales.</b> Como en el intervalo, de 10 a 20 hay lo mismo que de 30 a 40.</li>

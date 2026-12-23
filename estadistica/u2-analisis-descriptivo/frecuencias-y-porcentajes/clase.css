@@ -1,21 +1,47 @@
-/* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
-   motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+/* clase.css: ajustes propios de esta clase, con el estilo «a los lados». Los colores salen siempre de las variables de
+   motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color.
+   Aquí va lo que comparten varias secuencias; lo de cada diapositiva, en su secuencia. */
 
-/* El contador de pastillas bajo el título (ol.forma-contador) pasó al motor el 18 dic (cosecha de la Clase 6). */
+/* ---- el contador de las formas (D12 a D20): grande y con aire ---- */
+#lienzo .diapositiva > ol.forma-contador { gap: 40px; margin-top: 12px; }
+#lienzo .diapositiva > ol.forma-contador > li { font-size: 34px; line-height: 1.2; }
 
-/* ---- D11 · Formas de representar: las seis formas, con el mismo dibujo, en grande (dos columnas de tres) ---- */
-#t2-d11 > ol.forma-lista {
-  position: static; display: grid; grid-template-columns: repeat(2, max-content); grid-auto-flow: column; grid-template-rows: repeat(3, auto);
-  column-gap: 28px; row-gap: 18px; margin: 56px 0 0; padding: 0; list-style: none;
-}
-#t2-d11 > ol.forma-lista > li {
-  margin: 0; padding: 6px 26px; border: 3px solid var(--principal); border-radius: 999px;
-  font: 400 36px/1.25 var(--sans); color: var(--principal); white-space: nowrap;
-}
-#t2-d11 > ol.forma-lista > li::before { content: none; }
+/* ---- a los lados: el cuadro de definición | el caso. Cada diapositiva pone --izq, --hueco y --arriba ---- */
+#lienzo .diapositiva > .a-los-lados.a-los-lados { position: absolute; left: 140px; top: var(--arriba, 226px); width: 1640px; margin: 0;
+  display: grid; grid-template-columns: var(--izq, 640px) minmax(0, 1fr); column-gap: var(--hueco, 60px); align-items: start; }
+#lienzo .diapositiva:has(> ol.forma-contador) > .a-los-lados { --arriba: 284px; }
+#lienzo .diapositiva .def-caja .lista { max-width: none; }
+#lienzo .diapositiva .def-caja .lista > li { font-size: 36px; line-height: 1.28; }
+#lienzo .diapositiva :is(.def-caja b, .mono) { white-space: nowrap; }   /* «100 %» no se parte */
+#lienzo .diapositiva .def-caja .lista > li + li { margin-top: 16px; }
+#lienzo .diapositiva .def-caja .def-nombre + .def-rotulo { margin-top: 12px; }
+#lienzo .diapositiva .def-caja .lista + .def-rotulo { margin-top: 18px; }
+#lienzo .diapositiva .def-caja .def-rotulo { color: var(--tinta); }
+/* la pregunta y el caso, arriba de su columna */
+.co-pregunta { margin: 0; max-width: none; font: 700 44px/1.14 var(--sans); letter-spacing: -.02em; color: var(--tinta); }
+.co-caso { margin: 0; max-width: none; font: 400 36px/1.3 var(--sans); color: var(--tinta); }
+.co-pregunta + .co-caso { margin-top: 12px; }
 
-/* ---- Ronda 2, E2: el cuadro de definición, igual en todas las diapositivas que lo llevan (D7 a D20): x = 140, 620 px,
-        arranca con el cuerpo (y ≈ 240) y sus viñetas van en 30 px; la columna del caso va de 800 a 1780 ---- */
-#lienzo .diapositiva .def-caja .lista > li { font-size: 30px; line-height: 1.32; }
+/* ---- los botones de las variantes (jamovi, R, Python; Fila, Columna; estilos de reporte) ---- */
+#lienzo .variantes-pestanas { gap: 12px; border-bottom-color: transparent; }
+#lienzo .variantes-pestana { font-size: 34px; line-height: 1.1; padding: 6px 16px 8px; }
 
-/* Los rótulos del cuadro de definición (.def-caja .def-rotulo) pasaron al motor el 18 dic (cosecha de la Clase 6). */
+/* ---- las diapositivas del programa: Pedir y Leer ---- */
+#lienzo [data-composicion="C13"] > .variantes { position: absolute; left: 140px; width: 1640px; margin: 0; }
+#lienzo [data-composicion="C13"] .procedimiento { margin-top: 0; }
+#lienzo [data-composicion="C13"] .proc-cab { font-size: 40px; margin-bottom: 8px; }
+#lienzo [data-composicion="C13"] .proc-ruta { font: 400 36px/1.3 var(--sans); margin-bottom: 16px; }
+/* el código va a 31 px: su renglón más largo tiene 85 letras y así cabe entero en el ancho; las salidas, a 34 */
+#lienzo [data-composicion="C13"] pre.codigo { margin: 0; padding: 18px 22px; font-size: 31px; line-height: 1.4; }
+#lienzo [data-composicion="C13"] pre.salida { margin: 0; padding: 18px 22px; font-size: 34px; line-height: 1.32; }
+
+/* la cifra que se lee en la salida, con el tinte suave, para que no pierda contraste al señalarla */
+#lienzo [data-composicion="C13"] pre.salida mark { background: var(--principal-tinte); color: var(--principal); font-weight: 700; border-radius: 4px; }
+
+/* ---- D11 · Formas de representar: las seis formas, en dos filas, cada una con su número grande ---- */
+#lienzo #t2-d11 > h2 { font-size: 132px; max-width: 1640px; }
+#lienzo #t2-d11 > ol.forma-lista { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; width: 1640px; max-width: none;
+  margin: 76px 0 0; padding: 0; list-style: none; }
+#lienzo #t2-d11 > ol.forma-lista > li { margin: 0; padding: 18px 0 0; border-top: 6px solid var(--tinta); font: 600 40px/88px var(--sans); letter-spacing: -.02em; color: var(--tinta); white-space: nowrap; }
+#lienzo #t2-d11 > ol.forma-lista > li::before { content: none; }
+#lienzo #t2-d11 > ol.forma-lista > li::first-letter { float: left; margin-right: 16px; font-size: 92px; line-height: 84px; font-weight: 700; letter-spacing: -.03em; }

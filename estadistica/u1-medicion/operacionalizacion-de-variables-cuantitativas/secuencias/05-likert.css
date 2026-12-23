@@ -1,42 +1,52 @@
-/* 05-likert (D20 a D23): sueltas; cada regla bajo .likert o el id de su diapositiva */
-.likert > h2 { margin-bottom: 32px; }
+/* 05-likert (D22 a D25 de la web), en el estilo «a los lados» (23 dic): sueltas; cada regla bajo .likert o el id de su diapositiva */
+.likert > h2 { margin-bottom: 26px; }
 .likert a { color: var(--principal); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
-/* D20: la definición y el ítem arriba, los dos paneles, la línea de las opciones y, abajo, la pregunta con su respuesta */
-#likert-d20 .lk-def, #likert-d20 .lk-item { margin: 0; max-width: 1640px; font: 400 32px/1.3 var(--sans); color: var(--tinta); }
-#likert-d20 .lk-item { margin-top: 10px; }
-#likert-d20 figure.barras.lk-barras { width: fit-content; max-width: 1640px; margin: 10px auto 0; }
-#likert-d20 .lk-opciones { margin: 4px 0 0; max-width: 1640px; text-align: center; font: 400 26px/1.25 var(--sans); color: var(--tinta-2); }
-#likert-d20 .lk-bajo { display: grid; grid-template-columns: 600px 1fr; gap: 0 40px; align-items: start; width: 1640px; margin-top: 14px; }
+/* D22: la definición y el ítem arriba; los dos grupos a la izquierda, grandes, y la pregunta con su respuesta a la derecha; las
+   opciones, abajo */
+#likert-d20 .lk-def, #likert-d20 .lk-item { position: absolute; left: 140px; margin: 0; width: 1640px; max-width: none; font: 400 35px/1.25 var(--sans); color: var(--tinta); }
+#likert-d20 .lk-def { top: 180px; }
+#likert-d20 .lk-item { top: 278px; }
+#lienzo #likert-d20 figure.barras.lk-barras { position: absolute; left: 140px; top: 372px; width: 1110px; max-width: none; margin: 0; }
+#likert-d20 .lk-opciones { position: absolute; left: 140px; top: 868px; width: 1335px; max-width: none; margin: 0; font: 400 34px/1.25 var(--sans); color: var(--tinta-2); }
+#likert-d20 .lk-bajo { position: absolute; left: 1310px; top: 400px; width: 470px; margin: 0; }
 #likert-d20 .lk-bajo > * { margin: 0; }
-#likert-d20 .lk-pregunta { font: 400 36px/1.2 var(--serif); color: var(--tinta); }
-#likert-d20 .lk-respuesta { font: 400 30px/1.3 var(--sans); color: var(--tinta); max-width: none; }
+#likert-d20 .lk-pregunta { font: 700 44px/1.16 var(--sans); letter-spacing: -.02em; color: var(--tinta); }
+#likert-d20 .lk-respuesta { margin-top: 22px; font: 400 36px/1.28 var(--sans); color: var(--tinta); max-width: none; }
 
-/* D21: la línea y las dos columnas */
-#likert-d21 .lk-linea { margin: 0 0 40px; max-width: 1640px; font: 400 36px/1.3 var(--sans); color: var(--tinta); }
-#likert-d21 .lk-debate { width: 1640px; gap: 0 80px; }
-.likert .lk-enc { margin: 0 0 18px; font: 400 34px/1.25 var(--sans); color: var(--tinta); padding-bottom: 12px; border-bottom: 3px solid var(--linea); }
-.likert .lk-enc b { color: var(--principal); }
-#likert-d21 .lk-col .lista > li { font-size: 34px; line-height: 1.32; }
-#likert-d21 .lk-col .lista > li + li { margin-top: 18px; }
+/* D23: la línea y las dos posturas, separadas por una línea */
+#likert-d21 .lk-linea { margin: 0; max-width: 1640px; font: 400 38px/1.3 var(--sans); color: var(--tinta); }
+#likert-d21 .lk-debate { position: absolute; left: 140px; top: 290px; width: 1640px; gap: 0 110px; margin: 0; }
+.likert .lk-enc { min-height: 168px; box-sizing: border-box; margin: 0 0 18px; font: 400 38px/1.25 var(--sans); color: var(--tinta-2); }
+.likert .lk-enc b { display: block; margin-bottom: 6px; font-size: 60px; line-height: 1.1; letter-spacing: -.025em; color: var(--principal); }
+#likert-d21 .lk-col .lista > li { padding-left: 0; font-size: 40px; line-height: 1.32; }
+#likert-d21 .lk-col .lista > li::before { content: none; }
+#likert-d21 .lk-col .lista > li + li { margin-top: 28px; }
 
-/* D22: la regla a la izquierda (el recuadro con borde de 6 px) y el debate reducido a la derecha */
-/* 14 dic: una sola columna centrada, de 1300 px, con la letra de la definición (36 px) */
-#likert-d22 .lk-regla { width: 1300px; margin: 30px auto 0; }
-#likert-d22 .lk-investigacion { margin: 0; max-width: none; }
-#likert-d22 .lk-regla .lista > li { font-size: 36px; line-height: 1.34; max-width: none; }
-#likert-d22 .lk-regla .lista > li + li { margin-top: 14px; }
-#likert-d22 .lk-caja { margin: 44px 0 0; padding: 30px 40px; border: 6px solid var(--principal); border-radius: 14px; background: var(--principal-tinte); }
+/* D24: lo que pasa en la investigación, a la izquierda; la regla del curso, grande, a la derecha en su recuadro */
+#likert-d22 .lk-regla { position: absolute; left: 140px; top: 262px; width: 1640px; margin: 0; display: grid; grid-template-columns: 520px 1fr; gap: 0 70px; align-items: start; }
+#likert-d22 .lk-investigacion { margin: 0; max-width: none; padding-top: 34px; }
+#likert-d22 .lk-regla .lista > li { padding-left: 0; font-size: 38px; line-height: 1.34; max-width: none; }
+#likert-d22 .lk-regla .lista > li::before { content: none; }
+#likert-d22 .lk-regla .lista > li + li { margin-top: 30px; }
+#likert-d22 .lk-caja { margin: 0; padding: 36px 46px 42px; border: 6px solid var(--principal); border-radius: 14px; }
 #likert-d22 .lk-caja .lista { margin: 0; }
+#likert-d22 .lk-regla .lk-caja .lista > li { font-size: 46px; line-height: 1.3; letter-spacing: -.012em; }
 
-/* D23: la instrucción, la tabla APA vacía a todo el ancho, los artículos en dos columnas y la línea del pie */
-#likert-d23 .lk-instruccion { margin: 0; max-width: 1640px; font: 400 34px/1.3 var(--sans); color: var(--tinta); }
-#likert-d23 .lk-tabla { width: 1640px; margin: 28px 0 0; font-size: 26px; line-height: 1.25; table-layout: fixed; }
-#likert-d23 .lk-tabla th { padding: 14px 16px; }
-#likert-d23 .lk-tabla td { height: 64px; padding: 0; }
-#likert-d23 .lk-articulos { width: 1640px; margin-top: 34px; gap: 0 60px; }
-#likert-d23 .lk-grupo { margin: 0 0 10px; font: 400 30px/1.3 var(--sans); }
+/* D25: la instrucción, la tabla APA vacía a todo el ancho, los artículos en dos columnas y la línea del pie */
+#likert-d23 .lk-instruccion { position: absolute; left: 140px; top: 176px; width: 1640px; max-width: none; margin: 0; font: 400 36px/1.26 var(--sans); color: var(--tinta); }
+#likert-d23 .lk-tabla { position: absolute; left: 140px; top: 284px; width: 1640px; margin: 0; line-height: 1.2; table-layout: fixed; }
+#lienzo #likert-d23 .lk-tabla th { padding: 12px 12px; font-size: 34px; vertical-align: bottom; }
+#likert-d23 .lk-tabla th:nth-child(1) { width: 170px; }
+#likert-d23 .lk-tabla th:nth-child(2) { width: 385px; }
+#likert-d23 .lk-tabla th:nth-child(3) { width: 250px; }
+#likert-d23 .lk-tabla th:nth-child(4) { width: 360px; }
+#likert-d23 .lk-tabla th:nth-child(5) { width: 315px; }
+#likert-d23 .lk-tabla td { height: 58px; padding: 0; }
+#likert-d23 .lk-articulos { position: absolute; left: 140px; top: 508px; width: 1640px; margin: 0; gap: 0 60px; }
+#likert-d23 .lk-grupo { margin: 0 0 8px; font: 400 36px/1.25 var(--sans); }
 #likert-d23 .lk-grupo b { color: var(--principal); }
-#likert-d23 .lk-articulos .lista > li { font-size: 28px; line-height: 1.3; }
-#likert-d23 .lk-articulos .lista > li + li { margin-top: 10px; }
-#likert-d23 .lk-pie { margin: 30px 0 0; max-width: 1640px; font: 400 30px/1.3 var(--sans); color: var(--tinta); }
+#likert-d23 .lk-articulos .lista > li { padding-left: 0; font-size: 34px; line-height: 1.22; }
+#likert-d23 .lk-articulos .lista > li::before { content: none; }
+#likert-d23 .lk-articulos .lista > li + li { margin-top: 12px; }
+#likert-d23 .lk-pie { position: absolute; left: 140px; top: 866px; width: 1640px; max-width: none; margin: 0; font: 400 36px/1.26 var(--sans); color: var(--tinta); }

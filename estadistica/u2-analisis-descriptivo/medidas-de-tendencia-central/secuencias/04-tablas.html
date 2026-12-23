@@ -1,0 +1,184 @@
+<!-- 04-tablas: D14 a D18 del Word (todas sueltas), en el estilo «a los lados». D14 y D18, el programa (C13) con capturas y salidas
+     reales; D15, el título de sección; D16 y D17, la tabla de medidas, con el contador de las formas bajo el título.
+     Las tablas las arma el .js desde DATOS.consulta. -->
+
+<!-- D14 · Las tres medidas en el programa (C13) -->
+<section class="diapositiva arriba ta-prog" id="tablas-d14" data-composicion="C13">
+  <h2>Las tres medidas en el programa</h2>
+  <p class="ta-base" data-paso="1">La base es una <b>consulta psicológica</b> con 120 consultantes (datos de ejemplo): sexo, edad, diagnóstico, gravedad, sesiones asistidas, puntaje de ansiedad y de bienestar. <span>Aquí, la variable <b>sesiones</b>.</span></p>
+  <div class="variantes ta-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-paso="1">Exploración → Descriptivas → «sesiones» a Variables → en Estadísticas, marcar Media, Mediana y Moda</p>
+          <div class="ta-fila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 506px" data-recorte="728 508 440 272" aria-label="La casilla Variables de Descriptivas, con sesiones"><img src="medios/jamovi/consulta-medidas.png" width="2560" height="1600" alt="Descriptivas en jamovi: sesiones en Variables"></figure>
+            <figure class="pantalla" style="--ancho: 333px" data-recorte="768 1136 290 272" data-regiones="tres 798 1194 188 162" data-recuadro-en="1:tres" aria-label="Tendencia Central, con Media, Mediana y Moda marcadas"><img src="medios/jamovi/consulta-medidas.png" width="2560" height="1600" alt="Tendencia Central en jamovi: Media, Mediana y Moda marcadas"></figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <div class="ta-fila" data-paso="2">
+            <figure class="pantalla" style="--ancho: 326px" data-recorte="1390 620 306 474" data-regiones="centro 1576 830 82 136" data-recuadro-en="3:centro" data-velo aria-label="Tabla de Descriptivas de jamovi: N 120, media 8.84, mediana 7.00, moda 3.00, mínimo 2 y máximo 39"><img src="medios/jamovi/consulta-medidas.png" width="2560" height="1600" alt="La tabla de resultados de jamovi"></figure>
+            <p class="ta-leer">N 120, media 8,84, mediana 7, moda 3, mínimo 2 y máximo 39. Con dos modas, jamovi muestra la primera y avisa con una nota</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">mean(consulta$sesiones)
+median(consulta$sesiones)
+
+<span class="comentario"># R no trae una función para la moda</span>
+tabla &lt;- table(consulta$sesiones)
+names(tabla)[tabla == max(tabla)]</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">8,84, 7 y la moda (o las modas) como texto</p>
+          <pre class="salida" data-paso="2">[1] <mark class="ta-m">8.84</mark>1667
+[1] <mark class="ta-m">7</mark>
+[1] "<mark class="ta-m">3</mark>"</pre>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta["sesiones"].mean()
+consulta["sesiones"].median()
+consulta["sesiones"].mode()</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">8,84, 7,0 y la moda; .mode() devuelve todas las modas</p>
+          <pre class="salida" data-paso="2"><mark class="ta-m">8.84</mark>1666666666667
+<mark class="ta-m">7.0</mark>
+0    <mark class="ta-m">3</mark>
+Name: sesiones, dtype: int64</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ta-descarga" data-paso="4"><a href="descargas/medidas-de-tendencia-central.zip" download="medidas-de-tendencia-central.zip">Base y código</a></p>
+</section>
+
+<!-- D15 · Formas de representar el centro (C1): título de sección -->
+<section class="diapositiva titulo-seccion" id="tablas-d15" data-composicion="C1">
+  <h2 data-paso="1">Formas de representar el centro</h2>
+  <ol class="ta-formas" aria-label="Las cuatro formas de representar el centro">
+    <li data-paso="2"><b>1</b> Tabla de descriptivos</li><li data-paso="2"><b>2</b> Tabla por grupos</li>
+    <li data-paso="2"><b>3</b> Histograma con la media y la mediana</li><li data-paso="2"><b>4</b> Barras de medias</li>
+  </ol>
+</section>
+
+<!-- D16 · La tabla de descriptivos (C8) -->
+<section class="diapositiva arriba ta-forma" id="tablas-d16" data-composicion="C8">
+  <h2>La tabla de descriptivos</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 1 de 4"><li class="actual">1 Tabla de descriptivos</li><li>2 Tabla por grupos</li><li>3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="def-caja ta-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>resumir en números</b> una variable cuantitativa: cuántos casos hay, dónde se centran y entre qué valores van.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li><b>Cada fila es una medida</b> (N, perdidos, media, mediana, moda, mínimo y máximo) y cada columna, una variable.</li>
+      <li>Si la <b>media</b> y la <b>mediana</b> se alejan, hay que mirar la forma.</li>
+    </ul>
+  </div>
+  <h3 class="ta-preg" data-paso="2">¿Dónde se centran las sesiones?</h3>
+  <figure class="tabla-esquema ta-tabla" id="tablas-desc" data-esquema="DATOS.tablasEsq.descriptivos" data-llenar="DATOS.consulta.descriptivos" data-paso="2"
+          data-estados="tenue=f1 f2 f5 f6 f7 | tenue=f1 f2 f3 f4 f5 f6" data-pasos-en="3 4" aria-label="Medidas de las sesiones: N 120, perdidos 0, media 8,84, mediana 7, moda 3, mínimo 2 y máximo 39"></figure>
+  <i class="ta-llave" data-paso="3" data-sale="ocultar" aria-hidden="true"></i>
+  <p class="ta-nota" id="tablas-alejan" data-paso="3" data-sale="ocultar">se alejan</p>
+  <p class="ta-frase" data-paso="4">La <b class="principal">media (8,8)</b> queda por encima de la <b class="secundario">mediana (7)</b>: unos pocos consultantes con muchas sesiones (hasta 39) la suben.</p>
+</section>
+
+<!-- D17 · La tabla por grupos (C4): la columna de la anterior se abre en tres (en el .js) -->
+<section class="diapositiva arriba ta-forma" id="tablas-d17" data-composicion="C4">
+  <h2>La tabla por grupos</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 2 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="actual">2 Tabla por grupos</li><li>3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="def-caja ta-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>comparar el centro</b> de una variable cuantitativa entre los grupos de una cualitativa.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li>Las mismas medidas, <b>una columna por grupo</b>; se comparan las medias y las medianas.</li>
+      <li>Si en un grupo la media se aleja de la mediana, <b>su media no lo representa bien</b>.</li>
+    </ul>
+  </div>
+  <h3 class="ta-preg" data-paso="2">¿Cambia el centro de un grupo a otro?</h3>
+  <figure class="tabla-esquema ta-tabla" id="tablas-grupos" data-esquema="DATOS.tablasEsq.porGrupo" data-llenar="DATOS.tablasEsq.grupos" data-paso="2"
+          data-estados="tenue=f1 f2 | tenue=f1 depresion adaptativo" data-pasos-en="3 4" aria-label="N, media y mediana de las sesiones por diagnóstico: ansiedad 50, 9,46 y 7; depresión 40, 10,9 y 10; adaptativo 30, 5,07 y 4"></figure>
+  <div class="guia-recuadro ta-rec" data-paso="3" data-sale="ocultar" data-guia="#tablas-grupos | tr:last-child td.c-depresion" data-margen="-4"></div>
+  <div class="grupo ta-dos">
+    <p class="ta-frase" id="tablas-f1" data-paso="3">Los consultantes con depresión tienen el <b>centro más alto</b> (<b class="secundario">mediana 10</b>).</p>
+    <p class="ta-frase" data-paso="4">En ansiedad, la <b class="principal">media (9,5)</b> se aleja de la <b class="secundario">mediana (7)</b>: unos pocos procesos largos la suben.</p>
+  </div>
+</section>
+
+<!-- D18 · La tabla por grupos en el programa (C13) -->
+<section class="diapositiva arriba ta-prog" id="tablas-d18" data-composicion="C13">
+  <h2>La tabla por grupos en el programa</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 2 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="actual">2 Tabla por grupos</li><li>3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="variantes ta-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <div class="ta-fila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 484px" data-recorte="728 508 440 416" data-regiones="separa 732 804 432 106" data-recuadro-en="1:separa" aria-label="Descriptivas de jamovi: sesiones en Variables y diagnostico en Separa por"><img src="medios/jamovi/consulta-grupos.png" width="2560" height="1600" alt="sesiones en Variables y diagnostico en Separa por"></figure>
+            <p class="ta-leer">Exploración → Descriptivas → «sesiones» a Variables y «diagnostico» a «Separa por»; en Estadísticas, Media y Mediana</p>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una fila por medida y, dentro de cada una, una línea por diagnóstico</p>
+          <div class="ta-pila" data-paso="2">
+            <figure class="pantalla" style="--ancho: 580px" data-recorte="1390 526 484 58" aria-label="Encabezado de la tabla: diagnostico y sesiones"><img src="medios/jamovi/consulta-grupos.png" width="2560" height="1600" alt="Encabezado de la tabla de jamovi"></figure>
+            <figure class="pantalla" style="--ancho: 580px" data-recorte="1390 906 484 304" data-regiones="diez 1758 1114 78 48" data-recuadro-en="3:diez" data-velo aria-label="Media por diagnóstico: 9.46, 10.9 y 5.07. Mediana: 7.00, 10.0 y 4.00"><img src="medios/jamovi/consulta-grupos.png" width="2560" height="1600" alt="Media y mediana por diagnóstico en jamovi"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">tapply(consulta$sesiones, consulta$diagnostico, mean)
+tapply(consulta$sesiones, consulta$diagnostico, median)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Un valor por diagnóstico, en orden alfabético</p>
+          <pre class="salida" data-paso="2">Adaptativo   Ansiedad  Depresión 
+  5.066667   9.460000  10.900000 
+Adaptativo   Ansiedad  Depresión 
+         4          7         <mark class="ta-m">10</mark> </pre>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta.groupby("diagnostico")["sesiones"].agg(["mean", "median"])</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una fila por diagnóstico y una columna por medida</p>
+          <pre class="salida" data-paso="2">                  mean  median
+diagnostico                   
+Adaptativo    5.066667     4.0
+Ansiedad      9.460000     7.0
+Depresión    10.900000    <mark class="ta-m">10.0</mark></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ta-misma" data-paso="3">la misma tabla en los tres programas</p>
+</section>

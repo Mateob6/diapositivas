@@ -17,7 +17,7 @@
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
     <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="g3-c4">
+  <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Gráfico de barras</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -33,11 +33,11 @@
     <div class="g3-caso-col">
       <div class="g3-d13-arriba" data-paso="2">
         <div class="g3-cabeza">
-          <p class="g3-pregunta">¿Cómo se ve de un vistazo?</p>
-          <p class="g3-caso">Se preguntó a <span class="mono">80</span> personas por su género musical favorito.</p>
+          <p class="co-pregunta">¿Cómo se ve de un vistazo?</p>
+          <p class="co-caso">Se preguntó a <span class="mono">80</span> personas por su género musical favorito.</p>
         </div>
         <figure class="tabla-esquema g3-tabla" id="g3-d13-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-                data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="46 22 32" data-ancho="430"
+                data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="48 20 32" data-ancho="430" data-letra="36"
                 data-filas="salsa reggaeton pop rock vallenato" data-llenar="DATOS.g3.musica.tabla"
                 aria-label="Tabla del género musical favorito: salsa 24 (30 %), reggaetón 20 (25 %), pop 16 (20 %), rock 12 (15 %) y vallenato 8 (10 %)"></figure>
       </div>
@@ -45,17 +45,19 @@
         <figure class="barras g3-barras" id="g3-d13-barras"
                 data-barras="DATOS.g3.musica.barras" data-apilar="no" data-orientacion="perilla" data-perilla="#g3-d13-giro"
                 data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %" data-rejilla="no"
-                data-ancho="600" data-grosor="40" data-alto="230" data-ancho-vertical="720"
+                data-ancho="620" data-grosor="38" data-alto="240" data-ancho-vertical="870"
                 data-tonos="tinta" data-tonos-barras="salsa=principal; reggaeton=secundario; pop=secundario; rock=tinta; vallenato=tenue"
                 aria-label="Barras separadas del género musical favorito, de mayor a menor, con su porcentaje: salsa 30 %, reggaetón 25 %, pop 20 %, rock 15 % y vallenato 10 %; un botón las gira"></figure>
-        <div class="perilla g3-perilla" id="g3-d13-giro" data-valor="horizontal" data-tutorial="vertical; horizontal" data-pasos="5 6">
-          <button type="button" data-valor="horizontal">Horizontales</button><button type="button" data-valor="vertical">Verticales</button>
-        </div>
       </div>
     </div>
   </div>
+  <div class="g3-boton" data-paso="3">
+    <div class="perilla g3-perilla" id="g3-d13-giro" data-valor="horizontal" data-tutorial="vertical; horizontal" data-pasos="5 6">
+      <button type="button" data-valor="horizontal">Horizontales</button><button type="button" data-valor="vertical">Verticales</button>
+    </div>
+  </div>
   <p class="guia-nota g3-nota" data-paso="4" data-sale="ocultar" data-guia="#g3-d13-barras" data-lado="arriba" data-alinear="inicio">ya van de mayor a menor</p>
-  <p class="guia-nota g3-nota" data-paso="5" data-sale="ocultar" data-guia="#g3-d13-giro" data-lado="derecha">La misma gráfica, girada</p>
+  <p class="guia-nota g3-nota" data-paso="5" data-sale="ocultar" data-guia="#g3-d13-giro" data-lado="abajo" data-alinear="fin" data-separa="1">La misma gráfica, girada</p>
 </section>
 
 <!-- D14 · El gráfico de barras en el programa (C13): jamovi en dos columnas (Pedir | Leer, con las capturas);
@@ -168,13 +170,13 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
     <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="g3-c12">
+  <div class="g3-c12 a-los-lados">
     <div class="g3-prompt" data-paso="1">
       <p>«Te paso la tabla de frecuencias de la variable género musical favorito (cualitativa nominal, <span class="mono">5</span> categorías, N = <span class="mono">80</span>). Haz un gráfico de barras horizontales con el porcentaje de cada categoría, de mayor a menor. Fondo blanco, sin cuadrícula fuerte, colores suaves aptos para daltonismo, el porcentaje al final de cada barra, un título que diga la conclusión, letra grande, en español. No cambies ni inventes datos. Entrégame la imagen y el código en R o en Python.»</p>
     </div>
     <div class="g3-foto" data-paso="1">
       <figure class="tabla-esquema g3-tabla" id="g3-d15-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-              data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="46 22 32" data-ancho="480" data-letra="34"
+              data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="46 22 32" data-ancho="530" data-letra="40"
               data-filas="salsa reggaeton pop rock vallenato" data-llenar="DATOS.g3.musica.tabla"
               aria-label="La tabla de la música para la foto: salsa 24 (30 %), reggaetón 20 (25 %), pop 16 (20 %), rock 12 (15 %) y vallenato 8 (10 %)"></figure>
     </div>
@@ -191,7 +193,7 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
     <li class="actual">4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="g3-c4">
+  <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Gráfico de torta</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -206,7 +208,7 @@ plt.show()</pre>
       </ul>
     </div>
     <div class="g3-caso-col">
-      <p class="g3-pregunta" data-paso="2">¿Qué parte del todo es cada una?</p>
+      <p class="co-pregunta" data-paso="2">¿Qué parte del todo es cada una?</p>
       <div class="g3-tortas">
         <div class="g3-torta-fila" data-paso="2">
           <figure class="g3-torta" id="g3-torta-crono" data-torta="cronotipo" data-cifras="si"
@@ -234,7 +236,7 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
     <li class="vista">4 Torta</li><li class="actual">5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="c18-c4">
+  <div class="c18-c4 a-los-lados">
     <div class="def-caja c18-def-caja" data-paso="1">
       <p class="def-nombre">Barras apiladas al 100 %</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -256,20 +258,20 @@ plt.show()</pre>
           <figure class="barras c18-barras" id="cruce-d18-bf"
                   data-barras="mujeres=DATOS.cruce4.barrasSexo.mujeres; hombres=DATOS.cruce4.barrasSexo.hombres"
                   data-paneles="mujeres=Mujeres | hombres=Hombres"
-                  data-apilar="100" data-leyenda="si" data-ancho="805" data-grosor-todo="84" data-rejilla="no"
+                  data-apilar="100" data-leyenda="si" data-ancho="740" data-grosor-todo="90" data-rejilla="no"
                   data-tonos-barras="animales=principal; alturas=secundario; volar=tinta; cerrados=tenue; sangre=claro"
                   data-estados="foco=animales | foco=alturas | foco=sangre | foco=no"
                   data-pasos-en="3 4 5 6"
                   aria-label="Barras apiladas al 100 %, una por sexo: mujeres, animales 40 %, alturas 15 %, volar 20 %, lugares cerrados 15 % y sangre e inyecciones 10 %; hombres, 20 %, 35 %, 20 %, 15 % y 10 %"></figure>
-          <p class="guia-nota c18-nota" data-paso="3" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-animales rect.barra" data-lado="abajo" data-alinear="inicio" data-separa="58">aquí cambian</p>
-          <p class="guia-nota c18-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-sangre rect.barra" data-lado="abajo" data-alinear="fin" data-separa="58">igual en los dos grupos</p>
+          <p class="guia-nota c18-nota" data-paso="3" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-animales rect.barra" data-lado="abajo" data-alinear="inicio" data-separa="68">aquí cambian</p>
+          <p class="guia-nota c18-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d18-bf" data-lado="abajo" data-alinear="fin" data-separa="2">igual en los dos grupos</p>
           <p class="c18-lectura" data-paso="6">Por fila se ve de un golpe dónde cambian los grupos: los <b class="principal">animales</b> (<span class="mono">40 %</span> frente a <span class="mono">20 %</span>) y las <b class="secundario">alturas</b> (<span class="mono">15 %</span> frente a <span class="mono">35 %</span>). Sangre e inyecciones queda igual (<span class="mono">10 %</span>).</p>
         </div>
         <div data-variante="columna" data-rotulo="Columna">
           <figure class="barras c18-barras" id="cruce-d18-bc"
                   data-barras="animales=DATOS.cruce4.barrasMiedo.animales; alturas=DATOS.cruce4.barrasMiedo.alturas; volar=DATOS.cruce4.barrasMiedo.volar; cerrados=DATOS.cruce4.barrasMiedo.cerrados; sangre=DATOS.cruce4.barrasMiedo.sangre"
                   data-paneles="animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones"
-                  data-apilar="100" data-decimales-todo="1" data-ancho="620" data-grosor-todo="44" data-rejilla="no"
+                  data-apilar="100" data-decimales-todo="1" data-ancho="530" data-grosor-todo="42" data-rejilla="no"
                   data-tonos-barras="mujeres=tinta; hombres=tenue"
                   aria-label="Barras apiladas al 100 %, una por miedo, partidas en mujeres y hombres: animales 66,7 % y 33,3 %; alturas 30 % y 70 %; volar, lugares cerrados y sangre e inyecciones 50 % y 50 %"></figure>
         </div>
@@ -285,7 +287,7 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
     <li class="vista">4 Torta</li><li class="vista">5 Apiladas</li><li class="actual">6 Histograma</li>
   </ol>
-  <div class="g3-c4">
+  <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Histograma</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -300,20 +302,20 @@ plt.show()</pre>
     </div>
     <div class="g3-caso-col">
       <div class="g3-cabeza" data-paso="2">
-        <p class="g3-pregunta">¿Y si la variable es una cantidad?</p>
-        <p class="g3-caso">Se preguntó a <span class="mono">80</span> personas cuántos minutos al día pasan en redes sociales. Con una cantidad no hay categorías: se agrupan los valores en intervalos.</p>
+        <p class="co-pregunta">¿Y si la variable es una cantidad?</p>
+        <p class="co-caso">Se preguntó a <span class="mono">80</span> personas cuántos minutos al día pasan en redes sociales. Con una cantidad no hay categorías: se agrupan los valores en intervalos.</p>
       </div>
       <div class="g3-d16-figuras">
         <div class="g3-tabla-caja" data-paso="4">
           <figure class="tabla-esquema g3-tabla" id="g3-d16-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-                  data-columnas="categoria=Minutos al día | f=<i>f</i> | pct=%" data-anchos="50 18 32" data-ancho="420"
+                  data-columnas="categoria=Minutos al día | f=<i>f</i> | pct=%" data-anchos="55 16 29" data-ancho="450" data-letra="34"
                   data-filas="i0 i30 i60 i90 i120 i150 i180" data-llenar="DATOS.g3.redes.tabla"
                   aria-label="Tabla de los minutos al día en redes en intervalos de 30: 0 a 30, 6 (7,5 %); 30 a 60, 14 (17,5 %); 60 a 90, 20 (25 %); 90 a 120, 18 (22,5 %); 120 a 150, 12 (15 %); 150 a 180, 6 (7,5 %); 180 a 210, 4 (5 %)"></figure>
         </div>
         <div class="g3-figura" data-paso="3">
           <figure class="grupos g3-hist" id="g3-d16-hist" data-valores="R=DATOS.redes.valores" data-nombres="R=Redes"
                   data-eje="Minutos al día" data-dominio="0 210" data-marcas="0 30 60 90 120 150 180 210" data-clase="30"
-                  data-ancho="416" data-alto-franja="290" data-vista="puntos" data-densidad="no" data-rotulo="Datos de ejemplo"
+                  data-ancho="520" data-nombres-en="arriba" data-alto-franja="205" data-vista="puntos" data-densidad="no" data-rotulo="Datos de ejemplo"
                   data-estados="vista=histograma" data-pasos-en="5"
                   aria-label="Los minutos al día en redes de 80 personas: una marca por persona sobre el eje de 0 a 210 que se vuelve un histograma con intervalos de 30 minutos: 6, 14, 20, 18, 12, 6 y 4"></figure>
         </div>
@@ -321,6 +323,7 @@ plt.show()</pre>
     </div>
   </div>
   <p class="guia-nota g3-nota" data-paso="3" data-sale="ocultar" data-guia="#g3-d16-hist" data-lado="arriba" data-alinear="inicio">una cantidad: no hay categorías</p>
-  <p class="guia-nota g3-nota" data-paso="4" data-sale="ocultar" data-guia="#g3-d16-tabla" data-lado="abajo" data-alinear="inicio">Ahora, en intervalos de 30 minutos</p>
-  <i data-paso="6" data-verbo="señalar" data-de="#g3-d16-hist g.histograma rect.barra:nth-of-type(3)" data-nota="ancho: el intervalo; alto: cuántos caen" data-lado="arriba"></i>
+  <p class="guia-nota g3-nota" data-paso="4" data-sale="ocultar" data-guia="#g3-d16-tabla" data-lado="arriba" data-alinear="inicio">Ahora, en intervalos de 30 minutos</p>
+  <i data-paso="6" data-verbo="señalar" data-de="#g3-d16-hist g.histograma rect.barra:nth-of-type(3)"></i>
+  <p class="guia-nota g3-nota" data-paso="6" data-guia="#g3-d16-hist" data-lado="arriba" data-alinear="fin">ancho: el intervalo; alto: cuántos caen</p>
 </section>

@@ -1,0 +1,51 @@
+/* 03-notas.css: D11 y la secuencia «notas» (D12 y D13). Solo variables de paleta.css. */
+
+/* ---------- D11: las notas a la izquierda; a la derecha, la tabla que se llena ---------- */
+#notas-d11 .no-frase { position: absolute; left: 140px; top: 226px; width: 1640px; max-width: none; margin: 0; font: 600 40px/1.3 var(--sans); }
+#notas-d11 .no-tabla { position: absolute; left: 140px; top: 340px; width: 720px; margin: 0; font-size: 42px; }
+#notas-d11 .no-tabla :is(th, td) { padding: 16px 12px; }
+#notas-d11 .no-tabla .num { text-align: right; }
+#notas-d11 .no-registro { position: absolute; left: 960px; top: 340px; width: 820px; margin: 0; }
+#notas-d11 .no-registro .registro-tabla thead th { font-size: 42px; padding: 16px 10px; }
+#notas-d11 .no-registro :is(thead th.esquina, tbody th) { font-size: 0; padding: 0; width: 10px; }
+#notas-d11 .no-registro .registro-tabla td { height: 200px; padding: 10px 24px; }
+#notas-d11 .no-registro .casilla-entrada { width: 100%; height: 110px; font: 700 80px/1 var(--sans); letter-spacing: -.03em; }
+#notas-d11 .no-registro .marca-comprobar { font-size: 44px; right: 12px; top: 10px; }
+
+/* ---------- D12: la recta y lo que usa cada medida a la izquierda; la tabla a la derecha ---------- */
+#notas .no-recta { margin: 0; }
+#notas-d12 .no-intro { position: absolute; left: 140px; top: 196px; width: 780px; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+#notas-d12 .no-cambio { position: absolute; left: 140px; top: 806px; width: 780px; max-width: none; margin: 0; font: 700 64px/1.1 var(--sans); letter-spacing: -.03em; text-align: center; }
+#notas-d12 .no-usos { position: absolute; left: 966px; top: 622px; width: 814px; margin: 0; }
+#notas-d12 .no-usos > p { max-width: none; margin: 0; font: 400 36px/1.28 var(--sans); transition: filter .4s; }
+#notas-d12 .no-usos > p + p { margin-top: 16px; }
+#notas-d12 .no-cambios { position: absolute; left: 960px; top: 196px; width: 820px; margin: 0; --te-letra: 34px; }
+#notas-d12 .no-cambios :is(.te-tabla, .te-tabla th, .te-tabla td) { font-size: 34px; }
+#notas-d12 .no-cambios .te-tabla :is(th, td) { padding: 8px 6px; vertical-align: middle; height: auto; }
+#notas-d12 .no-cambios td.c-media:not([data-tenue="si"]) { color: var(--principal); font-weight: 700; }
+#notas .no-tenue { filter: opacity(var(--atenuado)); }
+
+/* la columna de la medida que se nombra (pasos 8 a 10) */
+#notas-d12.ve-media .no-cambios :is(td, th).c-media { color: var(--principal) !important; font-weight: 700; }
+#notas-d12.ve-mediana .no-cambios :is(td, th).c-mediana { color: var(--secundario) !important; font-weight: 700; }
+#notas-d12.ve-moda .no-cambios :is(td, th).c-moda { color: var(--tinta) !important; font-weight: 700; }
+
+/* ---------- D13: la recta a todo el ancho; a la izquierda, lo que le pasa a cada medida ---------- */
+#notas-d13 .no-que { position: absolute; left: 140px; top: 196px; width: 1000px; max-width: none; margin: 0; font: 700 48px/1.2 var(--sans); letter-spacing: -.02em; }
+#notas-d13 .no-escala { position: absolute; right: 140px; top: 96px; margin: 0; font: 400 34px/1.2 var(--sans); color: var(--tinta-2); }
+#notas-d13 .no-lado { position: absolute; left: 140px; width: 560px; margin: 0; transition: filter .4s; }
+#notas-d13 .no-media { top: 330px; }
+#notas-d13 .no-mediana { top: 630px; }
+#notas-d13 .no-lado > p { max-width: none; margin: 0; font: 400 38px/1.32 var(--sans); }
+#notas-d13 .no-lado > p:first-child { margin-bottom: 14px; font-size: 44px; line-height: 1.2; font-weight: 600; }
+:is(body.imprimir, body.desplazar) #notas .no-tenue { filter: none; }
+:is(body.imprimir, body.desplazar) #notas-d12 .no-cambios [data-tenue="si"] { color: var(--tinta); }
+:is(body.imprimir, body.desplazar) #notas-d12 .no-cambios td.c-media { color: var(--principal) !important; font-weight: 700; }
+#notas-d13 .no-flechas { position: absolute; left: 1380px; top: 296px; width: 270px; height: 100px; margin: 0; pointer-events: none; }
+#notas-d13 .no-flechas path { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+#notas-d13 .no-flechas circle { fill: currentColor; }
+#notas-d13 .no-flechas text { fill: currentColor; font: 700 34px var(--sans); dominant-baseline: central; }
+#notas-d13 .no-f-media { color: var(--principal); }
+#notas-d13 .no-f-mediana { color: var(--secundario); }
+#notas-d11 .registro-ejemplo { display: none; }
+#notas-d11 .registro-borrar { font-size: 34px; }

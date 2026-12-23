@@ -16,7 +16,7 @@
 <section class="secuencia" id="contar-medir">
   <div class="escenario">
     <!-- D4: contar con los dedos y medir con una regla (GAP-local en 3D) -->
-    <figure class="cm-mano" id="contar-medir-mano" data-pasos-en="1.1 1.2 1.3 1.4" data-sale-en="2.0" data-sale="ocultar"
+    <figure class="conteo-medida3d cm-mano" id="contar-medir-mano" data-estados="atenuar=medida | contar=4 | atenuar=conteo | medir=si" data-pasos-en="1.1 1.2 1.3 1.4" data-sale-en="2.0" data-sale="ocultar"
             aria-label="A la izquierda, una mano levanta un dedo por cada una de cuatro personas. A la derecha, la escuadra de una regla vertical baja hasta la cabeza de una persona y queda entre dos marcas"></figure>
 
     <!-- la recta discreta: los hermanos (D5), encabezado de su bandeja (D6), contraste al 60 % (D7 y D8) y regla (D9).
@@ -32,7 +32,7 @@
     <figure class="medida cm-recta" id="contar-medir-cont" data-esquema="DATOS.medidas.nota" data-ancho="780" data-en="4.0"
             data-estados="resaltar=2 3 | resaltar=no | marca=n:4,0>4,5>3,8>4,25 | dominio=4 5; marca=n:4,15 | dominio=4,1 4,2; marca=n:4,152 | dominio=no; arrastrar=n | atenuar=todo | atenuar=no; foco=regla | foco=no"
             data-pasos-en="4.2 4.3 4.4 4.5 4.6 4.7 6.1 6.2 6.3"
-            data-clase-en="5.0:cm-sin-marca 6.0:-cm-sin-marca"
+            data-clase-en="4.5:cm-lupa 4.6:cm-lupa2 4.7:-cm-lupa 4.7:-cm-lupa2 5.0:cm-sin-marca 6.0:-cm-sin-marca"
             aria-label="Recta de 0 a 5 con décimas y una marca que se desliza sin saltos y muestra su valor con decimales"></figure>
 
     <!-- D5: la fila de los hermanos, sobre la recta (pieza propia; el .js la dibuja y la mueve en los momentos 2.3 y 2.4) -->
@@ -80,7 +80,7 @@
         <li>No hay 2,5 personas.</li>
       </ul>
     </div>
-    <i class="separador" data-paso="3" style="--x: 960px; --y: 290px; --alto: 700px"></i>
+    <i class="separador" data-paso="3" style="--x: 988px; --y: 290px; --alto: 660px"></i>
     <div class="cm-v cm-v-der" data-paso="3">
       <p class="cm-tit">Magnitud</p>
       <ul class="lista">

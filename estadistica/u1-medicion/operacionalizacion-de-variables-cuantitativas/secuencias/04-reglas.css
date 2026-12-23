@@ -1,38 +1,42 @@
-/* S5-reglas (D20 y D21): una caja fija del escenario (140 185 1640 815) y cada figura en px, a la derecha de las viñetas.
-   Las rectas van a su tamaño (data-ancho = ancho en px: letra de 26 px o más). */
+/* S5-reglas (D20 y D21), en el estilo «a los lados» (23 dic): una caja fija del escenario (140 185 1640 815) y cada figura en
+   px, a la derecha de las viñetas. */
 #reglas > .escenario { pointer-events: none; }
 #reglas > .escenario > figure.rg-viva { pointer-events: auto; }
-#reglas > .diapositiva > h2 { margin-bottom: 22px; }
+#reglas > .diapositiva > h2 { margin-bottom: 0; }
 
-#reglas > .escenario > figure.medida { position: absolute; right: auto; bottom: auto; left: 760px; width: 880px; height: auto; margin: 0; }
+#reglas > .escenario > figure.medida { position: absolute; right: auto; bottom: auto; left: 740px; width: 900px; height: auto; margin: 0; }
 #reglas > .escenario > figure.medida > svg.d-svg { height: auto; }
-#reglas > .escenario > figure.rg-arriba { top: 60px; }
-#reglas > .escenario > figure.rg-abajo { top: 420px; }
-#reglas > .escenario > figure.rg-medio { top: 190px; }
-#reglas > .escenario > figure.rg-aciertos { top: 190px; }
-#reglas > .escenario > figure.rg-edad { left: 545px; top: 210px; width: 980px; }   /* 14 dic: más grande (el dibujo de 880 a 980 px); a su derecha va la flecha de vuelta */
+#reglas > .escenario > figure.rg-arriba { top: 90px; }
+#reglas > .escenario > figure.rg-abajo { top: 480px; }
+#reglas > .escenario > figure.rg-medio { top: 330px; }
+#reglas > .escenario > figure.rg-aciertos { top: 200px; }
+#reglas > .escenario > figure.rg-edad { left: 640px; top: 190px; width: 900px; }   /* a su derecha va la flecha de vuelta */
 
 /* las notas cortas de cada recta (una por regla) y el rótulo de los datos de ejemplo */
-#reglas > .escenario > .rg-nota { position: absolute; left: 760px; width: 880px; max-width: none; margin: 0; font: 400 30px/1.2 var(--sans); color: var(--tinta); }
+#reglas > .escenario > .rg-nota { position: absolute; left: 740px; width: 900px; max-width: none; margin: 0; font: 600 40px/1.2 var(--sans); letter-spacing: -.012em; color: var(--tinta); }
 #reglas > .escenario > .rg-nota b { color: var(--principal); }
 #reglas > .escenario > .rg-nota.rg-baja { filter: opacity(var(--atenuado, .6)); }
-#reglas > .escenario > .rg-nota-anio { top: 14px; }
-#reglas > .escenario > .rg-nota-dinero { top: 374px; }
-#reglas > .escenario > .rg-nota-conteo { top: 140px; }
-#reglas > .escenario > .rg-nota-memoria { top: 420px; }
-#reglas > .escenario > .rg-ejemplo { position: absolute; left: 760px; top: 640px; width: 880px; max-width: none; margin: 0; text-align: right;
-  font: 400 26px/1.2 var(--sans); color: var(--tinta-2); }
+#reglas > .escenario > .rg-nota-anio { top: 41px; }
+#reglas > .escenario > .rg-nota-dinero { top: 430px; }
+#reglas > .escenario > .rg-nota-conteo { top: 130px; }
+#reglas > .escenario > .rg-nota-memoria { top: 470px; }
+#reglas > .escenario > .rg-ejemplo { position: absolute; left: 740px; top: 640px; width: 900px; max-width: none; margin: 0; text-align: right;
+  font: 400 34px/1.2 var(--sans); color: var(--tinta-2); }
 
-/* D21.1: como medida de la memoria, el candado se va (la raya del cero se queda) */
-#reglas > .escenario > figure.rg-aciertos .cerrojo { transition: opacity .35s; }
-#reglas > .escenario > figure.rg-aciertos.rg-sin-candado .cerrojo { opacity: 0; }
+/* D21.1: como medida de la memoria, el candado se va (la raya del cero se queda): candado=no de figure.medida (motor, 14 dic) */
 
 /* crea local: la flecha de vuelta de los rangos a la recta (la tacha NEGAR); la caja de la recta de la edad y 100 px más a la derecha */
-#reglas > .escenario > svg.rg-vuelta { position: absolute; left: 545px; top: 210px; width: 1091px; height: 334px; right: auto; bottom: auto; margin: 0; }   /* la escala de la recta: 980/880 */
+#reglas > .escenario > svg.rg-vuelta { position: absolute; left: 640px; top: 190px; width: 1002px; height: 307px; right: auto; bottom: auto; margin: 0; }   /* la escala de la recta: 900/880 */
 #reglas > .escenario > svg.rg-vuelta path.flecha { stroke: var(--tinta); stroke-width: 5; fill: none; }
 #reglas > .escenario > svg.rg-vuelta rect.rg-cruce { fill: none; stroke: none; }
 
-/* las viñetas a la izquierda (columna lateral: 32 px) */
-#reglas .rg-lado { position: absolute; left: 140px; top: 185px; width: 570px; margin: 0; }
-#reglas .rg-lado > li { font-size: 32px; line-height: 1.34; }
-#reglas .rg-lado > li + li { margin-top: 22px; }
+/* las reglas, a la izquierda */
+#reglas .rg-lado { position: absolute; left: 140px; top: 226px; width: 640px; max-width: none; margin: 0; }
+#reglas .rg-lado > li { padding-left: 0; font-size: 40px; line-height: 1.32; }
+#reglas .rg-lado > li::before { content: none; }
+#reglas .rg-lado > li + li { margin-top: 36px; }
+#reglas-d20 .rg-lado { top: 250px; }
+#reglas-d20 .rg-lado > li { font-size: 42px; }
+#reglas-d21 .rg-lado { width: 580px; }
+#reglas-d21 .rg-lado > li { font-size: 36px; line-height: 1.27; }
+#reglas-d21 .rg-lado > li + li { margin-top: 26px; }

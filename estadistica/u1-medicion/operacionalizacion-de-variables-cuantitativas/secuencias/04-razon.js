@@ -11,7 +11,7 @@
   if (!M || !gsap) return;
   /* left, top, width, height en cada diapositiva de la secuencia (1 = D16, 3 = D18 y D19) */
   /* 14 dic: el diagrama solo va en la D16 (la D17 de la web); se oculta en la D17 y no vuelve */
-  const TIPOS = { 1: { left: 640, top: 0, width: 1000, height: 330 } };
+  const TIPOS = { 1: { left: 800, top: -95, width: 840, height: 290 }   /* 23 dic: sube junto al título, que es corto */ };
   const apagar = (sec, tl, at) => tl.call(() => sec.querySelectorAll('[data-v-creado]:not(svg.v-capa)').forEach(e => gsap.set(e, { opacity: 0 })), null, at);
 
   /* ═════════ la prueba de tiempo de reacción (D17) ═════════ */

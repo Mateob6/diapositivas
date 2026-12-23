@@ -1,0 +1,82 @@
+/* 01-apertura.css: D2 a D6. Solo variables de paleta.css. Las reglas con body.imprimir y body.desplazar son la lectura
+   (PDF y celular): ahí vuelve lo que en vivo salió por relevo. */
+
+/* ---------- D2: la pregunta y las pastillas, y después el árbol solo, a todo el ancho ---------- */
+#apertura-d2 .ap-abre { position: absolute; left: 0; top: 0; width: 1920px; margin: 0; }
+#apertura-d2 .ap-ancla { position: absolute; left: 140px; top: 216px; width: 1640px; max-width: none; margin: 0; font-size: 80px; line-height: 1.14; }
+#apertura-d2 .ap-subs { position: absolute; left: 140px; top: 660px; width: 1640px; flex-flow: row wrap; justify-content: center; gap: 24px 26px; }
+#apertura-d2 .ap-arbol { position: absolute; left: 140px; top: 120px; width: 1640px; height: 800px; margin: 0; display: flex; align-items: center; }
+#apertura-d2 .ap-arbol > svg { width: 1640px; max-height: 800px; margin: 0; }
+:is(body.imprimir, body.desplazar) #apertura-d2 > h2 { display: none; }
+:is(body.imprimir, body.desplazar) #apertura-d2 :is(.ap-abre, .ap-ancla, .ap-ancla *, .ap-subs, .ap-subs > li) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-ancla { top: 60px; font-size: 40px; letter-spacing: -.01em; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-subs { top: 172px; gap: 10px 14px; --letra-pastillas: 26px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-subs > li { padding: 5px 20px 7px; border-width: 2px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol { top: 290px; height: 690px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol > svg { max-height: 690px; }
+
+/* ---------- D3: la ficha a la izquierda y la lámina, grande, a la derecha ---------- */
+#apertura-d3 { --ej-y: 236px; --ej-lamina: 880px; }
+#apertura-d3 .ap-consigna { position: absolute; left: 140px; top: 236px; width: 700px; margin: 0; font: 600 42px/1.3 var(--sans); }
+#apertura-d3 .ej-lamina { aspect-ratio: 880 / 700; }
+#apertura-d3 .ej-ficha { margin-top: 96px; }
+#apertura-d3 .ap-caso-2 .ej-lamina img { animation: none; } /* el acercamiento cortaría a la mujer del borde izquierdo */
+#apertura-d3 .ej-par :is(.ej-cats, .ej-escala) { font-size: 38px; line-height: 1.36; }
+#apertura-d3 .ej-par .ej-cats { margin-top: 28px !important; }
+#apertura-d3 .ej-par .ej-cats b { font-size: 1.25em; color: var(--principal); }
+#apertura-d3 .ej-par .ej-escala b { font-size: 46px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 { --ej-lamina: 440px; --ej-y: 310px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-1 { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-1 * { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-2 { top: 660px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-lamina { aspect-ratio: 440 / 320; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha { margin-top: 0; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-variable { font-size: 46px; margin-top: 0 !important; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-cats { margin-top: 12px !important; font-size: 34px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-escala { margin-top: 14px !important; padding-top: 12px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-escala b { font-size: 38px; }
+
+/* ---------- D4: el estudio y, en su lugar, la pregunta; a la derecha, la base ---------- */
+#apertura-d4 .ap-izq { position: absolute; left: 140px; top: 226px; width: 800px; margin: 0; }
+#apertura-d4 .ap-izq p { max-width: none; margin: 0; }
+#apertura-d4 .ap-izq p + p { margin-top: 34px; }
+#apertura-d4 #apertura-estudio, #apertura-d4 #apertura-importa { transition: filter .4s; }
+#apertura-d4 .ap-pregunta-caso { position: absolute; left: 0; top: 0; width: 800px; margin: 0; }
+#apertura-d4 .ap-pregunta-caso .ap-grande { font: 700 64px/1.14 var(--sans); letter-spacing: -.026em; }
+#apertura-d4 .ap-base { position: absolute; left: 1000px; top: 222px; width: 780px; }
+#apertura-d4 .ap-pie-base { position: absolute; left: 1000px; top: 922px; width: 780px; margin: 0; font-size: 26px; line-height: 1.25; color: var(--tinta-2); }
+#apertura-d4 .ap-tenue { filter: opacity(var(--atenuado)); }
+:is(body.imprimir, body.desplazar) #apertura-d4 :is(.ap-estudio, .ap-estudio p) { opacity: 1 !important; visibility: visible !important; filter: none; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq p { font-size: 34px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq p + p { margin-top: 24px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-pregunta-caso { position: static; margin-top: 36px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-pregunta-caso .ap-grande { font-size: 44px; }
+
+/* ---------- D5: la bifurcación a la izquierda; las frases a la derecha, en dos bloques ---------- */
+#apertura-d5 .ap-bifurca { position: absolute; left: 140px; top: 236px; width: 625px; height: 690px; margin: 0; display: flex; align-items: center; }
+#apertura-d5 .ap-bifurca > svg { width: 625px; max-height: 690px; margin: 0; }
+#apertura-d5 .ap-celular { position: absolute; left: 800px; top: 390px; width: 980px; max-width: none; margin: 0; font: 400 46px/1.36 var(--sans); }
+#apertura-d5 .ap-frases { position: absolute; left: 800px; top: 226px; width: 980px; margin: 0; }
+#apertura-d5 .ap-bloque { position: absolute; left: 0; top: 0; width: 980px; margin: 0; }
+#apertura-d5 #apertura-dos { top: 366px; }
+#apertura-d5 .ap-bloque > * { transition: filter .4s, color .4s; }
+#apertura-d5 .ap-rotulo { margin: 0; font-size: 38px; color: var(--principal); }
+#apertura-d5 .ap-frase { max-width: none; margin: 16px 0 0; font: 400 36px/1.3 var(--sans); }
+#apertura-d5 .ap-tenue { filter: opacity(var(--atenuado)); }
+#apertura-d5 .ap-rotulo.ap-tenue { color: var(--tinta); }
+#apertura-d5 .ap-sep { --x: 800px; --y: 568px; --ancho: 980px; }
+:is(body.imprimir, body.desplazar) #apertura-d5 .ap-tenue { filter: none; }
+:is(body.imprimir, body.desplazar) #apertura-d5 .ap-bifurca { height: 330px; }
+:is(body.imprimir, body.desplazar) #apertura-d5 .ap-bifurca > svg { max-height: 330px; }
+:is(body.imprimir, body.desplazar) #apertura-d5 .ap-celular { left: 140px; top: 590px; width: 580px; font-size: 34px; opacity: 1 !important; visibility: visible !important; }
+
+/* ---------- D6: a color pleno; arriba las tres medidas, grandes, y abajo las cuatro formas ---------- */
+#apertura-d6 > h2 { font-size: 120px; }
+#apertura-d6 .mini-grilla { width: 1640px; gap: 40px; }
+#apertura-d6 .ap-medidas { margin-top: 64px; }
+#apertura-d6 .ap-formas { margin-top: 56px; }
+#apertura-d6 .mini-tarjeta { min-height: 0; align-items: flex-start; padding: 20px 0 0; border-top: 6px solid var(--tinta); }
+#apertura-d6 .ap-formas .mini-tarjeta { border-top-width: 3px; }
+#apertura-d6 .mini-nombre { white-space: normal; text-align: left; }
+#apertura-d6 .ap-medidas .mini-nombre { font-size: 72px; letter-spacing: -.03em; }
+#apertura-d6 .ap-formas .mini-nombre { font-size: 38px; }

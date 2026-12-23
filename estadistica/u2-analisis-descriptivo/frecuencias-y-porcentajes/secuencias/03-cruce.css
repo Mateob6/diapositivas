@@ -1,69 +1,49 @@
-/* 03-cruce.css: forma 2, la tabla de contingencia (D17 y D19; S4-cruce, los miedos por sexo). Todo bajo .cruce (diapositivas
-   sueltas con id cruce-dN). Los comunes valen también para la D18 (04-graficar) y la D20 (05-reporte), que llevan .cruce.
-   Colores solo de paleta.css: principal = animales, secundario = alturas. */
+/* 03-cruce.css: forma 2, la tabla de contingencia (D13 y D14; los miedos por sexo), en el estilo «a los lados». Todo bajo .cruce
+   (diapositivas sueltas con id cruce-dN). Los comunes valen también para la D19 (04-graficar) y la D21 (05-reporte), que llevan
+   .cruce. Colores solo de paleta.css: principal = animales, secundario = alturas. */
 
 /* ---- comunes ---- */
 .cruce .guia-nota, .cruce .guia-recuadro { margin: 0; }
-.cruce .cruce-tabla .te-tabla th, .cruce .cruce-tabla .te-tabla td { padding-left: 10px; padding-right: 10px; }
+.cruce .guia-nota { font-size: 36px; }
 .cruce .cruce-tabla .te-tabla th { vertical-align: bottom; }
-.cruce .cruce-tabla .te-tabla td:not(.c-sexo), .cruce .cruce-tabla .te-tabla th:not(.c-sexo) { text-align: right; }
+.cruce .cruce-tabla .te-tabla :is(th, td):not(.c-sexo) { text-align: right; }
 /* el foco de alturas va en el secundario (un color, un significado: alturas es el secundario en toda la secuencia) */
 .cruce .cruce-tabla [data-borde].c-alturas {
   box-shadow: inset 0 var(--ba) 0 var(--secundario), inset 0 calc(-1 * var(--bb)) 0 var(--secundario),
               inset var(--bi) 0 0 var(--secundario), inset calc(-1 * var(--bd)) 0 0 var(--secundario); }
-.cruce .cruce-tabla th.c-alturas[data-foco="si"], .cruce .cruce-tabla td.c-alturas[data-foco="si"] { color: var(--secundario); }
+.cruce .cruce-tabla :is(th, td).c-alturas[data-foco="si"] { color: var(--secundario); }
 .cruce .cruce-tabla td.c-animales[data-foco="si"] { color: var(--principal); }
 
-/* ---- D17 · C4: el cuadro a la izquierda (x = 140, 620 px); la pregunta, el caso y la tabla de 900 px a la derecha (800 a 1780) ---- */
-.cruce-d17 .c17-c4 { display: grid; grid-template-columns: 620px 980px; column-gap: 40px; align-items: start; }
-.cruce-d17 .c17-def-caja .lista { max-width: none; }
-.cruce-d17 .c17-lista > li { padding-left: 36px; }
-.cruce-d17 .c17-lista > li + li { margin-top: 12px; }
-.cruce-d17 .c17-intro > * + * { margin-top: 8px; }
-.cruce-d17 .c17-pregunta { margin: 0; font: 600 34px/1.28 var(--sans); color: var(--tinta); }
-.cruce-d17 .c17-caso { margin: 0; font: 400 30px/1.38 var(--sans); color: var(--tinta); }
-/* ronda 3: la columna llena el alto del cuerpo (240 a 980) y la tabla, a 980 px y 32 px, queda centrada en lo que deja la pregunta */
-/* 18 dic: las dos columnas centradas en el alto (antes el cuadro quedaba arriba y 168 px vacíos abajo); la caja de 680 px
-   deja más aire abajo que arriba, como el centro óptico del motor. Fila y Columna miden lo mismo: nada salta al cambiar. */
-.cruce-d17 .c17-c4 { align-items: center; height: 680px; }
-.cruce-d17 .c17-def-caja { align-self: center; }
-.cruce-d17 .c17-der { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-.cruce-d17 .c17-tabla { margin: 28px 0 0; padding-bottom: 0; }
-/* 18 dic: en «Columna», «100 %» de Volar se partía en dos líneas y la tabla crecía; las cifras van en una línea */
-.cruce-d17 .cruce-tabla .te-tabla td { white-space: nowrap; }
-/* 18 dic (verificación de Gemini): con las cifras en una línea, «Animales» y «Hombres» se salían 2 px de su celda y el recuadro
-   guía los cortaba; el relleno lateral de las celdas baja de 10 a 6 px y las columnas ganan holgura, sin achicar la letra */
-.cruce-d17 .cruce-tabla .te-tabla :is(th, td) { padding-left: 6px; padding-right: 6px; }
-.cruce-d17 .c17-variantes .variantes-pestanas { margin-bottom: 14px; }
-.cruce-d17 .cruce-tabla { margin: 0; }
-.cruce-d17 .cruce-tabla .te-tabla { margin-top: 0; }
-.cruce-d17 .cruce-tabla .te-tabla th, .cruce-d17 .cruce-tabla .te-tabla td { padding-top: 12px; padding-bottom: 12px; height: auto; }
+/* ---- D13: la definición, angosta | la pregunta, el caso y la tabla con su botón. Fila y Columna miden lo mismo ---- */
+.cruce-d17 > .a-los-lados { --izq: 500px; --hueco: 44px; }
+#lienzo .cruce-d17 .def-caja { padding: 24px 26px 26px; }
+.cruce-d17 .c17-tabla { margin: 26px 0 0; }
+.cruce-d17 .c17-variantes .variantes-pestanas { margin-bottom: 10px; }
+.cruce-d17 .cruce-tabla, .cruce-d17 .cruce-tabla .te-tabla { margin: 0; }
+.cruce-d17 .cruce-tabla .te-raiz { margin: 0; }
+.cruce-d17 .cruce-tabla .te-tabla :is(th, td) { padding: 18px 7px; height: auto; vertical-align: middle; letter-spacing: -.02em; }
+.cruce-d17 .cruce-tabla .te-tabla th { padding: 8px 7px; vertical-align: bottom; line-height: 1.14; }
+.cruce-d17 .cruce-tabla .te-tabla td { white-space: nowrap; }   /* una cifra con su % no se parte */
 
-/* ---- D19 · C13: jamovi en dos columnas; R y Python, Pedir arriba y Leer abajo. Pedir y Leer van en relevo:
-        los porcentajes (paso 3 y 4) toman el lugar de las cuentas (paso 1 y 2) ---- */
-.cruce-d19 .procedimiento.c19-proc-jamovi, .cruce-d19 .procedimiento.c19-proc-codigo { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+/* ---- D14: jamovi, Pedir angosto a la izquierda y Leer, grande, a la derecha; R y Python, Pedir arriba y Leer abajo. Pedir y Leer
+        van en relevo: los porcentajes (paso 3 y 4) toman el lugar de las cuentas (paso 1 y 2) ---- */
+#lienzo .cruce-d19 > .c19-programa { top: 248px; }
+.cruce-d19 .c19-programa > .variantes-pestanas { margin-bottom: 14px; }
+#lienzo .cruce-d19 .c19-proc-jamovi { grid-template-columns: 400px minmax(0, 1fr); column-gap: 40px; }
+#lienzo .cruce-d19 .c19-proc-codigo { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
 .cruce-d19 .c19-cap { position: relative; flex: none; }
 .cruce-d19 .c19-cap figure.pantalla { margin: 0; width: 100%; }
-/* jamovi (ronda 2, E2): Pedir en una columna angosta a la izquierda (la ruta y, debajo, su captura) y Leer a la derecha (la
-   tabla y, debajo, su lectura), para que Pedir no deje media fila vacía */
-.cruce-d19 .procedimiento.c19-proc-jamovi { grid-template-columns: 470px minmax(0, 1fr); column-gap: 40px; }
-.cruce-d19 .c19-proc-jamovi .c19-pedir-1 { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-.cruce-d19 .c19-proc-jamovi .c19-pedir-1 .proc-ruta { width: 470px; margin: 0; }
-.cruce-d19 .c19-proc-jamovi .c19-pct .c19-anidada { display: block; }
-.cruce-d19 .c19-proc-jamovi .c19-pct .c19-anidada > [data-variante] { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-.cruce-d19 .c19-proc-jamovi .c19-pct .c19-anidada > [data-variante][hidden] { display: none; }
-.cruce-d19 .c19-proc-jamovi .c19-pct .proc-ruta { margin: 0; }
-.cruce-d19 .c19-cap-dialogo { width: 470px; }
-.cruce-d19 .c19-cap-celdas { width: 300px; }
-/* ronda 3: el procedimiento se centra en el alto que queda bajo las pestañas (hasta y ≈ 1000), con más aire entre partes */
-.cruce-d19 .c19-programa > [data-variante] > .procedimiento { min-height: 680px; align-content: center; }
-.cruce-d19 .c19-proc-jamovi .c19-pedir-1, .cruce-d19 .c19-proc-jamovi .c19-leer-pct { gap: 28px; }
-.cruce-d19 .c19-cap-cuentas { width: 990px; }
-.cruce-d19 .c19-proc-jamovi .c19-leer-pct { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
-.cruce-d19 .c19-proc-jamovi .c19-leer-pct > .proc-ruta { order: 2; margin: 0; }
+.cruce-d19 .c19-cap-dialogo { width: 400px; }
+.cruce-d19 .c19-cap-celdas { width: 360px; }
+.cruce-d19 .c19-proc-jamovi :is(.c19-cap-cuentas, .c19-cap-tabla) { width: 1200px; }
+.cruce-d19 .c19-proc-jamovi .c19-leer-pct { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+#lienzo .cruce-d19 .c19-proc-jamovi .c19-leer-pct > .proc-ruta { order: 2; margin: 0; font-size: 38px; }
 .cruce-d19 .c19-proc-jamovi .c19-leer-pct > .c19-anidada { flex: none; }
-.cruce-d19 .c19-proc-jamovi .c19-anidada [data-variante] .c19-cap-tabla { width: 1130px; }
-.cruce-d19 .c19-proc-jamovi .c19-cap-cuentas { width: 1130px; }
-.cruce-d19 .c19-sin-pestanas > .variantes-pestanas { display: none; }
-.cruce-d19 pre.codigo, .cruce-d19 pre.salida { margin: 0; }
-.cruce-d19 .c19-proc-codigo .proc-ruta { margin-bottom: 10px; color: var(--tinta-2); }
+#lienzo .cruce-d19 .c19-anidada > .variantes-pestanas { margin-bottom: 12px; }
+#lienzo .cruce-d19 .c19-sin-pestanas > .variantes-pestanas { display: none; }
+#lienzo .cruce-d19 .c19-proc-codigo .proc-ruta { margin-bottom: 10px; }
+.cruce-d19 pre { width: fit-content; }
+#lienzo .cruce-d19 pre.salida { padding: 10px 22px; line-height: 1.26; letter-spacing: -.02em; }
+#lienzo .cruce-d19 .c19-proc-codigo .c19-pedir > pre.codigo { padding: 12px 22px; line-height: 1.34; }
+/* las notas que ya salieron no se imprimen: en inglés una quedaba fuera de la hoja y encogía todo el PDF */
+body.imprimir .c17-nota[data-sale="ocultar"] { display: none; }

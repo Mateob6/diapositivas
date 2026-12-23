@@ -10,6 +10,7 @@
 @import url("senderos.css");
 @import url("camara.css");
 @import url("interaccion.css");
+@import url("estilo-lados.css");   /* solo actúa con <html data-estilo="lados"> (22 dic) */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--fondo); }
@@ -250,6 +251,7 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 
 /* ---------- referencias APA (sangría francesa) ---------- */
 .referencias { list-style: none; max-width: 1500px; }
+.diapositiva.referencias { max-width: none; }   /* la clase va también en la sección, y la angostaba (el pie se montaba en el PDF) */
 .referencias > li { font: 400 28px/1.45 var(--sans); padding-left: 1.5em; text-indent: -1.5em; }
 .referencias > li + li { margin-top: 18px; }
 
@@ -380,6 +382,7 @@ body:not(.imprimir):not(.desplazar) #lienzo > .diapositiva:not(.on) * { visibili
    Las medidas son las del taller (900 px y el resto, 64 px de hueco); --proc-izq cambia el ancho de la izquierda. */
 [data-composicion="C13"] .procedimiento { display: grid; grid-template-columns: var(--proc-izq, 900px) minmax(0, 1fr); column-gap: 64px; margin-top: 26px; align-items: start; }
 [data-composicion="C13"] .procedimiento > .proc-col { min-width: 0; }
+[data-composicion="C13"] .procedimiento.en-codigo { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }   /* 23 dic: código y salida de texto, uno bajo el otro */
 :where([data-composicion="C13"] .proc-col) > :where(* + *) { margin-top: 0; }
 [data-composicion="C13"] .proc-cab { margin: 0 0 12px; font: 600 26px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
 [data-composicion="C13"] .proc-ruta { margin: 0 0 18px; font: 400 32px/1.35 var(--sans); }

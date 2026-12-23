@@ -1,0 +1,117 @@
+/* 05-graficos.css: D19 a D23. Solo variables de paleta.css. El contador y el aspecto de .gr-prog están en 04-tablas.css.
+   body.imprimir y body.desplazar: la lectura (PDF y celular). */
+.gr-def { position: absolute; left: 140px; top: 280px; }
+.gr-def .lista > li { font-size: 36px; line-height: 1.3; }
+.gr-preg { position: absolute; margin: 0; }
+#lienzo .gr-forma .gr-preg { font: 700 44px/1.14 var(--sans); letter-spacing: -.02em; }
+.gr-texto { max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+
+/* ---------- D19: el caso, la apuesta y las cifras, uno a la vez sobre el histograma ---------- */
+#graficos-d19 .gr-def { width: 700px; }
+#graficos-d19 .gr-preg { left: 890px; top: 280px; width: 890px; }
+#graficos-d19 .gr-texto { position: absolute; left: 890px; top: 344px; width: 890px; }
+#graficos-d19 .gr-apuesta { font: 700 48px/1.2 var(--sans); letter-spacing: -.02em; color: var(--principal); }
+#graficos-d19 .gr-hist { position: absolute; left: 890px; top: 470px; width: 890px; margin: 0; }
+.gr-nota { position: absolute; margin: 0; font: 700 34px/1.15 var(--sans); white-space: nowrap; color: var(--secundario); }
+.gr-cola { position: absolute; margin: 0; }
+.gr-cola > p { margin: 0 0 0 -110px; max-width: none; text-align: right; font: 700 34px/1.15 var(--sans); }
+.gr-cola > i { display: block; height: 16px; margin-top: 10px; border: 5px solid var(--tinta); border-bottom: 0; border-radius: 10px 10px 0 0; }
+
+/* ---------- D20: la barra al centro y su lectura a la derecha ---------- */
+#graficos-d20 .gr-def { width: 560px; }
+#graficos-d20 .gr-preg { left: 760px; top: 280px; width: 1020px; font-size: 42px; }
+#graficos-d20 .gr-barras { position: absolute; left: 760px; top: 350px; width: 640px; margin: 0; }
+#graficos-d20 .gr-lado { position: absolute; left: 1430px; top: 356px; width: 350px; margin: 0; }
+#graficos-d20 .gr-comparan { margin-top: 26px; }
+#graficos-d20 .gr-ojo { position: absolute; left: 0; top: 0; }
+#graficos-d20 .gr-fuente { position: absolute; left: 760px; top: 902px; width: 640px; max-width: none; margin: 0; font: 400 34px/1.25 var(--sans); color: var(--tinta-2); }
+#graficos-d20 .gr-iguales, #graficos-d20 .gr-repartidos { position: absolute; margin: 0; font: 700 36px/1 var(--sans); white-space: nowrap; }
+#graficos-d20 .gr-guia line { stroke: var(--tinta); stroke-width: 4; stroke-dasharray: 3 10; stroke-linecap: round; }
+#graficos-d20 .gr-guia { position: absolute; overflow: visible; margin: 0; }
+#graficos-d20 .gr-reparte { position: absolute; margin: 0; }
+#graficos-d20 .gr-reparte > i { display: block; width: 100%; height: 100%; box-sizing: border-box; border: 5px solid var(--principal); border-radius: 16px; }
+
+/* ---------- D21 ---------- */
+.gr-prog { --proc-izq: 820px; }
+.gr-prog .gr-jam { --proc-izq: 720px; }
+.gr-prog .gr-var > [data-variante]:not([hidden]) { display: grid; }
+.gr-prog .gr-var .procedimiento { grid-area: 1 / 1; margin: 0; }
+.gr-prog .proc-ruta + :is(div, pre, img, figure) { margin-top: 18px; }
+.gr-prog .gr-pila { display: grid; gap: 18px; justify-items: start; }
+.gr-prog .gr-pila > *, .gr-prog .gr-fila > .pantalla { margin: 0; }
+.gr-prog .gr-fila { display: flex; gap: 22px; align-items: flex-start; }
+.gr-prog .gr-fila > .pantalla { flex: none; }
+.gr-prog .gr-fila > .ta-leer { flex: 1; min-width: 0; font-size: 34px; }
+.gr-prog img.gr-salida { display: block; width: 730px; height: auto; margin-left: 0; }
+.gr-prog .gr-fina { margin: 10px 0 0; font: 700 34px/1.1 var(--sans); color: var(--principal); }
+
+/* ---------- D22: tres histogramas grandes ---------- */
+#graficos-d22 { --col: 520px; }
+#graficos-d22 .gr-regla { position: absolute; left: 140px; top: 188px; width: 1640px; max-width: none; margin: 0; font: 700 46px/1.15 var(--sans); letter-spacing: -.02em; }
+#graficos-d22 .gr-tres { position: absolute; top: 262px; width: var(--col); margin: 0; }
+#graficos-d22 .gr-t1 { left: 140px; } #graficos-d22 .gr-t2 { left: 700px; } #graficos-d22 .gr-t3 { left: 1260px; }
+#graficos-d22 .gr-nombre { height: 88px; margin: 0; max-width: none; font: 400 36px/1.2 var(--sans); }
+#graficos-d22 .gr-tres > figure { width: var(--col); margin: 0; }
+#graficos-d22 .gr-tenue { opacity: var(--atenuado) !important; }
+#graficos-d22 .gr-vinetas { position: absolute; left: 0; top: 0; width: 1920px; height: 0; margin: 0; }
+#graficos-d22 .gr-vin { position: absolute; top: 766px; width: var(--col); max-width: none; margin: 0; font: 400 35px/1.26 var(--sans); }
+#graficos-d22 .gr-v1 { left: 140px; } #graficos-d22 .gr-v2 { left: 700px; } #graficos-d22 .gr-v3 { left: 1260px; }
+#graficos-d22 .gr-jamovi { position: absolute; left: 140px; top: 772px; width: 1640px; max-width: none; margin: 0; font: 400 44px/1.34 var(--sans); }
+#graficos-d22 svg.gr-flecha { position: absolute; overflow: visible; margin: 0; }
+#graficos-d22 svg.gr-flecha path { fill: none; stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- D23 ---------- */
+#graficos-d23 .gr-def { top: 196px; width: 560px; }
+#graficos-d23 .gr-casos { position: absolute; left: 770px; top: 200px; width: 1010px; margin: 0; }
+#graficos-d23 .gr-casos h3 { margin: 0 0 40px; font: 700 50px/1.16 var(--sans); letter-spacing: -.02em; }
+#graficos-d23 .gr-caso-fila { display: grid; grid-template-columns: 250px 1fr; align-items: baseline; padding: 24px 0; border-top: 2px solid var(--linea-fila); margin: 0; }
+#graficos-d23 .gr-caso-fila > * { margin: 0; max-width: none; font-size: 42px; line-height: 1.25; }
+#graficos-d23 .gr-veredicto { position: absolute; left: 770px; top: 196px; width: 1010px; max-width: none; margin: 0; white-space: nowrap; font: 600 39px/1.2 var(--sans); letter-spacing: -.02em; color: var(--tinta); }
+#graficos-d23 .gr-veredicto > span { font-weight: 700; color: var(--principal); }
+#graficos-d23 .gr-veredicto > .es-mediana { color: var(--secundario); }
+#graficos-d23 .gr-vivo { position: absolute; left: 770px; top: 262px; width: 1010px; margin: 0; }
+#graficos-d23 .gr-controles { position: absolute; left: 770px; top: 688px; width: 1010px; margin: 0; display: grid; grid-template-columns: 590px 2px 1fr; column-gap: 26px; }
+#graficos-d23 .gr-sep { background: var(--apagado); }
+#graficos-d23 .gr-control { min-width: 0; margin: 0; }
+#graficos-d23 .perilla { gap: 20px; margin: 0; height: 48px; }
+#graficos-d23 .perilla > .rotulo-control { font: 600 34px/1.1 var(--sans); color: var(--tinta); }
+#graficos-d23 .perilla > input.deslizador { min-width: 120px; }
+#graficos-d23 .gr-botones { display: flex; gap: 12px; margin-top: 12px; }
+#graficos-d23 .gr-botones > button { flex: 1 1 auto; padding: 8px 12px; border: 3px solid var(--apagado); border-radius: 10px; background: var(--fondo); color: var(--tinta); font: 500 34px/1.08 var(--sans); letter-spacing: -.01em; cursor: pointer; }
+#graficos-d23 .gr-botones > button.activo { border-color: var(--principal); color: var(--principal); font-weight: 700; }
+#graficos-d23 .gr-botones > button:disabled { cursor: default; }
+#graficos-d23 .gr-botones > button:focus-visible { outline: 3px solid var(--tinta-2); outline-offset: 3px; }
+#graficos-d23 .gr-frase { position: absolute; left: 770px; top: 852px; width: 1010px; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+#graficos-d23 .gr-frase > span { position: absolute; left: 0; top: 0; width: 100%; }
+
+/* ========== la lectura (PDF y celular): vuelve lo que en vivo sale por relevo; nada queda atenuado ========== */
+:is(body.imprimir, body.desplazar) .gr-tenue { opacity: 1 !important; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-texto { font-size: 28px; line-height: 1.28; width: 890px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-caso { top: 334px; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-apuesta { top: 410px; font-size: 32px; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-cifras { top: 454px; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-hist { top: 546px; width: 740px; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-mitad { font-size: 28px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #graficos-d19 .gr-cola > p { font-size: 28px; }
+:is(body.imprimir, body.desplazar) #graficos-d20 .gr-lado .gr-texto { position: static; margin: 0 0 20px; font-size: 28px; line-height: 1.26; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var :is(.gr-f1, .gr-f2) { zoom: .59; --proc-izq: 620px; column-gap: 40px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var > [data-variante]:not([hidden]) { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var .gr-f2 { grid-area: 1 / 2; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-fila { flex-wrap: wrap; }
+body:not(.imprimir, .desplazar) .gr-prog .gr-une { display: none; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var :is(.proc-ruta, .ta-leer, .gr-fina) { font-size: 47px; line-height: 1.22; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var .proc-cab { font-size: 50px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var pre { font-size: 36px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-fila > .ta-leer { flex: 1 1 100%; }
+:is(body.imprimir, body.desplazar) #graficos-d22 .gr-cual { left: 1300px; top: 112px; width: 480px; font-size: 36px; text-align: right; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #graficos-d22 .gr-vinetas { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #graficos-d22 .gr-vin { top: 764px; font-size: 27px; }
+:is(body.imprimir, body.desplazar) #graficos-d22 .gr-jamovi { top: 916px; font-size: 27px; line-height: 1.28; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-def .lista > li { font-size: 29px; line-height: 1.26; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-def .lista > li + li { margin-top: 14px; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-casos { left: 140px; top: 716px; width: 570px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-casos h3 { margin: 0 0 8px; font-size: 27px; line-height: 1.2; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-caso-fila { grid-template-columns: 150px 1fr; padding: 7px 0; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-caso-fila > * { font-size: 26px; line-height: 1.2; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-frase { font-size: 30px; }
+:is(body.imprimir, body.desplazar) #graficos-d23 .gr-frase > span { position: static; opacity: 1 !important; visibility: visible !important; }

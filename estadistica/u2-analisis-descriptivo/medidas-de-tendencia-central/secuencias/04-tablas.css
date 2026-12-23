@@ -1,0 +1,68 @@
+/* 04-tablas.css: D14 a D18. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
+
+/* ---------- el contador, con aire bajo el título (también en 05-graficos) ---------- */
+#lienzo :is(.ta-forma, .ta-prog, .gr-forma, .gr-prog) > ol.forma-contador { gap: 44px; margin-top: 14px; }
+#lienzo :is(.ta-forma, .ta-prog, .gr-forma, .gr-prog) > ol.forma-contador > li { font-size: 34px; line-height: 1.2; }
+
+/* ---------- el programa: pestañas, Pedir y Leer ---------- */
+.ta-prog { --proc-izq: 860px; }
+/* los botones y el orden de Pedir y Leer los pone el motor (C13, 23 dic) */
+:is(.ta-prog, .gr-prog) :is(.proc-ruta, .ta-leer) { margin: 0; max-width: none; font: 400 36px/1.3 var(--sans); }
+:is(.ta-prog, .gr-prog) :is(pre.codigo, pre.salida) { font-size: 34px; line-height: 1.42; }
+.ta-prog .proc-ruta + div { margin-top: 20px; }
+.ta-prog .ta-fila { display: flex; gap: 24px; align-items: flex-start; }
+.ta-prog .ta-fila > .pantalla { flex: none; margin: 0; }
+.ta-prog .ta-fila > .ta-leer { flex: 1; min-width: 0; }
+.ta-prog .ta-pila > .pantalla { margin: 0; }
+.ta-prog .ta-m { background: none; padding: 0; font-weight: 500; }
+.ta-prog .ta-m.ta-vista { background: var(--principal-relleno); font-weight: 700; border-radius: 4px; }
+
+/* la base, bajo los botones */
+#tablas-d14 .ta-base { position: absolute; left: 140px; top: 244px; width: 1640px; max-width: none; margin: 0; font: 400 34px/1.28 var(--sans); }
+#tablas-d14 .variantes-pestanas { margin-bottom: 118px; }
+#tablas-d14 .en-codigo pre.codigo { line-height: 1.3; padding-block: 12px; }
+#tablas-d14 .ta-descarga { position: absolute; right: 140px; top: 902px; margin: 0; font: 700 38px/1.2 var(--sans); }
+.ta-descarga a { color: var(--principal); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+#tablas-d18 { --proc-izq: 836px; }
+#tablas-d18 .variantes-pestanas { width: max-content; }
+#tablas-d18 .ta-misma { position: absolute; right: 140px; top: 254px; margin: 0; font: 700 36px/1.2 var(--sans); color: var(--principal); }
+
+/* ---------- D15: el título de sección ---------- */
+#tablas-d15 > h2 { font-size: 132px; max-width: 1640px; text-wrap: balance; }
+#tablas-d15 .ta-formas { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; width: 1640px; max-width: none; margin: 84px 0 0; padding: 0; }
+#tablas-d15 .ta-formas > li { margin: 0; padding: 20px 0 0; border-top: 6px solid var(--tinta); font: 600 42px/1.2 var(--sans); letter-spacing: -.012em; }
+#tablas-d15 .ta-formas > li::before { content: none; }
+#tablas-d15 .ta-formas b { display: block; font: 700 84px/1.1 var(--sans); letter-spacing: -.03em; }
+
+/* ---------- D16 y D17: el cuadro a la izquierda, la tabla a la derecha ---------- */
+.ta-forma { --ta-x: 940px; --ta-w: 840px; }
+.ta-def { position: absolute; left: 140px; top: 280px; width: 740px; }
+.ta-def .lista > li { font-size: 36px; line-height: 1.3; }
+.ta-preg { position: absolute; left: var(--ta-x); top: 280px; width: var(--ta-w); margin: 0; }
+#lienzo .ta-forma .ta-preg { font: 700 44px/1.14 var(--sans); letter-spacing: -.02em; }
+.ta-tabla { --te-letra: 36px; }
+.ta-tabla :is(.te-tabla, .te-tabla th, .te-tabla td) { font-size: 36px; line-height: 1.15; }
+.ta-tabla .te-tabla { margin: 0; }
+.ta-tabla .te-tabla :is(th, td) { padding: 5px 10px; height: auto; vertical-align: middle; }
+.ta-tabla .te-tabla :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ta-tabla .ta-media td:not([data-tenue="si"]) { color: var(--principal); font-weight: 700; }
+.ta-tabla .ta-mediana td:not([data-tenue="si"]) { color: var(--secundario); font-weight: 700; }
+.ta-frase { position: absolute; left: var(--ta-x); width: var(--ta-w); max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+#tablas-d16 .ta-tabla { position: absolute; left: var(--ta-x); margin: 0; top: 346px; width: 520px; }
+#tablas-d16 .ta-llave { position: absolute; margin: 0; width: 22px; box-sizing: border-box; border: 5px solid var(--tinta); border-left: 0; border-radius: 0 10px 10px 0; }
+#tablas-d16 .ta-nota { position: absolute; margin: 0; font: 700 40px/1 var(--sans); }
+#tablas-d16 .ta-frase { top: 798px; }
+#tablas-d17 .ta-tabla { position: absolute; left: var(--ta-x); margin: 0; top: 360px; width: var(--ta-w); }
+#tablas-d17 .ta-tabla .te-tabla :is(th, td) { padding: 12px 10px; }
+#tablas-d17 .ta-dos { position: absolute; left: var(--ta-x); top: 680px; width: var(--ta-w); margin: 0; }
+#tablas-d17 .ta-dos .ta-frase { position: static; width: auto; }
+#tablas-d17 .ta-dos .ta-frase + .ta-frase { margin-top: 24px; }
+#tablas-d17 .ta-rec { border-color: var(--secundario); }
+#tablas-d14 .ta-base > span { white-space: nowrap; }
+
+/* ========== la lectura (PDF y celular): vuelve lo que en vivo sale por relevo; nada queda atenuado ========== */
+:is(body.imprimir, body.desplazar) :is(.ta-llave, .ta-nota, .ta-rec) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) :is(#tablas-d16, #tablas-d17) .ta-tabla [data-tenue="si"] { color: var(--tinta); }
+:is(body.imprimir, body.desplazar) :is(#tablas-d16, #tablas-d17) .ta-tabla .ta-media td { color: var(--principal) !important; font-weight: 700; }
+:is(body.imprimir, body.desplazar) :is(#tablas-d16, #tablas-d17) .ta-tabla .ta-mediana td { color: var(--secundario) !important; font-weight: 700; }

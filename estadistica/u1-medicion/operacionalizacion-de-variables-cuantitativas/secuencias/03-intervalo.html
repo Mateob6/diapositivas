@@ -15,6 +15,8 @@
      secuencia, así sus momentos no se corren (.titulo-seccion del motor, como en las clases 14, 15, 3 y 3b). -->
 <section class="diapositiva titulo-seccion" id="seccion-intervalo-razon" data-composicion="C1">
   <h2>Escalas de medición cuantitativas: intervalo y razón</h2>
+  <!-- 23 dic: las dos escalas. Arriba, la de intervalo, que sigue antes de su cero; abajo, la de razón, que empieza en él -->
+  <figure class="seccion-imagen" aria-hidden="true"><svg viewBox="0 0 600 1080"><line x1="20" y1="400" x2="580" y2="400"/><line x1="20" y1="372" x2="20" y2="428"/><line x1="132" y1="372" x2="132" y2="428"/><line x1="244" y1="310" x2="244" y2="490"/><line x1="356" y1="372" x2="356" y2="428"/><line x1="468" y1="372" x2="468" y2="428"/><line x1="580" y1="372" x2="580" y2="428"/><line x1="244" y1="740" x2="580" y2="740"/><line x1="244" y1="650" x2="244" y2="830"/><line x1="356" y1="712" x2="356" y2="768"/><line x1="468" y1="712" x2="468" y2="768"/><line x1="580" y1="712" x2="580" y2="768"/></svg></figure>
 </section>
 
 <section class="secuencia" id="intervalo">
@@ -24,20 +26,20 @@
          «¿quien sacó 0 en la de 0 a 5 sacó menos que quien sacó 1 en la de 1 a 5?»; se alinean piso con piso y techo con techo
          (alinear=no, el motor del 14 dic); después, el desempeño que las cruza y los tres estudiantes, como antes -->
     <figure class="medida iv-calif" id="intervalo-calif" data-esquema="DATOS.medidas.calificaciones" data-casos="DATOS.medidas.calificaciones.casos"
-            data-ancho="1640" data-fila="96" data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-inicial="alinear=valores 0 12"
+            data-ancho="1640" data-fila="93" data-en="1.1" data-sale-en="2.0" data-sale="ocultar" data-inicial="alinear=valores 0 12"
             data-estados="cifras=no; marca=u05 u15 u110 u0100 | marca=u05:0 u110:no u0100:no | alinear=no | marca=u05:no u15:no; cifras=si; desempeno=0,5>0,8 | desempeno=0; piso=si; arrastrar=desempeno | desempeno=no; piso=no; arrastrar=no; marca=e1 e2 e3; atenuar=r110 r0100 r10100 rletras | diferencia=e1 e2 | bajo-piso=si"
             data-pasos-en="1.2 1.3 1.4 1.5 1.6 1.7 1.9 1.10" data-clase-en="1.6:iv-viva 1.7:-iv-viva"
             aria-label="Seis escalas de calificación: de 0 a 5, de 1 a 5, de 1 a 10, de 0 a 100, de 10 a 100 y con letras. Primero cada una en su rango sobre un mismo eje de valores; después alineadas en el piso y en el techo, con una marca de desempeño que las cruza y lee su valor en cada una"></figure>
-    <i data-en="1.10" data-verbo="contener" data-de="#intervalo-calif .marca.m-e3" data-margen="26"></i>
+    <i data-en="1.10" data-verbo="contener" data-de="#intervalo-calif .marca.m-e3 > :not(rect)" data-margen="5"></i>
 
     <!-- D11 a D13 y D15: el diagrama de los tipos -->
-    <figure class="arbol" id="intervalo-tipos" data-esquema="DATOS.esquemas.tipos" data-ancho-bandeja="860" data-alto-bandeja="380" data-en="2.0"
+    <figure class="arbol" id="intervalo-tipos" data-esquema="DATOS.esquemas.tipos" data-escala="libre" data-fila="56" data-hueco="12" data-en="2.0"
             data-estados="entra=intervalo razon; camino=intervalo+razon; atenuar=auto | camino=no; atenuar=no; foco=intervalo | ver=no"
             data-pasos-en="2.2 3.0 4.0"
             aria-label="Diagrama de los tipos de variables: Variables, con Cualitativas (Nominal y Ordinal) y Cuantitativas, que se divide en Intervalo y Razón"></figure>
 
     <!-- D11: la escalera de operaciones -->
-    <figure class="escalera iv-escalera" id="intervalo-escalera" data-esquema="DATOS.esquemas.escalera" data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
+    <figure class="escalera iv-escalera" id="intervalo-escalera" data-esquema="DATOS.esquemas.escalera" data-segmento="104" data-en="2.0" data-sale-en="3.0" data-sale="ocultar"
             data-estados="DATOS.esquemas.escalera.momentos.debut | atenuar=todo" data-pasos-en="2.1 2.2"
             aria-label="Escalera de cuatro peldaños, de abajo arriba: Nominal (iguales o distintos), Ordinal (mayor o menor), Intervalo (sumar y restar) y Razón (multiplicar y dividir); cada peldaño conserva las operaciones de los de abajo"></figure>
 
@@ -54,10 +56,11 @@
             aria-label="Recta de puntos de CI con un cero que se puede correr: las marcas de 60 y de 120, el tramo de 60 puntos entre ellas y las copias desde el cero"></figure>
 
     <!-- D14: la ruta, llena con el bienestar, y la recta de 0 a 100 con su piso y su techo -->
-    <figure class="cadena iv-ruta" id="intervalo-ruta" data-esquema="DATOS.esquemas.ruta" data-llenar="DATOS.esquemas.ruta.bienestar"
+    <figure class="cadena iv-ruta en-columna" id="intervalo-ruta" data-esquema="DATOS.esquemas.ruta" data-letra="34" data-ancho="2406" data-hueco="60"
+            data-col-caja="430" data-col-altos="108 192 108 108 108" data-col-huecos="58" data-llenar="DATOS.esquemas.ruta.bienestar"
             data-en="5.0" data-sale-en="6.0" data-sale="ocultar" data-estados="atenuar=todo" data-pasos-en="5.1"
             aria-label="La ruta: Concepto, el bienestar psicológico; Definición conceptual, autonomía, propósito en la vida y relaciones positivas; Definición operacional, un cuestionario; Variable, el puntaje de bienestar; Valores, de 0 a 100"></figure>
-    <figure class="medida iv-bien" id="intervalo-bien" data-esquema="DATOS.medidas.bienestar" data-ancho="1640" data-menores="no" data-en="5.1" data-sale-en="6.0" data-sale="ocultar"
+    <figure class="medida iv-bien" id="intervalo-bien" data-esquema="DATOS.medidas.bienestar" data-ancho="1160" data-menores="no" data-en="5.1" data-sale-en="6.0" data-sale="ocultar"
             data-estados="marca=p15 | bajo-piso=si | marca=p40 p80; tono=p15:tinta p40:principal p80:secundario | veces=p40 p80; negar=veces"
             data-pasos-en="5.2 5.3 5.4 5.5"
             aria-label="Recta del puntaje de bienestar, de 0 a 100, con su piso y su techo; la propiedad sigue a la izquierda del piso; tres personas con 15, 40 y 80 puntos"></figure>
@@ -92,7 +95,7 @@
   <!-- D12 · La escala de intervalo (C8: la definición completa) -->
   <div class="diapositiva arriba" id="intervalo-d12" data-composicion="C8" data-escenario="140 185 1640 815">
     <h2>La escala de intervalo</h2>
-    <p class="iv-def">Es la escala de una variable cuantitativa en la que el <b>cero es convencional</b>: lo fija una regla y <b>no significa ausencia</b> de la propiedad (Stevens, 1946).</p>
+    <div class="def-caja iv-caja"><p class="iv-def">Es la escala de una variable cuantitativa en la que el <b>cero es convencional</b>: lo fija una regla y <b>no significa ausencia</b> de la propiedad (Stevens, 1946).</p></div>
     <ul class="lista iv-d12">
       <li data-paso="1" data-sale="atenuar"><b>Intervalos iguales.</b> La distancia entre valores consecutivos es la misma en toda la escala: de 10 a 20 hay lo mismo que de 30 a 40.</li>
       <li data-paso="2" data-sale="atenuar"><b>El cero es relativo.</b> Se fija por convención o por conveniencia.</li>
@@ -105,8 +108,8 @@
     <h2>La escala de intervalo: el año y el CI</h2>
     <!-- 14 dic (puerta 3): sin el diagrama; cada ejemplo abre con su lámina a página completa, que se achica a la franja de la
          izquierda (figure.lamina[data-modo="franja"] del motor); los dos párrafos pasan a viñetas -->
-    <figure class="medio lamina iv-lam-anio" data-modo="franja"><img src="medios/laminas/L-d14-anio.jpg" width="1920" height="1080" alt="Una mesa de estudio con un almanaque antiguo abierto, un astrolabio de bronce y, detrás, un calendario de pared sin números"></figure>
-    <figure class="medio lamina iv-lam-ci" data-modo="franja" data-paso="3" data-franja-en="4"><img src="medios/laminas/L-d8-ci.jpg" width="1920" height="1080" alt="Una persona, de espaldas, arma con cubos rojos y blancos el diseño de una tarjeta; al otro lado de la mesa, las manos de la examinadora con un tablero"></figure>
+    <figure class="medio lamina ancha iv-lam-anio" data-modo="franja"><img src="medios/laminas/L-d14-anio.jpg" width="1920" height="1080" alt="Una mesa de estudio con un almanaque antiguo abierto, un astrolabio de bronce y, detrás, un calendario de pared sin números"></figure>
+    <figure class="medio lamina ancha iv-lam-ci" data-modo="franja" data-paso="3" data-franja-en="4"><img src="medios/laminas/L-d8-ci.jpg" width="1920" height="1080" alt="Una persona, de espaldas, arma con cubos rojos y blancos el diseño de una tarjeta; al otro lado de la mesa, las manos de la examinadora con un tablero"></figure>
     <ul class="lista iv-ejemplos">
       <li class="iv-ej-anio" data-paso="1"><b>El año del calendario.</b> El año 0 lo fijó una convención: el año 2000 no es «el doble» del año 1000, pero entre 1990 y 2000 pasaron los mismos años que entre 2010 y 2020.</li>
       <li data-paso="4"><b>El cociente intelectual (CI).</b> Un CI de 0 no significa ausencia de inteligencia, y una persona con 120 no es «el doble de inteligente» que una con 60.</li>
@@ -117,9 +120,12 @@
   <div class="diapositiva arriba" id="intervalo-d14" data-composicion="C3" data-escenario="140 185 1640 815">
     <h2>Un ejemplo: el bienestar psicológico</h2>
     <!-- 14 dic (puerta 3): el texto pasa a viñetas, literal; al entrar cada una, la anterior baja al 60 % -->
-    <ul class="lista iv-bienestar">
+    <ul class="lista iv-bienestar iv-mide">
       <li data-paso="0" data-sale="atenuar">Para medir el <b>bienestar psicológico</b> se construye un cuestionario sobre la autonomía, el propósito en la vida y las relaciones positivas. Ya operacionalizado, da un puntaje <b>entre 0 y 100</b>.</li>
       <li data-paso="1" data-sale="atenuar">100 es el máximo bienestar que el instrumento puede capturar, y 0, el mínimo.</li>
+    </ul>
+    <!-- 23 dic: desde la pregunta, otra lista en el mismo lugar (03-intervalo.js) -->
+    <ul class="lista iv-bienestar iv-responde">
       <li class="iv-pregunta" data-paso="2" data-sale="atenuar">Si una persona obtiene 15, ¿podemos decir que no tiene bienestar psicológico?</li>
       <li class="iv-respuesta" data-paso="3" data-sale="atenuar"><b>No.</b> Tiene algún bienestar, aunque sea bajo: el 0 es el <b>límite inferior</b> de lo que el instrumento puede medir, no la ausencia de bienestar.</li>
       <li data-paso="4">Quien obtiene 80 no tiene necesariamente «el doble de bienestar» que quien obtiene 40: los puntajes indican <b>posiciones en la escala</b>, no proporciones de bienestar.</li>

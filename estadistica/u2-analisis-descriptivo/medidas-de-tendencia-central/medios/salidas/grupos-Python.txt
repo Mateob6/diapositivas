@@ -1,0 +1,5 @@
+                  mean  median
+diagnostico                   
+Adaptativo    5.066667     4.0
+Ansiedad      9.460000     7.0
+Depresión    10.900000    10.0

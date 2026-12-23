@@ -34,7 +34,9 @@
     cronotipo: { filas: D.cronotipo ? D.cronotipo.filas : [], tonos: { intermedio: 'principal', vespertino: 'tinta', matutino: 'tenue' } },
     musica: { filas: mus.filas, tonos: { salsa: 'tinta', reggaeton: 'secundario', pop: 'secundario', rock: 'tinta', vallenato: 'tenue' } }
   };
-  const W = 580, R = 125, CX = 290, CY = 141, H = 282;
+  const W = 584, R = 106, CY = 148, H = 292;
+  let CX = W / 2;                              /* se corre según lo que midan los nombres de cada lado (en inglés, «Intermediate») */
+  const medidor = document.createElement('canvas').getContext('2d');
   const punto = (ang, r) => [CX + r * Math.sin(ang), CY - r * Math.cos(ang)];
   const r1 = v => Math.round(v * 10) / 10;
 
@@ -45,18 +47,26 @@
     const filas = def.filas.slice().sort((a, b) => b.f - a.f);
     const total = filas.reduce((a, f) => a + f.f, 0);
     const svg = M.svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'g3-torta-svg', role: 'img' }, fig);
+    medidor.font = '400 34px "IBM Plex Sans", Arial, sans-serif';
+    const lados = [R, R];
+    filas.reduce((a, f) => {
+      const med = a + f.f / total * Math.PI, s = Math.sin(med), w = medidor.measureText(M.t(f.categoria)).width, i = s > 0 ? 1 : 0;
+      if (Math.abs(s) >= 0.2) lados[i] = Math.max(lados[i], Math.abs(s) * (R + 12) + w);
+      return a + f.f / total * 2 * Math.PI;
+    }, 0);
+    CX = r1(lados[0] + (W - lados[0] - lados[1]) / 2);
     let a0 = 0;
     filas.forEach(f => {
       const k = clave(f.categoria), a1 = a0 + f.f / total * 2 * Math.PI, med = (a0 + a1) / 2;
       const [x0, y0] = punto(a0, R), [x1, y1] = punto(a1, R), grande = a1 - a0 > Math.PI ? 1 : 0;
       const g = M.svg('g', { class: `g3-sector s-${k} tono-${def.tonos[k] || 'tinta'}` }, svg);
       M.svg('path', { d: `M${CX},${CY} L${r1(x0)},${r1(y0)} A${R},${R} 0 ${grande} 1 ${r1(x1)},${r1(y1)} Z` }, g);
-      const [tx, ty] = punto(med, R + 14), s = Math.sin(med);
-      const t = M.svg('text', { x: r1(tx), y: r1(ty + 10), 'text-anchor': Math.abs(s) < 0.2 ? 'middle' : (s > 0 ? 'start' : 'end') }, g);
+      const [tx, ty] = punto(med, R + 12), s = Math.sin(med);
+      const t = M.svg('text', { x: r1(tx), y: r1(ty + 12), 'text-anchor': Math.abs(s) < 0.2 ? 'middle' : (s > 0 ? 'start' : 'end') }, g);
       t.textContent = M.t(f.categoria);
       if (cifras) {
-        const [cx, cy] = punto(med, R * 0.6);
-        const c = M.svg('text', { x: r1(cx), y: r1(cy + 10), 'text-anchor': 'middle', class: 'g3-cifra' }, g);
+        const [cx, cy] = punto(med, R * 0.56);
+        const c = M.svg('text', { x: r1(cx), y: r1(cy + 12), 'text-anchor': 'middle', class: 'g3-cifra' }, g);
         c.textContent = f.pct;
       }
       a0 = a1;
@@ -72,6 +82,9 @@
     preparar(el) {
       const ne = el.querySelector('#g3-d16-hist text.nombre-eje'), eje = el.querySelector('#g3-d16-hist line.eje');
       if (ne && eje) { ne.setAttribute('x', eje.getAttribute('x1')); ne.setAttribute('text-anchor', 'start'); ne.classList.add('inicio'); }
+      /* «Datos de ejemplo» sube al renglón del nombre del grupo: así el eje cierra la figura y queda más alto para las barras */
+      const rot = el.querySelector('#g3-d16-hist text.rotulo-datos'), nom = [...el.querySelectorAll('#g3-d16-hist text')].find(t => t.textContent.trim() === window.Motor.t('Redes'));
+      if (rot && nom) rot.setAttribute('y', nom.getAttribute('y'));
     }
   });
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-paleta="naranja crema">
+<html lang="es" data-estilo="lados" data-paleta="naranja blanco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -178,7 +178,7 @@
 <section class="diapositiva arriba apertura ap-d5" id="apertura-d5" data-composicion="C9">
   <h2>Una variable o dos</h2>
   <p class="ap-d5-intro" data-paso="1">Con la misma base se pueden decir dos clases de cosas.</p>
-  <figure class="arbol ap-arbol-d5" id="d5-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase6" data-forma="crece" data-ancho-nodo="250" data-foco="cuantas" data-paso="1"
+  <figure class="arbol ap-arbol-d5" id="d5-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase6" data-forma="crece" data-solo="cuantas" data-foco="cuantas" data-paso="1"
           data-estados="DATOS.esquemas.unidad2.momentos.una | DATOS.esquemas.unidad2.momentos.dos" data-pasos-en="4 6"
           aria-label="Primera bifurcación del árbol de la Unidad 2: ¿Cuántas variables?, con las ramas Una y Dos"></figure>
   <div class="grupo ap-d5-frases">
@@ -304,7 +304,7 @@
 <!-- D7 · Frecuencia absoluta (C4): primero la definición a la izquierda, después el caso con la tabla a la derecha -->
 <section class="diapositiva arriba t2 t2-d7" id="t2-d7" data-composicion="C4">
   <h2>Frecuencia absoluta</h2>
-  <div class="t2-c4">
+  <div class="t2-c4 a-los-lados">
     <div class="def-caja t2-def-caja" data-paso="1">
       <p class="def-nombre">Frecuencia absoluta</p>
       <ul class="lista">
@@ -316,12 +316,12 @@
     </div>
     <div class="t2-caso-col">
       <div class="t2-cabeza" data-paso="2">
-        <p class="t2-pregunta">¿Cuántos casos hay en cada categoría?</p>
-        <p class="t2-caso">Se preguntó a <span class="mono">80</span> personas: «¿Qué mascota tienen en casa?». Cada respuesta cae en su categoría y se cuenta.</p>
+        <p class="co-pregunta">¿Cuántos casos hay en cada categoría?</p>
+        <p class="co-caso">Se preguntó a <span class="mono">80</span> personas: «¿Qué mascota tienen en casa?». Cada respuesta cae en su categoría y se cuenta.</p>
       </div>
       <div class="t2-figura" data-paso="3">
         <figure class="tabla-esquema t2-tabla" id="t2-d7-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-                data-columnas="categoria=Mascota | f=<i>f</i>" data-anchos="66 34" data-ancho="600"
+                data-columnas="categoria=Mascota | f=<i>f</i>" data-anchos="66 34" data-ancho="800" data-letra="38"
                 data-filas="perro gato perroygato otra ninguna total" data-llenar="DATOS.t2.mascotas.categorias"
                 data-ocultos="total" data-tenue="f" data-contar="f"
                 data-estados="llenar=DATOS.t2.mascotas.f; tenue=no | entra=total; llenar=total:f:DATOS.t2.mascotas.n | orden=f desc | foco=f | foco=total"
@@ -360,8 +360,8 @@
             <figure class="pantalla" data-recorte="1430 1060 780 395" aria-label="Tabla Frecuencias de mascota en jamovi: gato 12, ninguna 20, otra 8, perro 32 y perro y gato 8">
               <img src="medios/jamovi/mascotas-frecuencias.png" width="2560" height="1600" alt="Frecuencias de mascota en jamovi, con Recuentos, % del Total y % Acumulado">
             </figure>
-            <div class="t2-velo" style="left: 48%; top: 18%; width: 52%; height: 80%"></div>
-            <div class="t2-caja" style="left: 26.5%; top: 15%; width: 22%; height: 83%"></div>
+            <div class="t2-velo" data-paso="3" style="left: 48%; top: 18%; width: 52%; height: 80%"></div>
+            <div class="t2-caja" data-paso="3" style="left: 26.5%; top: 15%; width: 22%; height: 83%"></div>
             <div class="t2-caja t2-32" data-paso="4" style="left: 35%; top: 67%; width: 10.5%; height: 13%"></div>
           </div>
         </div>
@@ -419,7 +419,7 @@ Name: count, dtype: int64</pre>
 <!-- D9 · Frecuencia relativa (C5): primero la definición a la izquierda, después el caso con tabla, lecturas y barra del todo a la derecha -->
 <section class="diapositiva arriba t2 t2-d9" id="t2-d9" data-composicion="C5">
   <h2>Frecuencia relativa</h2>
-  <div class="t2-c5">
+  <div class="t2-c5 a-los-lados">
     <div class="def-caja t2-def-caja" data-paso="1">
       <p class="def-nombre">Frecuencia relativa</p>
       <ul class="lista">
@@ -430,12 +430,12 @@ Name: count, dtype: int64</pre>
     </div>
     <div class="t2-caso-col">
       <div class="t2-cabeza" data-paso="2">
-        <p class="t2-pregunta">¿Qué parte del total es cada una?</p>
-        <p class="t2-caso">En dos universidades se midió el bienestar psicológico con el índice WHO-5 (Topp et al., 2015).</p>
+        <p class="co-pregunta">¿Qué parte del total es cada una?</p>
+        <p class="co-caso">En dos universidades se midió el bienestar psicológico con el índice WHO-5 (Topp et al., 2015).</p>
       </div>
       <div class="t2-d9-tabla" data-paso="3">
         <figure class="tabla-esquema t2-tabla" id="t2-d9-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-                data-columnas="categoria=Universidad | f=Bienestar bajo (<i>f</i>) | fr=<i>f</i> / N" data-anchos="30 46 24" data-ancho="660"
+                data-columnas="categoria=Universidad | f=Bienestar bajo (<i>f</i>) | fr=<i>f</i> / N" data-anchos="30 46 24" data-ancho="800" data-letra="36"
                 data-filas="grande pequena" data-llenar="DATOS.t2.bienestar.inicial" data-ocultos="fr" data-contar="fr"
                 data-estados="entra=fr; llenar=DATOS.t2.bienestar.fr" data-pasos-en="4"
                 aria-label="Bienestar bajo en dos universidades: grande 60 (0,15) y pequeña 25 (0,25)"></figure>
@@ -444,7 +444,7 @@ Name: count, dtype: int64</pre>
       <div class="t2-d9-der" data-paso="5">
         <figure class="barras t2-barras" id="t2-d9-barras" data-esquema="DATOS.esquemas.barraTodo"
                 data-barras="grande=DATOS.t2.bienestar.grande; pequena=DATOS.t2.bienestar.pequena" data-paneles="grande=Grande | pequena=Pequeña"
-                data-apilar="si" data-dominio="0 1" data-marcas="0 0,25 0,5 0,75 1" data-decimales="2" data-ancho="540" data-grosor-todo="34" data-rejilla="no"
+                data-apilar="si" data-dominio="0 1" data-marcas="0 0,25 0,5 0,75 1" data-decimales="2" data-ancho="575" data-grosor-todo="50" data-rejilla="no"
                 data-tonos-barras="bajo=principal; resto=tenue"
                 data-estados="entra=todas | foco=bajo" data-pasos-en="5 6"
                 aria-label="La barra del todo de cada universidad, de 0 a 1: el bienestar bajo es 0,15 en la grande y 0,25 en la pequeña"></figure>
@@ -459,7 +459,7 @@ Name: count, dtype: int64</pre>
 <!-- D10 · Porcentaje (C5): primero la definición a la izquierda, después el caso con la tabla y la barra del todo de 0 a 100 % a la derecha -->
 <section class="diapositiva arriba t2 t2-d10" id="t2-d10" data-composicion="C5">
   <h2>Porcentaje</h2>
-  <div class="t2-c5 t2-d10-c">
+  <div class="t2-d10-c a-los-lados">
     <div class="def-caja t2-def-caja" data-paso="1">
       <p class="def-nombre">Porcentaje</p>
       <ul class="lista">
@@ -471,13 +471,13 @@ Name: count, dtype: int64</pre>
       </ul>
     </div>
     <div class="t2-caso-col">
-      <p class="t2-caso" data-paso="2">Se preguntó a <span class="mono">50</span> personas: «¿Qué toman en la mañana?».</p>
+      <p class="co-caso" data-paso="2">Se preguntó a <span class="mono">50</span> personas: «¿Qué toman en la mañana?».</p>
       <div class="t2-d10-figuras">
         <div class="t2-d10-tabla" data-paso="2">
           <figure class="tabla-esquema t2-tabla" id="t2-d10-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
                   data-columnas="categoria=Bebida | f=<i>f</i> | fr=<i>f</i> / N | pct=%"
                   data-filas="cafe aromatica chocolate jugo nada total" data-llenar="DATOS.t2.bebida.inicial"
-                  data-ocultos="fr pct" data-contar="fr pct" data-anchos="36 16 24 24" data-ancho="500"
+                  data-ocultos="fr pct" data-contar="fr pct" data-anchos="39 13 22 26" data-ancho="500" data-letra="36"
                   data-estados="entra=fr; llenar=DATOS.t2.bebida.fr | entra=pct; llenar=DATOS.t2.bebida.pct | foco=total | foco=no; tenue=fr"
                   data-pasos-en="3 4 6 7"
                   aria-label="La bebida de la mañana: café 20 (0,40; 40 %), aromática 10 (0,20; 20 %), chocolate 8 (0,16; 16 %), jugo 7 (0,14; 14 %) y nada 5 (0,10; 10 %); total 50 (1,00; 100 %)"></figure>
@@ -485,7 +485,7 @@ Name: count, dtype: int64</pre>
         <div class="t2-d10-barra" data-paso="5">
           <figure class="barras t2-barras" id="t2-d10-barras" data-esquema="DATOS.esquemas.barraTodo"
                   data-barras="DATOS.t2.bebida.barras" data-apilar="si" data-orientacion="vertical"
-                  data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %" data-alto="460" data-ancho-vertical="380" data-rejilla="no"
+                  data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %" data-alto="545" data-ancho-vertical="380" data-rejilla="no"
                   data-tonos="tinta" data-tonos-barras="cafe=principal; aromatica=tenue; jugo=tenue"
                   data-estados="entra=todas" data-pasos-en="5"
                   aria-label="La barra del todo de 0 a 100 %: café 40 %, aromática 20 %, chocolate 16 %, jugo 14 % y nada 10 %"></figure>
@@ -514,7 +514,7 @@ Name: count, dtype: int64</pre>
     <li class="actual">1 Frecuencias</li><li>2 Contingencia</li><li>3 Barras</li>
     <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="t2-d12-c">
+  <div class="t2-d12-c a-los-lados">
     <div class="def-caja t2-def-caja" data-paso="1">
       <p class="def-nombre">Tabla de frecuencias</p>
       <ul class="lista">
@@ -522,11 +522,11 @@ Name: count, dtype: int64</pre>
       </ul>
     </div>
     <div class="t2-caso-col">
-      <p class="t2-caso" data-paso="2">Se preguntó a <span class="mono">40</span> personas por su cronotipo: a qué hora del día rinden mejor.</p>
+      <p class="co-caso" data-paso="2">Se preguntó a <span class="mono">40</span> personas por su cronotipo: a qué hora del día rinden mejor.</p>
       <div class="t2-d12-tabla" data-paso="2">
         <figure class="registro" id="t2-d12-registro" data-columnas="f=f | fr=f / N | pct=%" data-filas="Matutino | Intermedio | Vespertino"
                 data-rotulo-filas="Cronotipo" data-calculadas="total=Total" data-fijas="f" data-correctos="DATOS.t2.cronotipo"
-                data-ancho-rotulos="280" data-ancho-columna="230"
+                data-ancho-rotulos="290" data-ancho-columna="230"
                 data-estados="recuadro=matutino | comprobar=matutino | recuadro=intermedio | comprobar=intermedio | recuadro=vespertino | comprobar=vespertino; recuadro=total"
                 data-pasos-en="3 4 5 6 7 8"
                 aria-label="Tabla del cronotipo: matutino 6, intermedio 20 y vespertino 14, con las casillas de f / N y % para escribir"></figure>
@@ -552,7 +552,7 @@ Name: count, dtype: int64</pre>
     <li class="vista">1 Frecuencias</li><li class="actual">2 Contingencia</li><li>3 Barras</li>
     <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="c17-c4">
+  <div class="c17-c4 a-los-lados">
   <div class="def-caja c17-def-caja" data-paso="1">
     <p class="def-nombre">Tabla de contingencia</p>
     <ul class="lista c17-lista">
@@ -563,31 +563,31 @@ Name: count, dtype: int64</pre>
   </div>
   <div class="c17-der">
     <div class="c17-intro" data-paso="2">
-      <p class="c17-pregunta">¿Se reparten igual dos grupos?</p>
-      <p class="c17-caso">Los miedos, según el sexo</p>
+      <p class="co-pregunta">¿Se reparten igual dos grupos?</p>
+      <p class="co-caso">Los miedos, según el sexo</p>
     </div>
     <div class="c17-tabla" data-paso="3">
       <div class="variantes c17-variantes" data-preferencia="porcentaje-cruce" data-defecto="fila" data-titulo="Porcentaje">
         <div data-variante="fila" data-rotulo="Fila">
           <figure class="tabla-esquema cruce-tabla" id="cruce-d17-tf"
                   data-columnas="sexo=Sexo | animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones | total=Total"
-                  data-anchos="14 15 14 11 15 19 12" data-ancho="980" data-letra="30" data-lineas="1"
+                  data-anchos="14 15 13 12 15 19 12" data-ancho="1096" data-letra="36" data-lineas="1"
                   data-filas="mujeres hombres ambos" data-llenar="DATOS.cruce4.nombres" data-contar="si"
                   data-estados="llenar=DATOS.cruce4.cuentas | foco=animales | llenar=DATOS.cruce4.fila | foco=animales alturas | foco=no"
                   data-pasos-en="3 4 5 6 7"
                   aria-label="Tabla de contingencia de los miedos según el sexo (N = 120): mujeres 24, 9, 12, 9 y 6; hombres 12, 21, 12, 9 y 6. Por fila: mujeres 40 %, 15 %, 20 %, 15 % y 10 %; hombres 20 %, 35 %, 20 %, 15 % y 10 %"></figure>
-          <p class="guia-nota c17-nota" data-paso="4" data-sale="ocultar" data-guia="#cruce-d17-tf | td.c-animales" data-lado="abajo">cuántos hay en cada combinación</p>
+          <p class="guia-nota c17-nota" data-paso="4" data-sale="ocultar" data-guia="#cruce-d17-tf | td.c-animales" data-lado="abajo" data-alinear="inicio">cuántos hay en cada combinación</p>
           <p class="guia-nota c17-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d17-tf" data-lado="abajo" data-alinear="fin">Ahora, sobre el total de cada fila</p>
         </div>
         <div data-variante="columna" data-rotulo="Columna">
           <figure class="tabla-esquema cruce-tabla" id="cruce-d17-tc"
                   data-columnas="sexo=Sexo | animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones | total=Total"
-                  data-anchos="14 15 14 11 15 19 12" data-ancho="980" data-letra="30" data-lineas="1"
+                  data-anchos="14 15 13 12 15 19 12" data-ancho="1096" data-letra="36" data-lineas="1"
                   data-filas="mujeres hombres ambos" data-llenar="DATOS.cruce4.nombres" data-contar="si"
                   data-estados="llenar=DATOS.cruce4.cuentas | foco=animales | llenar=DATOS.cruce4.columna | foco=animales alturas | foco=no"
                   data-pasos-en="3 4 5 6 7"
                   aria-label="Tabla de contingencia de los miedos según el sexo (N = 120), con porcentajes de columna: animales, mujeres 66,7 % y hombres 33,3 %; alturas, 30 % y 70 %; volar, lugares cerrados y sangre e inyecciones, 50 % y 50 %"></figure>
-          <p class="guia-nota c17-nota" data-paso="4" data-sale="ocultar" data-guia="#cruce-d17-tc | td.c-animales" data-lado="abajo">cuántos hay en cada combinación</p>
+          <p class="guia-nota c17-nota" data-paso="4" data-sale="ocultar" data-guia="#cruce-d17-tc | td.c-animales" data-lado="abajo" data-alinear="inicio">cuántos hay en cada combinación</p>
           <p class="guia-nota c17-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d17-tc" data-lado="abajo" data-alinear="fin">Ahora, sobre el total de cada columna</p>
         </div>
       </div>
@@ -784,7 +784,7 @@ Mujer      30.0  <mark class="c19-p">66.666667</mark>              50.0         
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
     <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="g3-c4">
+  <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Gráfico de barras</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -800,11 +800,11 @@ Mujer      30.0  <mark class="c19-p">66.666667</mark>              50.0         
     <div class="g3-caso-col">
       <div class="g3-d13-arriba" data-paso="2">
         <div class="g3-cabeza">
-          <p class="g3-pregunta">¿Cómo se ve de un vistazo?</p>
-          <p class="g3-caso">Se preguntó a <span class="mono">80</span> personas por su género musical favorito.</p>
+          <p class="co-pregunta">¿Cómo se ve de un vistazo?</p>
+          <p class="co-caso">Se preguntó a <span class="mono">80</span> personas por su género musical favorito.</p>
         </div>
         <figure class="tabla-esquema g3-tabla" id="g3-d13-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-                data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="46 22 32" data-ancho="430"
+                data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="48 20 32" data-ancho="430" data-letra="36"
                 data-filas="salsa reggaeton pop rock vallenato" data-llenar="DATOS.g3.musica.tabla"
                 aria-label="Tabla del género musical favorito: salsa 24 (30 %), reggaetón 20 (25 %), pop 16 (20 %), rock 12 (15 %) y vallenato 8 (10 %)"></figure>
       </div>
@@ -812,17 +812,19 @@ Mujer      30.0  <mark class="c19-p">66.666667</mark>              50.0         
         <figure class="barras g3-barras" id="g3-d13-barras"
                 data-barras="DATOS.g3.musica.barras" data-apilar="no" data-orientacion="perilla" data-perilla="#g3-d13-giro"
                 data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %" data-rejilla="no"
-                data-ancho="600" data-grosor="40" data-alto="230" data-ancho-vertical="720"
+                data-ancho="620" data-grosor="38" data-alto="240" data-ancho-vertical="870"
                 data-tonos="tinta" data-tonos-barras="salsa=principal; reggaeton=secundario; pop=secundario; rock=tinta; vallenato=tenue"
                 aria-label="Barras separadas del género musical favorito, de mayor a menor, con su porcentaje: salsa 30 %, reggaetón 25 %, pop 20 %, rock 15 % y vallenato 10 %; un botón las gira"></figure>
-        <div class="perilla g3-perilla" id="g3-d13-giro" data-valor="horizontal" data-tutorial="vertical; horizontal" data-pasos="5 6">
-          <button type="button" data-valor="horizontal">Horizontales</button><button type="button" data-valor="vertical">Verticales</button>
-        </div>
       </div>
     </div>
   </div>
+  <div class="g3-boton" data-paso="3">
+    <div class="perilla g3-perilla" id="g3-d13-giro" data-valor="horizontal" data-tutorial="vertical; horizontal" data-pasos="5 6">
+      <button type="button" data-valor="horizontal">Horizontales</button><button type="button" data-valor="vertical">Verticales</button>
+    </div>
+  </div>
   <p class="guia-nota g3-nota" data-paso="4" data-sale="ocultar" data-guia="#g3-d13-barras" data-lado="arriba" data-alinear="inicio">ya van de mayor a menor</p>
-  <p class="guia-nota g3-nota" data-paso="5" data-sale="ocultar" data-guia="#g3-d13-giro" data-lado="derecha">La misma gráfica, girada</p>
+  <p class="guia-nota g3-nota" data-paso="5" data-sale="ocultar" data-guia="#g3-d13-giro" data-lado="abajo" data-alinear="fin" data-separa="1">La misma gráfica, girada</p>
 </section>
 
 <!-- D14 · El gráfico de barras en el programa (C13): jamovi en dos columnas (Pedir | Leer, con las capturas);
@@ -935,13 +937,13 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
     <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="g3-c12">
+  <div class="g3-c12 a-los-lados">
     <div class="g3-prompt" data-paso="1">
       <p>«Te paso la tabla de frecuencias de la variable género musical favorito (cualitativa nominal, <span class="mono">5</span> categorías, N = <span class="mono">80</span>). Haz un gráfico de barras horizontales con el porcentaje de cada categoría, de mayor a menor. Fondo blanco, sin cuadrícula fuerte, colores suaves aptos para daltonismo, el porcentaje al final de cada barra, un título que diga la conclusión, letra grande, en español. No cambies ni inventes datos. Entrégame la imagen y el código en R o en Python.»</p>
     </div>
     <div class="g3-foto" data-paso="1">
       <figure class="tabla-esquema g3-tabla" id="g3-d15-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-              data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="46 22 32" data-ancho="480" data-letra="34"
+              data-columnas="categoria=Género | f=<i>f</i> | pct=%" data-anchos="46 22 32" data-ancho="530" data-letra="40"
               data-filas="salsa reggaeton pop rock vallenato" data-llenar="DATOS.g3.musica.tabla"
               aria-label="La tabla de la música para la foto: salsa 24 (30 %), reggaetón 20 (25 %), pop 16 (20 %), rock 12 (15 %) y vallenato 8 (10 %)"></figure>
     </div>
@@ -958,7 +960,7 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
     <li class="actual">4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="g3-c4">
+  <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Gráfico de torta</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -973,7 +975,7 @@ plt.show()</pre>
       </ul>
     </div>
     <div class="g3-caso-col">
-      <p class="g3-pregunta" data-paso="2">¿Qué parte del todo es cada una?</p>
+      <p class="co-pregunta" data-paso="2">¿Qué parte del todo es cada una?</p>
       <div class="g3-tortas">
         <div class="g3-torta-fila" data-paso="2">
           <figure class="g3-torta" id="g3-torta-crono" data-torta="cronotipo" data-cifras="si"
@@ -1001,7 +1003,7 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
     <li class="vista">4 Torta</li><li class="actual">5 Apiladas</li><li>6 Histograma</li>
   </ol>
-  <div class="c18-c4">
+  <div class="c18-c4 a-los-lados">
     <div class="def-caja c18-def-caja" data-paso="1">
       <p class="def-nombre">Barras apiladas al 100 %</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -1023,20 +1025,20 @@ plt.show()</pre>
           <figure class="barras c18-barras" id="cruce-d18-bf"
                   data-barras="mujeres=DATOS.cruce4.barrasSexo.mujeres; hombres=DATOS.cruce4.barrasSexo.hombres"
                   data-paneles="mujeres=Mujeres | hombres=Hombres"
-                  data-apilar="100" data-leyenda="si" data-ancho="805" data-grosor-todo="84" data-rejilla="no"
+                  data-apilar="100" data-leyenda="si" data-ancho="740" data-grosor-todo="90" data-rejilla="no"
                   data-tonos-barras="animales=principal; alturas=secundario; volar=tinta; cerrados=tenue; sangre=claro"
                   data-estados="foco=animales | foco=alturas | foco=sangre | foco=no"
                   data-pasos-en="3 4 5 6"
                   aria-label="Barras apiladas al 100 %, una por sexo: mujeres, animales 40 %, alturas 15 %, volar 20 %, lugares cerrados 15 % y sangre e inyecciones 10 %; hombres, 20 %, 35 %, 20 %, 15 % y 10 %"></figure>
-          <p class="guia-nota c18-nota" data-paso="3" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-animales rect.barra" data-lado="abajo" data-alinear="inicio" data-separa="58">aquí cambian</p>
-          <p class="guia-nota c18-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-sangre rect.barra" data-lado="abajo" data-alinear="fin" data-separa="58">igual en los dos grupos</p>
+          <p class="guia-nota c18-nota" data-paso="3" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-animales rect.barra" data-lado="abajo" data-alinear="inicio" data-separa="68">aquí cambian</p>
+          <p class="guia-nota c18-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d18-bf" data-lado="abajo" data-alinear="fin" data-separa="2">igual en los dos grupos</p>
           <p class="c18-lectura" data-paso="6">Por fila se ve de un golpe dónde cambian los grupos: los <b class="principal">animales</b> (<span class="mono">40 %</span> frente a <span class="mono">20 %</span>) y las <b class="secundario">alturas</b> (<span class="mono">15 %</span> frente a <span class="mono">35 %</span>). Sangre e inyecciones queda igual (<span class="mono">10 %</span>).</p>
         </div>
         <div data-variante="columna" data-rotulo="Columna">
           <figure class="barras c18-barras" id="cruce-d18-bc"
                   data-barras="animales=DATOS.cruce4.barrasMiedo.animales; alturas=DATOS.cruce4.barrasMiedo.alturas; volar=DATOS.cruce4.barrasMiedo.volar; cerrados=DATOS.cruce4.barrasMiedo.cerrados; sangre=DATOS.cruce4.barrasMiedo.sangre"
                   data-paneles="animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones"
-                  data-apilar="100" data-decimales-todo="1" data-ancho="620" data-grosor-todo="44" data-rejilla="no"
+                  data-apilar="100" data-decimales-todo="1" data-ancho="530" data-grosor-todo="42" data-rejilla="no"
                   data-tonos-barras="mujeres=tinta; hombres=tenue"
                   aria-label="Barras apiladas al 100 %, una por miedo, partidas en mujeres y hombres: animales 66,7 % y 33,3 %; alturas 30 % y 70 %; volar, lugares cerrados y sangre e inyecciones 50 % y 50 %"></figure>
         </div>
@@ -1052,7 +1054,7 @@ plt.show()</pre>
     <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
     <li class="vista">4 Torta</li><li class="vista">5 Apiladas</li><li class="actual">6 Histograma</li>
   </ol>
-  <div class="g3-c4">
+  <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Histograma</p>
       <p class="def-rotulo">Cuándo sirve</p>
@@ -1067,20 +1069,20 @@ plt.show()</pre>
     </div>
     <div class="g3-caso-col">
       <div class="g3-cabeza" data-paso="2">
-        <p class="g3-pregunta">¿Y si la variable es una cantidad?</p>
-        <p class="g3-caso">Se preguntó a <span class="mono">80</span> personas cuántos minutos al día pasan en redes sociales. Con una cantidad no hay categorías: se agrupan los valores en intervalos.</p>
+        <p class="co-pregunta">¿Y si la variable es una cantidad?</p>
+        <p class="co-caso">Se preguntó a <span class="mono">80</span> personas cuántos minutos al día pasan en redes sociales. Con una cantidad no hay categorías: se agrupan los valores en intervalos.</p>
       </div>
       <div class="g3-d16-figuras">
         <div class="g3-tabla-caja" data-paso="4">
           <figure class="tabla-esquema g3-tabla" id="g3-d16-tabla" data-esquema="DATOS.esquemas.tablaFrecuencias"
-                  data-columnas="categoria=Minutos al día | f=<i>f</i> | pct=%" data-anchos="50 18 32" data-ancho="420"
+                  data-columnas="categoria=Minutos al día | f=<i>f</i> | pct=%" data-anchos="55 16 29" data-ancho="450" data-letra="34"
                   data-filas="i0 i30 i60 i90 i120 i150 i180" data-llenar="DATOS.g3.redes.tabla"
                   aria-label="Tabla de los minutos al día en redes en intervalos de 30: 0 a 30, 6 (7,5 %); 30 a 60, 14 (17,5 %); 60 a 90, 20 (25 %); 90 a 120, 18 (22,5 %); 120 a 150, 12 (15 %); 150 a 180, 6 (7,5 %); 180 a 210, 4 (5 %)"></figure>
         </div>
         <div class="g3-figura" data-paso="3">
           <figure class="grupos g3-hist" id="g3-d16-hist" data-valores="R=DATOS.redes.valores" data-nombres="R=Redes"
                   data-eje="Minutos al día" data-dominio="0 210" data-marcas="0 30 60 90 120 150 180 210" data-clase="30"
-                  data-ancho="416" data-alto-franja="290" data-vista="puntos" data-densidad="no" data-rotulo="Datos de ejemplo"
+                  data-ancho="520" data-nombres-en="arriba" data-alto-franja="205" data-vista="puntos" data-densidad="no" data-rotulo="Datos de ejemplo"
                   data-estados="vista=histograma" data-pasos-en="5"
                   aria-label="Los minutos al día en redes de 80 personas: una marca por persona sobre el eje de 0 a 210 que se vuelve un histograma con intervalos de 30 minutos: 6, 14, 20, 18, 12, 6 y 4"></figure>
         </div>
@@ -1088,8 +1090,9 @@ plt.show()</pre>
     </div>
   </div>
   <p class="guia-nota g3-nota" data-paso="3" data-sale="ocultar" data-guia="#g3-d16-hist" data-lado="arriba" data-alinear="inicio">una cantidad: no hay categorías</p>
-  <p class="guia-nota g3-nota" data-paso="4" data-sale="ocultar" data-guia="#g3-d16-tabla" data-lado="abajo" data-alinear="inicio">Ahora, en intervalos de 30 minutos</p>
-  <i data-paso="6" data-verbo="señalar" data-de="#g3-d16-hist g.histograma rect.barra:nth-of-type(3)" data-nota="ancho: el intervalo; alto: cuántos caen" data-lado="arriba"></i>
+  <p class="guia-nota g3-nota" data-paso="4" data-sale="ocultar" data-guia="#g3-d16-tabla" data-lado="arriba" data-alinear="inicio">Ahora, en intervalos de 30 minutos</p>
+  <i data-paso="6" data-verbo="señalar" data-de="#g3-d16-hist g.histograma rect.barra:nth-of-type(3)"></i>
+  <p class="guia-nota g3-nota" data-paso="6" data-guia="#g3-d16-hist" data-lado="arriba" data-alinear="fin">ancho: el intervalo; alto: cuántos caen</p>
 </section>
 
 
@@ -1105,7 +1108,8 @@ plt.show()</pre>
   <h2>Guía reporte descriptivo</h2>
   <div class="c20-columnas">
   <div class="c20-bloque">
-    <div class="c20-plantilla" data-paso="1" data-sale="ocultar">
+    <!-- se corre a la derecha en el paso 2 y sale en el 3 (05-reporte.js): la plantilla y el ejemplo se ven juntos -->
+    <div class="c20-plantilla" data-paso="1">
       <p class="c20-tit">La plantilla</p>
       <p class="c20-linea"><b>Una variable:</b> «La categoría más frecuente fue <span class="c20-hueco"></span> (<span class="c20-hueco"></span>), seguida de <span class="c20-hueco"></span> (<span class="c20-hueco"></span>).»</p>
       <p class="c20-linea"><b>Dos variables:</b> «En <span class="c20-hueco"></span> predominó <span class="c20-hueco"></span> (<span class="c20-hueco"></span>), y en <span class="c20-hueco"></span>, <span class="c20-hueco"></span> (<span class="c20-hueco"></span>).»</p>
@@ -1164,7 +1168,7 @@ plt.show()</pre>
             data-clase-en="1.4:m-atenuado 2.0:cine-fuera"
             data-esquema="DATOS.esquemas.tablaFrecuencias"
             data-columnas="categoria=Género | f=<i>f</i> | pct=%"
-            data-anchos="52 22 26" data-ancho="680"
+            data-anchos="50 22 28" data-ancho="740" data-letra="38"
             data-filas="comedia drama terror accion animacion"
             data-llenar="DATOS.cine5.uniInicial"
             data-ocultos="pct" data-contar="f pct"
@@ -1179,7 +1183,7 @@ plt.show()</pre>
             data-esquema="DATOS.esquemas.barraTodo"
             data-barras="DATOS.cine5.barrasUni"
             data-apilar="si" data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %"
-            data-ancho="480" data-grosor="38" data-grosor-todo="56" data-rejilla="no"
+            data-ancho="540" data-grosor="54" data-grosor-todo="64" data-rejilla="no"
             data-tonos-barras="comedia=principal; drama=tinta; terror=tenue; animacion=tinta; accion=tenue"
             aria-label="Gráfico de barras ordenadas del género de cine favorito: comedia 30 %, drama 20 %, terror 17,5 %, animación 17,5 % y acción 15 %"></figure>
 
@@ -1231,7 +1235,7 @@ plt.show()</pre>
             data-esquema="DATOS.esquemas.barraTodo"
             data-barras="jovenes=DATOS.cine5.barrasJovenes; mayores=DATOS.cine5.barrasMayores"
             data-paneles="jovenes=18 a 24 | mayores=25 o más"
-            data-apilar="100" data-leyenda="si" data-ancho="514" data-grosor-todo="54" data-rejilla="no"
+            data-apilar="100" data-leyenda="si" data-ancho="740" data-grosor-todo="64" data-rejilla="no"
             data-tonos-barras="comedia=principal; drama=tinta; terror=tenue; accion=secundario; animacion=claro"
             aria-label="Barras apiladas al 100 % por grupo de edad: 18 a 24 años (comedia 30 %, drama 20 %, terror 20 %, acción 10 %, animación 20 %) y 25 o más (comedia 30 %, drama 20 %, terror 10 %, acción 30 %, animación 10 %)"></figure>
     <!-- ronda 2, E2: los nombres de los tramos en una leyenda (en su orden), en la franja de arriba; desde el 18 dic la
@@ -1252,15 +1256,15 @@ plt.show()</pre>
       <p class="cine-modelo-tit">La descripción con el modelo</p>
       <div class="variantes cine-variantes" data-preferencia="estilo-reporte" data-defecto="las-dos" data-titulo="Estilo de reporte">
         <div data-variante="directa" data-rotulo="Directa">
-          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD21.directa" data-letra="32"
+          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD21.directa" data-letra="46"
                   aria-label="Estilo directo: 36 personas prefirieron la comedia, seguida del drama, con 24."></figure>
         </div>
         <div data-variante="citada" data-rotulo="Citada">
-          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD21.citada" data-letra="32"
+          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD21.citada" data-letra="46"
                   aria-label="Estilo citado: El género favorito fue la comedia (n = 36), seguido del drama (n = 24)."></figure>
         </div>
         <div data-variante="las-dos" data-rotulo="Las dos">
-          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD21.lasDos" data-letra="32"
+          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD21.lasDos" data-letra="46"
                   aria-label="Las dos: 36 personas (30 %) prefirieron la comedia, seguida del drama, con 24 (20 %)."></figure>
         </div>
       </div>
@@ -1279,15 +1283,15 @@ plt.show()</pre>
       <p class="cine-modelo-tit">La descripción con el modelo</p>
       <div class="variantes cine-variantes" data-preferencia="estilo-reporte" data-defecto="las-dos" data-titulo="Estilo de reporte">
         <div data-variante="directa" data-rotulo="Directa">
-          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD22.directa" data-letra="30"
+          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD22.directa" data-letra="40"
                   aria-label="Estilo directo por edad: De las 90 personas de 18 a 24 años, 27 prefirieron la comedia; de las 30 de 25 o más, 9 prefirieron la comedia y otras 9, la acción."></figure>
         </div>
         <div data-variante="citada" data-rotulo="Citada">
-          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD22.citada" data-letra="30"
+          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD22.citada" data-letra="40"
                   aria-label="Estilo citado por edad: En las personas de 18 a 24 años predominó la comedia (n = 27), y en las de 25 o más, la comedia y la acción (n = 9 cada una)."></figure>
         </div>
         <div data-variante="las-dos" data-rotulo="Las dos">
-          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD22.lasDos" data-letra="30"
+          <figure class="parrafo cine-parrafo" data-esquema="DATOS.cine5.parrafoD22.lasDos" data-letra="40"
                   aria-label="Las dos por edad: En las personas de 18 a 24 años predominó la comedia (27 personas; 30 %), y en las de 25 o más, la comedia y la acción (9 personas cada una; 30 %)."></figure>
         </div>
       </div>
@@ -1317,7 +1321,7 @@ plt.show()</pre>
       <figure class="tabla-esquema d23-tabla" id="d23-tabla"
               data-esquema="DATOS.esquemas.tablaFrecuencias"
               data-filas="comedia drama otros"
-              data-anchos="40 20 20 20" data-ancho="640" data-letra="27"
+              data-anchos="37 17 22 24" data-ancho="800" data-letra="36"
               data-llenar="DATOS.cine5.sintesis.tablaInicial"
               data-ocultos="fr pct"
               data-estados="entra=fr pct; llenar=DATOS.cine5.sintesis.tablaCompleta"
@@ -1330,7 +1334,7 @@ plt.show()</pre>
               data-esquema="DATOS.esquemas.barraTodo"
               data-barras="DATOS.cine5.sintesis.barrasUni"
               data-apilar="si" data-dominio="0 100" data-marcas="0 25 50 75 100" data-unidad=" %"
-              data-ancho="430" data-grosor="30" data-grosor-todo="46" data-rejilla="no"
+              data-ancho="540" data-grosor="34" data-grosor-todo="60" data-rejilla="no"
               data-tonos-barras="comedia=principal; drama=tinta; terror=tenue; animacion=tinta; accion=tenue"
               data-estados="apilar=no; orden=desc"
               data-pasos-en="3"
@@ -1344,14 +1348,14 @@ plt.show()</pre>
               data-esquema="DATOS.esquemas.barraTodo"
               data-barras="jovenes=DATOS.cine5.barrasJovenes; mayores=DATOS.cine5.barrasMayores"
               data-paneles="jovenes=18 a 24 | mayores=25 o más"
-              data-apilar="100" data-leyenda="si" data-ancho="460" data-grosor-todo="44" data-rejilla="no"
+              data-apilar="100" data-leyenda="si" data-ancho="600" data-grosor-todo="54" data-rejilla="no"
               data-tonos-barras="comedia=principal; drama=tinta; terror=tenue; accion=secundario; animacion=claro"
               aria-label="Esquema de las barras apiladas al 100 %, una por grupo"></figure>
     </div>
 
     <div class="d23-esq-caja d23-caja-parrafo" id="d23-caja-parrafo" data-paso="5">
       <figure class="parrafo d23-parrafo" id="d23-parrafo"
-              data-esquema="DATOS.cine5.sintesis.parrafo" data-letra="27"
+              data-esquema="DATOS.cine5.sintesis.parrafo" data-letra="36"
               aria-label="Esquema del párrafo que se arma, con sus cifras en el color principal"></figure>
     </div>
   </div>
@@ -1468,6 +1472,7 @@ plt.show()</pre>
 <script src="secuencias/02-tabla.js"></script>
 <script src="secuencias/03-cruce.js"></script>
 <script src="secuencias/04-graficar.js"></script>
+<script src="secuencias/05-reporte.js"></script>
 <script src="secuencias/06-cine.js"></script>
 <!-- /secuencias:js -->
 </body>

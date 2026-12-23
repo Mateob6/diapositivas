@@ -10,6 +10,7 @@
 @import url("senderos.css");
 @import url("camara.css");
 @import url("interaccion.css");
+@import url("estilo-lados.css");   /* solo actúa con <html data-estilo="lados"> (22 dic) */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--fondo); }
@@ -250,6 +251,7 @@ input.deslizador::-moz-range-thumb { width: 30px; height: 30px; border: 0; borde
 
 /* ---------- referencias APA (sangría francesa) ---------- */
 .referencias { list-style: none; max-width: 1500px; }
+.diapositiva.referencias { max-width: none; }   /* la clase va también en la sección, y la angostaba (el pie se montaba en el PDF) */
 .referencias > li { font: 400 28px/1.45 var(--sans); padding-left: 1.5em; text-indent: -1.5em; }
 .referencias > li + li { margin-top: 18px; }
 
@@ -361,6 +363,91 @@ body:not(.imprimir):not(.desplazar) #lienzo > .diapositiva:not(.on) * { visibili
 .ej-par .ej-cats { margin-top: 16px !important; font: 400 30px/1.32 var(--sans); color: var(--tinta); }
 .ej-par .ej-escala { margin-top: 26px !important; padding-top: 18px; border-top: 2px solid var(--linea); font: 400 32px/1.3 var(--sans); color: var(--tinta); }
 .ej-par .ej-escala b { color: var(--principal); }
+/* la lámina a la derecha (data-lado="derecha", 17 dic; D3 de la Clase 6 de Estadística PUJ 2027-1): la ficha va primero */
+.diapositiva > .ej-par[data-lado="derecha"] { grid-template-columns: minmax(0, 1fr) var(--ej-lamina, 860px); }
+.ej-par[data-lado="derecha"] > .ej-lamina { order: 2; }
 .diapositiva > .ej-lista { position: absolute; left: var(--ej-x, 140px); top: var(--ej-y, 250px); width: var(--ej-ancho, 1640px); margin: 0; padding: 0; list-style: none;
   columns: 2; column-gap: 64px; }
 .ej-lista > li { break-inside: avoid; margin: 0 0 16px; font: 400 28px/1.3 var(--sans); color: var(--tinta); }
+
+/* ======================= C13 · procedimiento (17 dic 2026; nace en el clase.css del Taller de AFE, 29 nov; la pide la Clase 6 de
+   Estadística PUJ 2027-1) =======================
+   <div class="diapositiva arriba" data-composicion="C13"><h2>…</h2>
+     <div class="procedimiento">
+       <div class="proc-col"><p class="proc-cab">Cómo se saca</p> <p class="proc-ruta">…</p> <div class="proc-capturas">…</div></div>
+       <div class="proc-col"><p class="proc-cab">Cómo se interpreta</p> <ul class="lista">…</ul></div>
+     </div></div>
+   Dos columnas: a la izquierda cómo se obtiene (la ruta de menús y las capturas, una a la vez en el mismo lugar, o las
+   variantes del programa con Pedir y Leer); a la derecha cómo se lee (el criterio, la escala o la lectura de la cifra).
+   Las medidas son las del taller (900 px y el resto, 64 px de hueco); --proc-izq cambia el ancho de la izquierda. */
+[data-composicion="C13"] .procedimiento { display: grid; grid-template-columns: var(--proc-izq, 900px) minmax(0, 1fr); column-gap: 64px; margin-top: 26px; align-items: start; }
+[data-composicion="C13"] .procedimiento > .proc-col { min-width: 0; }
+[data-composicion="C13"] .procedimiento.en-codigo { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }   /* 23 dic: código y salida de texto, uno bajo el otro */
+:where([data-composicion="C13"] .proc-col) > :where(* + *) { margin-top: 0; }
+[data-composicion="C13"] .proc-cab { margin: 0 0 12px; font: 600 26px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+[data-composicion="C13"] .proc-ruta { margin: 0 0 18px; font: 400 32px/1.35 var(--sans); }
+[data-composicion="C13"] .proc-ruta + .proc-ruta { margin-top: -8px; }
+[data-composicion="C13"] .proc-capturas { display: grid; justify-items: start; }
+[data-composicion="C13"] .proc-capturas > * { grid-area: 1 / 1; }   /* las capturas, una a la vez en el mismo lugar (cada una sale en el paso siguiente) */
+[data-composicion="C13"] .proc-col figure.decision { margin-top: 14px; }
+[data-composicion="C13"] .proc-col .lista { font-size: 32px; }
+[data-composicion="C13"] .proc-col .lista li + li { margin-top: 6px; }
+
+/* ======================= contador de pastillas bajo el título (18 dic 2026; cosecha de la Clase 6 de Estadística PUJ 2027-1) =======
+   <h2>…</h2><ol class="forma-contador"><li class="vista">Tabla</li><li class="actual">Barras</li><li>Torta</li></ol>
+   Una fila de pastillas justo después del <h2> (HTML estático, para que entre a la traducción): la actual, llena del principal;
+   las vistas, con borde del principal; las que faltan, tenues. Ubica al público en una serie (las formas de representar, los
+   pasos de un procedimiento). El título pierde su margen de 64 y el contador deja 14 px antes del cuerpo. */
+#lienzo .diapositiva > h2:has(+ ol.forma-contador) { margin-bottom: 0; }
+.diapositiva > ol.forma-contador {
+  position: static; flex: none;
+  display: flex; flex-wrap: nowrap; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; max-width: 1640px;
+}
+#lienzo .diapositiva > ol.forma-contador + * { margin-top: 14px; }
+.diapositiva > ol.forma-contador > li {
+  margin: 0; padding: 2px 14px; border: 2px solid var(--linea); border-radius: 999px;
+  font: 400 26px/1.2 var(--sans); color: var(--tinta-2); white-space: nowrap; background: none;
+}
+.diapositiva > ol.forma-contador > li::before { content: none; }
+.diapositiva > ol.forma-contador > li.vista { border-color: var(--principal); color: var(--principal); }
+.diapositiva > ol.forma-contador > li.actual { border-color: var(--principal); background: var(--principal); color: var(--sobre-principal); font-weight: 600; }
+
+/* ---- rótulos dentro del cuadro de definición (18 dic 2026; cosecha de la Clase 6): <p class="def-rotulo">Cuándo sirve</p>
+        <ul class="lista">…</ul><p class="def-rotulo">Cómo se lee</p><ul class="lista">…</ul>. Parten la definición en apartados. */
+.def-caja .def-rotulo { font: 600 28px/1.2 var(--sans); color: var(--principal); }
+.def-caja .def-rotulo + .lista { margin-top: 6px; }
+.def-caja .lista + .def-rotulo { margin-top: 18px; }
+
+/* ======================= tarjetas pequeñas con ejemplo (18 dic 2026; cosecha de la Clase 6, D6) =======================
+   <div class="mini-grilla">                                        (--mini-cols: columnas, 3; --mini-alto: alto fijo, auto)
+     <div class="mini-tarjeta" [data-raya="secundario"]>             (la raya de arriba: principal, o secundario)
+       <p class="mini-nombre">Frecuencia relativa</p>
+       <div class="mini-ej"> <p class="mini-cifra [mono]">32 / 80 = 0,40</p> <p class="mini-nota">la parte del total</p> </div>
+     </div> …
+   Dentro de .mini-ej va un ejemplo pequeño, centrado: una cifra (.mini-cifra), una nota (.mini-nota), una tabla mínima
+   (table.mini-tabla, con td.mono para las cifras) o un dibujo (svg.mini-svg, con .b1 principal, .b2 secundario, .b3 tinta-2,
+   .b4 línea, .b5 tinte, y .mini-rot para sus letras). Sirve para presentar una familia de conceptos, cada uno con su ejemplo. */
+.mini-grilla { display: grid; grid-template-columns: repeat(var(--mini-cols, 3), minmax(0, 1fr)); gap: 18px 24px; }
+.mini-tarjeta { box-sizing: border-box; height: var(--mini-alto, auto); min-height: 160px; padding: 10px 16px;
+  border: 3px solid var(--linea); border-top: 8px solid var(--principal); border-radius: 14px; background: var(--fondo);
+  display: flex; flex-direction: column; }
+.mini-tarjeta[data-raya="secundario"] { border-top-color: var(--secundario); }
+.mini-tarjeta p { margin: 0; max-width: none; }
+.mini-tarjeta .mini-nombre { font: 600 28px/1.2 var(--sans); color: var(--tinta); white-space: nowrap; }
+.mini-tarjeta .mini-ej { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.mini-tarjeta .mini-cifra { font: 600 34px/1.2 var(--sans); color: var(--principal); text-align: center; }
+.mini-tarjeta .mini-cifra.mono { font-family: var(--mono); font-size: 31px; }
+.mini-tarjeta .mini-nota { font: 400 26px/1.25 var(--sans); color: var(--tinta-2); text-align: center; }
+.mini-tarjeta .mini-tabla { margin: 0 auto; border-collapse: collapse; font: 400 26px/1.15 var(--sans); color: var(--tinta); }
+.mini-tarjeta .mini-tabla th { font-weight: 600; padding: 1px 8px; border-bottom: 2px solid var(--tinta); text-align: left; }
+.mini-tarjeta .mini-tabla td { padding: 1px 8px; }
+.mini-tarjeta .mini-tabla td.mono { text-align: right; color: var(--principal); font-weight: 600; }
+.mini-tarjeta .mini-tabla tr:last-child td { border-bottom: 2px solid var(--tinta); }
+.mini-tarjeta .mini-svg { display: block; height: var(--mini-svg-alto, 130px); width: auto; max-width: 100%; overflow: visible; margin: 0; }
+.mini-svg .b1 { fill: var(--principal); }
+.mini-svg .b2 { fill: var(--secundario); }
+.mini-svg .b3 { fill: var(--tinta-2); }
+.mini-svg .b4 { fill: var(--linea); }
+.mini-svg .b5 { fill: var(--principal-tinte); }
+.mini-svg :is(rect, path) { stroke: var(--fondo); stroke-width: 2; }
+.mini-svg .mini-rot { font: 600 26px var(--sans); fill: var(--tinta); }

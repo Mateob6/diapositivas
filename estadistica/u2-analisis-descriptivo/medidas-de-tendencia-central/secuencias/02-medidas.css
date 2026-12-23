@@ -1,0 +1,101 @@
+/* 02-medidas.css: D7 a D10. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
+
+/* ---------- comunes: el título y la definición a la izquierda; el caso usa todo el alto de la derecha ---------- */
+:is(#medidas-d7, #medidas-d8, #medidas-d10) { --me-izq: 600px; --me-x: 820px; --me-w: 960px; }
+.me-def { position: absolute; left: 140px; top: 214px; width: var(--me-izq); }
+.me-def .lista > li { font-size: 36px; line-height: 1.3; }
+.me-der { position: absolute; left: var(--me-x); top: 92px; width: var(--me-w); margin: 0; }
+.me-der > * { margin: 0; max-width: none; }
+.me-der .me-preg { font: 700 48px/1.14 var(--sans); letter-spacing: -.02em; }
+.me-der .me-caso { margin-top: 18px; font: 400 36px/1.32 var(--sans); }
+.me-lectura { position: absolute; left: var(--me-x); width: var(--me-w); margin: 0; }
+.me-lectura > p { max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+
+/* ---------- D7: las barras; el botón, frente a la pregunta; el texto de las dos modas toma el lugar del caso ---------- */
+#medidas-d7 { --me-x: 800px; --me-w: 980px; }
+#medidas-d7 .me-der { height: 330px; }
+#medidas-d7 .me-boton button { font-size: 34px; padding-left: 16px; padding-right: 16px; }
+#medidas-d7 .me-der .me-preg { font-size: 42px; line-height: 60px; }
+#medidas-d7 .me-der .me-caso { margin-top: 12px; }
+#medidas-d7 .me-der .me-dos { position: absolute; left: 0; top: 60px; width: 100%; }
+#medidas-d7 .me-boton { position: absolute; right: 140px; top: 88px; margin: 0; }
+#medidas-d7 .me-barras { position: absolute; left: 826px; top: 412px; width: 954px; margin: 0; }
+#medidas-d7 .me-edad { position: absolute; left: var(--me-x); margin: 0; font: 600 34px/1 var(--sans); }
+#medidas-d7 .me-rotulo { position: absolute; margin: 0; font: 700 40px/1.1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-boton { visibility: hidden; }
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-der .me-caso { position: static; margin-top: 10px; font-size: 30px; line-height: 1.26; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-barras { top: 536px; width: 800px; }
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-rotulo { font-size: 32px; }
+
+/* ---------- D8: la recta del centro, grande ---------- */
+#medidas-d8 { --me-izq: 640px; --me-x: 860px; --me-w: 920px; }
+#medidas-d8 .me-recta { position: absolute; left: var(--me-x); top: 346px; width: var(--me-w); margin: 0; }
+#medidas-d8 .me-lectura { top: 780px; }
+#medidas-d8 .me-lectura p + p { margin-top: 10px; }
+
+/* ---------- D9: la bandeja, los puestos y las instrucciones ---------- */
+#medidas-d9 { --paso: 164px; }
+#medidas-d9 .me-consigna { position: absolute; left: 140px; top: 196px; width: 1640px; max-width: none; margin: 0; font: 600 40px/1.25 var(--sans); }
+#medidas-d9 .me-ronda { position: absolute; left: 140px; top: 0; width: 1640px; height: 610px; margin: 0; pointer-events: none; }
+#medidas-d9 .me-ronda-10 { opacity: 0; }
+#medidas-d9 .arrastre { position: absolute; display: block; left: 0; top: 272px; width: 1640px; height: 330px; margin: 0; }
+#medidas-d9 .arrastre :is(.ficha, .zona, button) { pointer-events: auto; }
+#medidas-d9 .bandeja { position: absolute; left: 14px; top: 0; display: flex; flex-direction: row; gap: 40px; margin: 0; padding: 0; }
+#medidas-d9 .bandeja > .ficha { position: relative; flex: none; }
+#medidas-d9 #medidas-diez .bandeja { left: calc(9 * var(--paso) + 14px); }
+#medidas-d9 :is(.me-puestas, .me-llegada) > span { position: absolute; }
+#medidas-d9 .bandeja > .ficha, #medidas-d9 .me-puestas > span, #medidas-d9 .me-llegada > span { box-sizing: border-box; width: 124px; height: 96px; margin: 0; padding: 0;
+  display: grid; place-items: center; font: 700 48px/1 var(--sans); letter-spacing: -.02em; border-radius: 12px; }
+#medidas-d9 .zonas { position: absolute; left: 0; top: 136px; display: block; margin: 0; }
+#medidas-d9 .zonas > .zona { position: absolute; top: 0; box-sizing: border-box; width: 152px; height: 128px; min-height: 0; padding: 0; border-color: var(--apagado); border-radius: 16px; }
+#medidas-d9 .zonas > .zona::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: 136px; text-align: center; font: 600 34px/1.1 var(--sans); color: var(--tinta-2); }
+#medidas-d9 .botones-arrastre { position: absolute; right: 0; top: -178px; }
+#medidas-d9 .botones-arrastre > button { font-size: 34px; padding: 10px 20px; border-width: 3px; border-radius: 10px; }
+#medidas-d9 .me-llegada { position: absolute; left: 140px; top: 272px; margin: 0; }
+#medidas-d9 .me-llegada > span { border: 2px dashed var(--vacio); color: var(--apagado); font-weight: 500; }
+#medidas-d9 .me-puestas { position: absolute; left: 0; top: 424px; margin: 0; }
+#medidas-d9 .me-puestas > span { border: 3px solid var(--apagado); background: var(--fondo); }
+#medidas-d9 .bandeja > .ficha:not(.m-acierto, .m-fallo) { border-color: var(--apagado); }
+#medidas-d9 .me-centro { position: absolute; top: 400px; height: 144px; box-sizing: border-box; border: 6px solid var(--secundario); border-radius: 20px; margin: 0; pointer-events: none; }
+#medidas-d9 .me-centro-9 { left: calc(140px + 4 * var(--paso) - 8px); width: 168px; }
+#medidas-d9 .me-centro-9 > span { position: absolute; left: 50%; top: 190px; width: 300px; margin-left: -150px; text-align: center; font: 700 36px/1.1 var(--sans); color: var(--secundario); }
+#medidas-d9 .me-centro-10 { left: calc(140px + 4 * var(--paso) - 8px); width: calc(168px + var(--paso)); }
+#medidas-d9 .me-instr { position: absolute; left: 140px; top: 676px; width: 1030px; max-width: none; margin: 0; }
+#medidas-d9 .me-instr > li + li { margin-top: 20px; }
+#medidas-d9 .me-cuenta { position: absolute; left: 1270px; top: 664px; width: 510px; margin: 0; }
+#medidas-d9 .me-cuenta p { margin: 0; max-width: none; }
+#medidas-d9 .me-linea { font: 600 64px/1.2 var(--sans); letter-spacing: -.02em; }
+#medidas-d9 .me-linea span { display: inline-block; color: var(--secundario); }
+#medidas-d9 .me-resultado { font: 700 150px/1.05 var(--sans); letter-spacing: -.045em; color: var(--secundario); }
+
+:is(body.imprimir, body.desplazar) #medidas-d9 :is(.me-ronda-9, .me-ronda-10, .me-centro-9) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-ronda-10 { top: 252px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-centro-10 { top: 652px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-instr { top: 862px; width: 1110px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-instr > li { font-size: 29px; line-height: 1.24; padding-left: 56px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-instr > li::before { font-size: 40px; top: -3px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-instr > li + li { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-cuenta { top: 850px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-linea { font-size: 44px; }
+:is(body.imprimir, body.desplazar) #medidas-d9 .me-resultado { font-size: 96px; }
+
+/* ---------- D10: la tabla a la izquierda de las tres rectas ---------- */
+#medidas-d10 { --me-izq: 540px; --me-x: 740px; --me-w: 1040px; }
+#medidas-d10 .me-formula { white-space: nowrap; font-weight: 600; }
+#medidas-d10 .me-der { top: 76px; height: 330px; }
+#medidas-d10 .me-der .me-caso { position: absolute; left: 0; top: 50px; width: 100%; font-size: 34px; line-height: 1.28; }
+#medidas-d10 #medidas-hallazgo { font-size: 35px; line-height: 1.24; }
+#medidas-d10 .me-tabla { position: absolute; left: var(--me-x); top: 384px; width: 350px; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+#medidas-d10 .me-tabla :is(th, td) { padding: 0 6px 0 0; box-sizing: border-box; font-size: 34px; line-height: 1.12; vertical-align: middle; }
+#medidas-d10 .me-tabla .num { width: 116px; text-align: right; }
+#medidas-d10 .me-tabla td.num b { font-size: 40px; }
+#medidas-d10 .me-tres { position: absolute; left: 1110px; top: 340px; width: 670px; margin: 0; }
+#medidas-d10 .me-pie { position: absolute; left: 140px; top: 846px; width: var(--me-izq); max-width: none; margin: 0; font-size: 28px; line-height: 1.28; color: var(--tinta-2); }
+#medidas-d9 .me-llegada > span { left: calc(var(--i) * var(--paso) + 14px); top: 0; }
+#medidas-d9 .me-puestas > span { left: calc(var(--i) * var(--paso) + 14px); top: 0; }
+#medidas-d10 .me-aqui { position: absolute; margin: 0; font: 700 34px/1 var(--sans); color: var(--principal); white-space: nowrap; }
+#medidas-d10 svg.me-hilos { position: absolute; margin: 0; overflow: visible; pointer-events: none; }
+#medidas-d10 svg.me-hilos line { stroke: var(--principal); stroke-width: 4; stroke-dasharray: 3 11; stroke-linecap: round; }
+:is(body.imprimir, body.desplazar) #medidas-d10 #medidas-estudio { left: -600px; top: 622px; width: 540px; font-size: 26px; line-height: 1.24; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d10 .me-def .lista > li { font-size: 32px; line-height: 1.26; }
+:is(body.imprimir, body.desplazar) #medidas-d10 .me-pie { top: 946px; font-size: 22px; line-height: 1.15; }

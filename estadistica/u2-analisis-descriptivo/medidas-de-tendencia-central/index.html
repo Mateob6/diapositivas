@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="es" data-estilo="lados" data-paleta="naranja blanco">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medidas de tendencia central</title>
+<!-- credito -->
+<meta name="author" content="Mateo Belalcazar">
+<meta name="citation_author" content="Belalcazar, Mateo">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="materiales" content="estadistica">
+<meta name="materiales-tipo" content="clase">
+<meta name="citation_title" content="Medidas de tendencia central">
+<meta name="citation_publication_date" content="2026">
+<!-- /credito -->
+<link rel="stylesheet" href="motor/motor.css">
+<link rel="stylesheet" href="clase.css">
+<!-- secuencias:css -->
+<link rel="stylesheet" href="secuencias/01-apertura.css">
+<link rel="stylesheet" href="secuencias/02-medidas.css">
+<link rel="stylesheet" href="secuencias/03-notas.css">
+<link rel="stylesheet" href="secuencias/04-tablas.css">
+<link rel="stylesheet" href="secuencias/05-graficos.css">
+<link rel="stylesheet" href="secuencias/06-cierre.css">
+<!-- /secuencias:css -->
+</head>
+<body>
+<!-- Medidas de tendencia central. Diapositivas web hechas con el motor (copia fija en motor/; uso en motor/MOTOR.md).
+     El contenido sale del Word base de la clase; cada marca se traduce con la tabla de MOTOR.md.
+     Revisar después de cada cambio: uv run ~/Desktop/Cursos/diapositivas-web/herramientas/clase.py revisar <carpeta de la clase> -->
+<main id="lienzo" data-titulo="Medidas de tendencia central">
+
+  <!-- Las diapositivas viven en secuencias/NN-*.html (y .js/.css) y `clase.py unir` las arma aquí, entre las marcas.
+       No se edita entre las marcas: se edita el archivo de cada secuencia. Contrato en diapositivas-web/SISTEMA.md. -->
+  <!-- secuencias -->
+<!-- secuencias/00-portada.html -->
+<!-- Portada: el curso (antetítulo), el nombre técnico del tema, «Mateo Belalcazar» y sus títulos abreviados; nunca la universidad (DECISIONES.md).
+     El curso y los títulos los pone clase.py portada (publicacion.json, cursos.json y herramientas/autor.json). -->
+<section class="diapositiva portada">
+  <p class="antetitulo">Estadística</p>
+  <h1 class="largo">Medidas de tendencia central</h1>
+  <hr class="regla">
+  <p class="pie">Mateo Belalcazar</p>
+  <p class="titulos">Ps., M.Sc. en Estadística</p>
+</section>
+
+
+<!-- secuencias/01-apertura.html -->
+<!-- 01-apertura: D2 a D6 del Word (todas sueltas), en el estilo «a los lados». Guion aprobado el 22 dic (puerta 2).
+     D2 pregunta ancla, seis pastillas y el árbol · D3 dos situaciones con su lámina · D4 la base en bruto · D5 una variable o
+     por grupos · D6 título de sección. Las cifras salen de datos/*.js. En la lectura (PDF y celular) vuelve lo que salió. -->
+
+<!-- D2 · La pregunta de hoy (C1) -->
+<section class="diapositiva arriba" id="apertura-d2" data-composicion="C1">
+  <h2>La pregunta de hoy</h2>
+  <div class="grupo ap-abre">
+  <p class="pregunta pregunta-ancla ap-ancla" data-paso="1">Si tuviéramos que resumir la tendencia de una variable en un solo número, ¿qué número elegiríamos y qué podría decirnos ese número?</p>
+  <ul class="lista en-pastillas grupo ap-subs">
+    <li data-paso="2">¿Qué valor es el más frecuente?</li>
+    <li data-paso="2">¿Qué valor parte los datos en dos mitades?</li>
+    <li data-paso="2">¿Dónde se equilibran?</li>
+    <li data-paso="2">¿Qué forma tienen y qué medida los representa?</li>
+    <li data-paso="2">¿Cambia el centro de un grupo a otro?</li>
+    <li data-paso="2">¿Qué podemos decir, y qué no?</li>
+  </ul>
+  </div>
+  <figure class="arbol ap-arbol" id="apertura-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase7" data-paso="3"
+          data-estados="DATOS.esquemas.unidad2.momentos.clase7" data-pasos-en="4"
+          aria-label="Árbol de la Unidad 2: ¿Qué quiero describir?, una variable o dos, de qué tipo, y cuatro hojas con su pregunta y su análisis; se encienden la de una variable cuantitativa y la de una cualitativa con una cuantitativa"></figure>
+</section>
+
+<!-- D3 · Dos situaciones con promedios (C11): un caso a la vez. Láminas aprobadas el 23 dic; la de urgencias va sin acercamiento -->
+<section class="diapositiva arriba" id="apertura-d3" data-composicion="C11">
+  <h2>Dos situaciones con promedios</h2>
+  <p class="ap-consigna" data-paso="1">¿Qué concluirían en cada caso?</p>
+  <div class="ej-par ap-caso-1" data-lado="derecha" data-paso="2" data-sale="ocultar">
+    <figure class="ej-lamina"><img src="medios/laminas/L1-parcial.jpg" width="1920" height="1440" alt="Un profesor revisa una pila de exámenes y una colega mira la hoja por encima de su hombro"></figure>
+    <div class="ej-ficha">
+      <p class="ej-variable">La nota del parcial</p>
+      <p class="ej-cats">Un profesor revisa el primer parcial de sus 30 estudiantes. Se aprueba con 3,0 y el promedio del curso fue justo <b class="principal">3,0</b>. Un colega concluye que perdió la mitad del curso.</p>
+      <p class="ej-escala"><b>¿Tiene razón?</b></p>
+    </div>
+  </div>
+  <div class="ej-par ap-caso-2" data-lado="derecha" data-paso="3">
+    <figure class="ej-lamina"><img src="medios/laminas/L2-urgencias.jpg" width="1920" height="1527" alt="La sala de espera de urgencias, de noche, con muchas sillas ocupadas"></figure>
+    <div class="ej-ficha">
+      <p class="ej-variable">La espera en urgencias</p>
+      <p class="ej-cats">Usted llega a urgencias un lunes en la noche y un aviso dice que el tiempo promedio de espera es de <b class="principal">2 horas</b>.</p>
+      <p class="ej-escala"><b>¿Cuánto tendría que esperar?</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- D4 · Tiempo en prisión (C4): el estudio a la izquierda y la base en bruto a la derecha -->
+<section class="diapositiva arriba" id="apertura-d4" data-composicion="C4">
+  <h2>Tiempo en prisión</h2>
+  <div class="grupo ap-izq">
+    <div class="grupo ap-estudio">
+      <p id="apertura-estudio" data-paso="1">Un estudio con 78 hombres privados de la libertad en Colombia registró cuántos meses llevaban en prisión: 39 condenados por <b>delitos violentos</b> (homicidio y acceso carnal) y 39 por <b>delitos no violentos</b> (hurto y estupefacientes) (Cuervo Cuesta et al., 2026).</p>
+      <p id="apertura-importa" data-paso="2"><b class="principal">Por qué importa.</b> El estudio compara a los dos grupos. Si uno lleva mucho más tiempo preso, una diferencia entre ellos podría deberse al <b>encierro</b> y no al <b>delito</b>.</p>
+    </div>
+    <div class="grupo ap-pregunta-caso">
+      <p class="ap-grande" data-paso="4">¿Cuánto tiempo llevan en prisión? ¿Llevan lo mismo los dos grupos?</p>
+      <p data-paso="5">Con 78 filas no se ve a simple vista. Hace falta <b>un número que resuma a cada grupo</b>.</p>
+    </div>
+  </div>
+  <figure class="base-bruto ap-base" id="apertura-base" data-filas="DATOS.prision.filas" data-columnas="DATOS.prision.columnas" data-total="78" data-anchos="26 46 28" data-paso="3"
+          data-estados="columna=Meses" data-pasos-en="4" aria-label="Las primeras ocho filas de una base de 78 personas, con el tipo de delito y los meses en prisión"></figure>
+  <p class="nota ap-pie-base" data-paso="3">Datos de ejemplo, con el patrón de Cuervo Cuesta et al., 2026.</p>
+</section>
+
+<!-- D5 · Una variable o por grupos (C9): la primera bifurcación del árbol en 1/3 y las frases en 2/3 -->
+<section class="diapositiva arriba" id="apertura-d5" data-composicion="C9">
+  <h2>Una variable o por grupos</h2>
+  <figure class="arbol ap-bifurca" id="apertura-bifurca" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase7" data-solo="cuantas" data-paso="1"
+          data-estados="DATOS.esquemas.unidad2.momentos.una | DATOS.esquemas.unidad2.momentos.dos" data-pasos-en="2 4"
+          aria-label="Primera bifurcación del árbol: ¿Describo cómo es una variable o cómo se relacionan dos?"></figure>
+  <p class="ap-celular" data-paso="1" data-sale="ocultar">Una universidad prepara una campaña sobre el uso del celular y quiere saber <b>cuánto se usa</b> y si <b>cambia con la edad</b>. Preguntó a 100 personas cuántas horas al día lo usan: 50 menores de 25 años y 50 de 25 o más (datos de ejemplo).</p>
+  <div class="grupo ap-frases">
+    <div class="grupo ap-bloque" id="apertura-una">
+      <h3 class="ap-rotulo" data-paso="2">Sobre una variable (Análisis univariados)</h3>
+      <p class="ap-frase" id="apertura-f1" data-paso="2">En promedio, usan el celular <b>4 horas al día</b>. Si todos lo usaran lo mismo, serían 4 horas cada uno.</p>
+      <p class="ap-frase" id="apertura-f2" data-paso="3">La mitad lo usa <b>3,5 horas o menos</b>. El promedio es mayor porque unas pocas personas lo usan muchas horas.</p>
+    </div>
+    <div class="grupo ap-bloque" id="apertura-dos">
+      <h3 class="ap-rotulo" data-paso="4">Sobre dos variables a la vez (Análisis bivariados)</h3>
+      <p class="ap-frase" id="apertura-f3" data-paso="4">Los menores de 25 lo usan en promedio <b>2 horas más</b> que los de 25 o más (5 frente a 3). El uso cambia con la edad: la campaña podría empezar por ellos.</p>
+      <p class="ap-frase" id="apertura-f4" data-paso="5">En los de 25 o más, el promedio (3) queda <b>por encima de la mitad</b> (2,5). Unos pocos lo usan mucho más que el resto de su grupo.</p>
+    </div>
+  </div>
+  <i class="separador horizontal ap-sep" data-paso="4"></i>
+  <i data-paso="6"></i>
+</section>
+
+<!-- D6 · Medidas de tendencia central (C1): título de sección; tarjetas solo con el nombre -->
+<section class="diapositiva titulo-seccion" id="apertura-d6" data-composicion="C1">
+  <h2>Medidas de tendencia central</h2>
+  <div class="mini-grilla ap-medidas" style="--mini-cols: 3">
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Moda</p></div>
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Mediana</p></div>
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Media</p></div>
+  </div>
+  <div class="mini-grilla ap-formas" style="--mini-cols: 4">
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Tabla de descriptivos</p></div>
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Tabla por grupos</p></div>
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Histograma con la media y la mediana</p></div>
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Barras de medias</p></div>
+  </div>
+</section>
+
+
+<!-- secuencias/02-medidas.html -->
+<!-- 02-medidas: D7 a D10 del Word (todas sueltas), en el estilo «a los lados». El título y su definición van a la izquierda, y el
+     caso, con su figura, ocupa todo el alto de la derecha. D8 y D10: la recta del centro (DATOS.esquemas.rectaCentro). -->
+
+<!-- D7 · Moda (C4): barras por edad; el botón apila las respuestas de España (oyente propio en el .js) -->
+<section class="diapositiva arriba" id="medidas-d7" data-composicion="C4">
+  <h2>Moda</h2>
+  <div class="def-caja me-def" data-paso="1">
+    <ul class="lista">
+      <li>La <b>moda</b> (<i>Mo</i>) es el valor que aparece con <b>mayor frecuencia</b>.</li>
+      <li>Se halla con la <b>frecuencia absoluta</b>: es el valor con la <i>f</i> más alta.</li>
+      <li>Sirve con variables cualitativas y cuantitativas.</li>
+      <li>Puede haber más de una: <b>bimodal</b> (dos) o <b>multimodal</b> (más de dos).</li>
+    </ul>
+  </div>
+  <div class="grupo me-der">
+    <h3 class="me-preg" data-paso="2">¿Qué valor se repite más?</h3>
+    <p class="me-caso me-una" data-paso="2">Se preguntó a 40 personas en Colombia: <b>«¿A qué edad le gustaría jubilarse?»</b>. Las respuestas se amontonan en números redondos (datos de ejemplo, con el patrón de Londoño-Moreno et al., 2026).</p>
+    <p class="me-caso me-una" data-paso="4">La moda es <b>55 años</b> (<i>f</i> = 14).</p>
+    <p class="me-caso me-dos" data-paso="5">Se juntan las respuestas de Colombia y de España (40 y 40): aparecen <b>dos modas</b>, 55 y 60 años (<i>f</i> = 20 cada una). Una distribución bimodal avisa que puede haber dos grupos mezclados.</p>
+  </div>
+  <figure class="barras me-barras" id="medidas-barras" data-paso="3" data-barras="DATOS.medidasBarras" data-paneles="e50=50 | e51= | e52= | e53= | e54= | e55=55 | e56= | e57= | e58= | e59= | e60=60 | e61= | e62= | e63= | e64= | e65=65 | e66= | e67= | e68= | e69= | e70=70" data-orientacion="vertical" data-apilar="si" data-cifra-total="si" data-sin-cifra data-ancho-panel="42" data-alto="370" data-tope="20"
+          data-tonos-barras="co=tenue; es=claro" data-eje="<i>f</i>" data-rejilla="no" data-estados="entra=e50.co e52.co e53.co e55.co e56.co e57.co e58.co e60.co e62.co e65.co | resalta=e55 | entra=e55.es e58.es e60.es e61.es e62.es e63.es e64.es e65.es e67.es e70.es; resalta=e55 e60" data-pasos-en="3 4 5"
+          aria-label="Frecuencia de cada edad de 50 a 70 años. En Colombia el pico es 55, con 14; al sumar España, 55 y 60 llegan a 20"></figure>
+  <p class="me-edad" data-paso="3">Edad</p>
+  <p class="me-rotulo me-una" data-paso="4">Mo = 55 años</p>
+  <p class="me-rotulo me-dos" data-paso="5">bimodal</p>
+  <div class="perilla me-boton" id="medidas-boton" data-valor="una" data-tutorial="dos" data-pasos="5" data-paso="4" aria-label="Una moda o dos modas"><button data-valor="una">Una moda</button><button data-valor="dos">Dos modas</button></div>
+</section>
+
+<!-- D8 · Mediana (C4): la recta del centro debuta aquí -->
+<section class="diapositiva arriba" id="medidas-d8" data-composicion="C4">
+  <h2>Mediana</h2>
+  <div class="def-caja me-def" data-paso="1">
+    <ul class="lista">
+      <li>La <b>mediana</b> (<i>Mdn</i>) es el valor que parte los datos ordenados en <b>dos mitades</b>: la mitad queda por debajo y la otra mitad por encima.</li>
+      <li>Con <i>n</i> impar, es el valor de la posición (<i>n</i> + 1) / 2.</li>
+      <li>Con <i>n</i> par, es el promedio de los dos valores centrales.</li>
+      <li>Se ve <b>poco afectada</b> por los valores extremos, porque solo depende del orden.</li>
+    </ul>
+  </div>
+  <div class="grupo me-der">
+    <h3 class="me-preg" data-paso="2">¿Qué valor parte los datos en dos mitades?</h3>
+    <p class="me-caso" data-paso="2">9 estudiantes dijeron cuántos minutos tardan en llegar a la universidad (datos de ejemplo). Ordenados: 15 · 20 · 25 · 30 · 35 · 40 · 45 · 60 · 90.</p>
+  </div>
+  <figure class="grupos me-recta" id="medidas-recta" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.desplazamiento.ordenadas" data-dominio="0 100" data-marcas="0 20 40 60 80 100"
+          data-ancho="900" data-alto-franja="150" data-radio="15" data-rotular="si" data-decimales-mediana="0" data-eje="Minutos" data-paso="3" data-estados="resaltar=mediana | resaltar=no; mitades=si" data-pasos-en="4 5"
+          aria-label="Nueve tiempos sobre una recta de 0 a 100 minutos; la mediana, 35, deja cuatro a cada lado"></figure>
+  <div class="grupo me-lectura">
+    <p data-paso="4">Con <i>n</i> = 9, la posición central es <b class="secundario">(9 + 1) / 2 = 5</b>.</p>
+    <p data-paso="5">La mediana es <b class="secundario">35 minutos</b>: cuatro estudiantes tardan menos y cuatro, más.</p>
+  </div>
+</section>
+
+<!-- D9 · La mediana, a mano (C12): dos filas de puestos; la segunda (diez) parte de la primera ya ordenada. Las tarjetas y los
+     puestos los arma el .js con DATOS.desplazamiento, antes de que el motor construya los .arrastre -->
+<section class="diapositiva arriba" id="medidas-d9" data-composicion="C12">
+  <h2>La mediana, a mano</h2>
+  <p class="me-consigna" data-paso="1">Las tarjetas llegan en este orden. ¿Cuál es la mediana?</p>
+  <div class="me-llegada" id="medidas-llegada" data-paso="1" aria-hidden="true"></div>
+  <div class="grupo me-ronda me-ronda-9"><div class="arrastre" id="medidas-nueve" data-comprobar="si" data-propuesta="3" data-color-zona="no" data-paso="1"></div></div>
+  <div class="grupo me-ronda me-ronda-10"><div class="arrastre" id="medidas-diez" data-comprobar="si" data-propuesta="6" data-color-zona="no"></div><div class="me-puestas" id="medidas-puestas"></div></div>
+  <ol class="instrucciones me-instr">
+    <li data-paso="2">Ordenen las tarjetas de menor a mayor.</li>
+    <li data-paso="4">Cuenten cuántas son y busquen la posición central.</li>
+    <li data-paso="5">Llega un estudiante más, que tarda 50 minutos. ¿Cuál es la mediana ahora?</li>
+  </ol>
+  <div class="me-centro me-centro-9" data-paso="4"><span>posición 5</span></div>
+  <div class="me-centro me-centro-10" data-paso="7"></div>
+  <div class="grupo me-cuenta" data-paso="7"><p class="me-linea">(<span class="me-n1">35</span> + <span class="me-n2">40</span>) / 2</p><p class="me-resultado">37,5</p></div>
+</section>
+
+<!-- D10 · Media (C6): tres rectas del centro con la misma escala; la tabla da el nombre y la media de cada una -->
+<section class="diapositiva arriba" id="medidas-d10" data-composicion="C6">
+  <h2>Media</h2>
+  <div class="def-caja me-def" data-paso="1">
+    <ul class="lista">
+      <li>La <b>media</b> (<i>M</i> o <i>X̄</i>) es la suma de todos los valores dividida por cuántos son: <span class="me-formula"><i>X̄</i> = Σ<i>X</i><sub>i</sub> / <i>N</i>.</span></li>
+      <li>Es el <b>punto de equilibrio</b> de los datos, como el apoyo de un balancín.</li>
+      <li>Usa <b>todos los valores</b>; por eso se mueve con los valores extremos.</li>
+    </ul>
+  </div>
+  <div class="grupo me-der">
+    <h3 class="me-preg" data-paso="2">¿Dónde se equilibran los valores?</h3>
+    <p class="me-caso" id="medidas-estudio" data-paso="2">En el estudio de la prisión también se midió la <b>memoria de trabajo</b> (letras y números del WAIS-IV) en tres grupos de 39 hombres: condenados por delitos violentos, por delitos no violentos y un grupo control sin antecedentes (Cuervo Cuesta et al., 2026, Tabla 2).</p>
+    <p class="me-caso" id="medidas-hallazgo" data-paso="7">Los dos grupos de presos rinden <b>casi igual entre sí y por debajo del control</b>: en memoria de trabajo, la línea entre violentos y no violentos no los separa.</p>
+  </div>
+  <table class="tabla me-tabla" id="medidas-tabla" data-paso="3">
+    <thead><tr><th>Grupo</th><th class="num">Media</th></tr></thead>
+    <tbody>
+      <tr><td>Delitos violentos</td><td class="num"><b class="principal" data-paso="4">15,56</b></td></tr>
+      <tr><td>Delitos no violentos</td><td class="num"><b class="principal" data-paso="5">15,69</b></td></tr>
+      <tr><td>Control</td><td class="num"><b class="principal" data-paso="6">18,18</b></td></tr>
+    </tbody>
+  </table>
+  <figure class="grupos me-tres" id="medidas-tres" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.memoria.valores" data-nombres="no" data-dominio="4 24" data-marcas="4 8 12 16 20 24"
+          data-ancho="700" data-alto-franja="124" data-cifras="no" data-eje="Letras y números" data-paso="3"
+          data-estados="apoyo=violentos | apoyo=violentos no_violentos | apoyo=si" data-pasos-en="4 5 6"
+          aria-label="Tres rectas con los 39 puntajes de cada grupo; el apoyo de los dos grupos de presos queda casi en el mismo lugar y el del control, más a la derecha"></figure>
+  <p class="me-aqui" data-paso="4" data-sale="ocultar">aquí se equilibra</p>
+  <p class="nota me-pie" data-paso="4">Medias publicadas en Cuervo Cuesta et al., 2026; los puntos son datos de ejemplo con esas medias.</p>
+</section>
+
+
+<!-- secuencias/03-notas.html -->
+<!-- 03-notas: D11 (suelta) y la secuencia «notas» (D12 y D13), donde la recta del centro persiste. Datos: datos/notas.js. -->
+
+<!-- D11 · La media, a mano (C12) -->
+<section class="diapositiva arriba" id="notas-d11" data-composicion="C12">
+  <h2>La media, a mano</h2>
+  <p class="no-frase" data-paso="1">Las notas de una estudiante en sus cinco cursos del semestre:</p>
+  <table class="tabla no-tabla" id="notas-tabla" data-paso="1">
+    <thead><tr><th>Curso</th><th class="num">Nota</th></tr></thead>
+    <tbody>
+      <tr><td>Estadística</td><td class="num">3,6</td></tr>
+      <tr><td>Metodología cuantitativa</td><td class="num">3,7</td></tr>
+      <tr><td>Aprendizaje</td><td class="num">3,9</td></tr>
+      <tr><td>Desarrollo</td><td class="num">3,9</td></tr>
+      <tr><td>Electiva 1</td><td class="num">4,0</td></tr>
+    </tbody>
+  </table>
+  <figure class="registro no-registro" id="notas-registro" data-columnas="Suma | N | Media" data-filas="notas=Notas" data-rotulo-filas="" data-correctos="19,1 5 3,82" data-ejemplo="19,1 5 3,82" data-ejemplo-en="lectura" data-rotulo-ejemplo=""
+          data-ancho-rotulos="10" data-ancho-columna="260" data-paso="2" data-estados="comprobar=todas" data-pasos-en="3" aria-label="Tabla para llenar: la suma, cuántas notas son y la media"></figure>
+</section>
+
+<section class="secuencia" id="notas">
+  <div class="escenario">
+    <figure class="grupos no-recta" id="notas-recta" data-en="1.1" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.notas.valores" data-dominio="3,4 4,6" data-marcas="3,4 3,6 3,8 4,0 4,2 4,4 4,6"
+            data-ancho="1000" data-alto-franja="110" data-radio="17" data-decimales="2" data-decimales-mediana="1" data-paso-arrastre="0,1" data-limites="0 5" data-rotular="si" data-mediana="si" data-apoyo="media" data-apoyo-desde="no" data-moda="si"
+            data-estados="resaltar=2 | valor=2:3,8; resaltar=no | valor=no; resaltar=5 | valor=5:4,5; resaltar=no | valor=no; resaltar=3 | valor=3:4,1; resaltar=no | valor=no; resaltar=media | resaltar=mediana | resaltar=moda | resaltar=no; moda=no; rotular=no; dominio=0 5 | valor=5:1 | resaltar=media | resaltar=mediana | resaltar=no; arrastrar=todas"
+            data-pasos-en="1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 1.10 2.1 2.2 2.3 2.4 2.5"
+            aria-label="Las cinco notas sobre una recta, con la media como apoyo, la mediana como línea y la moda como recuadro"></figure>
+  </div>
+
+  <!-- D12 · ¿Qué medida usa todos los valores? (C5) -->
+  <div class="diapositiva" id="notas-d12" data-composicion="C5" data-escenario="140 330 780 470">
+    <h2>¿Qué medida usa todos los valores?</h2>
+    <p class="no-intro" data-paso="1">Las mismas notas: 3,6 · 3,7 · 3,9 · 3,9 · 4,0. Cambiamos <b>una sola nota</b> a la vez. <b>¿Cuáles medidas cambian?</b></p>
+    <figure class="tabla-esquema no-cambios" id="notas-cambios" data-esquema="DATOS.notasTabla.esquema" data-llenar="DATOS.notasTabla.textos" data-ocultos="f1 f2 f3 f4" data-paso="1"
+            data-estados="entra=f1 | entra=f2 | entra=f3; tenue=f2 | entra=f4; tenue=f2 f3 | tenue=f1 f2 f3 f4" data-pasos-en="1 3 5 7 8" aria-label="Las tres medidas en la partida y después de cada cambio"></figure>
+    <p class="no-cambio" data-paso="2" data-sale="ocultar">de 3,7 a 3,8</p>
+    <p class="no-cambio" data-paso="4" data-sale="ocultar">de 4,0 a 4,5</p>
+    <p class="no-cambio" data-paso="6" data-sale="ocultar">de 3,9 a 4,1</p>
+    <div class="grupo no-usos">
+      <p data-paso="8">La <b class="principal">media</b> usa <b>el valor de cada dato</b>: cambia con cualquier nota.</p>
+      <p data-paso="9">La <b class="secundario">mediana</b> usa <b>el orden</b> y se queda con el valor del centro.</p>
+      <p data-paso="10">La <b>moda</b> usa <b>las repeticiones</b>: solo mira cuál valor aparece más.</p>
+    </div>
+  </div>
+
+  <!-- D13 · Un valor extremo (C3) -->
+  <div class="diapositiva" id="notas-d13" data-composicion="C3" data-escenario="740 250 1040 690">
+    <h2>Un valor extremo</h2>
+    <p class="no-que" data-paso="1">¿Qué pasa si la última nota baja a 1,0?</p>
+    <p class="no-escala" data-paso="1">Ahora, la escala completa, de 0 a 5</p>
+    <div class="grupo no-lado no-media">
+      <p data-paso="3">La <b class="principal">media</b> baja de 3,82 a <b class="principal">3,22</b>.</p>
+      <p data-paso="3">La media usa <b>todos los valores</b>: un solo valor extremo la mueve.</p>
+    </div>
+    <div class="grupo no-lado no-mediana">
+      <p data-paso="4">La <b class="secundario">mediana</b> baja apenas de 3,9 a <b class="secundario">3,7</b>.</p>
+      <p data-paso="4">La mediana <b>solo depende del orden</b>: se mueve poco.</p>
+    </div>
+    <!-- cuánto se corrió cada medida, sobre la escala de la recta (x = 781,4 + 192,96 · valor); si la recta cambia de lugar, se recalcula -->
+    <svg class="no-flechas" viewBox="1380 296 270 100" aria-hidden="true">
+      <g class="no-f-media" data-paso="3"><circle cx="1518.5" cy="318" r="9"/><path d="M1518.5 318H1408.7M1420.7 306L1402.7 318L1420.7 330"/><text x="1540.5" y="318">3,82</text></g>
+      <g class="no-f-mediana" data-paso="4"><circle cx="1533.9" cy="372" r="9"/><path d="M1533.9 372H1501.4M1513.4 360L1495.4 372L1513.4 384"/><text x="1555.9" y="372">3,9</text></g>
+    </svg>
+  </div>
+</section>
+
+
+<!-- secuencias/04-tablas.html -->
+<!-- 04-tablas: D14 a D18 del Word (todas sueltas), en el estilo «a los lados». D14 y D18, el programa (C13) con capturas y salidas
+     reales; D15, el título de sección; D16 y D17, la tabla de medidas, con el contador de las formas bajo el título.
+     Las tablas las arma el .js desde DATOS.consulta. -->
+
+<!-- D14 · Las tres medidas en el programa (C13) -->
+<section class="diapositiva arriba ta-prog" id="tablas-d14" data-composicion="C13">
+  <h2>Las tres medidas en el programa</h2>
+  <p class="ta-base" data-paso="1">La base es una <b>consulta psicológica</b> con 120 consultantes (datos de ejemplo): sexo, edad, diagnóstico, gravedad, sesiones asistidas, puntaje de ansiedad y de bienestar. <span>Aquí, la variable <b>sesiones</b>.</span></p>
+  <div class="variantes ta-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-paso="1">Exploración → Descriptivas → «sesiones» a Variables → en Estadísticas, marcar Media, Mediana y Moda</p>
+          <div class="ta-fila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 506px" data-recorte="728 508 440 272" aria-label="La casilla Variables de Descriptivas, con sesiones"><img src="medios/jamovi/consulta-medidas.png" width="2560" height="1600" alt="Descriptivas en jamovi: sesiones en Variables"></figure>
+            <figure class="pantalla" style="--ancho: 333px" data-recorte="768 1136 290 272" data-regiones="tres 798 1194 188 162" data-recuadro-en="1:tres" aria-label="Tendencia Central, con Media, Mediana y Moda marcadas"><img src="medios/jamovi/consulta-medidas.png" width="2560" height="1600" alt="Tendencia Central en jamovi: Media, Mediana y Moda marcadas"></figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <div class="ta-fila" data-paso="2">
+            <figure class="pantalla" style="--ancho: 326px" data-recorte="1390 620 306 474" data-regiones="centro 1576 830 82 136" data-recuadro-en="3:centro" data-velo aria-label="Tabla de Descriptivas de jamovi: N 120, media 8.84, mediana 7.00, moda 3.00, mínimo 2 y máximo 39"><img src="medios/jamovi/consulta-medidas.png" width="2560" height="1600" alt="La tabla de resultados de jamovi"></figure>
+            <p class="ta-leer">N 120, media 8,84, mediana 7, moda 3, mínimo 2 y máximo 39. Con dos modas, jamovi muestra la primera y avisa con una nota</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">mean(consulta$sesiones)
+median(consulta$sesiones)
+
+<span class="comentario"># R no trae una función para la moda</span>
+tabla &lt;- table(consulta$sesiones)
+names(tabla)[tabla == max(tabla)]</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">8,84, 7 y la moda (o las modas) como texto</p>
+          <pre class="salida" data-paso="2">[1] <mark class="ta-m">8.84</mark>1667
+[1] <mark class="ta-m">7</mark>
+[1] "<mark class="ta-m">3</mark>"</pre>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta["sesiones"].mean()
+consulta["sesiones"].median()
+consulta["sesiones"].mode()</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">8,84, 7,0 y la moda; .mode() devuelve todas las modas</p>
+          <pre class="salida" data-paso="2"><mark class="ta-m">8.84</mark>1666666666667
+<mark class="ta-m">7.0</mark>
+0    <mark class="ta-m">3</mark>
+Name: sesiones, dtype: int64</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ta-descarga" data-paso="4"><a href="descargas/medidas-de-tendencia-central.zip" download="medidas-de-tendencia-central.zip">Base y código</a></p>
+</section>
+
+<!-- D15 · Formas de representar el centro (C1): título de sección -->
+<section class="diapositiva titulo-seccion" id="tablas-d15" data-composicion="C1">
+  <h2 data-paso="1">Formas de representar el centro</h2>
+  <ol class="ta-formas" aria-label="Las cuatro formas de representar el centro">
+    <li data-paso="2"><b>1</b> Tabla de descriptivos</li><li data-paso="2"><b>2</b> Tabla por grupos</li>
+    <li data-paso="2"><b>3</b> Histograma con la media y la mediana</li><li data-paso="2"><b>4</b> Barras de medias</li>
+  </ol>
+</section>
+
+<!-- D16 · La tabla de descriptivos (C8) -->
+<section class="diapositiva arriba ta-forma" id="tablas-d16" data-composicion="C8">
+  <h2>La tabla de descriptivos</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 1 de 4"><li class="actual">1 Tabla de descriptivos</li><li>2 Tabla por grupos</li><li>3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="def-caja ta-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>resumir en números</b> una variable cuantitativa: cuántos casos hay, dónde se centran y entre qué valores van.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li><b>Cada fila es una medida</b> (N, perdidos, media, mediana, moda, mínimo y máximo) y cada columna, una variable.</li>
+      <li>Si la <b>media</b> y la <b>mediana</b> se alejan, hay que mirar la forma.</li>
+    </ul>
+  </div>
+  <h3 class="ta-preg" data-paso="2">¿Dónde se centran las sesiones?</h3>
+  <figure class="tabla-esquema ta-tabla" id="tablas-desc" data-esquema="DATOS.tablasEsq.descriptivos" data-llenar="DATOS.consulta.descriptivos" data-paso="2"
+          data-estados="tenue=f1 f2 f5 f6 f7 | tenue=f1 f2 f3 f4 f5 f6" data-pasos-en="3 4" aria-label="Medidas de las sesiones: N 120, perdidos 0, media 8,84, mediana 7, moda 3, mínimo 2 y máximo 39"></figure>
+  <i class="ta-llave" data-paso="3" data-sale="ocultar" aria-hidden="true"></i>
+  <p class="ta-nota" id="tablas-alejan" data-paso="3" data-sale="ocultar">se alejan</p>
+  <p class="ta-frase" data-paso="4">La <b class="principal">media (8,8)</b> queda por encima de la <b class="secundario">mediana (7)</b>: unos pocos consultantes con muchas sesiones (hasta 39) la suben.</p>
+</section>
+
+<!-- D17 · La tabla por grupos (C4): la columna de la anterior se abre en tres (en el .js) -->
+<section class="diapositiva arriba ta-forma" id="tablas-d17" data-composicion="C4">
+  <h2>La tabla por grupos</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 2 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="actual">2 Tabla por grupos</li><li>3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="def-caja ta-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>comparar el centro</b> de una variable cuantitativa entre los grupos de una cualitativa.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li>Las mismas medidas, <b>una columna por grupo</b>; se comparan las medias y las medianas.</li>
+      <li>Si en un grupo la media se aleja de la mediana, <b>su media no lo representa bien</b>.</li>
+    </ul>
+  </div>
+  <h3 class="ta-preg" data-paso="2">¿Cambia el centro de un grupo a otro?</h3>
+  <figure class="tabla-esquema ta-tabla" id="tablas-grupos" data-esquema="DATOS.tablasEsq.porGrupo" data-llenar="DATOS.tablasEsq.grupos" data-paso="2"
+          data-estados="tenue=f1 f2 | tenue=f1 depresion adaptativo" data-pasos-en="3 4" aria-label="N, media y mediana de las sesiones por diagnóstico: ansiedad 50, 9,46 y 7; depresión 40, 10,9 y 10; adaptativo 30, 5,07 y 4"></figure>
+  <div class="guia-recuadro ta-rec" data-paso="3" data-sale="ocultar" data-guia="#tablas-grupos | tr:last-child td.c-depresion" data-margen="-4"></div>
+  <div class="grupo ta-dos">
+    <p class="ta-frase" id="tablas-f1" data-paso="3">Los consultantes con depresión tienen el <b>centro más alto</b> (<b class="secundario">mediana 10</b>).</p>
+    <p class="ta-frase" data-paso="4">En ansiedad, la <b class="principal">media (9,5)</b> se aleja de la <b class="secundario">mediana (7)</b>: unos pocos procesos largos la suben.</p>
+  </div>
+</section>
+
+<!-- D18 · La tabla por grupos en el programa (C13) -->
+<section class="diapositiva arriba ta-prog" id="tablas-d18" data-composicion="C13">
+  <h2>La tabla por grupos en el programa</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 2 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="actual">2 Tabla por grupos</li><li>3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="variantes ta-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <div class="ta-fila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 484px" data-recorte="728 508 440 416" data-regiones="separa 732 804 432 106" data-recuadro-en="1:separa" aria-label="Descriptivas de jamovi: sesiones en Variables y diagnostico en Separa por"><img src="medios/jamovi/consulta-grupos.png" width="2560" height="1600" alt="sesiones en Variables y diagnostico en Separa por"></figure>
+            <p class="ta-leer">Exploración → Descriptivas → «sesiones» a Variables y «diagnostico» a «Separa por»; en Estadísticas, Media y Mediana</p>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una fila por medida y, dentro de cada una, una línea por diagnóstico</p>
+          <div class="ta-pila" data-paso="2">
+            <figure class="pantalla" style="--ancho: 580px" data-recorte="1390 526 484 58" aria-label="Encabezado de la tabla: diagnostico y sesiones"><img src="medios/jamovi/consulta-grupos.png" width="2560" height="1600" alt="Encabezado de la tabla de jamovi"></figure>
+            <figure class="pantalla" style="--ancho: 580px" data-recorte="1390 906 484 304" data-regiones="diez 1758 1114 78 48" data-recuadro-en="3:diez" data-velo aria-label="Media por diagnóstico: 9.46, 10.9 y 5.07. Mediana: 7.00, 10.0 y 4.00"><img src="medios/jamovi/consulta-grupos.png" width="2560" height="1600" alt="Media y mediana por diagnóstico en jamovi"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">tapply(consulta$sesiones, consulta$diagnostico, mean)
+tapply(consulta$sesiones, consulta$diagnostico, median)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Un valor por diagnóstico, en orden alfabético</p>
+          <pre class="salida" data-paso="2">Adaptativo   Ansiedad  Depresión 
+  5.066667   9.460000  10.900000 
+Adaptativo   Ansiedad  Depresión 
+         4          7         <mark class="ta-m">10</mark> </pre>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta.groupby("diagnostico")["sesiones"].agg(["mean", "median"])</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una fila por diagnóstico y una columna por medida</p>
+          <pre class="salida" data-paso="2">                  mean  median
+diagnostico                   
+Adaptativo    5.066667     4.0
+Ansiedad      9.460000     7.0
+Depresión    10.900000    <mark class="ta-m">10.0</mark></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ta-misma" data-paso="3">la misma tabla en los tres programas</p>
+</section>
+
+
+<!-- secuencias/05-graficos.html -->
+<!-- 05-graficos: D19 a D23 del Word (todas sueltas), en el estilo «a los lados». D19 y D22, el histograma con el centro
+     (DATOS.esquemas.histCentro); D20, las barras de medias; D21, el programa (C13); D23, el histograma con dos deslizadores. -->
+
+<!-- D19 · El histograma con la media y la mediana (C4): la cifra entra con su línea -->
+<section class="diapositiva arriba gr-forma" id="graficos-d19" data-composicion="C4">
+  <h2>El histograma con la media y la mediana</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 3 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="vista">2 Tabla por grupos</li><li class="actual">3 Histograma</li><li>4 Barras de medias</li></ol>
+  <div class="def-caja gr-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para ver <b>la forma</b> de una variable cuantitativa y dónde caen la media y la mediana.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li>Cada barra es un intervalo y su alto, <b>cuántos casos</b> caen en él; las barras van pegadas.</li>
+      <li>Una línea marca la <b class="principal">media</b> y otra, la <b class="secundario">mediana</b>. Si la media se corre hacia un lado, hacia allá va la cola.</li>
+    </ul>
+  </div>
+  <h3 class="gr-preg" data-paso="2">¿Cuánto gastan al mes en domicilios?</h3>
+  <p class="gr-texto gr-caso" data-paso="2">Se preguntó a 100 estudiantes cuánto gastan al mes en domicilios (comida a domicilio), en miles de pesos (datos de ejemplo).</p>
+  <p class="gr-texto gr-apuesta" data-paso="3">¿Dónde caerá la media?</p>
+  <p class="gr-texto gr-cifras" data-paso="5">La <b class="secundario">mediana es 80 mil</b> y la <b class="principal">media, 100 mil</b>: la mayoría gasta poco y unos pocos, mucho (hasta 290 mil).</p>
+  <figure class="grupos gr-hist" id="graficos-hist" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.domicilios.valores" data-dominio="40 300" data-clase="20" data-marcas="40 80 120 160 200 240 280"
+          data-ancho="830" data-alto-franja="268" data-tonos="tenue" data-decimales="0" data-decimales-mediana="0" data-rotulo-media="no" data-rotulo-mediana="no" data-eje="Miles de pesos" data-paso="2"
+          data-estados="vista=histograma | mediana=si | apoyo=media" data-pasos-en="3 4 5"
+          aria-label="Gasto mensual en domicilios de 100 estudiantes: histograma de 20 en 20 mil pesos con la cola a la derecha; la mediana, 80, y la media, 100, corrida hacia la cola"></figure>
+  <p class="gr-nota gr-mitad" data-paso="4" data-sale="ocultar">la mitad gasta esto o menos</p>
+  <div class="gr-cola" data-paso="6"><p>la cola: unos pocos gastan mucho</p><i></i></div>
+</section>
+
+<!-- D20 · Barras de medias (C4) -->
+<section class="diapositiva arriba gr-forma" id="graficos-d20" data-composicion="C4">
+  <h2>Barras de medias</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 4 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="vista">2 Tabla por grupos</li><li class="vista">3 Histograma</li><li class="actual">4 Barras de medias</li></ol>
+  <div class="def-caja gr-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>comparar de un vistazo la media</b> de una variable cuantitativa entre grupos.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li>Cada barra es un grupo y su alto, <b>la media</b>; las barras empiezan en cero.</li>
+      <li>En jamovi, la línea fina sobre cada barra es el error estándar, que se verá en la Unidad 3.</li>
+    </ul>
+  </div>
+  <h3 class="gr-preg" data-paso="2">¿Cambia la memoria de trabajo de un grupo a otro?</h3>
+  <figure class="barras gr-barras" id="graficos-barras" data-barras="DATOS.memoria.barras" data-orientacion="vertical" data-ancho="600" data-alto="412" data-dominio="0 24" data-marcas="0 6 12 18 24" data-decimales="2" data-rejilla="no" data-paso="2"
+          data-estados="entra=todas | puntos=DATOS.memoria.valores" data-pasos-en="3 5"
+          aria-label="Medias de la memoria de trabajo: delitos violentos 15,56, delitos no violentos 15,69 y control 18,18; después, los 39 puntajes de cada grupo"></figure>
+  <p class="gr-iguales" data-paso="4" data-sale="ocultar">casi iguales</p>
+  <div class="gr-lado">
+    <p class="gr-texto gr-medias" data-paso="3">Las medias de la memoria de trabajo (Cuervo Cuesta et al., 2026, Tabla 2): violentos <b class="principal">15,56</b>, no violentos <b class="principal">15,69</b> y control <b class="principal">18,18</b>.</p>
+    <p class="gr-texto gr-comparan" data-paso="4">Las dos barras de los presos quedan <b>casi iguales</b> y por debajo del control.</p>
+    <p class="gr-texto gr-ojo" data-paso="6"><b>Ojo:</b> la barra <b>esconde</b> cuántos son y cómo se reparten; dos grupos con la misma media pueden ser muy distintos.</p>
+  </div>
+  <p class="gr-fuente" data-paso="5">Datos de ejemplo con esas medias</p>
+  <div class="gr-reparte" data-paso="6"><i></i></div>
+  <p class="gr-repartidos" data-paso="6">más repartidos</p>
+</section>
+
+<!-- D21 · Los gráficos en el programa (C13): primero el histograma (.gr-f1), después las barras (.gr-f2), en el mismo lugar -->
+<section class="diapositiva arriba gr-prog" id="graficos-d21" data-composicion="C13">
+  <h2>Los gráficos en el programa</h2>
+  <ol class="forma-contador" aria-label="Formas de representar el centro: 3 y 4 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="vista">2 Tabla por grupos</li><li class="actual" id="graficos-c3">3 Histograma</li><li id="graficos-c4">4 Barras de medias</li></ol>
+  <div class="variantes gr-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div class="gr-jam" data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-paso="1">Exploración → Descriptivas → «sesiones» a Variables; en Gráficos, «Histograma».</p>
+          <div class="gr-pila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 620px" data-recorte="728 508 440 130" aria-label="sesiones en Variables"><img src="medios/jamovi/consulta-histograma.png" width="2560" height="1600" alt="sesiones en Variables, en jamovi"></figure>
+            <figure class="pantalla" style="--ancho: 620px" data-recorte="60 1216 440 166" data-regiones="hist 92 1270 218 60" data-recuadro-en="1:hist" aria-label="Histogramas, con Histograma marcado"><img src="medios/jamovi/consulta-histograma.png" width="2560" height="1600" alt="La casilla Histograma marcada, en jamovi"></figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <div class="gr-fila" data-paso="2">
+            <figure class="pantalla" style="--ancho: 570px" data-recorte="1524 812 744 740" aria-label="Histograma de sesiones en jamovi, con la cola a la derecha"><img src="medios/jamovi/consulta-histograma.png" width="2560" height="1600" alt="El histograma de jamovi, sin líneas"></figure>
+            <p class="ta-leer">El histograma, sin las líneas de la media y la mediana<span class="gr-une">,</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <p class="proc-ruta" data-paso="3">Para las barras, «diagnostico» a «Separa por» y, en Gráficos, «Gráfico de barras»</p>
+          <div class="gr-pila" data-paso="3">
+            <figure class="pantalla" style="--ancho: 620px" data-recorte="731 806 440 122" aria-label="diagnostico en Separa por"><img src="medios/jamovi/consulta-barras.png" width="2940" height="1660" alt="diagnostico en Separa por, en jamovi"></figure>
+            <figure class="pantalla" style="--ancho: 620px" data-recorte="893 1216 440 124" data-regiones="barras 928 1270 296 58" data-recuadro-en="3:barras" aria-label="Gráficos de Barras, con Gráfico de barras marcado"><img src="medios/jamovi/consulta-barras.png" width="2940" height="1660" alt="La casilla Gráfico de barras marcada, en jamovi"></figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <p class="proc-ruta" data-paso="4"><span class="gr-une">y </span>las barras de medias con su error estándar</p>
+          <figure class="pantalla gr-salida" style="--ancho: 624px" data-paso="4" data-recorte="1525 668 1090 750" aria-label="Barras de medias de jamovi por diagnóstico, con su error estándar"><img src="medios/jamovi/consulta-barras.png" width="2940" height="1660" alt="Las barras de medias de jamovi"></figure>
+          <p class="gr-fina" data-paso="4">la línea fina es el error estándar</p>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">hist(consulta$sesiones)
+abline(v = mean(consulta$sesiones))
+abline(v = median(consulta$sesiones),
+       lty = 2)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">El histograma con las dos líneas</p>
+          <img class="gr-salida" data-paso="2" src="medios/salidas/histograma-R.png" width="1200" height="800" alt="Histograma de sesiones en R, con la media en línea continua y la mediana en línea punteada">
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <p class="proc-ruta" data-paso="3">Para las barras<span class="gr-une">,</span></p>
+          <pre class="codigo" data-paso="3">barplot(tapply(consulta$sesiones,
+    consulta$diagnostico, mean))</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <p class="proc-ruta" data-paso="4"><span class="gr-une">y </span>las barras de medias</p>
+          <img class="gr-salida" data-paso="4" src="medios/salidas/barras-R.png" width="1200" height="800" alt="Barras de medias de sesiones por diagnóstico en R">
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta["sesiones"].plot.hist()
+plt.axvline(
+    consulta["sesiones"].mean())
+plt.axvline(
+    consulta["sesiones"].median(),
+    linestyle="--")</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">El histograma con las dos líneas</p>
+          <img class="gr-salida" data-paso="2" src="medios/salidas/histograma-Python.png" width="1200" height="799" alt="Histograma de sesiones en Python, con las líneas de la media y la mediana">
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <p class="proc-ruta" data-paso="3">Para las barras<span class="gr-une">,</span></p>
+          <pre class="codigo" data-paso="3">consulta.groupby("diagnostico")[
+    "sesiones"
+].mean().plot.bar()</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <p class="proc-ruta" data-paso="4"><span class="gr-une">y </span>las barras de medias</p>
+          <img class="gr-salida" data-paso="4" src="medios/salidas/barras-Python.png" width="1200" height="799" alt="Barras de medias de sesiones por diagnóstico en Python">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D22 · La forma de la distribución (C6): tres histogramas; la nota de jamovi toma el lugar de las tres viñetas -->
+<section class="diapositiva arriba" id="graficos-d22" data-composicion="C6">
+  <h2>La forma de la distribución</h2>
+  <p class="gr-regla gr-cual" data-paso="1">¿Hacia dónde va la cola?</p>
+  <p class="gr-regla gr-hacia" data-paso="5">La <b class="principal">media</b> se va hacia la cola; la <b class="secundario">mediana</b> se queda con la mayoría.</p>
+  <div class="gr-tres gr-t1" data-paso="1"><p class="gr-nombre"><b>Estatura</b> de 100 adultos (cm)</p>
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.estatura.valores" data-dominio="140 190" data-clase="5" data-marcas="140 150 160 170 180 190"
+            data-ancho="480" data-alto-franja="262" data-tonos="tenue" data-decimales="0" data-decimales-mediana="0" data-estados="mediana=si; apoyo=media" data-pasos-en="2" aria-label="Histograma de la estatura, simétrico: media y mediana, 165"></figure></div>
+  <div class="gr-tres gr-t2" data-paso="1"><p class="gr-nombre"><b>Ingresos mensuales</b> de 100 hogares (millones de pesos)</p>
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.ingresos.valores" data-dominio="0 13" data-clase="1" data-marcas="0 2 4 6 8 10 12"
+            data-ancho="480" data-alto-franja="262" data-tonos="tenue" data-decimales="1" data-decimales-mediana="1" data-estados="mediana=si; apoyo=media" data-pasos-en="3" aria-label="Histograma de los ingresos, con la cola a la derecha: mediana 2,5 y media 3,4"></figure></div>
+  <div class="gr-tres gr-t3" data-paso="1"><p class="gr-nombre"><b>Asistencia a clase</b> de 40 estudiantes (%)</p>
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.asistencia.valores" data-dominio="50 100" data-clase="10" data-marcas="50 60 70 80 90 100"
+            data-ancho="480" data-alto-franja="262" data-tonos="tenue" data-decimales="0" data-decimales-mediana="0" data-estados="mediana=si; apoyo=media" data-pasos-en="4" aria-label="Histograma de la asistencia, con la cola a la izquierda: mediana 95 y media 88"></figure></div>
+  <div class="gr-vinetas">
+    <p class="gr-vin gr-v1" data-paso="2"><b>Simétrica:</b> los valores se reparten igual a los dos lados del centro; la media y la mediana quedan juntas.</p>
+    <p class="gr-vin gr-v2" data-paso="3"><b>Asimétrica a la derecha (positiva):</b> la cola larga va hacia los valores altos; la media queda por encima de la mediana.</p>
+    <p class="gr-vin gr-v3" data-paso="4"><b>Asimétrica a la izquierda (negativa):</b> la cola larga va hacia los valores bajos; la media queda por debajo de la mediana.</p>
+  </div>
+  <p class="gr-jamovi" data-paso="6">jamovi también da un número para la forma, la <b>asimetría</b> (en Estadísticas): <b>cerca de 0</b> si es simétrica, <b>positiva</b> con la cola a la derecha y <b>negativa</b> con la cola a la izquierda.</p>
+</section>
+
+<!-- D23 · Elegir el estadístico de tendencia central (C5): los dos deslizadores y los cinco botones los une el .js -->
+<section class="diapositiva arriba" id="graficos-d23" data-composicion="C5">
+  <h2>Elegir el estadístico de tendencia central</h2>
+  <div class="def-caja gr-def" data-paso="1">
+    <ul class="lista">
+      <li>Si la distribución es <b>simétrica</b>, la <b class="principal">media</b> la representa (y queda junto a la mediana).</li>
+      <li>Si es <b>asimétrica o tiene valores atípicos</b>, la <b class="secundario">mediana</b> la representa mejor.</li>
+      <li>Si la variable tiene <b>categorías</b>, se usa la <b>moda</b>.</li>
+      <li>Cuando la media y la mediana <b>se alejan</b>, se reportan las dos y se dice por qué: la forma.</li>
+    </ul>
+  </div>
+  <div class="gr-casos">
+    <h3 data-paso="2">¿Qué medida usarían en cada caso de la diapositiva anterior?</h3>
+    <div class="gr-caso-fila" data-paso="2"><b>Estatura:</b><p data-paso="3">la <b class="principal">media</b> (165 cm).</p></div>
+    <div class="gr-caso-fila" data-paso="2"><b>Ingresos:</b><p data-paso="3">la <b class="secundario">mediana</b> (2,5 millones), y se reportan las dos.</p></div>
+    <div class="gr-caso-fila" data-paso="2"><b>Asistencia:</b><p data-paso="3">la <b class="secundario">mediana</b> (95 %), y se reportan las dos.</p></div>
+  </div>
+  <p class="gr-veredicto" data-paso="4">La representa mejor: <span id="graficos-veredicto">la media</span></p>
+  <figure class="grupos gr-vivo" id="graficos-vivo" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.graficosForma" data-dominio="0 100" data-clase="5" data-marcas="0 20 40 60 80 100" data-tope="55"
+          data-ancho="960" data-alto-franja="250" data-tonos="tenue" data-decimales="1" data-decimales-mediana="1" data-mediana="si" data-apoyo="media" data-apoyo-desde="no" data-paso="4" aria-label="Un histograma que cambia de forma con los dos deslizadores, con la media y la mediana"></figure>
+  <div class="gr-controles" data-paso="4" data-interactivo>
+    <div class="gr-control">
+      <div class="perilla" id="graficos-asimetria" data-de="-1" data-a="1" data-salto="0,05" data-valor="0" data-cifra="no" data-tutorial="1; 0" data-pasos="5 6"><span class="rotulo-control">asimetría</span></div>
+      <div class="gr-botones"><button type="button" data-esc="simetrica">Simétrica</button><button type="button" data-esc="derecha">Cola a la derecha</button><button type="button" data-esc="izquierda">Cola a la izquierda</button></div>
+    </div>
+    <i class="gr-sep"></i>
+    <div class="gr-control">
+      <div class="perilla" id="graficos-curtosis" data-de="-1" data-a="1" data-salto="0,05" data-valor="0" data-cifra="no" data-tutorial="1" data-pasos="6"><span class="rotulo-control">curtosis</span></div>
+      <div class="gr-botones"><button type="button" data-esc="apuntada">Apuntada</button><button type="button" data-esc="aplanada">Aplanada</button></div>
+    </div>
+  </div>
+  <p class="gr-frase"><span class="gr-fr1" data-paso="5">La <b>asimetría</b> separa la media de la mediana;</span> <span class="gr-fr2" data-paso="6">la <b>curtosis</b> dice qué tan apuntada o aplanada es la distribución y, si es simétrica, no las separa.</span></p>
+  <i data-paso="7"></i>
+</section>
+
+
+<!-- secuencias/06-cierre.html -->
+<!-- 06-cierre: D24 a D28 del Word y las referencias (todas sueltas), en el estilo «a los lados». -->
+
+<!-- D24 · Guía reporte descriptivo (C4): el párrafo arriba, las preguntas debajo; el último paso muestra «Directa» (en el .js) -->
+<section class="diapositiva arriba" id="cierre-d24" data-composicion="C4">
+  <h2>Guía reporte descriptivo</h2>
+  <div class="ci-bloque ci-plantilla" data-paso="1">
+    <h3>La plantilla</h3>
+    <p class="ci-parrafo"><b>Una variable:</b> «<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p>
+    <p class="ci-parrafo"><b>Por grupos:</b> «En <i class="ci-hueco"></i>, la media fue <i class="ci-hueco"></i> (<i>Mdn</i> = <i class="ci-hueco"></i>), y en <i class="ci-hueco"></i>, <i class="ci-hueco"></i> (<i>Mdn</i> = <i class="ci-hueco"></i>).»</p>
+  </div>
+  <div class="ci-bloque ci-ejemplo" data-paso="2">
+    <h3>Con la prisión y la memoria de trabajo</h3>
+    <div class="variantes ci-estilos" id="cierre-estilos" data-preferencia="estilo-reporte" data-defecto="las-dos" data-titulo="Estilo de reporte">
+      <div data-variante="directa" data-rotulo="Directa">
+        <p class="ci-parrafo">«Los condenados por delitos violentos llevaban en promedio <b class="principal">69,23</b> meses en prisión, y los de delitos no violentos, <b class="principal">38,01</b>. En memoria de trabajo, los dos grupos de presos obtuvieron <span class="ci-parecidas">medias parecidas</span>, <b class="principal">15,56</b> y <b class="principal">15,69</b>, por debajo del control, <b class="principal">18,18</b>.»</p>
+      </div>
+      <div data-variante="citada" data-rotulo="Citada">
+        <p class="ci-parrafo">«Los condenados por delitos violentos llevaban más tiempo en prisión (<b class="principal"><i>M</i> = 69,23</b>) que los de delitos no violentos (<b class="principal"><i>M</i> = 38,01</b>). En memoria de trabajo, los dos grupos de presos fueron parecidos (<b class="principal"><i>M</i> = 15,56</b> y <b class="principal"><i>M</i> = 15,69</b>) y quedaron por debajo del control (<b class="principal"><i>M</i> = 18,18</b>).»</p>
+      </div>
+      <div data-variante="las-dos" data-rotulo="Las dos">
+        <p class="ci-parrafo">«Los condenados por delitos no violentos llevaban en promedio <b class="principal">38,01</b> meses en prisión (<b class="principal ci-junto"><i>M</i> = 38,01; <i>Mdn</i> = 26</b>): la mitad llevaba <b class="principal">26</b> meses o menos y unas pocas condenas largas suben la media.»</p>
+      </div>
+    </div>
+    <p class="ci-cita">Las cifras publicadas son de Cuervo Cuesta et al., 2026; la mediana es de los datos de ejemplo.</p>
+  </div>
+  <p class="ci-nota" data-paso="5">Lo que no cambia también se dice.</p>
+  <h3 class="ci-tit" data-paso="3">Preguntas para interpretar</h3>
+  <div class="ci-guia ci-una" data-paso="3">
+    <p class="ci-rot">Una variable</p>
+    <ul class="lista en-columna">
+      <li>¿Dónde se centran los valores?</li><li>¿La media y la mediana coinciden o se alejan?</li><li>¿Hacia dónde va la cola?</li><li>¿Qué medida representa mejor?</li>
+    </ul>
+  </div>
+  <div class="ci-guia ci-grupos" data-paso="4">
+    <p class="ci-rot">Por grupos</p>
+    <ul class="lista en-columna">
+      <li>¿Qué grupo tiene el centro más alto?</li><li>¿La diferencia se ve igual con la media y con la mediana?</li><li>¿Algún grupo tiene la media movida por valores extremos?</li><li>¿Qué se mantiene igual?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- D25 · Otro ejemplo: un examen fácil (C5) -->
+<section class="diapositiva arriba" id="cierre-d25" data-composicion="C5">
+  <h2>Otro ejemplo: un examen fácil</h2>
+  <div class="ci-hist ci-ha" data-paso="1"><p class="ci-curso">Curso A</p>
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.examen.A.valores" data-dominio="4 20" data-clase="2" data-marcas="4 8 12 16 20" data-tope="16"
+            data-ancho="760" data-alto-franja="210" data-tonos="tenue" data-cifras="no" data-decimales="1" data-estados="mediana=si; apoyo=media" data-pasos-en="3" aria-label="Histograma del curso A, con la cola a la izquierda: media 16,5 y mediana 18"></figure></div>
+  <div class="ci-hist ci-hb" data-paso="1"><p class="ci-curso">Curso B</p>
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.examen.B.valores" data-dominio="4 20" data-clase="2" data-marcas="4 8 12 16 20" data-tope="16"
+            data-ancho="760" data-alto-franja="210" data-tonos="tenue" data-cifras="no" data-decimales="1" data-estados="mediana=si; apoyo=media" data-pasos-en="3" aria-label="Histograma del curso B, con la cola a la izquierda: media 16,0 y mediana 17"></figure></div>
+  <p class="ci-caso" data-paso="1"><b>Dos cursos</b> (A y B, 30 estudiantes cada uno) presentaron un <b>examen de 20 preguntas</b> (datos de ejemplo). Casi todos aciertan mucho y unos pocos, muy poco.</p>
+  <figure class="tabla-esquema ta-tabla" id="cierre-tabla" data-esquema="DATOS.cierreTabla.esquema" data-llenar="DATOS.cierreTabla.textos" data-paso="2" aria-label="Media, mediana, mínimo y máximo de cada curso"></figure>
+  <div class="ci-vinetas">
+    <p id="cierre-v1" data-paso="3">Las dos distribuciones son <b>asimétricas a la izquierda</b>: la media queda por debajo de la mediana, al revés de los domicilios.</p>
+    <p data-paso="4">La <b class="secundario">mediana</b> dice mejor cómo le fue a la mayoría.</p>
+  </div>
+  <div class="ci-modelo" data-paso="5">
+    <h3>La descripción con el modelo</h3>
+    <p class="ci-parrafo">«En el curso A, la media fue <b class="principal">16,5</b> (<i>Mdn</i> = <b class="secundario">18</b>), y en el B, <b class="principal">16,0</b> (<i>Mdn</i> = <b class="secundario">17</b>). En los dos, unos pocos puntajes muy bajos bajan la media.»</p>
+  </div>
+</section>
+
+<!-- D26 · Síntesis (C8): la lista en 2/3 y su esquema en 1/3; al final, el árbol de la D2 a todo el ancho -->
+<section class="diapositiva arriba" id="cierre-d26" data-composicion="C8">
+  <h2>Síntesis</h2>
+  <div class="ci-sintesis">
+    <h3 data-paso="1">Las preguntas del comienzo, respondidas.</h3>
+    <ul class="lista en-columna">
+      <li data-paso="1"><b>¿Qué valor es el más frecuente?</b> La moda (<i>Mo</i>).</li>
+      <li data-paso="2"><b>¿Qué valor parte los datos en dos mitades?</b> La <span class="secundario">mediana</span> (<i>Mdn</i>).</li>
+      <li data-paso="3"><b>¿Dónde se equilibran?</b> La <span class="principal">media</span> (<i>M</i>).</li>
+      <li data-paso="4"><b>¿Qué forma tienen y qué medida los representa?</b> Simétrica: la media. Asimétrica o con atípicos: la mediana, y se reportan las dos.</li>
+      <li data-paso="5"><b>¿Cambia el centro de un grupo a otro?</b> La tabla por grupos y las barras de medias.</li>
+      <li data-paso="6"><b>¿Qué podemos decir?</b> La frase de centro y forma, con su cifra.</li>
+    </ul>
+  </div>
+  <div class="ci-esq ci-e1"><figure class="grupos" id="cierre-recta" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.notas.valores" data-dominio="3,5 4,1" data-marcas="3,6 3,8 4,0" data-paso="1"
+          data-ancho="470" data-alto-franja="150" data-radio="17" data-decimales="2" data-decimales-mediana="1" data-apoyo-desde="no" data-moda="si" data-estados="moda=no; mediana=si | apoyo=media" data-pasos-en="2 3" aria-label="La recta del centro en pequeño: la moda, la mediana y la media de las cinco notas"></figure></div>
+  <div class="ci-esq ci-e2" data-paso="4">
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.estatura.valores" data-dominio="140 190" data-clase="5" data-marcas="140 160 180" data-ancho="470" data-alto-franja="170" data-tonos="tenue" data-mediana="si" data-apoyo="media" data-apoyo-desde="no" data-cifras="no" aria-label="Un histograma simétrico: la media y la mediana juntas"></figure>
+    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.ingresos.valores" data-dominio="0 13" data-clase="1" data-marcas="0 4 8 12" data-ancho="470" data-alto-franja="170" data-tonos="tenue" data-mediana="si" data-apoyo="media" data-apoyo-desde="no" data-cifras="no" aria-label="Un histograma con la cola a la derecha: la media por encima de la mediana"></figure>
+  </div>
+  <div class="ci-esq ci-e3" data-paso="5"><figure class="barras" data-barras="DATOS.memoria.barras" data-orientacion="vertical" data-ancho="560" data-alto="330" data-dominio="0 20" data-marcas="0 10 20" data-decimales="2" data-rejilla="no" aria-label="Las barras de medias de la memoria de trabajo, en pequeño"></figure></div>
+  <div class="ci-esq ci-e4" data-paso="6"><p class="ci-parrafo">«<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p></div>
+  <figure class="arbol ci-arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase7" data-paso="7" data-camino="uniCuanti+biCualiCuanti" data-atenuar="auto"
+          aria-label="Árbol de la Unidad 2 con las dos hojas de hoy encendidas: una variable cuantitativa, y una cualitativa con una cuantitativa"></figure>
+</section>
+
+<!-- D27 · Actividad 1: a mano (C12): las respuestas quedan en las notas del docente -->
+<section class="diapositiva arriba" id="cierre-d27" data-composicion="C12">
+  <h2>Actividad 1: a mano</h2>
+  <p class="ci-entrada" data-paso="1">Minutos de espera en la fila de la cafetería de 20 estudiantes (datos de ejemplo):</p>
+  <p class="ci-valores" data-paso="1">4 · 7 · 3 · 12 · 5 · 6 · 25 · 4 · 8 · 5 · <br>9 · 6 · 3 · 15 · 7 · 5 · 10 · 5 · 6 · 20</p>
+  <ol class="instrucciones ci-inst">
+    <li data-paso="2">Calculen la <b>media</b> y la <b>mediana</b>.</li>
+    <li data-paso="3">Dibujen el <b>histograma</b>, con intervalos de 5 minutos (0 a 4, 5 a 9, 10 a 14…).</li>
+    <li data-paso="4">Marquen en él la media y la mediana. <b>¿Hacia dónde va la cola?</b></li>
+    <li data-paso="5">Escriban la <b>frase de centro y forma</b>.</li>
+  </ol>
+</section>
+
+<!-- D28 · Actividad 2: en jamovi (C12) -->
+<section class="diapositiva arriba" id="cierre-d28" data-composicion="C12">
+  <h2>Actividad 2: en jamovi</h2>
+  <div class="ci-izq">
+    <p class="ci-entrada" data-paso="1">Con la base de la consulta (consulta.csv), con el puntaje de <b>ansiedad</b> y el de <b>bienestar</b>, para una variable y luego por diagnóstico:</p>
+    <p class="ta-descarga ci-descarga" data-paso="1"><a href="descargas/medidas-de-tendencia-central.zip" download="medidas-de-tendencia-central.zip">Base y código</a></p>
+  </div>
+  <ol class="instrucciones ci-inst">
+    <li data-paso="2">La <b>moda</b>, la <b>mediana</b> y la <b>media</b>.</li>
+    <li data-paso="3">El <b>histograma</b> y su forma.</li>
+    <li data-paso="4">La <b>medida que representa</b> a cada variable.</li>
+    <li data-paso="5">La <b>tabla por diagnóstico</b> y las <b>barras de medias</b>.</li>
+    <li data-paso="6">La <b>frase de centro y forma</b>, con su cifra, para una variable y por grupos.</li>
+  </ol>
+</section>
+
+<!-- Referencias -->
+<section class="diapositiva arriba" id="cierre-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias">
+    <li>Cuervo Cuesta, M. T., Chagüendo-Quintero, M. A., Cadavid-Ruiz, N., Dorado-Ramírez, C. A., Herrera Murcia, E., Belalcázar Correa, M., &amp; Jodar Vicente, M. (2026). Rewriting the crime divide: How executive functions and social cognition processes challenge violence classifications in the Colombian prison population. <i>Frontiers in Psychology, 17</i>, Article 1741171. https://doi.org/10.3389/fpsyg.2026.1741171</li>
+    <li>Londoño-Moreno, A. M., Belalcázar, M., Díaz-Bambula, F., Rubio Rubio, L., Dumitrache, C. G., Gabardo-Martins, L. M., &amp; França, L. H. de F. P. (2026). Retirement decision inventory in Colombia and Spain: Cultural adaptation and validation study. <i>Current Psychology, 45</i>(17), 1467. https://doi.org/10.1007/s12144-026-10024-9</li>
+    <li>Navarro, D. J., Foxcroft, D. R., Gervilla, E., &amp; Leguizamo, F. (2025). <i>Aprendiendo estadística con jamovi: Un tutorial para estudiantes de psicología y las ciencias de la salud y el comportamiento</i> (versión 0.75). https://davidfoxcroft.github.io/lsj-book-es/</li>
+    <li>Wilke, C. O. (2019). <i>Fundamentals of data visualization: A primer on making informative and compelling figures</i>. O'Reilly Media. https://clauswilke.com/dataviz/</li>
+  </ul>
+</section>
+
+<!-- /secuencias -->
+
+</main>
+<script src="motor/vendor/gsap.min.js"></script>
+<script src="i18n/en.js"></script>
+<script src="motor/apariencia.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/objetos.js"></script>
+<script src="motor/verbos.js"></script>
+<script src="motor/datos.js"></script>
+<script src="motor/senderos.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/interaccion.js"></script>
+<script src="datos/esquemas.js"></script>
+<script src="datos/esquemas-clase.js"></script>
+<script src="datos/prision.js"></script>
+<script src="datos/jubilacion.js"></script>
+<script src="datos/desplazamiento.js"></script>
+<script src="datos/memoria.js"></script>
+<script src="datos/notas.js"></script>
+<script src="datos/consulta.js"></script>
+<script src="datos/domicilios.js"></script>
+<script src="datos/forma.js"></script>
+<script src="datos/controles.js"></script>
+<script src="datos/examen.js"></script>
+<script src="clase.js"></script>
+<!-- secuencias:js -->
+<script src="secuencias/01-apertura.js"></script>
+<script src="secuencias/02-medidas.js"></script>
+<script src="secuencias/03-notas.js"></script>
+<script src="secuencias/04-tablas.js"></script>
+<script src="secuencias/05-graficos.js"></script>
+<script src="secuencias/06-cierre.js"></script>
+<!-- /secuencias:js -->
+</body>
+</html>

@@ -1,2 +1,37 @@
 /* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
    motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* ════════ el estilo «a los lados» (23 dic 2026): lo mismo que la Clase 3, para que las dos se vean hermanas ════════ */
+
+/* El diagrama de los tipos sin gris, como en la Clase 3 (13 dic, docente): las hojas y los nodos sin hijos a la vista van con
+   el fondo y el borde en tinta. Lo que está en el camino o en foco sigue como en el motor (datos.css). */
+.d-arbol.vertical :is(.hoja, .nodo.sin-hijos):not(.en-camino, .en-foco) rect { fill: var(--fondo); stroke: var(--tinta); }
+
+/* ---- la Ruta en columna (clase.js): el mapa fijo de la derecha en D15 y D18, y el recorrido de la D3 ---- */
+.d-cadena .rotulo-caja text { font-size: 34px; }
+.d-cadena .textos-columna text { font-size: 38px; }
+.d-cadena text.nombre-caja { font-size: 36px; font-weight: 700; }
+#lienzo .escenario > figure.cadena.en-columna { position: absolute; left: 1194px; top: -101px; right: auto; bottom: auto; width: 446px; height: 866px; margin: 0; display: block; }
+#lienzo figure.cadena.en-columna > svg { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; overflow: visible; }
+
+/* ---- los cuadros de definición ---- */
+#lienzo .diapositiva .def-caja :is(.lista, p) { max-width: none; }
+
+/* ---- el título de sección, con su dibujo ---- */
+#lienzo #seccion-intervalo-razon > h2 { max-width: 980px; font-size: 118px; line-height: 1.04; }
+#lienzo #seccion-intervalo-razon > .seccion-imagen { right: 140px; width: 600px; }
+
+/* ---- los ejemplos con lámina (D6, D8, D16 y D19) ---- */
+.ej-par .ej-ficha .ej-tema { font-size: 38px; }
+
+/* ---- los rótulos de los recuadros («sin dinero», D17; «nadie eligió 3», D22): el verbo los escribe a 28 px ---- */
+#lienzo text.v-txt { font-size: 34px !important; }
+
+/* ---- en inglés, lo que es más largo ---- */
+html[lang="en"] #lienzo #contar-medir-d7 > h2 { font-size: 65px; white-space: nowrap; }
+html[lang="en"] #contar-medir-d4 .cm-v { top: 644px; }
+html[lang="en"] #contar-medir-d4 .cm-v .lista > li { font-size: 34px; line-height: 1.18; }
+html[lang="en"] #lienzo #intervalo-d14 > h2 { font-size: 66px; }
+html[lang="en"] #likert-d20 .lk-opciones { width: 1640px; }
+html[lang="en"] #lienzo #likert-d20 text.v-txt { font-size: 28px !important; }
+html[lang="en"] #lienzo #cierre-d25 .cr-linea { font-size: 30px; }

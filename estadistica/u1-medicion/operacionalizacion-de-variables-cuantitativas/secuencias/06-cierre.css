@@ -1,40 +1,57 @@
-/* S6-cierre (D24 a D27 y referencias): una caja fija del escenario (140 185 1640 815) y cada figura en px.
-   La caja del diagrama de los tipos la pone 06-cierre.js. Lo absoluto de la capa va con margin: 0. */
+/* S6-cierre (D26 a D29 de la web y referencias), en el estilo «a los lados» (23 dic): una caja fija del escenario (140 185 1640
+   815) y cada figura en px. */
 #cierre > .diapositiva > h2 { margin-bottom: 0; }
-#cierre .cr-linea { position: absolute; left: 140px; top: 186px; width: 1640px; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+#cierre .cr-linea { position: absolute; left: 140px; top: 184px; width: 1640px; max-width: none; margin: 0; font: 400 38px/1.3 var(--sans); }
 
-/* la escalera: el mismo lugar en la D24 y en la D27 */
-#cierre > .escenario > figure.cr-escalera { position: absolute; left: 0; top: 92px; width: 1640px; right: auto; bottom: auto; height: auto; margin: 0; }
+/* la escalera: el mismo lugar en la D26 y en la D29 */
+#cierre > .escenario > figure.cr-escalera { position: absolute; left: 0; top: 128px; width: 1640px; right: auto; bottom: auto; height: auto; margin: 0; }
 #cierre > .escenario > figure.cr-escalera > svg { height: auto; }
+#cierre-escalera svg text.nombre-peldano { font-size: 34px; }
+#cierre-escalera svg text.simbolo { font-size: 34px; }
 
-/* el árbol (D25 y D27) */
-#cierre > .escenario > figure.cr-tipos { position: absolute; inset: auto; margin: 0; }
-#cierre .tarjetas { --ancho-tarjeta: 434px; }
-/* D27: lo del quiz ya no ocupa lugar (las bandejas y las tarjetas ocultas medían fuera del área útil) */
-#cierre-tipos.cr-dos .arbol-capa, #cierre-tipos.cr-dos ~ .cr-quiz { display: none; }
-/* D27: el foco en las dos hojas de hoy (figure.arbol no acepta foco= con dos cajas; como en 04-razon) */
-#cierre-tipos.cr-dos g.hoja:is(.h-intervalo, .h-razon) rect { stroke: var(--principal); stroke-width: 4px; }
-#cierre-tipos.cr-dos g.hoja:is(.h-intervalo, .h-razon) text { fill: var(--principal); }
+/* D27, el quiz: las diez tarjetas en una columna a la izquierda y el diagrama en renglones, con cada bandeja al lado de su caja.
+   El alto de cada bandeja lo pone el .js según lo que cae en ella (data-renglones) */
+#cierre > .escenario > #cierre-tipos { position: absolute; inset: auto; left: 624px; top: -10px; width: 1016px; height: 775px; margin: 0; }
+#cierre-tipos .arbol-capa > .bandeja-caja { top: var(--y) !important; height: var(--h) !important; }
+#cierre-tipos .arbol-capa.en-renglones > .bandeja-caja { padding: 4px 6px 4px 12px; gap: 3px; }
+#cierre-tipos .tarjeta-chica { padding: 1px 0 1px 12px; }
+#cierre-tipos .tarjeta-chica .t-titulo { line-height: 1.1; }
+#lienzo #cierre-d25 .cr-linea { font-size: 34px; letter-spacing: -.02em; white-space: nowrap; }
+#cierre .tarjetas.cr-quiz { left: 0 !important; top: 53px !important; width: 610px !important; --ancho-tarjeta: 610px; --columnas-mesa: 1; }
+#cierre-quiz.en-mesa > .tarjetas-centro { gap: 8px 0; }
+#cierre-quiz.en-mesa .tarjeta { padding: 6px 12px 7px 16px; border-width: 3px; }
+#cierre-quiz.en-mesa .tarjeta .t-titulo { font-size: 34px; line-height: 1.12; font-weight: 500; }
+/* la razón de la última que cayó va arriba, sobre las bandejas: adentro no cabría sin salirse */
+#cierre-tipos .tarjeta-chica.abierta .t-extra { position: absolute; left: 12px; top: calc(6px - var(--y)); width: calc(100% - 12px); }
+/* la razón de una tarjeta cerrada no ocupa lugar en su bandeja */
+#cierre-tipos .tarjeta-chica:not(.abierta) .t-extra { display: none; }
 
-/* D26: las viñetas a la izquierda (32 px) y la captura a la derecha */
-#cierre-d26 .cr-jamovi { position: absolute; left: 140px; top: 200px; width: 1640px; margin: 0;
-  display: grid; grid-template-columns: 640px 1fr; gap: 60px; align-items: start; }
+/* D28: las ideas a la izquierda y la captura, grande, a la derecha */
+#cierre-d26 .cr-jamovi { position: absolute; left: 140px; top: 226px; width: 1640px; margin: 0;
+  display: grid; grid-template-columns: 590px 1fr; gap: 70px; align-items: start; }
 #cierre-d26 .cr-jamovi .lista { margin: 0; max-width: none; }
-#cierre-d26 .cr-jamovi .lista > li { font-size: 32px; line-height: 1.32; }
-#cierre-d26 .cr-jamovi .lista > li + li { margin-top: 22px; }
-#cierre-d26 figure.cr-jam { margin: 40px 0 0; width: 940px; }
+#cierre-d26 .cr-jamovi .lista > li { padding-left: 0; font-size: 38px; line-height: 1.32; }
+#cierre-d26 .cr-jamovi .lista > li::before { content: none; }
+#cierre-d26 .cr-jamovi .lista > li + li { margin-top: 28px; }
+#cierre-d26 figure.cr-jam { margin: 10px 0 0; width: 980px; }
 
-/* D27: la regla del curso al pie, a la izquierda del árbol */
-#cierre-d27 .cr-frase { font-size: 32px; }
-#cierre-d27 .cr-regla { position: absolute; left: 140px; top: 790px; width: 600px; max-width: none; margin: 0; font: 400 32px/1.3 var(--sans); }
+/* D29: la idea a la izquierda, bajo el título; el diagrama y la regla del curso, a la derecha, y la escalera con sus columnas,
+   debajo (su lugar lo pone el .js); el foco en las dos escalas de hoy
+   (figure.arbol no acepta foco= con dos cajas; como en 04-razon) */
+#cierre > .escenario > #cierre-tipos-dos { position: absolute; inset: auto; left: 780px; top: -120px; width: 860px; height: 236px; margin: 0; }
+#cierre-tipos-dos svg text { font-size: calc(var(--piso, 34px) * 1.05) !important; letter-spacing: -.03em; }
+#cierre-tipos-dos.cr-dos g.hoja:is(.h-intervalo, .h-razon) rect { stroke: var(--principal); stroke-width: 4px; }
+#cierre-tipos-dos.cr-dos g.hoja:is(.h-intervalo, .h-razon) text { fill: var(--principal); }
+#cierre-d27 .cr-frase { top: 184px; width: 730px; font-size: 36px; line-height: 1.26; }
+#cierre-d27 .cr-regla { position: absolute; left: 940px; top: 318px; width: 840px; max-width: none; margin: 0; font: 400 36px/1.26 var(--sans); }
 
 /* referencias: dos columnas para que quepan las diez */
-#cierre-refs.referencias, #cierre-refs .cr-refs { max-width: none; }
+#lienzo #cierre-refs.referencias, #cierre-refs .cr-refs { max-width: none; }
 #cierre-refs > h2 { margin-bottom: 0; }
-#cierre-refs .cr-refs { width: 1640px; columns: 2; column-gap: 60px; margin-top: 16px; }
-#cierre-refs .cr-refs > li { font: 400 26px/1.24 var(--sans); padding-left: 1.4em; text-indent: -1.4em; break-inside: avoid; overflow-wrap: anywhere; }
+#lienzo #cierre-refs .cr-refs { width: 1640px; columns: 2; column-gap: 60px; margin-top: 16px; }
+#lienzo #cierre-refs .cr-refs > li { font: 400 26px/1.24 var(--sans); padding-left: 1.4em; text-indent: -1.4em; break-inside: avoid; overflow-wrap: anywhere; }
 #cierre-refs .cr-refs > li + li { margin-top: 8px; }
 
-/* D25 (la D27 de la web; 14 dic): el quiz en la mesa, como la Clase 3. En las bandejas, la razón de una tarjeta cerrada no
-   ocupa lugar (medía por debajo del área útil en la de Intervalo) */
-#cierre-tipos .tarjeta-chica:not(.abierta) .t-razon { display: none; }
+/* D29: cajas y conectores visibles con la figura reducida */
+#cierre-tipos-dos .rama path.linea { stroke-width: 7; }
+#cierre-tipos-dos :is(.nodo, .hoja) rect { stroke-width: 5px; }

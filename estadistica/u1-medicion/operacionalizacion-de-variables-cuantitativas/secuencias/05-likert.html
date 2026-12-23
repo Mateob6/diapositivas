@@ -12,7 +12,7 @@
   <p class="lk-def">Un <b>ítem Likert</b> es una afirmación con <b>opciones ordenadas</b> de acuerdo, de «totalmente en desacuerdo» a «totalmente de acuerdo».</p>
   <p class="lk-item" data-paso="1">Ítem: «El estrés académico afecta mi sueño». Si a las opciones se les asignan los números 1 a 5 y se promedian, estos dos grupos de 100 personas dan <b>3,0</b>.</p>
   <figure class="barras lk-barras" id="likert-barras" data-esquema="DATOS.likert" data-orientacion="vertical" data-paso="1"
-          data-barras="a=DATOS.likert.a; b=DATOS.likert.b" data-ancho="560" data-alto="190"
+          data-barras="a=DATOS.likert.a; b=DATOS.likert.b" data-ancho="500" data-alto="250"
           data-media-rotulo="promedio" data-media-cifra="no"
           data-estados="entra=a; media=a | entra=b; media=a b | atenuar=a" data-pasos-en="2 3 5"
           aria-label="Dos gráficas de barras con la misma escala, de 0 a 50 personas: el grupo A con 20 personas en cada opción de 1 a 5 y el grupo B con 50 en la opción 1 y 50 en la 5; los dos tienen promedio 3"></figure>
@@ -21,13 +21,14 @@
     <p class="lk-pregunta" data-paso="4">¿Piensan lo mismo los dos grupos?</p>
     <p class="lk-respuesta" data-paso="5">En el grupo A las opiniones se reparten; en el B, la mitad está totalmente en desacuerdo y la otra mitad, totalmente de acuerdo. <b>El promedio es el mismo y lo que piensan es opuesto.</b></p>
   </div>
-  <i data-paso="5" data-verbo="contener" data-de="#likert-barras .p-b .b-o3, #likert-barras .m-b" data-rotulo="nadie eligió 3" data-margen="12"></i>
+  <i data-paso="5" data-verbo="contener" data-de="#likert-barras .p-b .b-o3, #likert-barras .m-b" data-rotulo="nadie eligió 3" data-margen="5"></i>
 </section>
 
 <!-- D21 · El debate: ¿ordinal o de intervalo? (C9) -->
 <section class="diapositiva arriba likert" id="likert-d21" data-composicion="C9">
   <h2>El debate: ¿ordinal o de intervalo?</h2>
   <p class="lk-linea">La pregunta lleva décadas en discusión, y hay evidencia de los dos lados.</p>
+  <i class="separador" data-paso="3" style="--x: 960px; --y: 290px; --alto: 600px"></i>
   <div class="columnas lk-debate">
     <div class="lk-col lk-ordinal">
       <p class="lk-enc" data-paso="1"><b>Ordinal</b> (Bishop y Herron, 2015).</p>

@@ -1,0 +1,101 @@
+<!-- 02-medidas: D7 a D10 del Word (todas sueltas), en el estilo «a los lados». El título y su definición van a la izquierda, y el
+     caso, con su figura, ocupa todo el alto de la derecha. D8 y D10: la recta del centro (DATOS.esquemas.rectaCentro). -->
+
+<!-- D7 · Moda (C4): barras por edad; el botón apila las respuestas de España (oyente propio en el .js) -->
+<section class="diapositiva arriba" id="medidas-d7" data-composicion="C4">
+  <h2>Moda</h2>
+  <div class="def-caja me-def" data-paso="1">
+    <ul class="lista">
+      <li>La <b>moda</b> (<i>Mo</i>) es el valor que aparece con <b>mayor frecuencia</b>.</li>
+      <li>Se halla con la <b>frecuencia absoluta</b>: es el valor con la <i>f</i> más alta.</li>
+      <li>Sirve con variables cualitativas y cuantitativas.</li>
+      <li>Puede haber más de una: <b>bimodal</b> (dos) o <b>multimodal</b> (más de dos).</li>
+    </ul>
+  </div>
+  <div class="grupo me-der">
+    <h3 class="me-preg" data-paso="2">¿Qué valor se repite más?</h3>
+    <p class="me-caso me-una" data-paso="2">Se preguntó a 40 personas en Colombia: <b>«¿A qué edad le gustaría jubilarse?»</b>. Las respuestas se amontonan en números redondos (datos de ejemplo, con el patrón de Londoño-Moreno et al., 2026).</p>
+    <p class="me-caso me-una" data-paso="4">La moda es <b>55 años</b> (<i>f</i> = 14).</p>
+    <p class="me-caso me-dos" data-paso="5">Se juntan las respuestas de Colombia y de España (40 y 40): aparecen <b>dos modas</b>, 55 y 60 años (<i>f</i> = 20 cada una). Una distribución bimodal avisa que puede haber dos grupos mezclados.</p>
+  </div>
+  <figure class="barras me-barras" id="medidas-barras" data-paso="3" data-barras="DATOS.medidasBarras" data-paneles="e50=50 | e51= | e52= | e53= | e54= | e55=55 | e56= | e57= | e58= | e59= | e60=60 | e61= | e62= | e63= | e64= | e65=65 | e66= | e67= | e68= | e69= | e70=70" data-orientacion="vertical" data-apilar="si" data-cifra-total="si" data-sin-cifra data-ancho-panel="42" data-alto="370" data-tope="20"
+          data-tonos-barras="co=tenue; es=claro" data-eje="<i>f</i>" data-rejilla="no" data-estados="entra=e50.co e52.co e53.co e55.co e56.co e57.co e58.co e60.co e62.co e65.co | resalta=e55 | entra=e55.es e58.es e60.es e61.es e62.es e63.es e64.es e65.es e67.es e70.es; resalta=e55 e60" data-pasos-en="3 4 5"
+          aria-label="Frecuencia de cada edad de 50 a 70 años. En Colombia el pico es 55, con 14; al sumar España, 55 y 60 llegan a 20"></figure>
+  <p class="me-edad" data-paso="3">Edad</p>
+  <p class="me-rotulo me-una" data-paso="4">Mo = 55 años</p>
+  <p class="me-rotulo me-dos" data-paso="5">bimodal</p>
+  <div class="perilla me-boton" id="medidas-boton" data-valor="una" data-tutorial="dos" data-pasos="5" data-paso="4" aria-label="Una moda o dos modas"><button data-valor="una">Una moda</button><button data-valor="dos">Dos modas</button></div>
+</section>
+
+<!-- D8 · Mediana (C4): la recta del centro debuta aquí -->
+<section class="diapositiva arriba" id="medidas-d8" data-composicion="C4">
+  <h2>Mediana</h2>
+  <div class="def-caja me-def" data-paso="1">
+    <ul class="lista">
+      <li>La <b>mediana</b> (<i>Mdn</i>) es el valor que parte los datos ordenados en <b>dos mitades</b>: la mitad queda por debajo y la otra mitad por encima.</li>
+      <li>Con <i>n</i> impar, es el valor de la posición (<i>n</i> + 1) / 2.</li>
+      <li>Con <i>n</i> par, es el promedio de los dos valores centrales.</li>
+      <li>Se ve <b>poco afectada</b> por los valores extremos, porque solo depende del orden.</li>
+    </ul>
+  </div>
+  <div class="grupo me-der">
+    <h3 class="me-preg" data-paso="2">¿Qué valor parte los datos en dos mitades?</h3>
+    <p class="me-caso" data-paso="2">9 estudiantes dijeron cuántos minutos tardan en llegar a la universidad (datos de ejemplo). Ordenados: 15 · 20 · 25 · 30 · 35 · 40 · 45 · 60 · 90.</p>
+  </div>
+  <figure class="grupos me-recta" id="medidas-recta" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.desplazamiento.ordenadas" data-dominio="0 100" data-marcas="0 20 40 60 80 100"
+          data-ancho="900" data-alto-franja="150" data-radio="15" data-rotular="si" data-decimales-mediana="0" data-eje="Minutos" data-paso="3" data-estados="resaltar=mediana | resaltar=no; mitades=si" data-pasos-en="4 5"
+          aria-label="Nueve tiempos sobre una recta de 0 a 100 minutos; la mediana, 35, deja cuatro a cada lado"></figure>
+  <div class="grupo me-lectura">
+    <p data-paso="4">Con <i>n</i> = 9, la posición central es <b class="secundario">(9 + 1) / 2 = 5</b>.</p>
+    <p data-paso="5">La mediana es <b class="secundario">35 minutos</b>: cuatro estudiantes tardan menos y cuatro, más.</p>
+  </div>
+</section>
+
+<!-- D9 · La mediana, a mano (C12): dos filas de puestos; la segunda (diez) parte de la primera ya ordenada. Las tarjetas y los
+     puestos los arma el .js con DATOS.desplazamiento, antes de que el motor construya los .arrastre -->
+<section class="diapositiva arriba" id="medidas-d9" data-composicion="C12">
+  <h2>La mediana, a mano</h2>
+  <p class="me-consigna" data-paso="1">Las tarjetas llegan en este orden. ¿Cuál es la mediana?</p>
+  <div class="me-llegada" id="medidas-llegada" data-paso="1" aria-hidden="true"></div>
+  <div class="grupo me-ronda me-ronda-9"><div class="arrastre" id="medidas-nueve" data-comprobar="si" data-propuesta="3" data-color-zona="no" data-paso="1"></div></div>
+  <div class="grupo me-ronda me-ronda-10"><div class="arrastre" id="medidas-diez" data-comprobar="si" data-propuesta="6" data-color-zona="no"></div><div class="me-puestas" id="medidas-puestas"></div></div>
+  <ol class="instrucciones me-instr">
+    <li data-paso="2">Ordenen las tarjetas de menor a mayor.</li>
+    <li data-paso="4">Cuenten cuántas son y busquen la posición central.</li>
+    <li data-paso="5">Llega un estudiante más, que tarda 50 minutos. ¿Cuál es la mediana ahora?</li>
+  </ol>
+  <div class="me-centro me-centro-9" data-paso="4"><span>posición 5</span></div>
+  <div class="me-centro me-centro-10" data-paso="7"></div>
+  <div class="grupo me-cuenta" data-paso="7"><p class="me-linea">(<span class="me-n1">35</span> + <span class="me-n2">40</span>) / 2</p><p class="me-resultado">37,5</p></div>
+</section>
+
+<!-- D10 · Media (C6): tres rectas del centro con la misma escala; la tabla da el nombre y la media de cada una -->
+<section class="diapositiva arriba" id="medidas-d10" data-composicion="C6">
+  <h2>Media</h2>
+  <div class="def-caja me-def" data-paso="1">
+    <ul class="lista">
+      <li>La <b>media</b> (<i>M</i> o <i>X̄</i>) es la suma de todos los valores dividida por cuántos son: <span class="me-formula"><i>X̄</i> = Σ<i>X</i><sub>i</sub> / <i>N</i>.</span></li>
+      <li>Es el <b>punto de equilibrio</b> de los datos, como el apoyo de un balancín.</li>
+      <li>Usa <b>todos los valores</b>; por eso se mueve con los valores extremos.</li>
+    </ul>
+  </div>
+  <div class="grupo me-der">
+    <h3 class="me-preg" data-paso="2">¿Dónde se equilibran los valores?</h3>
+    <p class="me-caso" id="medidas-estudio" data-paso="2">En el estudio de la prisión también se midió la <b>memoria de trabajo</b> (letras y números del WAIS-IV) en tres grupos de 39 hombres: condenados por delitos violentos, por delitos no violentos y un grupo control sin antecedentes (Cuervo Cuesta et al., 2026, Tabla 2).</p>
+    <p class="me-caso" id="medidas-hallazgo" data-paso="7">Los dos grupos de presos rinden <b>casi igual entre sí y por debajo del control</b>: en memoria de trabajo, la línea entre violentos y no violentos no los separa.</p>
+  </div>
+  <table class="tabla me-tabla" id="medidas-tabla" data-paso="3">
+    <thead><tr><th>Grupo</th><th class="num">Media</th></tr></thead>
+    <tbody>
+      <tr><td>Delitos violentos</td><td class="num"><b class="principal" data-paso="4">15,56</b></td></tr>
+      <tr><td>Delitos no violentos</td><td class="num"><b class="principal" data-paso="5">15,69</b></td></tr>
+      <tr><td>Control</td><td class="num"><b class="principal" data-paso="6">18,18</b></td></tr>
+    </tbody>
+  </table>
+  <figure class="grupos me-tres" id="medidas-tres" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.memoria.valores" data-nombres="no" data-dominio="4 24" data-marcas="4 8 12 16 20 24"
+          data-ancho="700" data-alto-franja="124" data-cifras="no" data-eje="Letras y números" data-paso="3"
+          data-estados="apoyo=violentos | apoyo=violentos no_violentos | apoyo=si" data-pasos-en="4 5 6"
+          aria-label="Tres rectas con los 39 puntajes de cada grupo; el apoyo de los dos grupos de presos queda casi en el mismo lugar y el del control, más a la derecha"></figure>
+  <p class="me-aqui" data-paso="4" data-sale="ocultar">aquí se equilibra</p>
+  <p class="nota me-pie" data-paso="4">Medias publicadas en Cuervo Cuesta et al., 2026; los puntos son datos de ejemplo con esas medias.</p>
+</section>

@@ -152,10 +152,6 @@
   });
 
   /* ---------- Secuencia S5-cine (D21 y D22) ---------- */
-  /* la tabla (910 px) a 1,1 queda centrada en el escenario: (1640 − 1001) / 2 ≈ 320 */
-  const POS_TABLA_GRANDE = { x: 320, scale: 1.1 };
-  const POS_TABLA_CHICA = { x: 0, scale: 1 };
-
   const medirColumna = (tabla, recSel, notaSel, colCls, secundario) => {
     const wrap = tabla?.closest('#cine-edad-wrap');
     const rec = wrap?.querySelector(recSel);
@@ -189,10 +185,10 @@
       }
     },
     reiniciar(sec) {
-      const wrap = sec.querySelector('#cine-edad-wrap');
       const tabla = sec.querySelector('#cine-tabla-edad');
-      if (wrap) gsap.set(wrap, { x: POS_TABLA_GRANDE.x, scale: POS_TABLA_GRANDE.scale });
+      const lista = sec.querySelector('.cine-d22-lista');
       if (tabla) tabla.classList.remove('foco-comedia', 'foco-accion');
+      if (lista) gsap.set(lista, { clearProps: 'opacity' });
     },
     momentos: {
       '1.3'(sec, tl) {
@@ -201,10 +197,8 @@
         if (ctl) ctl.aplicar('apilar=no; orden=desc', tl, 0.85);
       },
       '2.1'(sec, tl) {
-        const wrap = sec.querySelector('#cine-edad-wrap');
         const tabla = sec.querySelector('#cine-tabla-edad');
         if (tabla) tl.call(() => tabla.classList.remove('foco-comedia', 'foco-accion'), null, 0);
-        if (wrap) tl.set(wrap, { x: POS_TABLA_GRANDE.x, scale: POS_TABLA_GRANDE.scale }, 0);
       },
       '2.2'(sec, tl) {
         const tabla = sec.querySelector('#cine-tabla-edad');
@@ -225,17 +219,13 @@
         }
       },
       '2.4'(sec, tl) {
-        const wrap = sec.querySelector('#cine-edad-wrap');
         const tabla = sec.querySelector('#cine-tabla-edad');
         if (tabla) tl.call(() => tabla.classList.remove('foco-comedia', 'foco-accion'), null, 0);
-        if (wrap) {
-          tl.fromTo(
-            wrap,
-            { x: POS_TABLA_GRANDE.x, scale: POS_TABLA_GRANDE.scale },
-            { x: POS_TABLA_CHICA.x, scale: POS_TABLA_CHICA.scale, duration: 0.75, ease: 'power2.inOut', immediateRender: false },
-            0
-          );
-        }
+      },
+      /* el modelo toma el lugar de la lista; en la lectura (PDF y celular) se ven los dos */
+      '2.6'(sec, tl) {
+        const lista = sec.querySelector('.cine-d22-lista');
+        if (lista && !M.lectura) tl.fromTo(lista, { opacity: 1 }, { opacity: 0, duration: 0.35, ease: 'power1.out', immediateRender: false }, 0);
       }
     }
   });
@@ -256,7 +246,7 @@
       const col = el.querySelector('#d23-col-lista');
       const esq = el.querySelector('#d23-esquemas');
       const bUni = el.querySelector('#d23-caja-barras-uni');
-      if (col) gsap.set(col, { x: 48, opacity: 1 });
+      if (col) gsap.set(col, { x: 0, opacity: 1 });
       if (esq) gsap.set(esq, { opacity: 1, visibility: 'inherit' });
       if (bUni) gsap.set(bUni, { clearProps: 'visibility' });
     },
@@ -276,7 +266,6 @@
           tl.set(esq, { visibility: 'hidden' }, 0.33);
         }
         if (col) {
-          tl.fromTo(col, { x: 48 }, { x: 0, duration: 0.65, ease: 'power2.inOut', immediateRender: false }, 0);
           if (!M.lectura) {
             tl.fromTo(col, { opacity: 1 }, { opacity: 0.6, duration: 0.45, ease: 'power1.out', immediateRender: false }, 0);
           }

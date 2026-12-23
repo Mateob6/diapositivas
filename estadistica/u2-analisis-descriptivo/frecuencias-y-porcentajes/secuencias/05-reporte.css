@@ -1,35 +1,41 @@
-/* 05-reporte.css: D21 (la guía de reporte), que viene de 04-cruce. Los comunes de .cruce (guia-nota) siguen en 03-cruce.css.
-   Ronda 2, E2: un solo bloque de 1300 px centrado en el área útil (x = 310 a 1610), letra de 34 px; la plantilla y el ejemplo
-   comparten la celda (la plantilla sale cuando entra el ejemplo). */
-
-.cruce-d20 > h2 { margin-bottom: 0; }
-/* ronda 3: dos columnas en el cuerpo (240 a 980): plantilla y ejemplo (940 px) | preguntas para interpretar (640 px),
-   centradas en el alto */
-.cruce-d20 .c20-columnas { display: grid; grid-template-columns: 940px 640px; column-gap: 60px; align-items: center;
-  height: 740px; margin-top: 40px; }
-.cruce-d20 .c20-bloque { display: grid; width: 940px; margin: 0; }
-.cruce-d20 .c20-guia { margin: 0; padding: 30px 34px; border-left: 8px solid var(--secundario); border-radius: 0 12px 12px 0;
-  background: color-mix(in srgb, var(--secundario) 12%, var(--fondo)); }
-.cruce-d20 .c20-guia-tit { margin: 0 0 6px; max-width: none; font: 600 30px/1.25 var(--sans); color: var(--secundario); }
-.cruce-d20 .c20-guia-cab { margin: 18px 0 6px; max-width: none; font: 600 28px/1.25 var(--sans); color: var(--tinta); }
-.cruce-d20 .c20-preguntas { margin: 0; padding: 0; list-style: none; }
-.cruce-d20 .c20-preguntas > li { margin: 0; padding: 0; max-width: none; font: 400 28px/1.3 var(--sans); color: var(--tinta); }
-.cruce-d20 .c20-preguntas > li::before { content: none; }
-.cruce-d20 .c20-preguntas > li + li { margin-top: 8px; }
+/* 05-reporte.css: D21 (la guía de reporte), en el estilo «a los lados». Los comunes de .cruce (guia-nota) siguen en 03-cruce.css.
+   A la izquierda, la plantilla y, en su lugar, el ejemplo con la lámina; a la derecha, las preguntas, sin caja, tras una línea. */
+.cruce-d20 .c20-columnas { position: absolute; left: 140px; top: 214px; width: 1640px; margin: 0; display: grid; grid-template-columns: 820px 770px; column-gap: 50px; align-items: start; }
+.cruce-d20 .c20-bloque { display: grid; width: 820px; margin: 0; }
 .cruce-d20 .c20-bloque > * { grid-area: 1 / 1; margin: 0; align-self: start; }
-.cruce-d20 .c20-tit { margin: 0 0 18px; max-width: none; font: 600 28px/1.25 var(--sans); color: var(--tinta-2); }
-.cruce-d20 .c20-linea { margin: 0; max-width: none; font: 400 34px/1.5 var(--sans); color: var(--tinta); }
-.cruce-d20 .c20-linea + .c20-linea { margin-top: 26px; }
-.cruce-d20 .c20-hueco { display: inline-block; width: 110px; height: 1em; margin: 0 4px; vertical-align: -0.12em;
-  border-bottom: 3px solid var(--tinta-2); }
-.cruce-d20 .c20-variantes { margin: 0; }
-.cruce-d20 .c20-variantes .variantes-pestanas { margin-bottom: 20px; }
-.cruce-d20 .c20-ejemplo { margin: 0; max-width: none; font: 400 34px/1.5 var(--sans); color: var(--tinta); }
-/* una cifra con su unidad («10 %», «n = 6») no se parte en dos renglones */
-.cruce-d20 .c20-ejemplo b { white-space: nowrap; }
-.cruce-d20 .c20-nota { position: absolute; }
-/* ronda 4 (18 dic): la lámina de los miedos (L1, la de la D4) en franja sobre el ejemplo; recortada al centro, se ven los
-   cinco miedos. La plantilla del paso 1 va centrada en la misma celda */
-.cruce-d20 .c20-lamina { margin: 0 0 22px; width: 940px; height: 250px; overflow: hidden; border-radius: 14px; }
+.cruce-d20 .c20-tit { margin: 0 0 12px; max-width: none; font: 700 40px/1.2 var(--sans); letter-spacing: -.012em; color: var(--principal); }
+.cruce-d20 .c20-linea { margin: 0; max-width: none; font: 400 46px/1.6 var(--sans); letter-spacing: -.01em; color: var(--tinta); }
+.cruce-d20 .c20-linea + .c20-linea { margin-top: 40px; }
+/* el hueco es una línea de espacios que no se parten: así ni se separa de su paréntesis ni se sale del renglón */
+.cruce-d20 .c20-plantilla { width: 754px; }
+.cruce-d20 .c20-hueco { margin: 0 4px; border-bottom: 4px solid var(--principal); }
+.cruce-d20 .c20-hueco::before { content: "\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0"; }
+/* la lámina de los miedos (la de la D4), en franja sobre el ejemplo: se ven los cinco */
+.cruce-d20 .c20-lamina { margin: 0 0 18px; width: 820px; height: 224px; overflow: hidden; }
 .cruce-d20 .c20-lamina img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-.cruce-d20 .c20-bloque > .c20-plantilla { align-self: center; }
+.cruce-d20 .c20-miedos { position: relative; }
+.cruce-d20 .c20-variantes { margin: 0; }
+#lienzo .cruce-d20 .c20-variantes > .variantes-pestanas { position: absolute; right: 0; top: 236px; margin: 0; }
+.cruce-d20 .c20-ejemplo { margin: 0; max-width: none; font: 400 38px/1.34 var(--sans); color: var(--tinta); }
+.cruce-d20 .c20-ejemplo b { white-space: nowrap; }   /* una cifra con su unidad no se parte */
+.cruce-d20 .c20-nota { position: absolute; font-size: 38px; }
+.cruce-d20 .c20-guia { margin: 0; padding: 0 0 0 36px; border-left: 3px solid var(--secundario); }
+.cruce-d20 .c20-guia-tit { margin: 0; max-width: none; font: 700 40px/1.2 var(--sans); letter-spacing: -.012em; color: var(--secundario); }
+.cruce-d20 .c20-guia-cab { margin: 16px 0 6px; max-width: none; font: 700 36px/1.2 var(--sans); color: var(--tinta); }
+.cruce-d20 .c20-preguntas { margin: 0; padding: 0; list-style: none; max-width: none; }
+.cruce-d20 .c20-preguntas > li { margin: 0; padding: 0; max-width: none; font: 400 34px/1.22 var(--sans); color: var(--tinta); }
+.cruce-d20 .c20-preguntas > li::before { content: none; }
+.cruce-d20 .c20-preguntas > li + li { margin-top: 9px; }
+
+/* ---------- la lectura (PDF y celular): la plantilla vuelve, sobre el ejemplo ---------- */
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-plantilla { width: 820px; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-tit { margin-bottom: 6px; font-size: 36px; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-linea { font-size: 32px; line-height: 1.4; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-linea + .c20-linea { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-hueco { border-bottom-width: 3px; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-miedos { margin-top: 252px; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-lamina { height: 128px; margin-bottom: 12px; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-lamina img { object-position: 50% 46%; }
+#lienzo:is(body.imprimir *, body.desplazar *) .cruce-d20 .c20-variantes > .variantes-pestanas { top: 134px; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-ejemplo { font-size: 32px; line-height: 1.3; }
+:is(body.imprimir, body.desplazar) .cruce-d20 .c20-nota { font-size: 34px; }

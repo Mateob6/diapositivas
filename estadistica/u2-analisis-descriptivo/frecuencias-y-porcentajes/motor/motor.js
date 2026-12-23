@@ -382,6 +382,12 @@ const momentosLeidos = nodo => (lec.get(nodo) || []).flatMap(c => c.momentos?.()
 
 function preparar() {
   slides = $$(DIAPOSITIVAS, lienzo).filter(el => !el.classList.contains('m-oculta'));
+  /* estilo «a los lados»: un título que no cabe en un renglón a 96 px (más de 31 letras) va a 84, y el de más de 40, a 72 (estilo-lados.css) */
+  if (document.documentElement.dataset.estilo) slides.forEach(el => $$('h2', el).forEach(h => {
+    if (h.parentElement !== el) return;
+    const n = h.textContent.trim().length;
+    h.classList.toggle('titulo-medio', n > 31 && n <= 40); h.classList.toggle('titulo-largo', n > 40);
+  }));
   /* secuencias: primero su preparar() (puede construir el SVG del escenario) y después los objetos del escenario */
   $$(':scope > section.secuencia', lienzo).forEach(sec => {
     const S = { el: sec, id: sec.id, esc: $(':scope > .escenario', sec), capas: $$(':scope > .diapositiva', sec),
