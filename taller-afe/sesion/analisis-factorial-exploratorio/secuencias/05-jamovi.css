@@ -19,3 +19,15 @@
 #jamovi .escenario > svg#jamovi-panel { left: 470px; top: 24px; width: 1170px; height: 696px; }
 #jamovi-d19 .jamovi-texto { width: 440px; }
 #jamovi-d19 .jamovi-texto .lista > li + li { margin-top: 18px; }
+
+/* ════════ «a los lados» (23 dic): el texto a 34 y 36 px sin achicar las capturas ════════ */
+#jamovi .jamovi-texto { width: 500px; }
+#jamovi .jamovi-texto .lista > li { font-size: 36px; line-height: 1.26; padding-left: 28px; }
+#jamovi .jamovi-texto .lista > li + li { margin-top: 26px; }
+#jamovi :is(#jamovi-d17, #jamovi-d19) .jamovi-texto .lista > li { font-size: 34px; line-height: 1.25; letter-spacing: -.012em; }
+#jamovi :is(#jamovi-d17, #jamovi-d19) .jamovi-texto .lista > li + li { margin-top: 18px; }
+#jamovi #jamovi-d17 .jamovi-texto { top: 226px; }
+#jamovi #jamovi-d19 .jamovi-texto { top: 250px; width: 452px; }
+#jamovi #jamovi-d19 .jamovi-texto .lista > li + li { margin-top: 14px; }
+/* las etiquetas de las capturas, de 31 a 34 px (el motor las mide con la caja de la figura) */
+#jamovi :is(#jamovi-hoja, #jamovi-variables, #jamovi-resultados) .m-rotulo-g { scale: 1.09; transform-box: fill-box; transform-origin: 50% 50%; }

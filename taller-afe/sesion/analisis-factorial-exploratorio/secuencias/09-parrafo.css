@@ -67,3 +67,34 @@
 
 /* en el PDF y el celular nada queda a medio camino */
 :is(body.imprimir, body.desplazar) #parrafo :is(.pas, .cita-rec, .cita-rec .texto, .num, h3) { transition: none !important; }
+
+/* ════════ «a los lados» (23 dic) ════════ */
+/* D26: las ocho partes en dos columnas de cuatro; su lugar en la D27 y la D28 lo pone 09-parrafo.js (COL y FILA van con estas medidas) */
+#parrafo .etapa { width: 560px; }
+#parrafo .desc { width: 740px; }
+#parrafo .etapa:is(.e1, .e2, .e3, .e4) { left: 0; }
+#parrafo .etapa:is(.e5, .e6, .e7, .e8) { left: 820px; }
+#parrafo .etapa:is(.e1, .e5) { top: 0; }
+#parrafo .etapa:is(.e2, .e6) { top: 180px; }
+#parrafo .etapa:is(.e3, .e7) { top: 360px; }
+#parrafo .etapa:is(.e4, .e8) { top: 540px; }
+#parrafo .cab { height: 46px; gap: 18px; }
+#parrafo .num { width: 46px; height: 46px; font: 700 28px/1 var(--sans); }
+#parrafo .cab h3 { font: 700 40px/1.1 var(--sans); letter-spacing: -.012em; }
+#parrafo .desc { margin: 8px 0 0 64px; }
+#parrafo .desc p { font-size: 36px; line-height: 1.24; }
+#parrafo .e6 .desc p { font-size: 35px; letter-spacing: -.015em; text-wrap-style: auto; }
+
+/* D27: el estudio en tres renglones, la cita a 36 y la lista de chequeo con su explicación al lado */
+#parrafo-d33 > .bajada { font-size: 34px; line-height: 1.22; margin-top: 8px; text-wrap-style: auto; }
+#parrafo-d33 > .bajada br { display: none; }   /* seguido: con el salto eran cuatro renglones */
+#parrafo .cita-rec { top: 94px; width: 990px; }
+#parrafo .cita-rec .texto { font: 400 36px/1.27 var(--sans); }
+#parrafo .cita-rec.velo .texto { color: color-mix(in srgb, var(--tinta) 72%, var(--fondo)); }
+#parrafo .correccion { font: 700 38px/1 var(--sans); }
+#parrafo .expl { left: 1040px; top: 446px; width: 600px; font-size: 34px; line-height: 1.2; letter-spacing: -.012em; }
+#parrafo .expl p + p { margin-top: 6px; }
+#parrafo .expl .operacion { font: 700 36px/1.2 var(--sans); }
+#parrafo .actividad { margin-top: 24px; max-width: 800px; }
+#lienzo .rotulo-actividad { margin-bottom: 30px; font: 700 40px/1.1 var(--sans); letter-spacing: -.012em; text-transform: none; }
+:is(body.imprimir, body.desplazar) #parrafo .cita-rec.velo .texto { color: color-mix(in srgb, var(--tinta) 82%, var(--fondo)); }

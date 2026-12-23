@@ -6,3 +6,4 @@
 #salida .lista b.x { color: var(--principal); }
 #salida .lista b.y { color: var(--secundario); }
 #salida .sim { font-family: var(--serif); font-style: italic; }
+#salida .afe-col .lista b { white-space: nowrap; }

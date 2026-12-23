@@ -59,3 +59,30 @@
 #caso-d6 .panel h3:not(:first-child) { margin-top: 14px; }
 #caso-d6 .panel .lista > li { font-size: 32px; line-height: 1.3; }
 #caso-d6 .panel .lista > li + li { margin-top: 10px; }
+
+/* ════════ «a los lados» (23 dic): la letra de las figuras, a 34 px; el campo, un poco más angosto, para el texto a 36 ════════ */
+#caso .caso-pruebas text { font-size: 34px; letter-spacing: -.01em; }
+#caso .caso-pruebas text.rotulo { font: 700 34px var(--sans); letter-spacing: -.02em; }
+#caso .caso-pruebas text.cabeza { font: 700 38px var(--sans); }
+#caso .caso-pruebas text.pie { font-size: 34px; }
+#caso .caso-campo, #caso .caso-campo > figure { width: 903px; height: 515px; }
+#caso .caso-campo { top: 100px; }
+#caso .caso-campo text { font-size: 36px !important; }
+#caso-guias :is(text.nota, text.nombre) { font-size: 34px; }
+#caso-guias text.nombre { letter-spacing: -.01em; }
+#caso-guias text.valor { font: 600 48px var(--sans); }
+#caso-guias text.eje { font: 700 34px var(--sans); }
+
+#caso-d4 .panel { left: 1090px; top: 236px; width: 690px; gap: 14px; font-size: 36px; line-height: 1.28; }
+#caso-d4 .panel > li { padding: 16px 24px 20px; }
+#caso-d4 .panel > li > h3 { font-size: 38px; }
+#caso-d4 .panel > li > .marca { font-size: 28px; }
+
+#caso-d6 .panel { left: 712px; top: 216px; width: 1068px; gap: 8px; }
+#caso-d6 .panel h3 { font: 700 40px/1.2 var(--sans); }
+#caso-d6 .panel h3:not(:first-child) { margin-top: 16px; }
+#caso-d6 .panel .lista > li { font-size: 36px; line-height: 1.26; }
+#caso-d4 .panel { gap: 6px; line-height: 1.25; }
+#caso-d4 .panel > li { padding: 12px 24px 14px; }
+#caso-d4 .panel > li:last-child > p:last-child { letter-spacing: -.02em; white-space: nowrap; }
+#caso .caso-campo text { translate: 0 -7px; }

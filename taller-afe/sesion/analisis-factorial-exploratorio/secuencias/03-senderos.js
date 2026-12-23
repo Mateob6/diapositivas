@@ -104,7 +104,7 @@ M.senderos.datos('senderos-sd', {
   ],
   unicas: true,
   inicio: 'vacio',
-  medidas: { diagonal: 60, alto: 640, ancho: 1000 },
+  medidas: { diagonal: 60, alto: 640, ancho: 1040 },
   estados: ESTADOS
 });
 
@@ -135,19 +135,20 @@ M.senderos.datos('senderos-tab', {
   cargas: [],
   relaciones: [{ a: 'F1', b: 'F2', puntas: 2, valor: 0 }],
   inicio: 'vacio',
-  medidas: { diagonal: 60, ancho: 1000 },
+  medidas: { diagonal: 60, ancho: 1000, alto: 590, lineas: 1 },   /* 23 dic: nombres en un renglón, para leerlos a 34 px */
   estados: ESTADOS_TAB
 });
 
 /* ═════════ 2 · el lugar de cada figura (px del escenario) ═════════
-   Cada diagrama va a escala s (1, o 1,2 en la D7): su caja mide su encuadre por s y se ancla por el centro de las
+   Cada diagrama va a escala s (estilo «a los lados», 23 dic: la que lleva su letra a 34 px en cada diapositiva): su caja mide su encuadre por s y se ancla por el centro de las
    latentes (lat), así un cambio de nombres no mueve las pruebas. arriba: el borde de su caja. */
-const D7 = { lat: 478, arriba: -9, s: 1.2 }, D13 = { lat: 620, arriba: 60 }, D15 = { lat: 113, arriba: -195 };
+const D7 = { lat: 146, arriba: -106, s: 1.3 }, D13 = { lat: 620, arriba: 28 };
+const L_M5 = 29, L_M9 = 34, S_D11 = 1.12;                   // letra de cada triángulo (data-letra) y escala de la D11 del Word (la diez)
 const FIGS = {
   sd: { sel: '#senderos-sd', estados: ESTADOS, inicio: { left: 342, top: -9, width: 955, height: 768 }, alInstante: ['3.0', '7.3'],
-    lugar: en => ({ 1: D7, 2: D7, 3: { lat: 760, arriba: 30 }, 4: { lat: 640, arriba: 30 }, 5: { lat: 1003, arriba: -20 }, 6: D13,
-      7: en === '7.0' ? D13 : { lat: 1022, arriba: 60 } })[+en.split('.')[0]] },
-  tab: { sel: '#senderos-tab', estados: ESTADOS_TAB, inicio: { left: 452, top: 0, width: 915, height: 750 }, alInstante: [], lugar: () => ({ lat: 640, arriba: 0 }) }
+    lugar: en => ({ 1: D7, 2: D7, 3: { lat: 676, arriba: -14, s: 1.2 }, 4: { lat: 612, arriba: -67, s: S_D11 }, 5: { lat: 822, arriba: -64, s: 1.25 }, 6: D13,
+      7: en === '7.0' ? D13 : { lat: 1130, arriba: 34 } })[+en.split('.')[0]] },
+  tab: { sel: '#senderos-tab', estados: ESTADOS_TAB, inicio: { left: 452, top: 0, width: 915, height: 750 }, alInstante: [], lugar: () => ({ lat: 770, arriba: -4, s: 1.25 }) }
 };
 const EASE = 'power2.inOut';
 const q = (sec, s) => sec.querySelector(s);
@@ -182,18 +183,18 @@ function planoEn(sec, f, hasta) {
 /* ---------- los triángulos: sus celdas pegadas a la derecha de las pruebas, cada fila a la altura de su rectángulo ---------- */
 let lienzo2d = null;
 const ancho = (t, fuente) => { lienzo2d = lienzo2d || document.createElement('canvas').getContext('2d'); lienzo2d.font = fuente; return lienzo2d.measureText(String(t)).width; };
-/* dónde empiezan las celdas dentro del SVG de la matriz (las mismas cuentas de motor/datos.js, con letra de 26 px) */
-function origenMatriz(claves, S) {
-  const sans = '400 26px "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';
+/* dónde empiezan las celdas dentro del SVG de la matriz (las mismas cuentas de motor/datos.js, con su data-letra) */
+function origenMatriz(claves, S, L) {
+  const sans = '400 ' + L + 'px "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';
   const w = Math.max(...claves.map(k => ancho(M.t(CORTO(k)), sans))), girar = w > S - 10;
-  return { x0: 6 + Math.ceil(w) + 16, y0: 6 + (girar ? Math.ceil((w + 26) * Math.SQRT1_2 + 16) : Math.ceil(26 * 1.25 + 12)) };
+  return { x0: 6 + Math.ceil(w) + 16, y0: 6 + (girar ? Math.ceil((w + L) * Math.SQRT1_2 + 16) : Math.ceil(L * 1.25 + 12)) };
 }
-function cajaMatriz(sec, sel, claves, S, celdasX, filaY) {
+function cajaMatriz(sec, sel, claves, S, celdasX, filaY, L, s = 1) {
   const m = q(sec, sel), vb = m && m.viewBox && m.viewBox.baseVal;
   if (!vb || !vb.width) return null;
-  const o = origenMatriz(claves, S);
+  const o = origenMatriz(claves, S, L);
   m.setAttribute('width', r1(vb.width)); m.setAttribute('height', r1(vb.height));
-  return { left: r1(celdasX - o.x0), top: r1(filaY - o.y0 - S / 2), width: r1(vb.width), height: r1(vb.height), attr: { viewBox: `0 0 ${r1(vb.width)} ${r1(vb.height)}` } };
+  return { left: r1(celdasX - o.x0 * s), top: r1(filaY - (o.y0 + S / 2) * s), width: r1(vb.width * s), height: r1(vb.height * s), attr: { viewBox: `0 0 ${r1(vb.width)} ${r1(vb.height)}` } };
 }
 const INICIO_M = { m5: { left: 1080, top: 130, width: 500, height: 460 }, m9: { left: 1020, top: 60, width: 620, height: 630 } };
 /* la caja de cada triángulo sale del plano del caso en su diapositiva (D11 y D13): siempre la misma */
@@ -203,8 +204,8 @@ function cajasMatrices(sec) {
     const a = planoEn(sec, FIGS.sd, '4.0'), b = planoEn(sec, FIGS.sd, '6.0');
     if (!a || !b) return null;
     const la = FIGS.sd.lugar('4.0'), lb = FIGS.sd.lugar('6.0');
-    const m5 = cajaMatriz(sec, '#senderos-m5', VERB, 100, la.lat + a.m.xInd + a.p._.wI + 24, la.arriba + a.p.parr.y);
-    const m9 = cajaMatriz(sec, '#senderos-m9', TODAS, 66, lb.lat + b.m.xInd + b.p._.wI + 20, lb.arriba + b.p.parr.y);
+    const m5 = cajaMatriz(sec, '#senderos-m5', VERB, 100, la.lat + (a.m.xInd + a.p._.wI) * la.s + 24, la.arriba + a.p.parr.y * la.s, L_M5, la.s);
+    const m9 = cajaMatriz(sec, '#senderos-m9', TODAS, 66, lb.lat + b.m.xInd + b.p._.wI + 20, lb.arriba + b.p.parr.y, L_M9);
     if (!m5 || !m9) return null;
     st.geo.m = { m5, m9 };
   }
@@ -233,21 +234,21 @@ function guiasD7(sec) {
     1: [X(iz) - P, Y(p.parr.y - h) - P, X(de) + P, Y(p.orac.y + h) + P],
     2: [X(-p._.rx) - P, Y(p.F1.y - p._.ry) - P, X(p._.rx) + P, Y(p.F1.y + p._.ry) + P],
     3: [X(iz - 6 - m.tramo + 22), Y(p.orac.y) - 20, X(iz - 6 - 24 - 8), Y(p.orac.y) + 20],
-    4: [xr + 2, yA - 18, tope + 16 + 78, yB + 18],
+    4: [xr + 2, yA - 18, tope + 16 + 84, yB + 18],
     5: [X(de + 2), Y(p.orac.y) - 20, X(de + 6 + 64 + 4), Y(p.orac.y) + 20]
   };
   for (const k in R) attrs(q(sec, '#senderos-r' + k), { d: marco(...R[k]) });
   const cx = k => (R[k][0] + R[k][2]) / 2, cy = k => (R[k][1] + R[k][3]) / 2, bajo = Y(p.orac.y + h) + 44;
-  /* 1, arriba de los rectángulos · 2, a la izquierda de la elipse · 3 y 5, abajo · 4, a la derecha de la curva */
-  estilo(q(sec, '#senderos-n1'), { left: cx(1) - 200, width: 400, bottom: 750 - (R[1][1] - 18) });
+  /* 1, arriba de los rectángulos · 2, arriba de la elipse · 3 y 5, abajo · 4, a la derecha de la curva */
+  estilo(q(sec, '#senderos-n1'), { left: cx(1) - 480, width: 960, bottom: 750 - (R[1][1] - 18) });
   attrs(q(sec, '#senderos-c1'), { d: linea(cx(1), R[1][1] - 14, cx(1), R[1][1]) });
-  estilo(q(sec, '#senderos-n2'), { left: R[2][0] - 18 - 300, width: 300, top: cy(2) - 34 });
-  attrs(q(sec, '#senderos-c2'), { d: linea(R[2][0] - 14, cy(2), R[2][0], cy(2)) });
-  estilo(q(sec, '#senderos-n3'), { left: cx(3) - 230, width: 460, top: bajo });
+  estilo(q(sec, '#senderos-n2'), { left: 0, width: 360, bottom: 750 - (R[2][1] - 18) });
+  attrs(q(sec, '#senderos-c2'), { d: linea(cx(2), R[2][1] - 14, cx(2), R[2][1]) });
+  estilo(q(sec, '#senderos-n3'), { left: 0, width: 690, top: bajo });
   attrs(q(sec, '#senderos-c3'), { d: linea(cx(3), bajo - 4, cx(3), R[3][3]) });
-  estilo(q(sec, '#senderos-n4'), { left: R[4][2] + 22, width: 1640 - R[4][2] - 22, top: cy(4) - 102 });
+  estilo(q(sec, '#senderos-n4'), { left: R[4][2] + 22, width: 1640 - R[4][2] - 22, top: cy(4) - 111 });
   attrs(q(sec, '#senderos-c4'), { d: linea(R[4][2], cy(4), R[4][2] + 16, cy(4)) });
-  estilo(q(sec, '#senderos-n5'), { left: cx(3) + 250, width: 440, top: bajo });
+  estilo(q(sec, '#senderos-n5'), { left: 770, width: 600, top: bajo });
   attrs(q(sec, '#senderos-c5'), { d: linea(cx(5), bajo - 4, cx(5), R[5][3]) });
 }
 /* D11 y D13: el recinto «casi cero» sobre todo el triángulo, con su rótulo debajo · D13: la nota del tercer factor,
@@ -255,32 +256,40 @@ function guiasD7(sec) {
 function guiasTriangulos(sec) {
   const st = estadoDe(sec), cm = st.geo.m;
   if (cm) {
-    [['q5', cm.m5, origenMatriz(VERB, 100), 4 * 100], ['q9', cm.m9, origenMatriz(TODAS, 66), 8 * 66]].forEach(([id, caja, o, lado]) => {
-      const X0 = caja.left + o.x0, Y0 = caja.top + o.y0, cx = X0 + lado / 2, bajo = Y0 + lado + 6;
+    [['q5', cm.m5, origenMatriz(VERB, 100, L_M5), 4 * 100 * S_D11, S_D11], ['q9', cm.m9, origenMatriz(TODAS, 66, L_M9), 8 * 66, 1]].forEach(([id, caja, o, lado, s]) => {
+      const X0 = caja.left + o.x0 * s, Y0 = caja.top + o.y0 * s, cx = X0 + lado / 2, bajo = Y0 + lado + 6;
       attrs(q(sec, '#senderos-' + id), { d: marco(X0 - 6, Y0 - 6, X0 + lado + 6, bajo, 10) });
       attrs(q(sec, '#senderos-' + id + 'c'), { d: linea(cx, bajo, cx, bajo + 22) });
       attrs(q(sec, '#senderos-' + id + 't'), { x: cx, y: bajo + 42 });
     });
     /* D13: el recinto sobre el bloque espacial (cubos, tablero y rombos con percepción, cubos y tablero) y su nota */
     {
-      const o = origenMatriz(TODAS, 66), S = 66, X0 = cm.m9.left + o.x0, Y0 = cm.m9.top + o.y0, cx = X0 + 6.5 * S, arriba = Y0 + 5 * S - 4;
+      const o = origenMatriz(TODAS, 66, L_M9), S = 66, X0 = cm.m9.left + o.x0, Y0 = cm.m9.top + o.y0, cx = X0 + 6.5 * S, arriba = Y0 + 5 * S - 4;
       attrs(q(sec, '#senderos-be'), { d: marco(X0 + 5 * S - 4, arriba, X0 + 8 * S + 4, Y0 + 8 * S + 4, 8) });
-      ['1', '2'].forEach(k => { attrs(q(sec, '#senderos-be-c' + k), { d: linea(cx, arriba - 20, cx, arriba) }); attrs(q(sec, '#senderos-be-t' + k), { x: cx, y: arriba - 38 }); });
+      ['1', '2'].forEach(k => { attrs(q(sec, '#senderos-be-c' + k), { d: linea(cx, arriba - 20, cx, arriba) }); attrs(q(sec, '#senderos-be-t' + k), { x: X0 + 5 * S + (k === '1' ? 4 : 24), y: arriba - 38 }); });
     }
     /* el RMSR, dentro del triángulo (en su esquina vacía) */
-    estilo(q(sec, '#senderos-rmsr'), { right: 1640 - (cm.m9.left + origenMatriz(TODAS, 66).x0 + 8 * 66 - 16) });
+    estilo(q(sec, '#senderos-rmsr'), { right: 1640 - (cm.m9.left + origenMatriz(TODAS, 66, L_M9).x0 + 8 * 66 - 16) });
   }
   const g = st.geo.d13 || (st.geo.d13 = planoEn(sec, FIGS.sd, '6.3'));
   if (!g) return;
-  const { p } = g, l = D13, y = l.arriba + p.F3.y, borde = l.lat - p._.rx - 14, arriba = y + p._.ry + 58;
+  const { p } = g, l = D13, y = l.arriba + p.F3.y, borde = l.lat - p._.rx - 14, arriba = y + p._.ry + 146;
   estilo(q(sec, '#senderos-n-f3'), { right: 1640 - borde, top: arriba });
-  attrs(q(sec, '#senderos-c-f3'), { d: linea(borde + 6, arriba + 12, l.lat - p._.rx * .82, y + p._.ry * .62) });
+  attrs(q(sec, '#senderos-c-f3'), { d: linea(borde - 10, arriba + 2, l.lat - p._.rx * .97, y + p._.ry * .3) });
+}
+/* D9 del Word (23 dic): la nota de la ficha ambigua, sobre la columna, y su línea hasta el rectángulo (en inglés la columna es más angosta; el largo
+   de la línea va en el CSS: la propuesta siempre deja esa ficha en la tercera fila) */
+function notaAmbigua(sec) {
+  const st = estadoDe(sec), g = st.geo.tab || (st.geo.tab = planoEn(sec, FIGS.tab, '2.2')), n = q(sec, '#senderos-ambigua-9');
+  if (!g || !n) return;
+  const l = FIGS.tab.lugar(), der = l.lat + (g.m.xInd + g.p._.wI) * l.s;
+  estilo(n, { right: 1640 - der + 13 });
 }
 /* D14: un recinto en cada bloque del triángulo ordenado (las cuatro verbales entre sí y las espaciales entre sí) */
 function guiasBloques(sec) {
   const cm = estadoDe(sec).geo.m;
   if (!cm) return;
-  const o = origenMatriz(TODAS, 66), S = 66, X0 = 1640 - cm.m9.width - 20 + o.x0, Y0 = 50 + o.y0;
+  const o = origenMatriz(TODAS, 66, L_M9), S = 66, X0 = 1640 - cm.m9.width + o.x0, Y0 = 40 + o.y0;
   attrs(q(sec, '#senderos-b-verbal'), { d: marco(X0 - 3, Y0 - 3, X0 + 4 * S + 3, Y0 + 4 * S + 3, 8) });
   attrs(q(sec, '#senderos-b-espacial'), { d: marco(X0 + 5 * S - 3, Y0 + 5 * S - 3, X0 + 8 * S + 3, Y0 + 8 * S + 3, 8) });
 }
@@ -368,6 +377,10 @@ con('4.5', (sec, tl, at) => {
   const lista = q(sec, '#senderos-d11 .lista');
   if (lista) tl.fromTo(lista, { filter: 'opacity(1)' }, { filter: 'opacity(0.6)', duration: .45, immediateRender: false }, at);
 });
+/* D11 (23 dic): la nota del residuo, a 34 px, no cabe centrada bajo su celda; se corre hacia adentro */
+con('4.3', (sec, tl, at) => tl.call(() => sec.querySelectorAll('.v-nota text').forEach(t => {
+  if (t.textContent.includes(M.t('el residuo'))) t.style.translate = '-94px 0';
+}), null, at));
 /* D13: el RMSR cambia con cada paso */
 const RMSR = { '6.1': 0, '6.2': 1, '6.3': 2, '6.4': 1 };
 Object.keys(RMSR).forEach(k => con(k, (sec, tl, at) => {
@@ -377,7 +390,7 @@ Object.keys(RMSR).forEach(k => con(k, (sec, tl, at) => {
 /* D14: el triángulo va al lado de la lista, se despliega en la base y, en 8.3, se condensa hacia las elipses */
 con('7.0', (sec, tl, at) => {
   const de = estadoDe(sec).cajas.m9;
-  if (de) mover(sec, 'm9', q(sec, '#senderos-marco9'), Object.assign({}, de, { left: r1(1640 - de.width - 20), top: 50 }), tl, at);
+  if (de) mover(sec, 'm9', q(sec, '#senderos-marco9'), Object.assign({}, de, { left: r1(1640 - de.width), top: 40 }), tl, at);
 });
 con('7.3', (sec, tl, at) => {
   tl.fromTo(q(sec, '#senderos-marco9'), { autoAlpha: 1, scale: 1 }, { autoAlpha: 0, scale: .5, transformOrigin: '10% 50%', duration: .7, ease: EASE, immediateRender: false }, at);
@@ -402,7 +415,7 @@ M.secuencia('senderos', {
     if (rmsr) rmsr.textContent = M.fmt(D.nueve.factores[0].rmsr, 3);
     const lista = q(sec, '#senderos-d11 .lista');
     if (lista) gsap.set(lista, { clearProps: 'filter' });
-    guiasD7(sec); guiasTriangulos(sec); guiasBloques(sec); guiasD14(sec);
+    guiasD7(sec); guiasTriangulos(sec); notaAmbigua(sec); guiasBloques(sec); guiasD14(sec);
   }
 });
 })();

@@ -31,3 +31,26 @@
 #revelacion-d38 .debia .junto { white-space: nowrap; }
 #revelacion-d38 .debia.lado p { font: inherit; max-width: none; }
 #revelacion-d38 .debia.lado p + p { margin-top: 26px; }
+
+/* ════════ «a los lados» (23 dic): la leyenda sube junto al título y los diagramas crecen (su escala, en FIGS) ════════ */
+#revelacion > .diapositiva { padding-top: 52px; }
+#revelacion > .diapositiva > h2 { font-size: 58px; letter-spacing: -.025em; }
+#revelacion-leyenda { top: -56px; font: 500 34px/40px var(--sans); }
+#revelacion-leyenda .muestra.relleno { background: color-mix(in srgb, var(--tinta-2) 28%, var(--fondo)); }
+#revelacion .sd .marca.relleno { fill: color-mix(in srgb, var(--tinta-2) 28%, var(--fondo)); }
+#revelacion .sd .indicador .nombre { font-size: 28.2px; letter-spacing: -.022em; }
+#revelacion-len.senderos .sd .indicador .nombre, #revelacion #revelacion-len .indicador .nombre { font-size: 26px; letter-spacing: 0; }
+#revelacion .sd .latente .nombre { font: 700 32px var(--sans); letter-spacing: -.01em; }
+#revelacion .sd .cifra { font: 600 31px var(--sans); }
+#revelacion #revelacion-len .cifra { font-size: 28px; }
+#revelacion-guias text { font: 700 34px var(--sans); }
+#revelacion .debia { font: 400 36px/1.25 var(--sans); text-align: left !important; text-wrap: pretty; }
+#revelacion .debia b { font-weight: 700; }
+#revelacion-d36 .debia { top: 856px; }
+#revelacion-d37 .debia, #revelacion-d39 .debia { top: 862px; }
+#revelacion-d38 .debia.lado { left: 1310px; top: 226px; width: 470px; height: 720px; }
+#revelacion-d38 .debia.lado p:last-child { position: absolute; left: 0; top: 470px; margin: 0; }
+
+/* D32: las cargas casi nulas del sueño siguen finas y en gris aun en foco; en el principal parecían del primer factor (el recinto ya señala el ítem) */
+#revelacion-soc .sd-foco:not(.indicador, .principal, .secundario, .tono-secundario) :is(.borde, .trazo) { stroke: var(--tinta-2); stroke-width: 2.5; }
+#revelacion-soc .sd-foco:not(.indicador, .principal, .secundario, .tono-secundario) :is(.punta, .cifra) { fill: var(--tinta-2); }

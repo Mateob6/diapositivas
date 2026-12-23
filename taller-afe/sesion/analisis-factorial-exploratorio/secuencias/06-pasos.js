@@ -12,8 +12,8 @@ const r1 = n => Math.round(n * 10) / 10;
 
 /* ---------- las etapas de la D20 → el mapa de la secuencia (2.0) ----------
    El mapa del motor va arriba a la derecha del lienzo: sus círculos (radio 22) quedan, en px del escenario, con el
-   centro en (1282 + 56·i, −172). Cada número viaja hasta el suyo y se encoge; los nombres y las preguntas se van. */
-const PASO_ETAPA = 1420 / 6, CENTRO = 110, MAPA = { x: 1282, paso: 56, y: -172 - 130, d: 44 / 68 };
+   centro en (1282 + 56·i, −172). 23 dic: las etapas van en columna (una fila de 100 px cada una). Cada número viaja hasta el suyo y se encoge; los nombres y las preguntas se van. */
+const ETAPA = { x: 34, y: 4 + 34, paso: 100 }, MAPA = { x: 1282, paso: 56, y: -172, d: 44 / 68 };
 const piezas = sec => ({
   caja: sec.querySelector('#pasos-etapas'),
   nums: [...sec.querySelectorAll('#pasos-etapas .num')],
@@ -27,7 +27,7 @@ M.secuencia('pasos', {
       if (!p.caja) return;
       tl.fromTo(p.textos, { opacity: 1 }, { opacity: 0, duration: .3, ease: 'power1.out', immediateRender: false }, at);
       p.nums.forEach((n, i) => tl.fromTo(n, { x: 0, y: 0, scale: 1 },
-        { x: r1(MAPA.x + MAPA.paso * i - (CENTRO + PASO_ETAPA * i)), y: MAPA.y - 34, scale: MAPA.d, duration: .8, ease: 'power2.inOut', immediateRender: false }, at + .1));
+        { x: r1(MAPA.x + MAPA.paso * i - ETAPA.x), y: r1(MAPA.y - (ETAPA.y + ETAPA.paso * i)), scale: MAPA.d, duration: .8, ease: 'power2.inOut', immediateRender: false }, at + .1));
       tl.fromTo(p.caja, { autoAlpha: 1 }, { autoAlpha: 0, duration: .25, ease: 'power1.out', immediateRender: false }, at + .9);
     }
   },

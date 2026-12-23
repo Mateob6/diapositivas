@@ -44,3 +44,20 @@
 #cierre-conceptos .lista { font-size: 32px; margin: 0; }
 #cierre-conceptos .lista > li + li { margin-top: 16px; }
 #cierre-conceptos .cab { margin: 0 0 14px; font: 600 26px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+
+/* ════════ «a los lados» (23 dic) ════════ */
+#cierre-d40 .cierre-c8 { grid-template-columns: 1075px 490px; column-gap: 40px; margin-top: -20px; }
+#cierre-d40 .lista > li { line-height: 1.28; }
+#cierre-d40 .cierre-mini text.rotulo { font: italic 600 34px var(--sans); }
+#cierre-d41 .cierre-temas { margin-top: -10px; }
+#cierre-d41 .cierre-temas > li { padding-right: 420px; line-height: 1.27; min-height: 98px; }
+#cierre-d41 .cierre-temas > li + li { margin-top: 18px; }
+#cierre-d41 .glifo { width: 320px; height: 98px; margin-top: -49px; }
+#cierre-d41 .glifo.modulos { width: 184px; height: 130px; margin-top: -65px; right: 68px; }
+#cierre-conceptos .cierre-dos { margin-top: -10px; column-gap: 0; }
+#cierre-conceptos .cierre-dos > div { padding-right: 56px; }
+#cierre-conceptos .cierre-dos > div + div { padding: 0 0 0 56px; border-left: 2px solid var(--linea-fila); min-height: 640px; }
+#cierre-conceptos .cab { font: 700 40px/1.2 var(--sans); letter-spacing: -.012em; text-transform: none; color: var(--principal); margin-bottom: 20px; }
+#cierre-d43 > h2 { font-size: 150px; line-height: 1; letter-spacing: -.042em; }
+#cierre-d43 .cierre-contacto { font-size: 38px; }
+#lienzo .diapositiva .referencias:not(.cierre-refs) > li { font-size: 38px; }

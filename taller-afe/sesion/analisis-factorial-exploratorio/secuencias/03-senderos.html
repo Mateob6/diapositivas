@@ -10,7 +10,7 @@
   <div class="escenario">
 
     <!-- el caso (Holzinger), el tablero de fichas (D8 y D9), la copia formativa (D15) y la figura de aplicación (D16) -->
-    <figure class="senderos" id="senderos-sd" aria-label="Diagrama de senderos de las pruebas de Holzinger y Swineford"></figure>
+    <figure class="senderos" id="senderos-sd" data-clase-en="4.0:medianas 6.0:-medianas 6.0:cortos" aria-label="Diagrama de senderos de las pruebas de Holzinger y Swineford"></figure>
     <figure class="senderos" id="senderos-tab" aria-label="Tablero de fichas y dos variables latentes"></figure>
     <i class="arrastre" data-fichas="#senderos-tab" data-propuesta data-pasos-en="2.1"></i>
 
@@ -40,8 +40,8 @@
       <g data-en="6.4" data-sale-en="7.0" data-sale="ocultar"><path class="principal" id="senderos-q9c" d="M0 0"/><text class="principal" id="senderos-q9t" x="0" y="0">casi cero</text></g>
       <!-- D13: el recinto sobre el bloque espacial de la matriz, con su nota (pasos 1 y 2) -->
       <path class="principal" id="senderos-be" data-en="6.1" data-verbo="contener" data-sale-en="6.3" data-sale="ocultar" d="M0 0"/>
-      <g data-en="6.1" data-sale-en="6.2" data-sale="ocultar"><path class="principal" id="senderos-be-c1" d="M0 0"/><text class="principal" id="senderos-be-t1" x="0" y="0">de 0,15 a 0,32</text></g>
-      <g data-en="6.2" data-sale-en="6.3" data-sale="ocultar"><path class="principal" id="senderos-be-c2" d="M0 0"/><text class="principal" id="senderos-be-t2" x="0" y="0">casi cero</text></g>
+      <g data-en="6.1" data-sale-en="6.2" data-sale="ocultar"><path class="principal" id="senderos-be-c1" d="M0 0"/><text class="inicio principal" id="senderos-be-t1" x="0" y="0">de 0,15 a 0,32</text></g>
+      <g data-en="6.2" data-sale-en="6.3" data-sale="ocultar"><path class="principal" id="senderos-be-c2" d="M0 0"/><text class="inicio principal" id="senderos-be-t2" x="0" y="0">casi cero</text></g>
       <!-- D15: el recinto de las flechas que salen de la latente (paso 1) y el del reflectivo entero (paso 4) -->
       <!-- D13: el conector de la nota del tercer factor · D14: un recinto en cada bloque (paso 2) -->
       <g data-en="6.3" data-sale-en="6.4" data-sale="ocultar"><path class="principal" id="senderos-c-f3" d="M0 0"/></g>
@@ -70,7 +70,7 @@
     <p class="rotulo-fig nota-ficha" id="senderos-ambigua-9" data-en="2.3" data-sale-en="3.0" data-sale="ocultar">carga en las dos</p>
 
     <!-- D10 · la guía de cada paso (SEÑALAR): la elipse, la columna de las cargas y las partes únicas -->
-    <i data-en="3.1" data-verbo="señalar" data-de="#senderos-sd-F1" data-entre="#senderos-sd .sd-parte" data-nota="causa común" data-lado="arriba" data-recinto="circulo"></i>
+    <i data-en="3.1" data-verbo="señalar" data-de="#senderos-sd-F1" data-entre="#senderos-sd .sd-parte" data-nota="causa común" data-lado="izquierda" data-recinto="circulo"></i>
     <i data-en="3.2" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
     <i id="senderos-g-cargas" data-en="3.2" data-verbo="señalar" data-de="#senderos-sd-F1-info-v, #senderos-sd-F1-parr-v, #senderos-sd-F1-orac-v, #senderos-sd-F1-clas-v, #senderos-sd-F1-signif-v" data-entre="#senderos-sd .sd-parte" data-nota="cargas: de 0,73 a 0,88" data-lado="arriba"></i>
     <i data-en="3.3" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
@@ -83,7 +83,7 @@
       <svg class="matriz" id="senderos-m5" x="0" y="0" width="500" height="460"
            data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves" data-nombres="DATOS.cortos"
            data-conjuntos="mitad=DATOS.s3.mitad; resv=DATOS.s3.resVerbal"
-           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="100"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="29" data-celda="100"
            data-estados="valores=mitad | valores=resv" data-pasos-en="4.4 4.5"></svg>
     </svg>
     <div class="perilla" id="senderos-control" data-de="0" data-a="100" data-salto="1" data-valor="0" data-unidad=" %" data-tutorial="50; 100" data-pasos-en="4.4 4.5"
@@ -109,7 +109,7 @@
       <svg class="matriz" id="senderos-m9" x="0" y="0" width="680" height="630"
            data-valores="DATOS.nueve.r" data-claves="DATOS.nueve.claves" data-nombres="DATOS.cortos"
            data-conjuntos="res1=DATOS.nueve.factores.0.residuos; res2=DATOS.nueve.factores.1.residuos; res3=DATOS.nueve.factores.2.residuos"
-           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="66" data-decimales="0" data-cifras="no"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="34" data-celda="66" data-decimales="0" data-cifras="no"
            data-color="grupos" data-grupos="verbal verbal verbal verbal verbal espacial espacial espacial espacial"
            data-base="DATOS.nueve.puntajes"
            data-estados="valores=res1; escala=0.15 | valores=res2 | valores=res3 | valores=res2 | base=si; valores=inicial; escala=0.74; orden=DATOS.nueve.ordenMezclado; color=tinta | base=no | orden=natural; color=grupos"

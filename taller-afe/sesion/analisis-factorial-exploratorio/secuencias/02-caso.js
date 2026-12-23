@@ -56,10 +56,10 @@ const QUE_MIDE = {
 };
 
 /* medidas, en px del escenario (1640 × 750) */
-const FILA = { x0: 16, paso: 36, lado: 30, y: 40, yRot: 16 };                 // D4: la fila sobre el campo
+const FILA = { x0: 15, paso: 33.6, lado: 28, y: 40, yRot: 14 };                 // D4: la fila sobre el campo
 const COL = { ancho: 312, alto: 92, pasoX: 332, pasoY: 106, y0: 50, yCab: 22, yPie: 716 };   // D5: cinco columnas
 const D6 = { x: 270, y: 310, width: 250, height: 92 };                         // D6: «Significado de palabras»
-const LINEA = 34, MAX = 17;                                                    // renglón de los nombres y letras por renglón
+const LINEA = 40, MAX = 17;                                                    // renglón de los nombres y letras por renglón
 
 /* un nombre largo va en dos renglones parejos */
 function renglones(t) {
@@ -100,7 +100,7 @@ function construir(sec) {
   /* los rótulos de la fila (D4): el total, a la derecha; los dos grupos del taller, sobre sus casillas */
   E.r26 = txt(FILA.x0 + 26 * FILA.paso, FILA.yRot, M.t('26 pruebas'), 'rotulo fin');
   E.r5 = txt(FILA.x0, FILA.yRot, M.t('5 verbales'), 'rotulo inicio verbal');
-  E.r4 = txt(FILA.x0 + 5 * FILA.paso, FILA.yRot, M.t('4 espaciales'), 'rotulo inicio espacial');
+  E.r4 = txt(FILA.x0 + 5 * FILA.paso + 20, FILA.yRot, M.t('4 espaciales'), 'rotulo inicio espacial');
   E.otras = E.cas.filter(c => !c.usada);
   E.signif = E.cas.find(c => c.signif);
   estados.set(sec, E);

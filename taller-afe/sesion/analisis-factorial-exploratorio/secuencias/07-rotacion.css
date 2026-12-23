@@ -47,3 +47,13 @@
 #rotacion-d27 .panel p + p { margin-top: 20px; }
 #rotacion-d27 .panel p.sigue { margin-top: 4px; }
 
+/* ════════ «a los lados» (23 dic): el plano a escala 1, con su letra a 34 px, y el texto a 36 ════════ */
+#rotacion .escenario > #rotacion-plano { left: 790px; top: 0; width: 660px; height: 640px; }
+#rotacion-plano .eje text { font: 600 34px var(--sans); }
+#rotacion-plano :is(.grupo, .nota) { font: 700 34px var(--sans); }
+#rotacion-plano .rmsr { font: 700 42px var(--sans); }
+#rotacion-plano .rmsr .sigla { font: 600 38px var(--sans); }
+#rotacion .escenario > #rotacion-perilla { left: 800px; top: 652px; width: 800px; justify-content: flex-start; }
+#rotacion-perilla .rotulo-control { font-size: 34px; }
+#rotacion-d26 .panel { width: 700px; }
+#rotacion-d26 .panel .lista > li { font-size: 36px; line-height: 1.3; }

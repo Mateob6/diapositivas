@@ -6,21 +6,24 @@
 #pasos .sim { font-family: var(--serif); font-style: italic; }
 
 /* ---------- D20: las siete etapas en una fila (220 px cada una) ---------- */
-#pasos-etapas { left: 0; top: 130px; width: 1640px; height: 600px; list-style: none; padding: 0; }
-#pasos-etapas > li { position: absolute; top: 0; width: 220px; margin: 0; padding: 0; text-align: center; }
-#pasos-etapas > li.etapa:nth-child(2) { left: 0; }
-#pasos-etapas > li.etapa:nth-child(3) { left: 236.67px; }
-#pasos-etapas > li.etapa:nth-child(4) { left: 473.33px; }
-#pasos-etapas > li.etapa:nth-child(5) { left: 710px; }
-#pasos-etapas > li.etapa:nth-child(6) { left: 946.67px; }
-#pasos-etapas > li.etapa:nth-child(7) { left: 1183.33px; }
-#pasos-etapas > li.etapa:nth-child(8) { left: 1420px; }
-#pasos-etapas > li.hilo { left: 110px; top: 33px; width: 1420px; height: 0; border-top: 3px solid var(--linea); }
-#pasos-etapas .num { position: relative; display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; margin: 0 auto;
+/* 23 dic, «a los lados»: en columna, el nombre y su pregunta en un renglón (en fila, cada pregunta eran cuatro o cinco
+   renglones de una palabra). Si cambian estas medidas, cambia ETAPA en 06-pasos.js */
+#pasos-etapas { left: 0; top: 4px; width: 1640px; height: 700px; list-style: none; padding: 0; }
+#pasos-etapas > li { position: absolute; left: 0; width: 1640px; margin: 0; padding: 0; }
+#pasos-etapas > li.etapa:nth-child(2) { top: 0px; }
+#pasos-etapas > li.etapa:nth-child(3) { top: 100px; }
+#pasos-etapas > li.etapa:nth-child(4) { top: 200px; }
+#pasos-etapas > li.etapa:nth-child(5) { top: 300px; }
+#pasos-etapas > li.etapa:nth-child(6) { top: 400px; }
+#pasos-etapas > li.etapa:nth-child(7) { top: 500px; }
+#pasos-etapas > li.etapa:nth-child(8) { top: 600px; }
+#pasos-etapas > li.hilo { left: 33px; top: 34px; width: 0; height: 600px; border-left: 3px solid var(--apagado); }
+#pasos-etapas .texto { position: absolute; left: 104px; top: 0; width: 1536px; height: 68px; display: grid; grid-template-columns: 480px 1fr; align-items: center; }
+#pasos-etapas .num { position: relative; display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; margin: 0;
   box-sizing: border-box; border: 3px solid var(--tinta); border-radius: 50%; background: var(--fondo); color: var(--tinta);
-  font: 500 34px/1 var(--mono); transition: background-color .35s, border-color .35s, color .35s; }
-#pasos-etapas h3 { margin: 22px 0 0; font: 600 33px/1.15 var(--serif); color: var(--tinta); transition: color .35s; }
-#pasos-etapas p { margin: 18px 0 0; max-width: none; font: 400 30px/1.3 var(--sans); color: var(--tinta); }
+  font: 700 36px/1 var(--sans); transition: background-color .35s, border-color .35s, color .35s; }
+#pasos-etapas h3 { margin: 0; font: 700 42px/1.1 var(--sans); letter-spacing: -.012em; color: var(--tinta); transition: color .35s; }
+#pasos-etapas p { margin: 0; max-width: none; font: 400 38px/1.2 var(--sans); color: var(--tinta); }
 #pasos-etapas .etapa.actual .num { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
 #pasos-etapas .etapa.actual h3 { color: var(--principal); }
 :is(body.imprimir, body.desplazar) #pasos-etapas * { transition: none !important; }
@@ -31,3 +34,10 @@
 #pasos .panel .lista > li + li { margin-top: 14px; }
 #pasos .panel .renglon { display: block; font: 500 30px/1.4 var(--mono); letter-spacing: -.03em; white-space: nowrap; }
 #pasos .panel > i { display: none; }
+
+/* el esquema de la comunalidad (escala 1) y el de la sedimentación (676 de ancho para 600: 30 px son 34) */
+#pasos-comunalidad text { font-size: 34px; }
+#pasos-comunalidad text.def { letter-spacing: -.01em; text-anchor: start; fill: var(--tinta); }
+#pasos-sedimentacion text { font-size: 30.2px; }
+#pasos-sedimentacion .azar { stroke-dasharray: 8 6; }
+#pasos .afe-col .lista b { white-space: nowrap; }

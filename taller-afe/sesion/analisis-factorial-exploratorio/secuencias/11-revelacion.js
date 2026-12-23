@@ -5,7 +5,7 @@
    Cada uno entra en el paso 1 de su diapositiva con lo simulado (la cifra con relleno, sobre su flecha), recibe en el
    paso 2 lo estimado (la columna con contorno, a la derecha de las pruebas) y se va al entrar la diapositiva siguiente.
    Las cargas cruzadas que la simulación dejó en cero no se dibujan. Aquí van también la caja de cada diagrama
-   (a escala 1; la de lenguaje, con solo seis pruebas, a 1,3) y las guías de mirada (recinto, conector y nota), en px del escenario (1640 × 790). */
+   (23 dic: cada uno a la mayor escala que cabe, de 1,04 a 1,35) y las guías de mirada (recinto, conector y nota), en px del escenario (1640 × 790). */
 (() => {
 'use strict';
 const M = window.Motor, B = (window.DATOS || {}).bases;
@@ -46,10 +46,10 @@ function datos(b, k, alto, extra) {
 const SOC = B.socio, iReglas = SOC.claves.indexOf('respeta_reglas_juego'), iSueno = SOC.claves.indexOf('duerme_bien');
 const conLoSuyo = i => [X(i)].concat(...[0, 1].map(j => [F(j) + '-' + X(i), F(j) + '-' + X(i) + '-v', F(j) + '-' + X(i) + '-e']));
 const FIGS = {
-  len: { sel: '#revelacion-len', d: datos(B.lenguaje, 1, 430), arriba: 90, nota: 280, s: 1.3 },
-  fun: { sel: '#revelacion-fun', d: datos(B.funciones, 2, 630), arriba: 50, nota: 280 },
-  soc: { sel: '#revelacion-soc', d: datos(SOC, 3, 754, [{ en: '3.3', foco: conLoSuyo(iReglas) }, { en: '3.4', foco: conLoSuyo(iSueno) }]), arriba: 32, izquierda: true },
-  raz: { sel: '#revelacion-raz', d: datos(B.razonamiento, 4, 630), arriba: 50, nota: 0 }
+  len: { sel: '#revelacion-len', d: datos(B.lenguaje, 1, 430), arriba: 24, nota: 300, s: 1.35 },
+  fun: { sel: '#revelacion-fun', d: datos(B.funciones, 2, 630), arriba: -18, nota: 282, s: 1.07 },
+  soc: { sel: '#revelacion-soc', d: datos(SOC, 3, 754, [{ en: '3.3', foco: conLoSuyo(iReglas) }, { en: '3.4', foco: conLoSuyo(iSueno) }]), arriba: -22, izquierda: true, s: 1.04 },
+  raz: { sel: '#revelacion-raz', d: datos(B.razonamiento, 4, 630), arriba: -22, nota: 0, s: 1.08 }
 };
 Object.keys(FIGS).forEach(k => M.senderos.datos('revelacion-' + k, FIGS[k].d));
 
@@ -78,7 +78,8 @@ function guia(sec, n, R, texto) {
   const t = q(sec, '#revelacion-g' + n + 't');
   if (t) { attrs(t, { x: R[2] + 36, y: cy }); if (texto) t.textContent = texto; }
 }
-const deA = (a, b) => `${M.t('de')} ${f2(a)} ${M.t('a')} ${f2(b)}`;
+// En inglés va «0.30 to 0.25», sin «from»: con él, el rótulo de la D33 pisaba una carga (23 dic 2026)
+const deA = (a, b) => `${M.t('de') === 'from' ? '' : 'de '}${f2(a)} ${M.t('a')} ${f2(b)}`;
 
 function colocar(sec) {
   const st = estadoDe(sec);
@@ -93,7 +94,7 @@ function colocar(sec) {
     gsap.set(q(sec, f.sel), caja);
     const etiq = g.m.der - 14 - g.m.xEst, PX = a => left + (a - g.p._.x0) * s, PY = b => f.arriba + b * s;
     G[k] = {
-      p: g.p, m: g.m, X: PX, Y: PY, etiq,
+      p: g.p, m: g.m, s, X: PX, Y: PY, etiq,
       /* la cifra estimada de la prueba i (todas sus ranuras): de su borde izquierdo al derecho */
       est: (i, pad = 8) => {
         const e = g.p[X(i)], x0 = g.m.xInd + g.p._.wI + g.m.xEst;
@@ -121,7 +122,7 @@ function colocar(sec) {
   const phi = B.razonamiento.phi, bajo = phi.reduce((m, p) => (p.estimada < m.estimada ? p : m), phi[0]);
   const z = G.raz, a = z.p[F(bajo.a)], b = z.p[F(bajo.b)];
   const xm = -(z.p._.rx + 6) * Math.cos(34 * Math.PI / 180), x0 = z.X(xm - 44 + 12), ym = z.Y((a.y + b.y) / 2);
-  guia(sec, 5, [x0 - 3, ym - 37 - 3, x0 + z.etiq + 5, ym + 37 + 3], deA(bajo.verdadera, bajo.estimada));
+  guia(sec, 5, [x0 - 3, ym - 37 * z.s - 3, x0 + z.etiq * z.s + 5, ym + 37 * z.s + 3], deA(bajo.verdadera, bajo.estimada));
 }
 
 M.secuencia('revelacion', {

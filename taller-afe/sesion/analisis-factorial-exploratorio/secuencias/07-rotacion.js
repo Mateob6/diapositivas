@@ -28,7 +28,7 @@ const px = (x, y) => [r1(OX + U * x), r1(OY - U * y)];
 const polar = (r, a) => px(r * Math.cos(a * RAD), r * Math.sin(a * RAD));
 const LARGO = [.98, .88], COLA = .22, R_ARCO = .34, NOTA_X = 298;
 /* la caja del plano en el escenario (1640 × 770), por diapositiva */
-const CAJA = [{ left: 840, top: 10, width: 640, height: 621 }, { left: 460, top: 0, width: 719, height: 698 }, { left: 0, top: 97, width: 594, height: 576 }];
+const CAJA = [{ left: 790, top: 0, width: 660, height: 640 }, { left: 460, top: 0, width: 719, height: 698 }, { left: 0, top: 97, width: 594, height: 576 }];
 
 /* ---------- la dirección de los ejes de cada solución ---------- */
 function ejesDe(P) {
@@ -58,7 +58,7 @@ function construir(sec) {
   if (!svg) return null;
   const el = (tag, at, padre) => M.svg(tag, at || {}, padre || svg);
   const txt = (x, y, t, cls, padre) => { const e = el('text', { x: r1(x), y: r1(y), class: cls }, padre); e.textContent = t; return e; };
-  const nota = (lineas, x, y, padre, cls = 'nota') => lineas.map((t, i) => txt(x, y + i * 36, t, cls, padre));
+  const nota = (lineas, x, y, padre, cls = 'nota') => lineas.map((t, i) => txt(x, y + i * 42, t, cls, padre));
   const flecha = (x0, y0, x1, y1, padre) => {
     const a = Math.atan2(y1 - y0, x1 - x0), H = 18, W = 7, bx = x1 - H * Math.cos(a), by = y1 - H * Math.sin(a);
     el('path', { class: 'conector', d: `M${r1(x0)} ${r1(y0)} L${r1(bx)} ${r1(by)}` }, padre);
@@ -108,16 +108,17 @@ function construir(sec) {
   el('tspan', {}, E.phi).textContent = ' = ' + M.fmt(N.phi, 2);
   E.n34 = el('g'); nota([M.t('factores correlacionados:'), M.t('rotación oblicua')], pr[0], pr[1] + 32, E.n34);
 
-  /* D26: los recintos de las nubes y la nota de cada solución, a la derecha del plano (siguen a la perilla) */
+  /* D26: los recintos de las nubes y la nota de cada solución, dentro del plano, en lo vacío junto a su nube (siguen a la perilla).
+     23 dic: a la derecha del plano y a 34 px se salían de la pantalla */
   E.rEsp = recinto(ce, el('g', { class: 'viva' }));
   E.rVerb = recinto(cv, el('g', { class: 'viva' }));
   E.nVar = el('g', { class: 'viva' });
-  nota([M.t('cargas cruzadas'), M.t('de hasta') + ' ' + M.fmt(CRUZADA, 2)], 704, 120, E.nVar);
-  flecha(694, 138, ce.x + ce.w + 4, ce.y + 26, E.nVar);
+  nota([M.t('cargas cruzadas'), M.t('de hasta') + ' ' + M.fmt(CRUZADA, 2)], ce.x + ce.w + 84, 52, E.nVar);
+  flecha(ce.x + ce.w + 74, 76, ce.x + ce.w - 6, ce.y - 6, E.nVar);
   E.nObl = el('g', { class: 'viva' });
-  nota([M.t('cada nube en su eje')], 704, 332, E.nObl);
-  flecha(694, 324, ce.x + ce.w + 4, ce.y + ce.h - 18, E.nObl);
-  flecha(694, 342, cv.x + cv.w + 4, cv.y + 14, E.nObl);
+  nota([M.t('cada nube en su eje')], ce.x + ce.w + 104, 296, E.nObl);
+  flecha(ce.x + ce.w + 94, 294, ce.x + ce.w + 6, ce.y + ce.h - 12, E.nObl);
+  flecha(cv.x + cv.w + 104, 324, cv.x + cv.w + 6, cv.y + 24, E.nObl);
   E.vivas = [E.rEsp.parentNode, E.rVerb.parentNode, E.nVar, E.nObl];
 
   E.ocultos = [E.nubes, E.arco, E.recRmsr, E.notaRmsr, E.n12, E.n13, E.phi, E.n34];
@@ -136,7 +137,7 @@ function pintar(E) {
     e.linea.setAttribute('x1', de[0]); e.linea.setAttribute('y1', de[1]); e.linea.setAttribute('x2', r1(bx)); e.linea.setAttribute('y2', r1(by));
     e.punta.setAttribute('points', `${a2[0]},${a2[1]} ${r1(bx + W * s)},${r1(by + W * c)} ${r1(bx - W * s)},${r1(by - W * c)}`);
     /* el nombre, más allá de la punta: se aleja lo que ocupa el texto en esa dirección (no salta al girar) */
-    const lejos = 20 + 60 * Math.abs(c) + 14 * Math.abs(s);
+    const lejos = 20 + 72 * Math.abs(c) + 14 * Math.abs(s);
     e.rot.setAttribute('x', r1(a2[0] + lejos * c)); e.rot.setAttribute('y', r1(a2[1] - lejos * s));
   });
   const [a0, a1] = E.arcoEn === 'ejes' ? ang : A_NUBE, p0 = polar(R_ARCO, a0), p1 = polar(R_ARCO, a1), R = R_ARCO * U;

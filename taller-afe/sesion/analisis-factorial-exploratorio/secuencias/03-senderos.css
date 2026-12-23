@@ -60,7 +60,7 @@
 #senderos .nota-ficha { font-weight: 600; color: var(--secundario); padding-left: 46px; white-space: nowrap; }
 #senderos .nota-ficha::before { content: ""; position: absolute; left: 0; top: 50%; width: 34px; border-top: 3px solid var(--secundario); }
 #senderos-ambigua-8 { left: 1240px; top: 358px; }
-#senderos-ambigua-9 { left: 1220px; top: 258px; }
+#senderos #senderos-ambigua-9 { left: 1220px; top: 258px; }
 
 /* ---------- D11: el triángulo junto a las pruebas (sin repetir sus nombres) y la perilla debajo ---------- */
 #senderos-marco5 { left: 1080px; top: 130px; width: 500px; height: 460px; }
@@ -96,3 +96,60 @@
 
 /* ---------- D16: el rótulo de la flecha entre latentes (su lugar lo pone el .js) ---------- */
 #senderos .rel-app { left: 1043px; top: 380px; }
+
+/* ════════ «a los lados» (23 dic): los diagramas crecen (su escala está en FIGS, en el .js) y la letra llega a 34 px ════════ */
+#senderos-sd .indicador .nombre { font-size: 28.5px; }
+#senderos-tab .indicador .nombre { font-size: 27.5px; }
+#senderos-sd.medianas .indicador .nombre { font-size: 30px; }
+#senderos-sd.cortos :is(.indicador, .latente) .nombre { font-size: 34px; }
+:is(#senderos-sd, #senderos-tab) .cifra { font: 600 31px var(--sans); }
+#senderos .escenario :is(.rotulo-fig, .rotulo-fig.cambio, .nota-simbolo) { font-size: 34px; }
+#senderos .escenario .nota-simbolo { line-height: 1.3; }
+#senderos .escenario .rotulo-fig.cambio { color: var(--tinta); }
+#senderos-guias text { font: 700 34px var(--sans); }
+#senderos-guias text.cifra { font: 600 36px var(--sans); }
+#senderos .panel p, #senderos .panel .lista > li { font-size: 36px; line-height: 1.3; }
+#senderos .panel .recuadro { font-size: 36px; line-height: 1.28; }
+#senderos .operacion .renglon, #senderos .panel .lista > li.formula { font-family: var(--sans); font-size: 34px; letter-spacing: -.02em; }
+#senderos .panel .lista > li.formula { font-weight: 600; }
+
+/* D7: las puntas de la flecha doble no se ven antes de su paso (se veían también en la original) */
+#senderos-arco7:has(text[style*="opacity: 0;"]) .punta { opacity: 0; }
+#senderos-d7 > .bajada { letter-spacing: -.02em; white-space: nowrap; }
+#senderos-n2 { text-align: left; }
+
+/* D8: los controles, visibles, y la nota de la ficha ambigua sobre la columna, con su línea hasta el rectángulo */
+#senderos-d9 .panel { width: 460px; }
+#senderos #senderos-ambigua-9 { left: auto; right: 58px; top: 6px; padding: 0; font-weight: 700; }
+#senderos #senderos-ambigua-9::before { left: calc(100% + 12px); top: 24px; width: 28px; height: 258px; border: solid var(--secundario); border-width: 3px 3px 3px 0; }
+#senderos .botones-arrastre { flex-direction: column; align-items: flex-start; }
+#senderos .botones-arrastre > button { border: 3px solid var(--tinta-2); border-radius: 10px; font-size: 34px; font-weight: 600; color: var(--tinta); }
+
+/* D9 a D13: columnas */
+#senderos-d10 .panel { width: 530px; }
+#senderos-d11 .panel { width: 456px; }
+#senderos-d11 .panel .operacion { padding-left: 0; }
+#senderos-d11 .panel .operacion::before { display: none; }
+#senderos-d11 .operacion .renglon { font-size: 34px; font-weight: 600; letter-spacing: -.04em; }
+#senderos-m5 text.valor { font-size: 30px; }
+#senderos-control { left: 590px; top: 610px; width: 430px; }
+html[lang="en"] #senderos-control { width: 480px; }   /* «Control for the factor» es más largo */
+#senderos-control > .rotulo-control { font-size: 34px; }
+#senderos-control > .valor-perilla { font-size: 38px; }
+#senderos-d12 .panel { width: 670px; }
+#senderos-d13 .panel { width: 470px; }
+#senderos-d13 > .bajada { letter-spacing: -.025em; white-space: nowrap; }
+#senderos-rmsr .cifra-fig { font: 700 44px/1.1 var(--sans); letter-spacing: -.02em; }
+#senderos-rmsr .rot { font-size: 34px; line-height: 1.18; }
+#senderos-d14 .panel { width: 1000px; }
+#senderos-d14 .panel { margin-top: -16px; gap: 14px; }
+#senderos-d14 .panel :is(p, .lista > li) { line-height: 1.26; }
+#senderos-d14 .panel .lista > li + li { margin-top: 9px; }
+#senderos-d14 .contraste-linea { padding-top: 10px; }
+#senderos #senderos-cambio-residuos { top: 658px; left: 480px; width: 1140px; text-align: right; }
+#senderos-rmsr { top: 126px; }
+#senderos .escenario > .pie-fig { top: 686px; }
+#senderos-d14 .panel .lista > li:nth-child(2) { letter-spacing: -.015em; }   /* no toca los nombres de las filas de la matriz */
+#senderos-m9 text.rotulo.columna { translate: 0 -9px; }                       /* ni el recinto «casi cero» los suyos */
+#senderos-sd-signif-orac-v { translate: 7px 0; }
+:is(body.imprimir, body.desplazar) #senderos-d11 .lista { filter: none !important; }

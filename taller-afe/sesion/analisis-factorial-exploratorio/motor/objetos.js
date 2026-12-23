@@ -504,4 +504,36 @@ M.componente('table.tabla[data-foco]', t => {
     }))
   };
 });
+/* ======================= lámina (12 dic 2026; cosecha de la Clase 2 de Estadística PUJ 2027-1) ======================= */
+/* <figure class="medio lamina" data-modo="pagina|franja|panel" data-lado="izquierda|derecha"><img …></figure>
+   - pagina: a página completa (1920 × 1080), con un velo arriba en oscuro para el título. Para retirarla al primer clic,
+     data-paso="0" data-sale="ocultar" (receta lamina-pagina).
+   - franja: abre a página completa y en el paso data-franja-en (1) se encoge (TRANSFORMAR, 0,9 s) a una franja al costado
+     (izquierda por defecto), donde se queda; también en el PDF (la franja es el estado del CSS). Medidas con
+     --lamina-x (140px, desde el borde de su lado), --lamina-y (270px), --lamina-ancho (240px) y --lamina-alto (710px).
+   - panel: un panel lateral a sangre (derecha por defecto), de arriba hasta el pie, alineado abajo (object-fit: cover), con
+     el borde de adentro difuminado (máscara con var(--tinta), nunca un color fijo). --lamina-ancho (700px),
+     --lamina-alto (1010px) y --lamina-fundido (14%). El texto de la diapositiva queda encima (motor.css no lo mueve).
+   Las demás .lamina sin data-modo siguen como estaban (su CSS es de la clase). */
+M.componente('figure.lamina[data-modo="franja"]', f => {
+  const PAGINA = { left: 0, top: 0, width: 1920, height: 1080, borderRadius: 0, '--lamina-velo': 1 };
+  const px = (n, d) => { const v = parseFloat(getComputedStyle(f).getPropertyValue(n)); return Number.isFinite(v) ? v : d; };
+  const franja = () => {
+    const w = px('--lamina-ancho', 240), x = px('--lamina-x', 140);
+    return { left: f.dataset.lado === 'derecha' ? 1920 - x - w : x, top: px('--lamina-y', 270), width: w, height: px('--lamina-alto', 710), borderRadius: 6, '--lamina-velo': 0 };
+  };
+  const k = /^\d+$/.test(f.dataset.franjaEn || '') ? +f.dataset.franjaEn : 1;
+  return {
+    /* al rearmar la diapositiva la lámina vuelve ya a página completa (17 dic): si quedaba en la franja del CSS hasta la
+       entrada, se veía pequeña un instante y después se encogía. En la lectura (PDF y celular) se queda en la franja. */
+    reset() {
+      gsap.set(f, { clearProps: 'left,top,width,height,borderRadius,--lamina-velo' });
+      if (!(M.lectura || M.leyendo)) gsap.set(f, PAGINA);
+    },
+    entrada(tl, at) { tl.set(f, PAGINA, at); },
+    pasos: () => [{ paso: k, entrar(tl, at) {
+      tl.fromTo(f, PAGINA, Object.assign(franja(), { duration: .9, ease: 'power2.inOut', immediateRender: false }), at);
+    } }]
+  };
+});
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-paleta="terracota crema">
+<html lang="es" data-estilo="lados" data-paleta="terracota crema">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,12 +68,12 @@
     <div class="pila">
       <figure class="matriz" id="pregunta-m" data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves"
               data-nombres-filas="DATOS.nombres" data-nombres-columnas="DATOS.cortos"
-              data-forma="inferior" data-lado-columnas="arriba" data-celda="98" data-letra="30" data-elegida="signif parr" data-clic
+              data-forma="inferior" data-lado-columnas="arriba" data-celda="95" data-letra="34" data-elegida="signif parr" data-clic
               aria-label="Matriz de correlaciones de las cinco pruebas verbales"></figure>
       <p class="nota"><i class="sim">N</i> = 301 (Holzinger y Swineford, 1939).</p>
     </div>
     <figure class="nube" id="pregunta-nube" data-puntos="DATOS.verbal.puntajes" data-claves="DATOS.verbal.claves"
-            data-nombres="DATOS.nombres" data-enlace="#pregunta-m" data-ancho="580" data-alto="440"
+            data-nombres="DATOS.nombres" data-enlace="#pregunta-m" data-ancho="560" data-alto="425"
             aria-label="Diagrama de dispersión del par de pruebas elegido, un punto por estudiante"></figure>
   </div>
   <p class="pregunta" data-paso>¿Cómo podemos organizar en <span class="subraya x">dimensiones</span> las correlaciones en un conjunto de pruebas? ¿Qué posibles organizaciones tendría?</p>
@@ -246,7 +246,7 @@
   <div class="escenario">
 
     <!-- el caso (Holzinger), el tablero de fichas (D8 y D9), la copia formativa (D15) y la figura de aplicación (D16) -->
-    <figure class="senderos" id="senderos-sd" aria-label="Diagrama de senderos de las pruebas de Holzinger y Swineford"></figure>
+    <figure class="senderos" id="senderos-sd" data-clase-en="4.0:medianas 6.0:-medianas 6.0:cortos" aria-label="Diagrama de senderos de las pruebas de Holzinger y Swineford"></figure>
     <figure class="senderos" id="senderos-tab" aria-label="Tablero de fichas y dos variables latentes"></figure>
     <i class="arrastre" data-fichas="#senderos-tab" data-propuesta data-pasos-en="2.1"></i>
 
@@ -276,8 +276,8 @@
       <g data-en="6.4" data-sale-en="7.0" data-sale="ocultar"><path class="principal" id="senderos-q9c" d="M0 0"/><text class="principal" id="senderos-q9t" x="0" y="0">casi cero</text></g>
       <!-- D13: el recinto sobre el bloque espacial de la matriz, con su nota (pasos 1 y 2) -->
       <path class="principal" id="senderos-be" data-en="6.1" data-verbo="contener" data-sale-en="6.3" data-sale="ocultar" d="M0 0"/>
-      <g data-en="6.1" data-sale-en="6.2" data-sale="ocultar"><path class="principal" id="senderos-be-c1" d="M0 0"/><text class="principal" id="senderos-be-t1" x="0" y="0">de 0,15 a 0,32</text></g>
-      <g data-en="6.2" data-sale-en="6.3" data-sale="ocultar"><path class="principal" id="senderos-be-c2" d="M0 0"/><text class="principal" id="senderos-be-t2" x="0" y="0">casi cero</text></g>
+      <g data-en="6.1" data-sale-en="6.2" data-sale="ocultar"><path class="principal" id="senderos-be-c1" d="M0 0"/><text class="inicio principal" id="senderos-be-t1" x="0" y="0">de 0,15 a 0,32</text></g>
+      <g data-en="6.2" data-sale-en="6.3" data-sale="ocultar"><path class="principal" id="senderos-be-c2" d="M0 0"/><text class="inicio principal" id="senderos-be-t2" x="0" y="0">casi cero</text></g>
       <!-- D15: el recinto de las flechas que salen de la latente (paso 1) y el del reflectivo entero (paso 4) -->
       <!-- D13: el conector de la nota del tercer factor · D14: un recinto en cada bloque (paso 2) -->
       <g data-en="6.3" data-sale-en="6.4" data-sale="ocultar"><path class="principal" id="senderos-c-f3" d="M0 0"/></g>
@@ -306,7 +306,7 @@
     <p class="rotulo-fig nota-ficha" id="senderos-ambigua-9" data-en="2.3" data-sale-en="3.0" data-sale="ocultar">carga en las dos</p>
 
     <!-- D10 · la guía de cada paso (SEÑALAR): la elipse, la columna de las cargas y las partes únicas -->
-    <i data-en="3.1" data-verbo="señalar" data-de="#senderos-sd-F1" data-entre="#senderos-sd .sd-parte" data-nota="causa común" data-lado="arriba" data-recinto="circulo"></i>
+    <i data-en="3.1" data-verbo="señalar" data-de="#senderos-sd-F1" data-entre="#senderos-sd .sd-parte" data-nota="causa común" data-lado="izquierda" data-recinto="circulo"></i>
     <i data-en="3.2" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
     <i id="senderos-g-cargas" data-en="3.2" data-verbo="señalar" data-de="#senderos-sd-F1-info-v, #senderos-sd-F1-parr-v, #senderos-sd-F1-orac-v, #senderos-sd-F1-clas-v, #senderos-sd-F1-signif-v" data-entre="#senderos-sd .sd-parte" data-nota="cargas: de 0,73 a 0,88" data-lado="arriba"></i>
     <i data-en="3.3" data-verbo="señalar" data-como="soltar" data-de="#senderos-sd .sd-parte"></i>
@@ -319,7 +319,7 @@
       <svg class="matriz" id="senderos-m5" x="0" y="0" width="500" height="460"
            data-valores="DATOS.verbal.r" data-claves="DATOS.verbal.claves" data-nombres="DATOS.cortos"
            data-conjuntos="mitad=DATOS.s3.mitad; resv=DATOS.s3.resVerbal"
-           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="100"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="29" data-celda="100"
            data-estados="valores=mitad | valores=resv" data-pasos-en="4.4 4.5"></svg>
     </svg>
     <div class="perilla" id="senderos-control" data-de="0" data-a="100" data-salto="1" data-valor="0" data-unidad=" %" data-tutorial="50; 100" data-pasos-en="4.4 4.5"
@@ -345,7 +345,7 @@
       <svg class="matriz" id="senderos-m9" x="0" y="0" width="680" height="630"
            data-valores="DATOS.nueve.r" data-claves="DATOS.nueve.claves" data-nombres="DATOS.cortos"
            data-conjuntos="res1=DATOS.nueve.factores.0.residuos; res2=DATOS.nueve.factores.1.residuos; res3=DATOS.nueve.factores.2.residuos"
-           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="26" data-celda="66" data-decimales="0" data-cifras="no"
+           data-forma="inferior" data-diagonal="no" data-lado-columnas="arriba" data-letra="34" data-celda="66" data-decimales="0" data-cifras="no"
            data-color="grupos" data-grupos="verbal verbal verbal verbal verbal espacial espacial espacial espacial"
            data-base="DATOS.nueve.puntajes"
            data-estados="valores=res1; escala=0.15 | valores=res2 | valores=res3 | valores=res2 | base=si; valores=inicial; escala=0.74; orden=DATOS.nueve.ordenMezclado; color=tinta | base=no | orden=natural; color=grupos"
@@ -677,7 +677,7 @@
           <figure class="pantalla" data-recorte="745 735 735 290" style="width: 900px" aria-label="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 812 826 636 104" data-recuadro-en="1:opcion">
             <img src="medios/jamovi/p23_factorabilidad.png" width="2940" height="1660" alt="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO">
           </figure>
-          <figure class="pantalla" data-recorte="1490 560 820 560" style="width: 791px" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2" data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
+          <figure class="pantalla" data-recorte="1490 560 820 560" style="width: 742px" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2" data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
             <img src="medios/jamovi/p23_factorabilidad.png" width="2940" height="1660" alt="jamovi: la prueba de Bartlett y la medida KMO">
           </figure>
         </div>
@@ -705,7 +705,7 @@
           <figure class="pantalla" data-recorte="680 1166 773 359" style="width: 900px" aria-label="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 812 1396 440 108" data-recuadro-en="1:opcion">
             <img src="medios/jamovi/p24_numero_factores_opciones.png" width="2940" height="1660" alt="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios">
           </figure>
-          <figure class="pantalla" data-recorte="1500 810 1300 750" style="width: 900px" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2" data-regiones="leyenda 2380 900 330 110" data-recuadro-en="2:leyenda">
+          <figure class="pantalla" data-recorte="1500 810 1300 750" style="width: 900px" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2" data-regiones="leyenda 2380 900 366 110" data-recuadro-en="2:leyenda">
             <img src="medios/jamovi/p24_numero_factores_salida.png" width="2940" height="1660" alt="jamovi: la gráfica de sedimentación con los datos y las simulaciones">
           </figure>
         </div>
@@ -716,8 +716,8 @@
           <li data-paso="3">El análisis paralelo retiene los factores que <b>superan al azar</b>; se combina con la gráfica y con su sentido.</li>
           <li data-paso="3">La regla del valor propio mayor que 1 no se recomienda (Lloret-Segura et al., 2014).</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 260" data-paso="3" role="img" aria-label="Esquema sin datos: se retienen los factores cuyo valor propio supera al del azar">
-            <text class="eje-t" x="24" y="30">valor propio</text><path class="eje" d="M40 46 V216 H580"/><polyline class="azar" points="70,150 150,166 230,180 310,192 390,201 470,208 550,213"/><polyline class="datos" points="70,58 150,124 230,190 310,198 390,204 470,209 550,212"/><circle class="pt" cx="70" cy="58" r="7"/><circle class="pt" cx="150" cy="124" r="7"/><circle class="pt" cx="230" cy="190" r="7"/><circle class="pt" cx="310" cy="198" r="7"/><circle class="pt" cx="390" cy="204" r="7"/><circle class="pt" cx="470" cy="209" r="7"/><circle class="pt" cx="550" cy="212" r="7"/><rect class="recinto" x="48" y="36" width="126" height="112" rx="10"/><text class="zona-t" x="186" y="70" style="text-anchor: start">se retienen</text><text class="leyenda datos-t" x="580" y="122" style="text-anchor: end">datos</text><text class="leyenda" x="580" y="160" style="text-anchor: end">azar</text><text class="num" x="310" y="250">factor</text>
+        <svg class="afe-escala" id="pasos-sedimentacion" viewBox="0 0 600 262" data-paso="3" role="img" aria-label="Esquema sin datos: se retienen los factores cuyo valor propio supera al del azar">
+            <text class="eje-t" x="24" y="26">valor propio</text><path class="eje" d="M40 46 V216 H580"/><polyline class="azar" points="70,150 150,166 230,180 310,192 390,201 470,208 550,213"/><polyline class="datos" points="70,58 150,124 230,190 310,198 390,204 470,209 550,212"/><circle class="pt" cx="70" cy="58" r="7"/><circle class="pt" cx="150" cy="124" r="7"/><circle class="pt" cx="230" cy="190" r="7"/><circle class="pt" cx="310" cy="198" r="7"/><circle class="pt" cx="390" cy="204" r="7"/><circle class="pt" cx="470" cy="209" r="7"/><circle class="pt" cx="550" cy="212" r="7"/><rect class="recinto" x="48" y="36" width="126" height="112" rx="10"/><text class="zona-t" x="186" y="70" style="text-anchor: start">se retienen</text><text class="leyenda datos-t" x="212" y="150" style="text-anchor: start">datos</text><text class="leyenda" x="336" y="180" style="text-anchor: start">azar</text><text class="num" x="310" y="250">factor</text>
           </svg>
       </div>
     </div>
@@ -746,7 +746,7 @@
           <li data-paso="3">Máxima verosimilitud exige normalidad para sus pruebas de ajuste (Ferrando et al., 2022; Lloret-Segura et al., 2014).</li>
           <li data-paso="3">El análisis de componentes principales no es un método de extracción del AFE.</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 676 150" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad, lo que comparte con las demás pruebas, y unicidad, lo propio de la prueba y el error"><text class="eje-t" x="24" y="22">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="24" y="36" width="376" height="42"/><rect class="zona gris" x="400" y="36" width="252" height="42"/><rect class="contorno" x="24" y="36" width="628" height="42"/><text class="zona-t" x="212" y="66">comunalidad</text><text class="zona-t gris" x="526" y="66">unicidad</text><text class="def" x="212" y="110">lo que la prueba comparte</text><text class="def" x="212" y="140">con las demás (los factores)</text><text class="def" x="526" y="110">lo propio de la prueba</text><text class="def" x="526" y="140">y el error</text></svg>
+        <svg class="afe-escala" id="pasos-comunalidad" viewBox="0 0 676 206" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad, lo que comparte con las demás pruebas, y unicidad, lo propio de la prueba y el error"><text class="eje-t" x="0" y="28">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="2" y="42" width="398" height="48"/><rect class="zona gris" x="400" y="42" width="274" height="48"/><rect class="contorno" x="2" y="42" width="672" height="48"/><text class="zona-t" x="201" y="77">comunalidad</text><text class="zona-t gris" x="537" y="77">unicidad</text> <text class="def" x="2" y="126">lo que la prueba</text> <text class="def" x="2" y="164">comparte con las demás</text> <text class="def" x="2" y="202">(los factores)</text> <text class="def" x="414" y="126">lo propio</text> <text class="def" x="414" y="164">de la prueba</text> <text class="def" x="414" y="202">y el error</text></svg>
       </div>
     </div>
   </div>
@@ -856,7 +856,7 @@
           <figure class="pantalla" data-recorte="752 938 620 350" style="width: 868px" aria-label="jamovi: en Cargas de los Factores, ordenar por tamaño" data-velo data-paso="1" data-sale="ocultar" data-regiones="ordena 790 1083 520 54" data-recuadro-en="1:ordena">
             <img src="medios/jamovi/p29_cargas.png" width="2940" height="1660" alt="jamovi: en Cargas de los Factores, ordenar por tamaño">
           </figure>
-          <figure class="pantalla" data-recorte="1500 450 860 640" style="width: 726px" aria-label="jamovi: la tabla de cargas de los factores" data-velo data-paso="2" data-regiones="factores 1870 500 280 590" data-recuadro-en="2:factores">
+          <figure class="pantalla" data-recorte="1500 450 860 640" style="width: 690px" aria-label="jamovi: la tabla de cargas de los factores" data-velo data-paso="2" data-regiones="factores 1870 500 280 590" data-recuadro-en="2:factores">
             <img src="medios/jamovi/p29_cargas.png" width="2940" height="1660" alt="jamovi: la tabla de cargas de los factores">
           </figure>
         </div>
@@ -884,7 +884,7 @@
           <figure class="pantalla" data-recorte="762 1152 560 300" style="width: 784px" aria-label="jamovi: en Resultados Adicionales, medidas de ajuste y resumen" data-velo data-paso="1" data-sale="ocultar" data-regiones="resumen 790 1226 446 44; medidas 790 1340 524 44" data-recuadro-en="1:resumen+medidas">
             <img src="medios/jamovi/p30_ajuste.png" width="2940" height="1660" alt="jamovi: en Resultados Adicionales, medidas de ajuste y resumen">
           </figure>
-          <figure class="pantalla" data-recorte="1500 1180 1340 360" style="width: 900px" aria-label="jamovi: la tabla de medidas de ajuste del modelo" data-velo data-paso="2" data-regiones="medidas 1540 1395 830 120" data-recuadro-en="2:medidas">
+          <figure class="pantalla" data-recorte="1564 1290 1270 256" style="width: 900px" aria-label="jamovi: la tabla de medidas de ajuste del modelo" data-velo data-paso="2" data-regiones="medidas 1540 1395 830 120" data-recuadro-en="2:medidas">
             <img src="medios/jamovi/p30_ajuste.png" width="2940" height="1660" alt="jamovi: la tabla de medidas de ajuste del modelo">
           </figure>
         </div>
@@ -997,7 +997,7 @@
   <!-- D33 · Ejemplo publicado: un AFE de un factor -->
   <div class="diapositiva arriba" id="parrafo-d33" data-composicion="C10" data-escenario="140 230 1640 750">
     <h2>Ejemplo publicado: un AFE de un factor</h2>
-    <p class="bajada">Gelpi-Trudo et al. (2026). Escala EUPROTEN de uso problemático de tecnologías: 9 ítems, 323 niños argentinos de 9 a 12 años.<br>Hicieron el AFE con una mitad de la muestra (<i class="sim">n</i> = 162) y lo pusieron a prueba con un AFC en la otra (<i class="sim">n</i> = 161).</p>
+    <p class="bajada">Gelpi-Trudo et al. (2026). Escala EUPROTEN de uso problemático de tecnologías: 9 ítems, 323 niños argentinos de 9 a 12 años. <br>Hicieron el AFE con una mitad de la muestra (<i class="sim">n</i> = 162) y lo pusieron a prueba con un AFC en la otra (<i class="sim">n</i> = 161).</p>
   </div>
 
   <!-- D34 · Escribir el párrafo (actividad): la lista queda al lado, sin marcas -->

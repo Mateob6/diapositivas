@@ -78,7 +78,7 @@
           <figure class="pantalla" data-recorte="745 735 735 290" style="width: 900px" aria-label="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 812 826 636 104" data-recuadro-en="1:opcion">
             <img src="medios/jamovi/p23_factorabilidad.png" width="2940" height="1660" alt="jamovi: en Comprobaciones de Supuestos, Bartlett y KMO">
           </figure>
-          <figure class="pantalla" data-recorte="1490 560 820 560" style="width: 791px" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2" data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
+          <figure class="pantalla" data-recorte="1490 560 820 560" style="width: 742px" aria-label="jamovi: la prueba de Bartlett y la medida KMO" data-velo data-paso="2" data-regiones="bartlett 1515 690 610 160; global 1515 1045 790 55" data-recuadro-en="2:bartlett+global">
             <img src="medios/jamovi/p23_factorabilidad.png" width="2940" height="1660" alt="jamovi: la prueba de Bartlett y la medida KMO">
           </figure>
         </div>
@@ -106,7 +106,7 @@
           <figure class="pantalla" data-recorte="680 1166 773 359" style="width: 900px" aria-label="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios" data-velo data-paso="1" data-sale="ocultar" data-regiones="opcion 812 1396 440 108" data-recuadro-en="1:opcion">
             <img src="medios/jamovi/p24_numero_factores_opciones.png" width="2940" height="1660" alt="jamovi: en Resultados Adicionales, la gráfica de sedimentación y los valores propios">
           </figure>
-          <figure class="pantalla" data-recorte="1500 810 1300 750" style="width: 900px" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2" data-regiones="leyenda 2380 900 330 110" data-recuadro-en="2:leyenda">
+          <figure class="pantalla" data-recorte="1500 810 1300 750" style="width: 900px" aria-label="jamovi: la gráfica de sedimentación con los datos y las simulaciones" data-velo data-paso="2" data-regiones="leyenda 2380 900 366 110" data-recuadro-en="2:leyenda">
             <img src="medios/jamovi/p24_numero_factores_salida.png" width="2940" height="1660" alt="jamovi: la gráfica de sedimentación con los datos y las simulaciones">
           </figure>
         </div>
@@ -117,8 +117,8 @@
           <li data-paso="3">El análisis paralelo retiene los factores que <b>superan al azar</b>; se combina con la gráfica y con su sentido.</li>
           <li data-paso="3">La regla del valor propio mayor que 1 no se recomienda (Lloret-Segura et al., 2014).</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 600 260" data-paso="3" role="img" aria-label="Esquema sin datos: se retienen los factores cuyo valor propio supera al del azar">
-            <text class="eje-t" x="24" y="30">valor propio</text><path class="eje" d="M40 46 V216 H580"/><polyline class="azar" points="70,150 150,166 230,180 310,192 390,201 470,208 550,213"/><polyline class="datos" points="70,58 150,124 230,190 310,198 390,204 470,209 550,212"/><circle class="pt" cx="70" cy="58" r="7"/><circle class="pt" cx="150" cy="124" r="7"/><circle class="pt" cx="230" cy="190" r="7"/><circle class="pt" cx="310" cy="198" r="7"/><circle class="pt" cx="390" cy="204" r="7"/><circle class="pt" cx="470" cy="209" r="7"/><circle class="pt" cx="550" cy="212" r="7"/><rect class="recinto" x="48" y="36" width="126" height="112" rx="10"/><text class="zona-t" x="186" y="70" style="text-anchor: start">se retienen</text><text class="leyenda datos-t" x="580" y="122" style="text-anchor: end">datos</text><text class="leyenda" x="580" y="160" style="text-anchor: end">azar</text><text class="num" x="310" y="250">factor</text>
+        <svg class="afe-escala" id="pasos-sedimentacion" viewBox="0 0 600 262" data-paso="3" role="img" aria-label="Esquema sin datos: se retienen los factores cuyo valor propio supera al del azar">
+            <text class="eje-t" x="24" y="26">valor propio</text><path class="eje" d="M40 46 V216 H580"/><polyline class="azar" points="70,150 150,166 230,180 310,192 390,201 470,208 550,213"/><polyline class="datos" points="70,58 150,124 230,190 310,198 390,204 470,209 550,212"/><circle class="pt" cx="70" cy="58" r="7"/><circle class="pt" cx="150" cy="124" r="7"/><circle class="pt" cx="230" cy="190" r="7"/><circle class="pt" cx="310" cy="198" r="7"/><circle class="pt" cx="390" cy="204" r="7"/><circle class="pt" cx="470" cy="209" r="7"/><circle class="pt" cx="550" cy="212" r="7"/><rect class="recinto" x="48" y="36" width="126" height="112" rx="10"/><text class="zona-t" x="186" y="70" style="text-anchor: start">se retienen</text><text class="leyenda datos-t" x="212" y="150" style="text-anchor: start">datos</text><text class="leyenda" x="336" y="180" style="text-anchor: start">azar</text><text class="num" x="310" y="250">factor</text>
           </svg>
       </div>
     </div>
@@ -147,7 +147,7 @@
           <li data-paso="3">Máxima verosimilitud exige normalidad para sus pruebas de ajuste (Ferrando et al., 2022; Lloret-Segura et al., 2014).</li>
           <li data-paso="3">El análisis de componentes principales no es un método de extracción del AFE.</li>
         </ul>
-        <svg class="afe-escala" viewBox="0 0 676 150" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad, lo que comparte con las demás pruebas, y unicidad, lo propio de la prueba y el error"><text class="eje-t" x="24" y="22">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="24" y="36" width="376" height="42"/><rect class="zona gris" x="400" y="36" width="252" height="42"/><rect class="contorno" x="24" y="36" width="628" height="42"/><text class="zona-t" x="212" y="66">comunalidad</text><text class="zona-t gris" x="526" y="66">unicidad</text><text class="def" x="212" y="110">lo que la prueba comparte</text><text class="def" x="212" y="140">con las demás (los factores)</text><text class="def" x="526" y="110">lo propio de la prueba</text><text class="def" x="526" y="140">y el error</text></svg>
+        <svg class="afe-escala" id="pasos-comunalidad" viewBox="0 0 676 206" data-paso="3" role="img" aria-label="Esquema sin datos: la varianza de una prueba se reparte en comunalidad, lo que comparte con las demás pruebas, y unicidad, lo propio de la prueba y el error"><text class="eje-t" x="0" y="28">comunalidad = 1 − unicidad</text><rect class="zona fuerte" x="2" y="42" width="398" height="48"/><rect class="zona gris" x="400" y="42" width="274" height="48"/><rect class="contorno" x="2" y="42" width="672" height="48"/><text class="zona-t" x="201" y="77">comunalidad</text><text class="zona-t gris" x="537" y="77">unicidad</text> <text class="def" x="2" y="126">lo que la prueba</text> <text class="def" x="2" y="164">comparte con las demás</text> <text class="def" x="2" y="202">(los factores)</text> <text class="def" x="414" y="126">lo propio</text> <text class="def" x="414" y="164">de la prueba</text> <text class="def" x="414" y="202">y el error</text></svg>
       </div>
     </div>
   </div>
