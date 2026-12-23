@@ -17,3 +17,13 @@
 #jcorr-d17 .jg-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #jcorr-d17 > i { display: none; }
 #jcorr-d17 .jg-pasos .jg-renglon { display: block; }
+
+/* 23 dic: el recuadro y su nota salían unas seis veces más grandes, porque el motor mide --u con la miniatura todavía en la tira. Aquí va fijo,
+   con la nota a 30 px en el visor (30 / 28 / la escala del recorte); la pastilla ya se midió con ese --u y no se vuelve a escalar */
+#jcorr-d17 .jg-recorte .m-camara { --u: .659px !important; }
+#jcorr-d17 #jcorr-m5 .jg-recorte .m-camara { --u: .824px !important; }
+#jcorr-d17 .m-rotulo-fondo { --u: 1px !important; }
+#jcorr-d17 :is(.m-rotulo, .m-rotulo-fondo).abajo { transform: translateY(18px); }
+#jcorr-d17 :is(.m-rotulo, .m-rotulo-fondo).arriba { transform: translateY(-16px); }
+#jcorr-d17 :is(.m-rotulo, .m-rotulo-fondo).derecha { transform: translateX(22px); }
+#jcorr-d17 :is(.m-rotulo, .m-rotulo-fondo).izquierda { transform: translateX(-22px); }

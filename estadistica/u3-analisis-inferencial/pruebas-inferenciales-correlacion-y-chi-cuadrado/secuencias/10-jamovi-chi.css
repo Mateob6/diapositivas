@@ -16,3 +16,15 @@
 #jchi-d24 .jg-recorte { display: block; width: 100%; height: 100%; overflow: visible; }
 #jchi-d24 .jg-marco { fill: none; stroke: var(--linea); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #jchi-d24 > i { display: none; }
+
+/* 23 dic: el recuadro y su nota salían unas seis veces más grandes, porque el motor mide --u con la miniatura todavía en la tira. Aquí va fijo,
+   con la nota a 30 px en el visor (30 / 28 / la escala del recorte); la pastilla ya se midió con ese --u y no se vuelve a escalar */
+#jchi-d24 #jchi-m1 .m-camara { --u: .989px !important; }
+#jchi-d24 :is(#jchi-m2, #jchi-m3) .m-camara { --u: .659px !important; }
+#jchi-d24 #jchi-m4 .m-camara { --u: .866px !important; }
+#jchi-d24 #jchi-m5 .m-camara { --u: .999px !important; }
+#jchi-d24 .m-rotulo-fondo { --u: 1px !important; }
+#jchi-d24 :is(.m-rotulo, .m-rotulo-fondo).abajo { transform: translateY(18px); }
+#jchi-d24 :is(.m-rotulo, .m-rotulo-fondo).arriba { transform: translateY(-16px); }
+#jchi-d24 :is(.m-rotulo, .m-rotulo-fondo).derecha { transform: translateX(22px); }
+#jchi-d24 :is(.m-rotulo, .m-rotulo-fondo).izquierda { transform: translateX(-22px); }

@@ -69,8 +69,10 @@
   };
 
   /* las dos perillas de la secuencia (la del control lleva el tutorial) */
-  const valor = (id, def) => { const el = document.getElementById(id), p = el && M.perilla && M.perilla.de(el); const v = p ? Number(p.valor) : NaN; return Number.isFinite(v) ? v : def; };
-  const ahora = () => calculo(valor('welch-perilla-e', 4.96), valor('welch-perilla', 4.96));
+  const valor = (id, def) => { const el = typeof id === 'string' ? document.getElementById(id) : id, p = el && M.perilla && M.perilla.de(el); const v = p ? Number(p.valor) : NaN; return Number.isFinite(v) ? v : def; };
+  /* 23 dic: en el PDF y el celular hay una copia de la secuencia por diapositiva, y getElementById leía las perillas de la
+     primera (4,96), así que la D14 decía 13,62 con el histograma, el p y los gl de 4,96. Allí va el estado final */
+  const ahora = () => (M.lectura || M.leyendo) ? calculo(4.96, 13.62) : calculo(valor('welch-perilla-e', 4.96), valor('welch-perilla', 4.96));
   if (M.vivo) {
     M.vivo('welchGl', () => ahora().gl);
     M.vivo('welchP', () => Math.max(0.001, ahora().p));
@@ -102,7 +104,7 @@
         pon('welchSigno', L.p < 0.001 ? '<' : '='); pon('welchP', Math.max(0.001, L.p)); pon('welchGl', L.gl);
       };
       const pintar = () => {
-        const L = ahora();
+        const L = calculo(valor(pE, 4.96), valor(pC, 4.96));   /* las perillas de esta copia */
         escribir(L);
         const cg = M.controlador(grupos), eg = cg && cg.estado && cg.estado();
         /* solo en la D15: los histogramas a la vista (después, la figura muestra la base tal cual) */
