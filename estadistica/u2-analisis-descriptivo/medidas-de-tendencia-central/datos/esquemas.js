@@ -17,6 +17,33 @@
    Para cambiar el árbol: se edita aquí y se vuelve a correr el script de datos de cada clase. */
 window.DATOS = Object.assign(window.DATOS || {}, {});
 window.DATOS.esquemas = Object.assign(window.DATOS.esquemas || {}, {
+  /* DESDE EL 25 DIC (puerta 3, decisión del docente): dos árboles separados, con figure.arbol-filas. El de una variable abre las clases 6
+     a 9 (D2) y crece una fila por clase; el de dos variables entra cuando la clase pasa a comparar grupos, también crece y abre la 10.
+     Cada clase dice hasta dónde va (data-hasta) y qué es lo de hoy (data-hoy). `unidad2`, abajo, queda solo mientras las clases 6 y 7,
+     ya publicadas, pasan a estos. */
+  univariado: {
+    raiz: '¿Cómo es la variable?',
+    ramas: [{ id: 'cuali', texto: 'Cualitativa' }, { id: 'cuanti', texto: 'Cuantitativa' }],
+    columnas: ['Pregunta', 'Medidas', 'Gráfico'],
+    filas: [
+      { id: 'frecuencias', rama: 'cuali', celdas: ['¿Cuántos hay en cada categoría?', 'Frecuencias y porcentajes', 'Barras'] },
+      { id: 'centro', rama: 'cuanti', celdas: ['¿Dónde se centran los valores?', 'Media, mediana y moda', 'Histograma'] },
+      { id: 'variacion', rama: 'cuanti', celdas: ['¿Cuánto varían?', 'Rango, varianza, DE y CV', 'Histograma'] },
+      { id: 'posicion', rama: 'cuanti', celdas: ['¿Dónde queda cada caso?', 'Cuartiles, percentiles y RIC', 'Diagrama de cajas'] },
+    ],
+  },
+  bivariado: {
+    raiz: '¿Cómo son las dos variables?',
+    ramas: [{ id: 'cc', texto: 'Cualitativa × cualitativa' }, { id: 'cn', texto: 'Cualitativa × cuantitativa' }, { id: 'nn', texto: 'Cuantitativa × cuantitativa' }],
+    columnas: ['Pregunta', 'Medidas', 'Gráfico'],
+    filas: [
+      { id: 'reparto', rama: 'cc', celdas: ['¿El reparto cambia de un grupo a otro?', 'Tabla de contingencia', 'Barras al 100\u00a0%'] },
+      { id: 'centro', rama: 'cn', celdas: ['¿El centro cambia de un grupo a otro?', 'Media y mediana por grupo', 'Barras de medias'] },
+      { id: 'variacion', rama: 'cn', celdas: ['¿La variación cambia de un grupo a otro?', 'DE y CV por grupo', 'Histogramas por grupo'] },
+      { id: 'posicion', rama: 'cn', celdas: ['¿La posición cambia de un grupo a otro?', 'Cuartiles y RIC por grupo', 'Cajas por grupo'] },
+      { id: 'juntas', rama: 'nn', celdas: ['¿Cambian juntas?', '<i>r</i> de Pearson o ρ de Spearman', 'Diagrama de dispersión'] },
+    ],
+  },
   unidad2: {
     raiz: '¿Qué quiero describir?',
     /* 18 dic: con la forma final (cinco filas), hojas y cajas del análisis más anchas para que ninguna pase de tres renglones

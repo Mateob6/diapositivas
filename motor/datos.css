@@ -32,7 +32,7 @@ svg.d-svg { overflow: visible; }
 .d-matriz .celda.tono-tinta { --d-c: var(--tinta-2); }
 /* la sombra y la cifra no cambian de color con el foco ni con los verbos: así la cifra se lee siempre (contraste AA
    verificado hasta la sombra más intensa, el 50 % del tono, en claro y en oscuro) */
-.d-matriz .celda rect.sombra { fill: color-mix(in srgb, var(--d-c) calc(var(--a, 0) * 50%), var(--fondo)) !important; stroke: none !important; rx: 0; }
+.d-matriz .celda rect.sombra { fill: color-mix(in srgb, var(--d-c) calc(var(--a, 0) * var(--d-max, 50%)), var(--fondo)) !important; stroke: none !important; rx: 0; }
 .d-matriz .celda rect.borde { fill: none; stroke: var(--fondo); stroke-width: 3; rx: 0; }
 .d-matriz .celda.elegida rect.borde, .d-matriz .celda.es-foco rect.borde, .d-matriz .celda .v-principal.borde { stroke-width: 5; }
 .d-matriz .celda text.valor { font: 500 var(--d-letra, 28px) var(--mono); fill: var(--tinta) !important; transition: opacity .4s; }
@@ -44,6 +44,25 @@ svg.d-svg { overflow: visible; }
 .d-matriz.color-grupos text.rotulo.grupo-1 { fill: var(--secundario); font-weight: 600; }
 .d-matriz text.rotulo.eje-x { fill: var(--principal); font-weight: 600; }
 .d-matriz text.rotulo.eje-y { fill: var(--secundario); font-weight: 600; }
+/* 24 dic 2026 (D22 y D23 de la Clase 10 de Estadística PUJ 2027-1): la cuadrícula sin color, las cifras que faltan, la cifra
+   sobre una sombra intensa, la mirada en tinta (celda elegida, bandas y marco) y lo que queda en tono bajo */
+.d-matriz.con-lineas .celda rect.borde { stroke: color-mix(in srgb, var(--tinta-2) 45%, var(--fondo)) !important; stroke-width: 2 !important; }
+.d-matriz.con-lineas .celda text.valor { transition: opacity .4s, fill .3s; }
+.d-matriz .celda text.valor.sobre { fill: var(--fondo) !important; }
+.d-matriz .celda.sin-cifra text.valor { opacity: 0; }
+.d-matriz rect.seleccion.tinta { stroke: var(--tinta); }
+.d-matriz rect.banda { fill: var(--tinta); fill-opacity: .08; stroke: none; pointer-events: none; }
+.d-matriz:has(rect.seleccion.tinta) text.rotulo:is(.eje-x, .eje-y) { fill: var(--tinta); }
+.d-matriz path.marco { fill: none; stroke: var(--tinta); stroke-width: 6; stroke-linecap: square; pointer-events: none; }
+.d-matriz:has(path.marco) .celda { transition: --d-c .5s, opacity .4s; }
+.d-matriz:has(path.marco) text.rotulo { transition: fill .4s; }
+.d-matriz .celda.apagada { opacity: var(--atenuado); }
+.d-matriz text.rotulo.apagada { fill: color-mix(in srgb, var(--tinta) calc(var(--atenuado) * 100%), var(--fondo)); }
+.d-matriz text.rotulo.fuerte { font-weight: 600; }
+.d-matriz .celdas:focus { outline: none; }
+.d-matriz .celdas:focus-visible { outline: 3px solid var(--tinta-2); outline-offset: 6px; }
+:is(body.imprimir, body.desplazar) .d-matriz .celda.apagada { opacity: 1; }
+:is(body.imprimir, body.desplazar) .d-matriz text.rotulo.apagada { fill: var(--tinta); }
 /* la base (data-base): celdas delgadas sin borde, un solo tono con la opacidad del puntaje estandarizado */
 .d-matriz .base rect { fill: var(--tinta); stroke: none; }
 .d-matriz rect.seleccion { fill: none; stroke: var(--principal); stroke-width: 5; rx: 3; pointer-events: none; }
@@ -227,6 +246,30 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-grupos circle.aro-dato { fill: transparent; stroke: var(--principal); stroke-width: 2.5; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .d-grupos circle.aro-dato.libre { opacity: .55; pointer-events: all; cursor: ew-resize; touch-action: none; outline: none; }
 .d-grupos circle.aro-dato:is(.arrastrando, .recien, :focus-visible) { opacity: 1; stroke-width: 5; }
+/* la recta con distancias (24 dic 2026; Clase 8 de Estadística PUJ 2027-1): --c-dispersion lo pone datos.js (data-colores) */
+.d-grupos.con-separar rect.barra { stroke: none; }
+.d-grupos.con-dispersion circle.aro-dato { stroke: var(--tinta-2); stroke-width: 2; }
+.d-grupos.con-dispersion circle.aro-dato:is(.arrastrando, .recien, :focus-visible) { stroke-width: 5; }
+.d-grupos.centro line.distancia { stroke: var(--c-dispersion); stroke-width: 4; stroke-linecap: butt; }
+.d-grupos.centro line.borde-banda { stroke: var(--c-dispersion); stroke-width: 4; }
+.d-grupos.centro .rango line { stroke: var(--c-dispersion); stroke-width: 6; stroke-linecap: round; }
+.d-grupos.centro text.cifra-centro.dispersion { fill: var(--c-dispersion); }
+.d-grupos.centro circle.marca.c-dispersion { fill: var(--c-dispersion); }
+.d-grupos.centro circle.marca.c-aparte { fill: var(--fondo); stroke: var(--tinta); stroke-width: 4; }
+.d-grupos.centro .corte line { stroke: var(--tinta); stroke-width: 4; }
+.d-grupos circle.aro-foco { fill: none; stroke: var(--tinta); stroke-width: 4; pointer-events: none; }   /* aro= (25 dic; Clase 5 de Estadística PUJ) */
+.d-grupos.corte-punteado .corte line { stroke: var(--tinta-2); stroke-dasharray: 4 10; stroke-linecap: round; }
+.d-grupos.corte-punteado text.rotulo-corte { fill: var(--tinta-2); font-weight: 500; }
+.d-grupos.centro text.rotulo-corte { fill: var(--tinta); }
+.d-grupos.centro text.rotulo-apuesta { fill: var(--tinta-2); }
+.d-grupos .apuesta rect.banda-apuesta { fill: none; stroke: var(--tinta-2); stroke-width: 4; stroke-dasharray: 12 9; }
+.d-grupos .asa-apuesta { pointer-events: none; outline: none; }
+.d-grupos .asa-apuesta line { stroke: transparent; stroke-width: 6; }
+.d-grupos .asa-apuesta rect.toque { fill: transparent; }
+.d-grupos .asa-apuesta rect.agarre { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 4; opacity: 0; transition: opacity .3s; }
+.d-grupos .asa-apuesta.libre { pointer-events: all; cursor: ew-resize; touch-action: none; }
+.d-grupos .asa-apuesta.libre rect.agarre { opacity: 1; }
+.d-grupos .asa-apuesta:is(.arrastrando, .recien, :focus-visible) rect.agarre { fill: var(--tinta-2); }
 
 /* ======================= árbol de decisión (esquema de la meta, 6 dic 2026) ======================= */
 /* en tinta y tenue; el camino del caso, en el principal y grueso */
@@ -275,6 +318,20 @@ figure.d-hip > figcaption { grid-column: 1 / -1; }
 .d-cadena tspan.sim { font: italic 400 1.1em var(--serif); }
 .d-cadena tspan.sub { font-size: .78em; baseline-shift: sub; }
 .d-cadena tspan.neg, .d-arbol tspan.neg { font-weight: 600; }
+/* los dibujos de la cadena y el foco en el secundario (24 dic 2026; Clase 8 de Estadística PUJ 2027-1) */
+.d-cadena.tono-secundario .en-foco rect.marco-caja, .d-cadena.tono-secundario .flecha.en-foco path.linea-flecha { stroke: var(--secundario); }
+.d-cadena.tono-secundario .en-foco text.nombre-caja, .d-cadena.tono-secundario .flecha.en-foco text, .d-cadena.tono-secundario .flecha.en-foco path.punta { fill: var(--secundario); }
+.d-cadena .dibujo line { fill: none; stroke-linecap: round; }
+.d-cadena .dibujo .media { stroke: var(--principal); stroke-width: 4; }
+.d-cadena .dibujo .varilla { stroke: var(--secundario); }
+.d-cadena .dibujo .dato { fill: var(--tinta); }
+.d-cadena .dibujo .cuadrito { fill: var(--secundario-relleno); stroke: var(--secundario); stroke-width: 2; }
+.d-cadena .dibujo .banda { fill: var(--secundario-relleno); }
+.d-cadena .dibujo .eje-dibujo { stroke: var(--tinta); stroke-width: 3; }
+.d-cadena .dibujo .parte { fill: var(--secundario); }
+.d-cadena .dibujo .todo { fill: none; stroke: var(--tinta); stroke-width: 3; }
+.d-cadena .dibujo .trazo { fill: none; stroke: var(--tinta); stroke-width: 4; }
+.d-cadena .dibujo text.signo { font: 600 32px var(--sans); fill: var(--tinta); }
 
 /* ======================= barras de datos (11 dic 2026) ======================= */
 /* el color de cada barra es el de su panel o el suyo (principal, secundario, tinta o tenue); la cifra va en el mismo tono */
@@ -590,3 +647,372 @@ figure.base-bruto .tabla :is(th, td) { padding: 9px 20px; vertical-align: middle
 #lienzo figure.base-bruto tbody tr:last-child td.en-foco { box-shadow: inset 4px -4px 0 var(--principal), inset -4px 0 0 var(--principal); }
 figure.base-bruto.con-foco :is(th, td):not(.en-foco) { opacity: var(--atenuado); }
 :is(body.imprimir, body.desplazar) figure.base-bruto :is(th, td) { opacity: 1 !important; transition: none; }
+/* la fila al pie, las barras detrás de las cifras y lo que falta o sobra (24 dic 2026; Clase 8 de Estadística PUJ 2027-1) */
+figure.base-bruto .tabla.con-barras { table-layout: fixed; }
+figure.base-bruto .con-barras td { position: relative; }
+figure.base-bruto .con-barras td > i { position: absolute; display: block; pointer-events: none; }
+figure.base-bruto .con-barras i.barra { top: 5px; bottom: 5px; background: color-mix(in srgb, var(--tinta) 17%, var(--fondo)); transition: opacity .35s; }
+figure.base-bruto .con-barras i.resto { top: 5px; bottom: 5px; box-sizing: border-box; }
+figure.base-bruto .con-barras i.sobra { background: var(--secundario); }
+figure.base-bruto .con-barras i.falta { border: 3px dashed var(--secundario); background: var(--secundario-tinte); }
+figure.base-bruto .con-barras i.linea-pie { top: -2px; bottom: 0; width: 5px; margin-left: -.5px; background: var(--principal); z-index: 2; }
+figure.base-bruto .con-barras .cifra-celda { position: relative; z-index: 1; transition: opacity .35s; }
+#lienzo figure.base-bruto .tabla td.mas-filas.a-la-izquierda { text-align: left; border-bottom-width: 2px; }
+#lienzo figure.base-bruto .tabla .pie-base td { border-bottom: 3px solid var(--tinta); font-weight: 600; color: var(--principal); }
+#lienzo figure.base-bruto .tabla:has(.pie-base:first-child) tbody tr:last-child td { border-bottom: 2px solid var(--tinta); }
+figure.base-bruto :is(.con-barras th, .pie-base td).num { font-family: var(--sans); }
+figure.base-bruto .cifra-pie { position: absolute; top: 50%; translate: 0 -50%; }
+.base-bruto .filas-atenuadas tbody :is(.barra, .cifra-celda), .base-bruto .filas-atenuadas tbody td:not(:has(> .barra)) { opacity: var(--atenuado) !important; }
+:is(body.imprimir, body.desplazar) .base-bruto .filas-atenuadas tbody :is(.barra, .cifra-celda, td) { opacity: 1 !important; }
+
+/* ======================= abanico (24 dic 2026; Clase 8 de Estadística PUJ 2027-1) ======================= */
+.d-abanico { overflow: visible; }
+.d-abanico line.guia { stroke: var(--linea); stroke-width: 2; }
+.d-abanico text.cifra-eje { font: 500 max(30px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); text-anchor: end; dominant-baseline: central; }
+.d-abanico text.nombre-eje { font: 600 max(32px, var(--piso, 0px)) var(--sans); fill: var(--tinta); text-anchor: start; }
+.d-abanico text.nombre-momento { font: 600 max(34px, var(--piso, 0px)) var(--sans); fill: var(--tinta); text-anchor: middle; }
+.d-abanico line.persona { stroke: var(--tinta); stroke-linecap: round; }
+.d-abanico circle.punto { fill: var(--tinta); stroke: var(--fondo); stroke-width: 2; }
+.d-abanico polyline { fill: none; stroke-linejoin: round; }
+.d-abanico polyline.halo-media { stroke: var(--fondo); stroke-width: 16; }
+.d-abanico polyline.linea-media { stroke: var(--principal); stroke-width: 10; }
+.d-abanico rect.banda-de { fill: color-mix(in srgb, var(--secundario) 45%, var(--fondo)); stroke: var(--secundario); stroke-width: 4; }
+.d-abanico text.cifra { font: 600 max(32px, var(--piso, 0px)) var(--sans); text-anchor: middle; }
+.d-abanico text.cifra.media { fill: var(--principal); }
+.d-abanico text.cifra.de { fill: var(--secundario); }
+
+/* ======================= posición y cajas (24 dic 2026; Clase 9 de Estadística PUJ 2027-1) ======================= */
+:is(.d-posicion, .d-cajas) { overflow: visible; }
+:is(.d-posicion, .d-cajas) line { stroke-linecap: round; }
+:is(.d-posicion, .d-cajas) .numero-eje { font: 500 max(30px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); }
+:is(.d-posicion, .d-cajas) .nombre-eje { font: 600 max(32px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-posicion .rotulo { font: 600 max(32px, var(--piso, 0px)) var(--sans); fill: var(--tinta); paint-order: stroke; stroke: var(--fondo); stroke-width: 9px; stroke-linejoin: round; }
+.d-posicion .rotulo tspan.it { font-style: italic; }
+.d-posicion .rotulo.mitad { fill: var(--c-mitad); }
+.d-posicion .rotulo.mediana { fill: var(--c-mediana); }
+.d-posicion .rotulo.caso { fill: var(--c-caso); }
+.d-posicion .rotulo.nota { fill: var(--tinta-2); }
+.d-posicion .persona { color: var(--c-datos); fill: currentColor; transition: color .3s; }
+.d-posicion .persona.caso { color: var(--c-caso); }
+.d-posicion .persona .cabeza { stroke: var(--fondo); }
+.d-posicion .persona .toque, .d-posicion .toque, .d-cajas .toque { fill: transparent; stroke: none; pointer-events: none; }
+.d-posicion.por-lugar .persona { color: color-mix(in srgb, var(--c-datos) 58%, var(--fondo)); }
+.d-posicion.por-lugar .persona.debajo { color: var(--c-datos); }
+.d-posicion.por-lugar .persona.caso { color: var(--c-caso); }
+.d-posicion .persona.tocable { cursor: pointer; outline: none; }
+.d-posicion .persona.tocable .toque { pointer-events: all; }
+.d-posicion .persona.tocable:focus-visible .toque { stroke: var(--c-caso); stroke-width: 3; }
+.d-posicion .puntaje { font: 600 max(34px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-posicion .lugar { font: 500 max(28px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); }
+.d-posicion .fondo-rotulo { fill: var(--fondo); stroke: none; }
+.d-posicion .hueco { fill: none; stroke: var(--c-caso); stroke-width: 2.5; }
+:is(.d-posicion, .d-cajas) .corte { stroke: var(--c-mitad); }
+:is(.d-posicion, .d-cajas) .corte.mediana { stroke: var(--c-mediana); stroke-linecap: butt; }
+.d-cajas .corte.mediana { stroke-width: 9; }
+.d-posicion .tramo { stroke: var(--c-mitad); stroke-linecap: butt; }
+.d-posicion .trazo-caja { fill: none; stroke: var(--c-mitad); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.d-posicion .relleno-caja, .d-cajas .caja-llena { fill: color-mix(in srgb, var(--c-mitad) 24%, var(--fondo)); }
+.d-cajas .caja-llena { stroke: var(--c-mitad); stroke-width: 5; stroke-linejoin: round; }
+:is(.d-posicion, .d-cajas) .bigote { stroke: var(--c-mitad); stroke-width: 5; }
+:is(.d-posicion, .d-cajas) .limite { stroke: var(--tinta-2); stroke-width: 4; stroke-dasharray: 10 10; stroke-linecap: butt; }
+.d-posicion .cota { stroke: var(--tinta-2); stroke-width: 3; }
+.d-posicion .rango line { stroke: var(--c-datos); stroke-width: 6; }
+.d-posicion .guia-cuarto { fill: none; stroke: var(--c-mitad); stroke-width: 2.5; }
+.d-posicion .nombre-grupo { font: 600 max(36px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-posicion .numero-corte.en-foco { font-weight: 700; font-size: max(44px, var(--piso, 0px)); }
+.d-posicion .numero-corte:not(.en-foco) { font-weight: 500; }
+.d-posicion .llave-cuenta { fill: none; stroke: var(--c-datos); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.d-posicion .senal { fill: var(--c-caso); }
+.d-posicion .barra-regla { fill: color-mix(in srgb, var(--c-mitad) 16%, var(--fondo)); }
+.d-posicion .marcas-regla { fill: none; stroke: var(--c-mitad); stroke-width: 6; }
+.d-posicion .marcas-regla.finas { stroke-width: 2; }
+.d-posicion :is(.nombre-regla, .cortes-regla, .cada-regla) { font: 600 max(34px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-posicion .cada-regla { fill: var(--c-mitad); }
+.d-posicion .encabezado-regla { font: 500 max(32px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); }
+/* lo que se arrastra: aro, guía, apuesta y piezas */
+.d-posicion :is(.aro-pos, .guia-pos, .apuesta-pos, .pieza), .d-cajas .asa-caja { outline: none; pointer-events: none; }
+.d-posicion .aro-pos { opacity: 0; transition: opacity .3s; }
+.d-posicion .aro-pos.libre { opacity: 1; }
+.d-posicion .aro-pos .aro { fill: transparent; stroke: var(--c-caso); stroke-width: 3; }
+.d-posicion .aro-pos .flechas, .d-cajas .asa-caja .flechas { fill: none; stroke: var(--c-caso); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.d-posicion .aro-pos:is(.arrastrando, .recien, :focus-visible) .aro { stroke-width: 6; }
+.d-posicion :is(.aro-pos, .guia-pos, .apuesta-pos, .pieza).libre { pointer-events: all; cursor: ew-resize; touch-action: none; }
+.d-posicion :is(.guia-pos, .apuesta-pos, .pieza).libre .toque { pointer-events: all; }
+.d-posicion .guia-pos line { stroke: var(--c-caso); stroke-width: 5; }
+.d-posicion .guia-pos .agarre { fill: var(--c-caso); stroke: var(--fondo); stroke-width: 3; }
+.d-posicion .guia-pos .nudo { fill: var(--c-caso); stroke: var(--fondo); stroke-width: 3; }
+.d-posicion .guia-pos:is(.arrastrando, .recien, :focus-visible) line { stroke-width: 9; }
+.d-posicion .apuesta-pos line { stroke: var(--tinta-2); stroke-width: 5; stroke-dasharray: 14 10; stroke-linecap: butt; }
+.d-posicion .apuesta-pos .agarre { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 4; visibility: hidden; }
+.d-posicion .apuesta-pos.libre .agarre { visibility: visible; }
+.d-posicion .apuesta-pos:is(.arrastrando, .recien, :focus-visible) .agarre { fill: var(--tinta-2); }
+.d-posicion .pieza.libre { cursor: grab; }
+.d-posicion .pieza:is(.z-izq, .z-der).libre { cursor: ew-resize; }
+.d-posicion .pieza .agarre { fill: var(--fondo); stroke: var(--c-mitad); stroke-width: 4; }
+.d-posicion .pieza:is(.arrastrando, .recien, :focus-visible) :is(.trazo-caja, .bigote) { stroke-width: 8; }
+.d-posicion .pieza.bien { --c-mitad: var(--acierto); --c-mediana: var(--acierto); }
+.d-posicion .pieza.mal { --c-mitad: var(--fallo); --c-mediana: var(--fallo); }
+.d-posicion .pieza .marca-pieza { font: 700 max(38px, var(--piso, 0px)) var(--sans); fill: var(--c-mitad); paint-order: stroke; stroke: var(--fondo); stroke-width: 9px; }
+/* cajas verticales */
+.d-cajas .guia { stroke: var(--linea); stroke-width: 2; }
+.d-cajas .persona { fill: var(--c-datos); }
+.d-cajas .atipico { fill: var(--c-caso); stroke: var(--fondo); stroke-width: 2; }
+.d-cajas .nombre-caja { font: 600 max(36px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-cajas .rotulo-control { font: 500 max(30px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); }
+.d-cajas .valor-control { font: 600 max(34px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-cajas .boton-control { pointer-events: none; outline: none; }
+.d-cajas .boton-control.libre { pointer-events: all; cursor: pointer; }
+.d-cajas .boton-control rect { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 3; }
+.d-cajas .boton-control path { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; }
+.d-cajas .boton-control.tope { opacity: .3; }
+.d-cajas .boton-control:is(:active, :focus-visible) rect { stroke: var(--c-mitad); stroke-width: 6; }
+.d-cajas .asa-caja .flechas { visibility: hidden; stroke: var(--c-mitad); }
+.d-cajas .asa-caja.libre { cursor: ns-resize; touch-action: none; }
+.d-cajas .asa-caja.libre .toque { pointer-events: all; }
+.d-cajas .asa-caja.libre .flechas { visibility: visible; }
+.d-cajas .asa-caja:is(.arrastrando, .recien, :focus-visible) .toque { stroke: var(--c-mitad); stroke-width: 3; }
+/* los botones de la figura: filas de una tabla o elementos de una lista, con data-caso o data-reto */
+.boton-caja { cursor: pointer; transition: background-color .3s, border-color .3s; }
+.boton-caja.activo { background-color: var(--secundario-tinte); }
+tr.boton-caja > :first-child { box-shadow: inset 8px 0 0 transparent; padding-left: 26px; transition: box-shadow .3s; }
+tr.boton-caja.activo > :first-child { box-shadow: inset 8px 0 0 var(--secundario); }
+.boton-caja:focus-visible { outline: 4px solid var(--secundario); outline-offset: 2px; }
+.retos-caja { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.retos-caja > li { margin: 0; padding: 12px 20px 12px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 20px; min-height: 122px; align-content: center; box-sizing: border-box; border: 3px solid var(--linea); border-radius: 12px; font: 600 34px/1.2 var(--sans); color: var(--tinta); }
+.retos-caja > li::before, .retos-caja > li::after { content: none; }
+.retos-caja > li.activo { border-color: var(--secundario); }
+.retos-caja > li.logrado { border-color: var(--acierto); background-color: var(--acierto-tinte); }
+.retos-caja > li > .reto-mini { grid-column: 2; grid-row: 1 / span 3; }
+.retos-caja > li > :is(.que-lograr, .que-se-mueve) { grid-column: 1; font: 400 32px/1.25 var(--sans); margin: 4px 0 0; }
+.retos-caja > li > .que-lograr { display: none; }
+.retos-caja > li.activo > .que-lograr { display: block; }
+.retos-caja > li > .que-se-mueve { display: none; color: var(--tinta-2); }
+.retos-caja > li > .que-se-mueve.visto { display: block; }
+.reto-mini { display: inline-flex; align-items: center; gap: 10px; font: 600 40px/1 var(--sans); color: var(--tinta-2); }
+.logrado > .reto-mini { color: var(--acierto); }
+.reto-mini svg { display: block; }
+.reto-mini :is(path, rect) { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
+.reto-mini rect { fill: var(--fondo); }
+.reto-mini path.med { stroke-width: 4.5; }
+.reto-mini circle { fill: var(--principal); }
+
+/* ---------- figure.dispersion y la regla de −1 a 1 (24 dic 2026; Clase 10 de Estadística PUJ 2027-1) ---------- */
+:is(.d-dispersion, .d-regla) { overflow: visible; }
+:is(.d-dispersion, .d-regla) :is(.numero-eje, .puesto) { font: 500 max(30px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); }
+:is(.d-dispersion, .d-regla) :is(.nombre-eje, .rotulo, .rotulo-r) { font: 600 max(32px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+:is(.d-dispersion, .d-regla) tspan.sim { font-style: italic; }
+.d-dispersion :is(.rotulo, .puesto), .d-regla .rotulo-r { paint-order: stroke; stroke: var(--fondo); stroke-width: 9px; stroke-linejoin: round; }
+.d-dispersion .rotulo.nota { fill: var(--tinta-2); }
+.d-dispersion .rotulo.pos { fill: var(--c-pos); }
+.d-dispersion .rotulo.neg { fill: var(--c-neg); }
+.d-dispersion .rotulo.cuenta { font-weight: 500; }
+.d-dispersion .persona { color: var(--c-datos); fill: currentColor; }
+.d-dispersion .persona :is(.cabeza, .cuerpo) { stroke: var(--fondo); stroke-width: 2.5px; }
+.d-dispersion .persona .cuerpo { vector-effect: non-scaling-stroke; }
+.d-dispersion :is(.toque, .zona), .d-regla .toque { fill: transparent; stroke: none; pointer-events: none; }
+.d-dispersion .persona.tocable { cursor: pointer; outline: none; }
+.d-dispersion .persona.tocable .toque { pointer-events: all; }
+.d-dispersion .persona.tocable:focus-visible .toque { stroke: var(--tinta); stroke-width: 3; }
+.d-dispersion .zona.libre { pointer-events: all; cursor: crosshair; touch-action: none; outline: none; }
+.d-dispersion .zona.libre:focus-visible { stroke: var(--tinta-2); stroke-width: 2; stroke-dasharray: 6 8; }
+.d-dispersion .lugar { font: 500 max(30px, var(--piso, 0px)) var(--sans); fill: var(--tinta-2); }
+.d-dispersion .puntaje { font: 600 max(38px, var(--piso, 0px)) var(--sans); fill: var(--tinta); }
+.d-dispersion .aro { fill: none; stroke: var(--tinta); stroke-width: 4.5; pointer-events: none; }
+.d-dispersion .hilo { stroke: var(--c-datos); stroke-width: 5; stroke-linecap: round; }
+.d-dispersion .nudo { fill: var(--c-datos); stroke: var(--fondo); stroke-width: 2; }
+.d-dispersion .barra { fill: color-mix(in srgb, var(--c-datos) 20%, var(--fondo)); stroke: color-mix(in srgb, var(--c-datos) 62%, var(--fondo)); stroke-width: 2.5; }
+.d-dispersion .media { stroke: var(--c-medias); stroke-width: 4; stroke-dasharray: 14 10; }
+.d-dispersion .cuadrante { stroke: none; }
+.d-dispersion .cuadrante.pos { fill: color-mix(in srgb, var(--c-pos) 17%, var(--fondo)); }
+.d-dispersion .cuadrante.neg { fill: color-mix(in srgb, var(--c-neg) 17%, var(--fondo)); }
+.d-dispersion .empuje { --c-e: var(--c-pos); fill: var(--c-e); fill-opacity: .26; stroke: var(--c-e); stroke-width: 3; stroke-linejoin: round; }
+.d-dispersion .empuje.neg { --c-e: var(--c-neg); }
+.d-dispersion .tope { stroke: var(--tinta); stroke-width: 4; stroke-dasharray: 5 10; stroke-linecap: round; }
+.d-dispersion .recta { stroke: var(--tinta); stroke-width: 7; stroke-linecap: round; transition: stroke .25s; }
+.d-dispersion .recta.pos { stroke: var(--c-pos); }
+.d-dispersion .recta.neg { stroke: var(--c-neg); }
+.d-dispersion .linea-forma { fill: none; stroke: var(--tinta); stroke-width: 7; stroke-linejoin: round; }
+.d-dispersion .trazo-curso { fill: none; stroke: color-mix(in srgb, var(--tinta-2) 50%, var(--fondo)); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.d-dispersion .guia { stroke: var(--tinta-2); stroke-width: 4; stroke-dasharray: 2 11; stroke-linecap: round; }
+.d-dispersion .cruz { pointer-events: none; }
+.d-dispersion .cruz path { fill: none; stroke: var(--tinta-2); stroke-width: 8; stroke-linecap: round; }
+.d-dispersion .asa-dis { outline: none; pointer-events: none; }
+.d-dispersion .asa-dis .halo { fill: transparent; stroke: var(--tinta-2); stroke-width: 3; opacity: 0; transition: opacity .3s; }
+.d-dispersion .asa-dis.sola .halo { r: 38px; fill: color-mix(in srgb, var(--tinta-2) 22%, transparent); stroke: none; }
+.d-dispersion .asa-dis.libre { pointer-events: all; cursor: grab; touch-action: none; }
+.d-dispersion .asa-dis.libre .halo { opacity: .45; }
+.d-dispersion .asa-dis.sola.libre .halo { opacity: 1; }
+.d-dispersion .asa-dis:is(.arrastrando, .recien, :focus-visible) .halo { opacity: 1; stroke: var(--tinta); stroke-width: 5; }
+.d-dispersion .asa-dis.arrastrando { cursor: grabbing; }
+.d-regla .marca-eje { stroke: var(--tinta); stroke-width: 3; }
+.d-regla .eje { stroke-width: 5; }
+.d-regla :is(.punto-r, .rotulo-r, .tramo-cero, .guia-rot) { --c-r: var(--tinta); }
+.d-regla :is(.punto-r, .rotulo-r, .tramo-cero, .guia-rot).pos { --c-r: var(--c-pos); }
+.d-regla :is(.punto-r, .rotulo-r, .tramo-cero, .guia-rot).neg { --c-r: var(--c-neg); }
+.d-regla .rotulo-r { fill: var(--c-r); }
+.d-regla .punto-r { outline: none; }
+.d-regla .marca-r { fill: var(--c-r); stroke: var(--fondo); stroke-width: 2; stroke-linejoin: round; transition: stroke-width .3s; }
+.d-regla .f-rombo .marca-r { fill: var(--fondo); stroke: var(--c-r); stroke-width: 5; }
+.d-regla .f-raya .marca-r { stroke: var(--c-r); stroke-width: 6; stroke-dasharray: 3 11; stroke-linecap: round; }
+.d-regla .agarre { fill: var(--fondo); stroke: var(--c-r); stroke-width: 4; visibility: hidden; }
+.d-regla .guia-rot { fill: none; stroke: var(--c-r); stroke-width: 2.5; opacity: .6; }
+.d-regla .tramo-cero { stroke: var(--c-r); stroke-width: 13; }
+.d-regla .punto-r.libre { cursor: ew-resize; touch-action: none; }
+.d-regla .punto-r.libre .toque { pointer-events: all; }
+.d-regla .punto-r.libre .agarre { visibility: visible; }
+.d-regla .f-triangulo.libre .marca-r { stroke: var(--tinta); stroke-width: 4; }
+.d-regla .punto-r:is(.arrastrando, .recien, :focus-visible) :is(.agarre, .marca-r) { stroke-width: 8; }
+.retos-dis { display: grid; gap: 14px; }
+.retos-dis > button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; align-items: center; align-content: center; min-height: 104px; padding: 10px 22px; text-align: left; color: var(--tinta); background: var(--fondo); border: 3px solid var(--linea); border-radius: 14px; cursor: pointer; font: 400 30px/1.2 var(--sans); }
+.retos-dis .rd-nombre { font-weight: 600; font-size: 34px; }
+.retos-dis .rd-logro { grid-column: 1; color: var(--tinta-2); font-size: 30px; }
+.retos-dis .rd-mini { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 12px; color: var(--acierto); font-size: 42px; min-height: 64px; }
+.retos-dis .rd-mini :is(svg) { display: block; }
+.retos-dis .rd-mini path { fill: none; stroke: var(--tinta-2); stroke-width: 2.5; }
+.retos-dis .rd-mini circle { fill: var(--tinta); }
+.retos-dis > button.activo { border-color: var(--tinta); }
+.retos-dis > button.logrado { border-color: var(--acierto); background: var(--acierto-tinte); }
+.retos-dis > button:focus-visible { outline: 4px solid var(--tinta-2); outline-offset: 3px; }
+
+/* ---------- la pregunta que se vuelve base (figure.base-datos; 25 dic 2026, Clase 5 de Estadística PUJ 2027-1) ----------
+   Todo va en px del lienzo y lo ubica datos.js; aquí solo hay aspecto. La letra, de 34 px (--letra-bd). */
+figure.base-datos { margin: 0; }
+.bd-lienzo { position: relative; margin: 0 auto; max-width: none; font: 400 var(--letra-bd)/1.12 var(--sans); color: var(--tinta); --franja: color-mix(in srgb, var(--tinta-2) 50%, var(--fondo)); --raya: color-mix(in srgb, var(--tinta-2) 38%, var(--fondo)); }
+.bd-capa { position: absolute; inset: 0; pointer-events: none; }
+.bd-mesa { transform-origin: 50% 100%; }
+.bd-n { position: absolute; left: 0; top: 0; box-sizing: border-box; margin: 0; }
+.bd-lienzo i { font-style: normal; }
+.bd-lienzo [data-interactivo] { pointer-events: auto; cursor: pointer; outline: none; }
+.bd-lienzo [data-interactivo]:focus-visible { outline: 4px solid var(--tinta-2); outline-offset: 2px; }
+.bd-tx, .bd-ty, .bd-neutro, .bd-borde, .bd-roja, .bd-bien { position: absolute; inset: 0; border-radius: inherit; box-sizing: border-box; }
+.bd-tx { background: var(--principal-tinte); border: 3px solid var(--principal); }
+.bd-ty { background: var(--secundario-tinte); border: 3px solid var(--secundario); }
+/* la frase */
+.bd-palabra { white-space: pre; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.bd-palabra > span { position: relative; }
+.bd-palabra > .bd-color { position: absolute; left: 0; top: 0; }
+.bd-color.de-x { color: var(--principal); } .bd-color.de-y { color: var(--secundario); }
+.bd-parte { position: absolute; left: -.08em; top: .04em; bottom: .02em; padding-right: .16em; box-sizing: content-box; }
+.bd-parte.de-x { background: var(--principal-tinte); } .bd-parte.de-y { background: var(--secundario-tinte); }
+.bd-sub { position: absolute; left: 0; bottom: .02em; height: .075em; background: var(--tinta); }
+.bd-rodear { border: 4px solid var(--tinta); border-radius: 8px; }
+/* tarjetas: la misma pieza es el encabezado de su columna (--cab va de 0 a 1) */
+.bd-tarjeta, .bd-item { background: var(--fondo); }
+.bd-tarjeta { box-shadow: 0 calc(var(--alza, 0) * 14px) calc(var(--alza, 0) * 26px) color-mix(in srgb, var(--tinta) calc(var(--alza, 0) * 26%), transparent); }
+.bd-tarjeta > .bd-borde, .bd-item > .bd-borde { border: 3px solid color-mix(in srgb, var(--tinta-2) 60%, var(--fondo)); }
+.bd-tarjeta > .bd-borde { border-color: color-mix(in srgb, var(--tinta) calc(var(--alza, 0) * 100%), color-mix(in srgb, var(--tinta-2) 60%, var(--fondo))); }
+.bd-tarjeta > .bd-tx, .bd-tarjeta > .bd-ty, .bd-item > .bd-tx, .bd-item > .bd-ty { z-index: 1; }
+.bd-nombre { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.bd-nombre > b { font-weight: 700; line-height: 1.08; padding: 0 3px; text-wrap: balance; }
+.bd-nombre > span { color: var(--tinta-2); }
+.bd-clave { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.bd-larga { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; gap: 22px; padding: 0 22px; white-space: nowrap; overflow: hidden; }
+.bd-casilla { border: 3px solid var(--secundario); border-radius: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.bd-cuenta { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 56px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.bd-cuenta.vacia > b { width: 84px; height: 68px; border: 4px dashed var(--tinta-2); border-radius: 10px; }
+.bd-hueco { border: 3px dashed var(--raya); border-radius: 12px; }
+.bd-llave { border-top: 4px solid var(--tinta); text-align: center; }
+.bd-llave > span { position: absolute; left: 50%; top: 14px; translate: -50% 0; white-space: nowrap; font-weight: 600; }
+/* los lugares X y Y */
+.bd-lugar { border-radius: 16px; }
+.bd-lugar > .bd-borde { border: 4px solid var(--tinta); border-width: calc(4px + var(--alza, 0) * 4px); }
+.bd-lugar > .bd-tx, .bd-lugar > .bd-ty { background: none; border-width: 6px; z-index: 1; }
+.bd-lugar > b { position: absolute; left: 26px; top: 12px; font-size: 64px; line-height: 1; }
+.bd-lugar > span { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-weight: 600; }
+.bd-sello { border-radius: 50%; background: var(--acierto); }
+.bd-sello.mal { background: var(--fallo); }
+.bd-sello::after, .bd-sello::before { content: ""; position: absolute; left: 50%; top: 50%; background: var(--fondo); }
+.bd-sello::before { width: 22px; height: 11px; background: none; border: solid var(--fondo); border-width: 0 0 5px 5px; transform: translate(-50%, -70%) rotate(-45deg); } .bd-sello::after { content: none; }
+.bd-sello.mal::before, .bd-sello.mal::after { content: ""; width: 26px; height: 5px; border: 0; background: var(--fondo); transform: translate(-50%, -50%) rotate(45deg); }
+.bd-sello.mal::after { transform: translate(-50%, -50%) rotate(-45deg); }
+/* textos sueltos y botones */
+.bd-texto { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.16; letter-spacing: -.015em; text-wrap: balance; }
+.bd-texto.izq { justify-content: flex-start; text-align: left; white-space: nowrap; } .bd-texto.abajo { align-items: flex-end; line-height: 1.05; }
+.bd-texto[data-tono="2"] { color: var(--tinta-2); font-weight: 400; }
+.bd-boton { position: absolute; display: flex; align-items: center; justify-content: center; border: 3px solid var(--tinta); border-radius: 12px; background: var(--fondo); font-weight: 600; font-size: 38px; white-space: nowrap; box-sizing: border-box; }
+.bd-boton.ok { border-color: var(--acierto); background: var(--acierto-tinte); } .bd-boton.mal { border-color: var(--fallo); background: var(--fallo-tinte); }
+.bd-boton.ok > span::after { content: " ✓"; color: var(--acierto); } .bd-boton.mal > span::after { content: " ✕"; color: var(--fallo); }
+.bd-boton:is(.ok, .mal) > span { margin: 0 -24px; }
+.bd-mini .n { fill: none; } .bd-mini .x { fill: var(--principal-tinte); } .bd-mini .x.cl { fill: none; } .bd-mini .y { fill: var(--secundario-tinte); }
+.bd-mini rect { stroke: var(--tinta); stroke-width: 2.5; } .bd-mini .x { stroke: var(--principal); } .bd-mini .y { stroke: var(--secundario); } .bd-mini path { stroke: var(--tinta); stroke-width: 3; }
+/* la tabla */
+.bd-columna { border: solid var(--raya); border-width: 0 1px; }
+.bd-columna > i { border-width: 0; } .bd-columna > .bd-neutro { background: color-mix(in srgb, var(--tinta) 8%, var(--fondo)); }
+.bd-columna.punteada { border: 4px dashed var(--secundario); border-top: 0; }
+.bd-columna.punteada.de-tinta { border-color: var(--tinta-2); }
+.bd-fila { border-bottom: 2px solid var(--raya); }
+.bd-franja { position: absolute; left: 0; right: 0; top: 18%; bottom: 18%; }
+.bd-celda { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bd-vuela { font-weight: 700; color: var(--secundario); } .bd-vuela.de-tinta { color: var(--tinta); }
+.bd-medida { display: flex; justify-content: center; white-space: nowrap; color: var(--tinta-2); line-height: 42px; }
+.bd-medida > span { background: var(--fondo); padding: 0 2px; }
+.bd-recuadro { border: 5px solid var(--tinta); border-radius: 6px; }
+.bd-recuadro[data-tono="x"] { border-color: var(--principal); } .bd-recuadro[data-tono="y"] { border-color: var(--secundario); }
+.bd-recuadro[data-tono="ok"] { border-color: var(--acierto); background: var(--acierto-tinte); }
+.bd-recuadro[data-tono="mal"] { border-color: var(--fallo); background: var(--fallo-tinte); }
+.bd-recuadro[data-tono="malo"] { border-color: var(--fallo); }
+.bd-recuadro[data-tono="falta"] { border-style: dashed; }
+.bd-recuadro:is([data-tono="ok"], [data-tono="mal"], [data-tono="malo"])::after { position: absolute; right: -15px; top: -15px; width: 28px; height: 28px; border-radius: 50%; font: 700 20px/28px var(--sans); text-align: center; color: var(--fondo); }
+.bd-recuadro[data-tono="ok"]::after { content: "✓"; background: var(--acierto); } .bd-recuadro:is([data-tono="mal"], [data-tono="malo"])::after { content: "✕"; background: var(--fallo); }
+.bd-marco { border: 4px solid var(--tinta); border-radius: 14px; } .bd-ventana { height: 48px; border-bottom: 3px solid var(--tinta); display: flex; align-items: center; gap: 12px; padding-left: 20px; }
+.bd-ventana > i { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--tinta); }
+.bd-linea { background: var(--raya); }
+.bd-hilo, .bd-une { background: var(--tinta); }
+/* el libro de códigos */
+.bd-libro { padding: 18px 28px 22px; border: 3px solid var(--tinta); border-radius: 14px; background: var(--fondo); }
+.bd-libro-que, .bd-libro-val { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 30px; } .bd-libro-que > b { font-size: 40px; font-weight: 700; } .bd-libro-medida { margin-left: auto; color: var(--tinta-2); }
+.bd-libro-val { margin-top: 14px; gap: 8px 22px; } .bd-cod { padding: 4px 14px; border-radius: 8px; border: 3px solid transparent; margin-left: -14px; } .bd-cod + .bd-cod { margin-left: 0; } .bd-cod.on { border-color: var(--tinta); font-weight: 700; background: color-mix(in srgb, var(--tinta) 9%, var(--fondo)); }
+/* dictar */
+.bd-dice { position: absolute; left: 0; right: 0; top: 24px; display: flex; justify-content: center; align-items: baseline; gap: 26px; font-size: 44px; white-space: nowrap; } .bd-dice > b { font-size: 56px; font-weight: 700; }
+.bd-dicta > .bd-boton { top: 126px; height: 76px; }
+.bd-renglon { position: absolute; left: 0; width: 1130px; height: 46px; display: flex; align-items: center; gap: 22px; white-space: nowrap; border-radius: 8px; box-sizing: border-box; padding: 0 12px; } .bd-renglon > b { color: var(--secundario); } .bd-renglon > em { font-style: normal; font-weight: 700; margin-left: auto; }
+.bd-renglon.ok > em { color: var(--acierto); } .bd-escala { position: absolute; left: 1230px; top: 0; } .bd-escala > span { display: block; height: 50px; line-height: 46px; }
+/* celdas sueltas: los dibujos de los tipos, la hoja con problemas y las celdas en fila */
+.bd-caja { border: 2px solid var(--raya); display: flex; align-items: center; justify-content: center; white-space: nowrap; margin: 0; background: var(--fondo); }
+.bd-caja > span { position: relative; z-index: 1; } .bd-caja > i { inset: -2px; border-width: 2px; border-radius: 0; } .bd-caja.negrita { font-weight: 700; } .bd-caja.cabeza { background: color-mix(in srgb, var(--tinta) 7%, var(--fondo)); } .bd-caja.grande { font-size: 44px; font-weight: 600; border: 3px solid var(--tinta-2); }
+.bd-roja { background: color-mix(in srgb, var(--fallo) 34%, var(--fondo)); } .bd-bien { border: 4px solid var(--acierto) !important; background: var(--acierto-tinte); }
+.bd-roja::after, .bd-bien::after { position: absolute; right: -13px; top: -13px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; font: 700 20px/28px var(--sans); text-align: center; color: var(--fondo); } .bd-roja::after { content: "✕"; background: var(--fallo); } .bd-bien::after { content: "✓"; background: var(--acierto); }
+/* las reglas que la hoja va trayendo (data-reglas): la que se acaba de cumplir, al 100 %; las que ya pasaron, atenuadas */
+.bd-regla-off { opacity: 0 !important; } .bd-regla-antes { opacity: var(--atenuado) !important; }
+
+/* ======================= figure.poblacion (25 dic 2026; Clase 11 de Estadística PUJ 2027-1) =======================
+   Un color, un significado: tinta = la población; principal = las personas elegidas y su media; secundario = μ. */
+figure.d-fig.con-lona > .lona { position: absolute; inset: 0; pointer-events: none; }
+figure.d-fig.con-lona > svg.d-svg { position: relative; }
+.d-poblacion :is(line, path, circle, rect) { fill: none; stroke: none; }
+.d-poblacion text { font-family: var(--sans); font-weight: 400; }
+.d-poblacion text.fuerte { font-weight: 700; }
+.d-poblacion .t-tinta, .d-poblacion .f-tinta { fill: var(--tinta); }
+.d-poblacion .t-tinta2 { fill: var(--tinta-2); }
+.d-poblacion .t-principal, .d-poblacion .f-principal { fill: var(--principal); }
+.d-poblacion .t-secundario { fill: var(--secundario); }
+.d-poblacion .f-gente { fill: color-mix(in srgb, var(--tinta) 28%, var(--fondo)); }
+.d-poblacion .f-principal.filo { stroke: var(--fondo); stroke-width: 3; }
+.d-poblacion .l-tinta { stroke: var(--tinta); stroke-width: 3.4; }
+.d-poblacion .l-tinta2 { stroke: color-mix(in srgb, var(--tinta-2) 60%, var(--fondo)); stroke-width: 2.4; }
+.d-poblacion .l-principal { stroke: var(--principal); stroke-width: 3.4; stroke-linecap: round; }
+.d-poblacion .l-secundario { stroke: var(--secundario); stroke-width: 5; stroke-linecap: round; }
+.d-poblacion .linea { stroke-width: 3; }
+.d-poblacion .marco { stroke-width: 5; }
+.d-poblacion .fina { stroke-width: 2; }
+.d-poblacion .gruesa { stroke-width: 7; }
+.d-poblacion .punteada { stroke: var(--tinta-2); stroke-width: 4; stroke-linecap: round; }
+.d-poblacion .b-curso { stroke: color-mix(in srgb, var(--tinta-2) 55%, var(--fondo)); stroke-width: 2; }
+.d-poblacion .b-curso.elegido { stroke: var(--principal); stroke-width: 4; }
+.d-poblacion .b-puerta { fill: var(--fondo); stroke: var(--tinta); stroke-width: 4; }
+.d-poblacion .b-puerta.fina { stroke-width: 2.4; }
+.d-poblacion .b-foco { stroke: var(--tinta); stroke-width: 4; }
+.d-poblacion .l-aro { stroke: var(--tinta); stroke-width: 24; opacity: .2; }
+.d-poblacion .toque { fill: transparent; pointer-events: all; cursor: pointer; outline: none; }
+.d-poblacion .toque:focus-visible { stroke: var(--tinta); stroke-width: 5; }
+
+/* figure.arbol-filas (25 dic 2026): una decisión y sus filas; lo de hoy, en el principal; lo anterior, legible, en tinta */
+.d-arbol-filas text.af-texto { font: 400 34px var(--sans); fill: var(--tinta); }
+.d-arbol-filas text.fuerte { font-weight: 600; }
+.d-arbol-filas tspan.sim { font: italic 400 1.1em var(--serif); }
+.d-arbol-filas rect { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 3; transition: stroke .4s, stroke-width .4s, fill .4s; }
+.d-arbol-filas .en-camino > rect { stroke: var(--principal); stroke-width: 5; }
+.d-arbol-filas .af-fila.en-camino > rect { fill: var(--principal-tinte); }
+.d-arbol-filas .af-union path { fill: none; stroke-linejoin: round; }
+.d-arbol-filas .af-llana { stroke: var(--tinta-2); stroke-width: 3; }
+.d-arbol-filas .af-viva { stroke: var(--principal); stroke-width: 6; stroke-dasharray: 1; }

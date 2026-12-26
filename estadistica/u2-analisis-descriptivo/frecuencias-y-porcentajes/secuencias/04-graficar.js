@@ -87,4 +87,11 @@
       if (rot && nom) rot.setAttribute('y', nom.getAttribute('y'));
     }
   });
+
+  /* de una variable a dos: el caso, las frases y, en su lugar, el árbol de dos variables */
+  const salen = (el, tl, s) => { if (!M.leyendo) tl.to([...el.querySelectorAll(s)], { opacity: 0, duration: .35 }, 0); };
+  M.diapositiva('grupos-cruce', {
+    entrada(el) { gsap.set([...el.querySelectorAll('.cz-caso-caja, .cz-frases, .cz-linea-caja')], { opacity: 1 }); },
+    pasos: { 2: (el, tl) => salen(el, tl, '.cz-caso-caja'), 6: (el, tl) => salen(el, tl, '.cz-frases, .cz-linea-caja') }
+  });
 })();

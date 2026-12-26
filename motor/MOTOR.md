@@ -211,6 +211,7 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | subíndices | `H<sub>0</sub>`, `μ<sub>1</sub>`. **Nunca los subíndices Unicode** (₀, ₁): las fuentes no los traen y en los títulos con serif «H₀» sale como «Ho» |
 | diagrama geométrico | `<svg class="diagrama" viewBox="0 0 1640 H">` escrito a mano (ver abajo) |
 | figura del motor, video, lámina | `<figure class="medio"><img o video o iframe><figcaption>` |
+| video | `<figure class="video" data-fuente="youtube" data-id="…">` (25 dic): enlazado o propio, con portada, tramo y crédito. Ver «Video» |
 | figura 3D | `<figure class="galton3d" data-…>` (la máquina de Galton), `<figure class="campo" data-3d>` (el campo de marcas con esferas; ver «Figuras e interacción») o una figura propia con `Tres.escena`; ver «Figuras 3D» |
 | actividad | `<ol class="instrucciones">` (el `.temporizador` existe en el motor, pero por decisión del docente no se usa) |
 | etiquetas de variable | `<div class="etiquetas"><span class="etiqueta x" data-letra="X">…</span></div>` |
@@ -330,10 +331,24 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
     - `apoyo=media`: el triángulo con «M = 3,82» al lado. `apoyo=12` lo pone en un valor y la recta se inclina hacia donde está la media (una idea, no física: dirección correcta y tope de 26 px). Por grupo: `apoyo=violentos`, `apoyo=E:media C:12`. **Un apoyo que aparece en un paso entra lejos, la recta se inclina, y se desliza hasta nivelarse** (2,2 s); `data-apoyo-desde="8"` dice desde dónde y `no` lo quita. En el histograma, `apoyo=media` trae también la línea de la media.
     - `moda=si`: un marco en la pila más alta, con «Mo» (hasta tres si empatan; ninguno si nada se repite).
     - `valor=5:1`: la persona 5 (por su lugar en los datos) viaja a 1 y todo se recalcula en cada cuadro. Es absoluto: `valor=2:3,8` devuelve las demás y `valor=no`, todas.
+    - **Un dato que falta (25 dic 2026; Clase 5 de Estadística PUJ).** `valor=3:vacio` saca a esa persona: su punto sube y se va, y la media y lo demás se calculan con los que quedan. También vale desde los datos: `vacio`, `""` o `null` en `data-valores`. `valor=no` devuelve el valor de los datos.
+    - **`valor=3:perilla`** (o `data-valor="3:perilla"`): el valor es el del selector de la figura (`<button data-valor="vacio">Vacía</button>`, `0`, `99`). De un botón a otro va derecho. Los estados del mismo clic se sincronizan con `data-pasos-en` en la figura y `data-pasos` en la perilla. A `escuchar()` le llega con `origen: 'perilla'`.
+    - **`aro=3|no`** (un aro de tinta en esos puntos, si se ven) y **`esconder=14|no`** (el dato cuenta en la media y todavía no se ve).
+    - **`data-sin-tapar="si"`:** dos puntos que se tocarían (99 y 100) van uno sobre otro, el que cambió queda arriba y, al viajar, pasa por encima de los demás. **`data-ceros="no"`:** «70» y no «70,0». **`data-corte-trazo="punteado"`:** `corte=70` como la marca de lo que había antes. Prueba: `55-grupos-vacio`.
     - `arrastrar=todas|2 5|no`: esos puntos quedan libres, con un aro (ratón, dedo o flechas), cuando ya no quedan estados con `valor=` para ellos. `data-paso-arrastre` y `data-limites`. Soltar no avanza y lo hecho a mano se deshace al cambiar de paso.
     - `dominio=0 5`: la escala se estira y sus números viajan (vista de puntos). `rotular=si`: el valor de cada dato, a varias alturas si no caben. `resaltar=media|mediana|moda|2 5|no`: los datos que usa esa medida, en su color, y lo demás atenuado.
     - **Color y texto.** `data-colores="DATOS.esquemas.coloresCentro"` (`media`, `mediana`, `moda`, `datos`; por defecto principal, secundario, tinta y tinta). `data-tonos="tenue"` (o `E=tinta | C=tenue`) cambia los datos y las barras. `data-rotulo-media`, `-mediana` y `-moda` (`no` deja solo la cifra); `data-decimales` y `data-decimales-mediana`. `cifras=no` quita las cifras de la media y la mediana.
     - **Nombres.** `data-nombres="no"` los quita y `data-nombres-en="arriba"` los pone sobre cada recta. Un solo vector sin grupo también vale: `data-valores="DATOS.notas.valores"`.
+  - **La recta con distancias (24 dic; Clase 8 de Estadística PUJ 2027-1; esquema de la meta).** La dispersión sobre la recta del centro o el histograma. Todo entra apagado y cada opción es un estado (y también `data-*` del estado inicial, salvo `entra=`). Usar cualquiera activa la recta del centro.
+    - `distancias=si|5|normal|no`: una línea de cada dato a la media, a su altura en la pila (vista de puntos). Crece desde el dato. Con `media=si` se ve la línea a la que llegan.
+    - `rango=si|<grupos>|no`: el largo con topes, del mínimo al máximo, debajo de la recta, con su cifra; los dos datos que usa se encienden. `data-rotulo-rango="Rango = # horas"` (`#` es la cifra), `data-decimales-rango`, y `cifras=no` la quita.
+    - `data-ocultos="21"` con `entra=21`: un dato que cae en ese paso y cuenta desde entonces (media, rango, DE, mediana y barras). `entra=21:aparte` lo deja caer sin contarlo todavía, con el punto hueco. Es absoluto: se nombran todos los que ya llegaron, y `entra=no` los devuelve.
+    - `bandas=`: la DE usa *N* − 1. Con `dispersion` en `data-colores`, la banda toma ese color, va sobre las barras y lleva sus dos bordes. `data-rotulo-banda="DE = #"` escribe la cifra viva (`data-decimales-de`, 2).
+    - `separar=no|si`: con `no`, los grupos van juntos en una sola fila (de puntos o de barras), con la media, la banda y el rango del total; con `si`, cada uno baja a su fila, sobre el mismo eje. Empieza junto con `data-separar="no"`. Va sin curva de densidad, y la media, la banda y el rango se piden con `si`, no por grupo.
+    - `apuesta=si|no`: una banda punteada con dos bordes que se arrastran hasta que aparece la real (`bandas=`); entonces se queda quieta a su lado. Lo dibujado dura al avanzar; al volver o saltar regresa a `data-apuesta-en="100 180"` (por defecto, el quinto del centro del eje). `data-rotulo-apuesta` («Su apuesta»). No sale en el PDF. Es para una sola fila.
+    - `corte=40|no`: una línea vertical que cruza todas las filas, con su rótulo arriba (`data-rotulo-corte="# min, se cierra la puerta"`). `tramo=` no sirve para esto: es la diferencia entre dos medias.
+    - **En vivo.** Con `arrastrar=` (que ahora también acepta un grupo, `arrastrar=normal`, igual que `resaltar=`), el rango, las distancias, la media y la banda se recalculan en cada cuadro. `calculo()` trae además `rango` por grupo y `apuesta: { de, a }`.
+    - **Color.** `data-colores="media=principal dispersion=secundario datos=tinta"`. Partes: `line.distancia.d<k>`, `g.rango.g-<grupo>`, `line.borde-banda`, `g.corte`, `g.apuesta`. Ejemplo vivo en `muestrario-figuras/secuencias/40-recta-distancias.*`.
     - **Tamaño del punto.** Sale del alto de la franja: con 14 datos iguales, `data-alto-franja="150"` da puntos de 6 px de radio, y 110, de 4,5.
   - **El histograma con el centro.** Las mismas opciones con `vista=histograma`: la mediana, con su cifra arriba; la media, con su apoyo y su cifra abajo. Si caen en el mismo lugar, las dos líneas van juntas, cada una con su color. `data-clase` acepta una ruta.
   - **Datos en vivo.** `Motor.controlador(fig).valores([…])` (o `{ A: […], B: […] }`; puede cambiar la cantidad) recalcula barras, media y mediana al instante, y dura al volver. Fijar `data-tope`, `data-decimales` y `data-decimales-mediana`. `calculo()` da las cifras (y `modas`) y `.escuchar((c, d) => …)` las entrega en cada cuadro (`d.origen`: `inicio`, `paso`, `mano`, `vuelta` o `valores`). `.medidas()` da la altura de cada recta (`rectaRel`, de 0 a 1), para alinear una tabla.
@@ -456,6 +471,14 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   - **JS.** `Motor.controlador(fig)` da `aplicar('foco=razon', tl, at)`, `estado()` (`{ visibles, foco, atenuados, columnas, celdas, ver }`) y `medidas()` (`{ ancho, alto, natural, peldano, segmento, nombres, lineas, columnas }`), y el evento `escalera:cambio`. No tiene nada que se arrastre, así que no hay `escuchar`.
   - **Límites.** La geometría es fija para cada aparición: una figura sin columnas es más baja que otra con columnas, así que «el mismo dibujo» es la misma barra con los mismos segmentos, y para que midan igual se fija `alto` o `lineas`. Dentro de un escenario el dibujo se ajusta a su `data-caja`; si la caja es más angosta que `data-ancho`, la letra baja y `revisar` da error. Si una palabra no cabe en su columna, avisa. Un conjunto de columnas se nombra por su ruta o su clave, no se escribe en el estado. Prueba: `muestrario-figuras`, D85 a D87 (`16-escalera`), con otro tema (lo que permite concluir cada diseño, y la taxonomía de Bloom con seis peldaños sin símbolo).
 - **`figure.base-bruto`: la base antes de resumirla (22 dic; antes local en la Clase 6).** Una fila por persona, en cascada, y al final «… 78 filas»: `data-filas="DATOS.prision.filas"` (lista de listas), `data-columnas="DATOS.prision.columnas"` (o «Persona | Delito | Meses»), `data-total="78"`, `data-cuantas` (8), `data-anchos` (en %) y `data-rotulo-filas`. Estado `columna=Meses|no`: la columna en el principal, con recuadro, y lo demás atenuado. La columna se nombra en español o por número (`columna=3`), también en la versión en inglés. Lleva línea entre filas. Prueba: `muestrario-figuras`, D144.
+  - **La fila al pie, las barras y lo que falta o sobra (24 dic; D4 de la Clase 8 de Estadística PUJ 2027-1).** Entran apagadas; sin ellas, la base queda igual.
+    - **`data-pie="Media | 7 | 7"`,** una fila de resumen, en el principal, con el estado `pie=si|no`. Si algún estado dice `pie=si`, empieza oculta (con su lugar guardado); si no, se ve desde la entrada. Sirve sin barras (un total al pie de un conteo).
+    - **`barras=<columnas>|no`,** una barra detrás de cada cifra, del largo de su valor y con una sola escala para todas las columnas nombradas (en `data-*` o en los estados); `data-tope` la fija. Valores de 0 en adelante, como número o como texto («7,5»). Las cifras de esas columnas van a la izquierda, sobre la barra.
+    - **La línea del pie.** Con el pie y las barras, desde la fila del pie sube una línea en el valor de cada columna, y su cifra queda al lado.
+    - **`diferencia=<valor>|pie|no`,** en el secundario: borde punteado, lo que le falta a la barra; lleno, lo que le sobra. Con `pie`, cada columna usa su propio valor.
+    - **`atenuar=filas|no`,** las filas al 60 %; la línea y el pie siguen al 100 %.
+    - **Anchos.** Con barras, las columnas son de ancho fijo: dé `data-anchos` (el nombre de la primera columna debe caber). Con ocho filas, «… 20 filas», pie y el estilo «a los lados», mide unos 760 px de alto; si va una nota debajo, `data-cuantas="7"`.
+    - Prueba: `muestrario-figuras`, `41-base-cadena.html`; receta `base-cadena`.
 - **Preguntas en pastillas: `<ul class="lista en-pastillas grupo">` (22 dic; antes local en la Clase 6).** Una debajo de otra, centradas, con el principal y el secundario alternados (`.un-color`, todas en el principal). `--letra-pastillas` y `--hueco-pastillas`. Prueba: `muestrario-figuras`, D143.
 - **`figure.tabla-esquema`: la ficha como tabla esquema (11 dic; GAP A y F de la Clase 3 de Estadística PUJ 2027-1; esquema de la meta).** Una banda «campo: valor» arriba y, debajo, una tabla con una fila por caso: la ficha de la variable, la tabla de operacionalización de una entrega o la tabla de especificaciones de una escala. Es HTML de solo lectura (no sale de `figure.registro`, que es para escribir números): ocupa el ancho de su caja, el texto se parte en su celda y la letra queda en 28 px.
   ```js
@@ -526,6 +549,13 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   - **Estado inicial.** `data-nombrar="no"` (las cajas y las flechas vacías, en tenue) o la lista de lo que ya tiene nombre (por defecto, todo); `data-llenar`, `data-columna` y `data-rotulo` («caja:texto; caja:texto», o una ruta a un objeto `{ caja: texto }`), `data-foco` y `data-atenuar`.
   - **Estados.** `nombrar=hecho` (suma: la caja recibe su nombre, la flecha su verbo y su rótulo); `llenar=hecho:texto` (un rótulo corto en la caja, de 26 px; el texto puede ser una ruta, `llenar=hecho:DATOS.esquemas.cadena.experimento.hecho`); `columna=hecho:texto` (el texto del caso en una columna bajo la caja, con `<br>` entre párrafos: la tabla «Paso · En el estudio» de los ejemplos); `rotulo=analizar:texto` (la segunda línea bajo el verbo, partida al largo de la flecha); `foco=` (al principal, lo demás al 60 %), `atenuar=` y `ver=`. Con `no`, el texto se quita. Se nombra una caja por su clave, su nombre o `c2`; una flecha por `f1`, su verbo («medir») o «hecho-datos»; también `cajas`, `flechas` y `todo`. Un texto con «|» va como ruta.
   - **Partes para los verbos.** `g.caja.c-<clave>` (`.nombrada`, `.en-foco`) con `rect.marco-caja`, `text.nombre-caja` y `g.rotulo-caja`; `g.columna.col-<clave>`; `g.flecha.f-<k>` (desde 1) con `path.linea-flecha`, `path.punta`, `text.verbo` y `g.rotulo-flecha`. Por ejemplo, el recinto sobre «medir»: `data-de="#cad .flecha.f-1"`.
+  - **Un dibujo en cada caja: `data-dibujos` (24 dic; D9 de la Clase 8 de Estadística PUJ 2027-1).** `dibujos: 'varillas:DATOS.distancias.distancias | cuadrado:3 | banda:3 | parte:3 7'` (uno por caja, en orden, o `varianza=cuadrado:3`), en el esquema o en `data-dibujos`. Sin él, la cadena queda igual.
+    - **Los que hay.** `varillas` (las distancias, con su signo), `cuadrado` (su lado), `banda` (la DE, a cada lado de la media) y `parte` («3 7», la parte y el todo; o «25», en %). Todos usan la misma unidad: el 3 mide lo mismo como lado, como banda y como parte. Media en el principal, dispersión en el secundario y datos en tinta.
+    - **La forma cambia:** el dibujo va en la caja, el nombre debajo y el verbo sobre la flecha, en varios renglones (`<br>` los fija). `hueco` es 200 por defecto y `data-alto-dibujo`, 150. `lineas` no cuenta.
+    - **Cuándo se dibuja.** Al nombrarse la caja (`nombrar=` o `entra=`). Si la caja anterior ya está, el dibujo viene de ella: las varillas viajan y se vuelven cuadrado, un lado se acuesta y se vuelve banda, y media banda entra en la barra. Si no, se arma en su lugar.
+    - **Otro dibujo:** `Motor.dibujoCadena('ola', ({ g, svg, u, w, h, datos }) => { …; return { entra(tl, at) {}, viene: { varillas(tl, at, { geo, dx }) {} }, geo }; }, datos => [anchoEnUnidades, altoEnUnidades])`, en un `.js` de la clase, dibujado en su estado final con el centro en (0, 0).
+  - **`entra=<cajas>` y `sale=` (24 dic).** La caja entra con la flecha que le llega, su nombre y su dibujo; lo que entra en algún estado empieza oculto (también `data-ocultas`), con su lugar guardado. `data-tono="secundario"`: el foco en el secundario.
+  - **En pequeño: `data-tamano="pequena"` (24 dic).** Una franja de 96 px de alto y unos 1440 de ancho con 4 cajas, para poner bajo el título: el dibujo en su marco, el nombre a la derecha (32 px) y flechas sin verbo. Pide `dibujos`. Con `data-foco="varianza"`, la medida en turno va encendida y las demás al 60 %. `data-hueco` (72) y `data-ancho-nombre` (215, el ancho en que se parte el nombre).
   - **JS.** `aplicar()`, `estado()`, `medidas()` (ancho, alto, caja, hueco y renglones) y el evento `cadena:cambio`. Prueba: `muestrario`, D29 y D30 (otro tema, con columnas), y `muestrario-figuras`, D61 y D62 (en el escenario, nombrada logro a logro y llena con la tabla de un segundo recorrido).
 - **`figure.barras` (11 dic; GAP B de la Clase 2 de Estadística PUJ 2027-1).** Barras de datos horizontales o verticales (`data-orientacion="vertical"`), en uno o varios paneles con la misma escala: frecuencias, porcentajes, montos, la tasa de respuesta por condición. El nombre va junto a la barra, con su detalle entre paréntesis («ExxonMobil (petróleo)»), y la cifra al final (`data-sin-cifra` la quita).
   - **Un panel.** `data-valores`, `data-nombres`, `data-detalles` y `data-claves`, o `data-barras="DATOS.tokens.barras"` (objetos `{ clave, nombre, detalle, valor, tono }`; `data-detalle="sector"` toma el detalle de otro campo).
@@ -558,6 +588,12 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
 - **`.titulo-seccion` y `.paso-titulo` con `.paso-n` (6 dic; GAP D de la Clase 15, nacen en la Clase 14).** En `motor.css`. Una `section.diapositiva.titulo-seccion` con solo su `h2` es el título grande que abre un bloque (C1), con una raya del principal encima. `<p class="paso-titulo"><span class="paso-n">Paso 1.</span> Hipótesis</p>` es el paso de un recorrido de la meta, con «Paso N.» resaltado. Prueba: `muestrario`, D27 y D28.
 - **`figure.curva` (29 nov).** Una o dos curvas de distribución con áreas que calcula el objeto: el valor *p* como área, la zona de rechazo de una o dos colas, la curva bajo H₁, la potencia y el puntaje *z*. Los atributos y estados están en la cabecera de `datos.js` (bloque «CURVA»), y el ejemplo vivo, en `muestrario-figuras/secuencias/05-curva.*` (D31 a D35). Receta: `memoria/recetas/curva-areas.md`.
 - **Valores.** Pueden ser rutas (`DATOS.nueve.residuos.0`).
+- **`.matriz` como mapa de calor (24 dic; D22 y D23 de la Clase 10 de Estadística PUJ 2027-1).** Opciones nuevas; sin ellas, la matriz es la de siempre.
+  - **La cuadrícula.** `data-diagonal="raya"` pone «—» en lugar de 1. `data-lado-columnas="escalera"` (forma inferior) escribe cada nombre de columna derecho, encima de su primera celda, sin letra inclinada ni banda abajo. `data-alto-celda` la hace más ancha que alta. Con `color=no` en algún momento, las celdas llevan línea y no sombra.
+  - **El color.** `color=signo; cascada=fuerza` llena las celdas de la más fuerte a la más débil: positivas en el principal, negativas en el secundario. `data-escala="1"` y `data-intensidad="100"`: el tono entero está en ±1 y 0,60 lleva el 60 % (por defecto, el tope es 50 %). Con `data-intensidad`, la cifra elige sola entre tinta y fondo, también en oscuro y con otra paleta.
+  - **Las cifras.** `cifras=<pares>` («autoconfianza ansiedad») muestra solo esas; `cifras=si; cascada=fila` trae las que faltan, fila por fila.
+  - **La mirada, en tinta.** `data-guia="tinta"` dibuja la elegida con dos bandas desde sus nombres; con `data-clic="si"`, el clic (o Tab y flechas) señala una celda, no avanza y dura hasta el próximo cambio de paso. `resaltar=horas anios, autoconfianza ansiedad` enmarca pares; `resaltar=edad`, la fila y la columna de una variable; lo demás baja a `--atenuado`, salvo en el PDF y el celular. `resaltar=no` lo quita.
+  - Prueba: `muestrario-figuras`, `49-matriz-color`.
 - **Estados.** `data-estados="a=…; b=… | c=…"` define uno por paso. La matriz tiene `valores`, `orden`, `color`, `cifras` y `elegir`; la nube, `par` y `franja`; el campo, `encender`, `contrastar`, `separar`, `agrupar` y los del 11 dic (abajo).
 - **El campo en 3D, con posiciones, lados, caída, recinto y flecha (11 dic; GAP D de la Clase 2 de Estadística PUJ 2027-1).** Los atributos y estados completos están en la cabecera de `datos.js` (bloque «CAMPO»), y el ejemplo vivo, en `muestrario` (D33 a D35).
   ```html
@@ -603,6 +639,24 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
 - **Perilla.** `<div class="perilla" data-de data-a data-salto data-valor data-tutorial="0,5; 0,8">`: deslizador, o selector con `<button data-valor>`. Con el **tutorial tácito** se mueve sola en un paso por valor y después queda libre. La figura la escucha con `Motor.perilla.escuchar(fig, fn)` o con el evento `motor:perilla`.
 - **Frase viva.** `<span data-vivo="100 * normal(v)">` o `Motor.vivo('nombre', fn)`.
 - **Arrastre.** `.arrastre` con `.ficha` (`data-va="#zona"`; con dos zonas, la ficha es la ambigua) y `.zona`: imán, «Ver propuesta» (o `data-propuesta` como paso) y «Empezar de nuevo». Funciona con ratón y con dedo, y soltar no avanza. **`data-comprobar="si"` (22 dic):** al soltarla en la zona de su `data-va`, la ficha queda en verde con ✓ y ya no se mueve; en otra zona, en rojo con ✕, y vuelve a los 0,9 s (también en las fichas de un SVG). `motor:ficha` trae `detail.acierto`. La propuesta va sin color. Una segunda fila que parte de la primera es un segundo `.arrastre` ubicado encima. Prueba: `muestrario-figuras`, D142.
+- **Arrastre: tocar, camino y fichas que se encogen (25 dic 2026; Clase 5 de Estadística PUJ 2027-1, D2 y D18).** Todo se suma con atributos; sin ellos, `.arrastre` queda igual.
+  - **`data-tocar="si"`:** tocar una ficha la lleva a la zona de su `data-va`, además de arrastrarla. Sin `data-comprobar` no hay error: soltarla en cualquier zona también la lleva a la suya. El paso de `data-propuesta` lleva las que falten, una detrás de otra.
+  - **`.zonas.camino`:** los lugares en una fila, unidos por un trazo, con `<p class="punta">` en los extremos y su número en `<span class="rotulo-zona">1</span>`. Las fichas miden lo que un lugar y empiezan debajo de ellos.
+  - **`data-corta="210 → 21"` en una ficha:** dentro de una zona se encoge a ese renglón, y su lugar en la bandeja no se cierra. En la zona, cada una tiene un lugar fijo. Si el renglón no cabe, avisa.
+  - **En la zona:** `data-ancho="2"` (dos partes del ancho) y `data-columnas="2"`. El título y su texto van en `<div class="rotulo-zona"><h3>…</h3><p>…</p></div>`.
+  - **`data-bandeja-en="arriba|abajo"`:** la bandeja a todo el ancho, con `--columnas-bandeja` (4), `--aire-bandeja` (32px) y `--alto-zona`.
+  - **Teclado** (con `data-tocar` o `data-corta`): Tab llega a la ficha. Con `data-tocar`, Intro o espacio la lleva; sin él, Intro la toma, las flechas eligen la zona, Intro la suelta y Escape la deja.
+  - **Prueba:** `muestrario-figuras`, `54-arrastre-tocar`.
+- **Arrastre con personas, por turnos (25 dic 2026; Clase 11 de Estadística PUJ 2027-1, D7).** `data-persona="si"`: personas de pie que pasan al frente de a una, muestran su ficha en grande y caminan a uno de los lugares. Es una función aparte (`arrastrePersonas`): no usa `.ficha` ni `.zona`, y los demás arrastres no cambian.
+  - **Datos.** `data-personas="DATOS.criterios"`: `{ personas: [{ nombre, edad, ficha, va, porque }], lugares: [{ clave, nombre, regla }] }`. Cada frase de `ficha` va en su renglón; `edad` y `porque` pueden faltar. El HTML lo arma el motor.
+  - **Hijos opcionales.** `.ap-def[data-lugar="<clave>"]` (la definición que baja y se vuelve la regla de ese lugar), `.ap-pregunta` (mientras nadie está al frente) y `.ap-cierre` (la idea final).
+  - **Pasos,** en orden o donde diga `data-pasos-en="1 2 3 …"`: las definiciones se vuelven los lugares (solo con `.ap-def`), la primera persona al frente, un paso por persona (camina ella y pasa la que sigue) y el foco (`data-foco="inclusion excluye"`) con el cierre. Con 8 personas, definiciones y foco son 11.
+  - **A mano.** Tocar un lugar responde por quien está al frente; también se la arrastra, o Tab e Intro. Con `data-comprobar="si"`, si acierta camina hasta allá, en verde con ✓, y la banda dice el lugar y el porqué; si no, ✕ en rojo y vuelve. Sin `data-comprobar` va al lugar que se diga, sin signo, y el paso la lleva al suyo. El clic siguiente la lleva si no ha ido y, si ya fue, solo trae a la próxima.
+  - **El ✓** acompaña a la última que llegó y se quita en el paso siguiente, para que no se lea como «entra».
+  - **Otros.** `data-alto` (778; tres personas por lugar piden eso con el título en un renglón), `data-detalle-en="#panel"` (la ficha se lee en otro elemento, con `position: relative`). `data-turnos="si"` se escribe por claridad: con personas siempre hay turnos. Va en `.diapositiva.arriba`.
+  - **JS.** `Motor.arrastre.de(el)` da `{ estado(), responder('<clave>'), reiniciar() }`; el evento `motor:ficha` trae `detail.persona`, `zona` y `acierto`.
+  - **PDF y celular:** los lugares llenos, con edad, ficha y porqué de cada una, y el cierre arriba. Las definiciones no salen: su regla tiene que bastar.
+  - **Prueba:** `muestrario-figuras`, `60-arrastre-personas`.
 - **Regla de lo hecho a mano.** Lo que el docente mueve dura hasta el próximo cambio de paso. Al avanzar vuelve al estado del paso; al retroceder se reconstruye.
 - **Registro en vivo (11 dic; GAP C de la Clase 2 de Estadística PUJ 2027-1).** Una tabla de casillas numéricas que el docente llena con el teclado sin que la diapositiva avance: el conteo a mano alzada, las monedas de una simulación, las respuestas del grupo.
   ```html
@@ -666,6 +720,107 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
 - **`motor:mostrado`.** No sale en el PDF ni en el celular.
 - **La cámara.** Agranda también trazos y rótulos.
 
+- **`figure.abanico`: una línea por persona entre dos momentos (24 dic; D22 de la Clase 8 de Estadística PUJ 2027-1).** Dos columnas de puntos (Antes y Después) sobre un eje vertical común, una línea que une a cada persona, la media como línea gruesa (principal) y la banda de ±1 DE (*N* − 1) por fuera de cada columna (secundario). Para la t de muestras relacionadas y cualquier antes y después.
+  ```html
+  <figure class="abanico" id="ab" data-pares="DATOS.intervencion.pares" data-nombres="Antes | Después" data-dominio="0 21" data-marcas="0 4 8 12 16 20" data-eje="Puntaje de ansiedad"
+          data-ver="antes" data-estados="ver=si; bandas=si | resaltar=bajan > suben | resaltar=no" data-pasos-en="1 2 3"></figure>
+  ```
+  - **Datos.** `data-pares`, una fila `[antes, después]` por persona (ruta, JSON o «10 7; 11 12»). La media y la DE las calcula la figura. `data-nombres` («Antes | Después»), `data-dominio`, `data-marcas` y `data-eje`. `data-decimales` (de la DE, 2) y `data-decimales-media` (0 si las dos medias son enteras; si no, 2). `data-rotulo-media` («M») y `data-rotulo-de` («DE»).
+  - **Tamaño.** `data-ancho` (840) y `data-alto` (740) son los del dibujo entero; `data-radio` (10), `data-letra` (letra mínima) y `data-atenuado` (.14, lo no señalado). En media diapositiva sirven los de siempre.
+  - **Estados** (también como `data-*`, para el inicial). `ver=antes|si`; `unir=si|no`; `media=si|no`; `bandas=si|no` (con `ver=antes`, solo la primera); `resaltar=bajan|suben|iguales|no` o personas por su lugar en los datos («3 7»); `cifras=si|no` (la M y la DE, bajo cada columna). Al comienzo todo se ve, menos las bandas.
+  - **CONECTAR.** De `ver=antes` a `ver=si`, cada persona viaja a Después y deja su línea. Con `unir=no`, viaja sin línea; `unir=si` la dibuja después.
+  - **SEÑALAR por turnos.** `resaltar=bajan > suben` señala un grupo, espera 1,4 s y pasa al otro en el mismo clic; el estado que queda es el último.
+  - **Cuidado.** Con `ver=antes` y `media=si`, la línea y la cifra de la media ya llegan a Después: si las medias son distintas y no se quiere adelantar, `data-media="no"`. Los repetidos se separan en horizontal: la distancia a los lados no es un dato.
+  - **JavaScript.** `Motor.controlador(fig)`: `aplicar(estado)`, `estado()`, `calculo()` (n, media, DE, mínimo y máximo de cada momento, y cuántos bajan, suben o siguen igual) y `medidas()`. Evento `abanico:cambio`.
+- **`figure.posicion`: la fila de personas que se vuelve caja (24 dic; Clase 9 de Estadística PUJ 2027-1).** Las personas caminan a su orden, bajan y se vuelven puntos sobre la recta, reciben los cortes y la llave del RIC, y la llave se cierra: es la caja. También cien personas por su lugar, con 4, 10 y 100 partes. Para comparar formas de varias distribuciones o medias va `figure.grupos`.
+  ```html
+  <figure class="posicion" id="p" data-valores="DATOS.deportistas.bruto" data-colores="DATOS.esquemas.coloresPosicion" data-dominio="7 32" data-marcas="8 12 16 20 24 28 32" data-eje="Ansiedad"
+          data-vista="bruto" data-puntaje="si" data-estados="vista=fila | vista=recta | cortes=mediana | cortes=cuartiles | ric=si | partes=caja | cortes=no; partes=caja mediana bigotes; ric=no | partes=caja mediana bigotes atipicos"></figure>
+  ```
+  - **Datos.** `data-valores` (una lista, o «eps=…; particular=…» para separar por grupo) o `data-lugares="100"` (personas sin puntaje). Cada persona se nombra por su lugar en la lista, desde 1. Cuartiles tipo 7 y límites a 1,5 × RIC.
+  - **Dibujo.** `data-ancho` (940; 1640 con lugares), `data-alto` (si falta, el que pide el contenido; si sobra, se centra), `data-dominio`, `data-marcas` (`no` quita los números), `data-eje`, `data-nombres`, `data-decimales` (mínimo), `data-radio` (15, máximo), `data-alto-persona` (280, máximo), `data-letra`. `data-colores`: `mediana`, `mitad`, `caso`, `datos`. `data-reserva="ric rango tramos"` guarda el lugar de lo que esta figura no usa, para que quede igual a la de otra diapositiva.
+  - **Estados** (también como `data-*`, para el inicial). Son absolutos y todo se puede quitar con `no`.
+    - `vista=bruto|fila|recta` · `puntaje=si` (la cifra a los pies y el número encima) · `personas=no` (se retiran los puntos y la caja crece).
+    - `cortes=mediana|cuartiles` (con la caja puesta se recogen en ella y quedan los rótulos). Con lugares, `cortes=4|10|100|perilla` y `numeros=si` (del 1 al 9, solo con 10 partes).
+    - `tramos=si` (cuatro barras con su cuenta) · `ric=si` (la llave) · `rango=si` (bajo el eje).
+    - `partes=` lista de `caja mediana limites bigotes atipicos`, o `si`. Los límites llevan su cota «1,5 × RIC» hasta que entran los bigotes. El atípico sube y deja su hueco en la fila. `rotular=si` nombra las partes; `cuartos=si`, «25 %» en cada una.
+    - `resaltar=mitad`, `tramo:4`, `corte:8`, `parte:mediana`, `persona:12` o lugares en el orden (`1-10 91-100`).
+    - `persona=81` (en el color del caso) · `cuenta=si` (enciende a quienes quedan por debajo; `data-rotulo-cuenta="# por debajo"`, o `no`).
+    - `valor=4:22` (esa persona viaja y todo se recalcula en cada cuadro) o `valor=15:66>92` (dos paradas en el mismo clic).
+    - `separar=si` (una fila por grupo; la caja se parte en dos) · `reglas=2 4 10 100` y `guia=libre|75` (con lugares).
+  - **A mano.** `arrastrar=4` (aro; `data-limites`, `data-paso-arrastre`) y `guia=libre` duran hasta el próximo paso. `marcar=si` (tocar personas), `apuesta=mediana` (`data-apuesta-en`, `data-rotulo-apuesta`; libre hasta que se ve la mediana; no sale en el PDF) y `armar=si` duran mientras se avanza. Todo funciona con ratón, dedo y flechas, y nada avanza la clase.
+  - **Armar la caja.** `armar=si` pone cuatro piezas a la derecha (`data-ancho-bandeja`, 280): la caja se mueve entera o por sus bordes, con imán a `data-paso-arrastre`. Al soltar, verde con ✓ o rojo con ✕. `comprobar=caja mediana bigotes atipicos` lleva cada una a su lugar (los del cálculo, o `data-correctos="DATOS.mano.correctos"`).
+  - **Frase viva.** `data-frases` (`{ centro, alto, bajo, lejos }`) y `data-frase-en="#id"`: dónde queda quien se mueve, según los demás. `data-figura="15"` la dibuja de cuerpo entero sobre la recta.
+  - **Perilla y lecturas.** `cortes=perilla` sigue a una `.perilla` con los botones 4, 10 y 100 (`data-perilla`). `data-lecturas` (`{ "4": [texto], … }`) escribe el nombre del lugar sobre la persona. `data-textos-reglas` (por defecto `DATOS.percentiles.reglas`).
+  - **JavaScript.** `aplicar(estado)`, `estado()`, `calculo()` (q1, md, q3, ric, límites, bigotes, atípicos y n, del total y por grupo; persona, valor y zona) y `medidas()`. Evento `posicion:cambio`.
+  - **Cuidado.** `ric=si` y `partes=caja` juntos: la llave se cierra. Si no hay llave, la caja cae desde arriba. Con más de 15 repetidos los puntos quedan pequeños: dé más `data-alto`.
+- **`figure.cajas`: cajas verticales que se transforman y se arman (24 dic; Clase 9 de Estadística PUJ 2027-1).** Varias cajas sobre un mismo eje, con sus personas al lado, que pasan de un caso a otro con botones; con controles, el curso las arma y la figura reconoce cada reto.
+  ```html
+  <figure class="cajas" data-paneles="DATOS.paneles" data-colores="DATOS.esquemas.coloresPosicion" data-botones="#tabla" data-estados="caso=central | caso=variabilidad"></figure>
+  <figure class="cajas" data-paneles="DATOS.paneles" data-retos="#retos" data-controles="si" data-estados="reto=central | reto=variabilidad | reto=libre"></figure>
+  ```
+  - **Datos.** `data-valores="A=…; B=…"`, o `data-paneles`: `patron`, `salen`, `iguales`, `casos`, `retos` y `controles` (`[de, a, paso]` de centro, variación y atípicos). Cada caja es `[centro, variación, atípicos]` y su RIC es 2 × variación.
+  - **Dibujo.** `data-ancho` (940), `data-alto` (740; con controles, 740 o más), `data-dominio`, `data-marcas`, `data-eje`, `data-nombres` (`no` los quita), `data-ancho-caja` (150, máximo), `data-centros="300 500 700"` (el centro de cada caja en px del dibujo, para ponerla sobre su columna).
+  - **Estados.** `caso=<clave>|iguales` · `reto=<clave>|libre|no` · `partes=` (como en `figure.posicion`) · `puntos=si|no` · `resaltar=A|no` · `controles=si|no`.
+  - **Botones.** Dentro de `data-botones`, cada `[data-caso]` (una fila de tabla, un `li`) es un botón con clic, Enter y `aria-pressed`. Tocarlo no avanza; dura hasta el próximo paso.
+  - **Retos.** Dentro de `data-retos`, cada `[data-reto]` recibe «?» y, al lograrse, ✓ y en pequeño lo que armó el curso. `ul.retos-caja` da el aspecto; `p.que-lograr` se ve con el reto en turno y `p.que-se-mueve` con `data-logro="<clave>"`, al lograrlo o al pasar al siguiente. Lo logrado dura mientras se avanza; volver un paso lo borra. En el PDF salen los casos.
+  - **Reglas.** «mediana C > A; max A > mediana B; atipicos C >= 1»: `mediana`, `ric`, `q1`, `q3`, `max`, `min` o `atipicos`, con `>`, `>=`, `=`, `<` o `<=`.
+  - **A mano.** Botones − y + (60 px) bajo cada caja; la caja también se arrastra en vertical, o con flechas, para mover su centro.
+  - **JavaScript.** `aplicar`, `estado`, `calculo()` (por caja, y `cajas`, `reto`, `logrados`), `cumple(regla, cajas)` y `medidas()`. Eventos `cajas:reto` (`{ clave, logrado }`) y `cajas:cambio`.
+- **`figure.base-datos`: la pregunta que se vuelve base (25 dic; Clase 5 de Estadística PUJ 2027-1).** Un solo dibujo de principio a fin: la pregunta escrita, sus partes que se desprenden como tarjetas, las tarjetas que toman papel (X o Y), que se ponen en fila y que bajan a ser los encabezados de una tabla, y las personas que entran como filas. **La tarjeta y el encabezado son el mismo elemento.** `figure.base-bruto` sigue para mostrar una tabla de solo lectura.
+  - **Medidas.** Se dibuja en px del lienzo: `data-ancho` (1640) por `data-alto` (750), con letra de 34. **No se escala con su caja:** en un escenario, la diapositiva lleva `data-escenario="140 230 1640 750"` aunque su composición sea C2, C4 o C5, y el lado del texto se deja libre con `zona=derecha`. En pequeño, se le da su ancho real (`data-ancho="600"`) y menos columnas.
+  - **Datos.** `data-base` (`DATOS.base`: `columnas`, `filas`, `ventana`), `data-pregunta` (`DATOS.pregunta`: `texto`, `segunda`, `papeles`, `papelesSegunda`, `tarjetas`, `sale`), `data-preguntas`, `data-tipos`, `data-persona` y `data-datos`, para otra tabla: `{ columnas, filas, total, hueco }`, la hoja con problemas (`mal`, `bien`, `problemas`), la lista de `problemas` con sus filas, `{ texto }`, `{ tarjetas, papeles }` o `{ valores, cual }`. En el texto, `{x:}` y `{y:}` toman el color de su papel, `{u:}` va subrayado y `{a:}` queda en tinta. `data-papeles="mascota=x; s1-s5=y"` cambia los colores.
+  - **Al entrar.** `data-vista`, `data-tipo`, `data-columnas`, `data-filas` y `data-inicial`, que se escribe como un estado (`data-inicial="tarjetas=todas; datos=llego"`). `data-entrada="quieta"`: aparece ya puesta, para seguir donde quedó en otra diapositiva.
+  - **`vista=pregunta`:** `marcar=partes` (tocar una parte la subraya) · `desprender=x|y|xy|no` · `items=si|no` (de la tarjeta de la suma salen los ítems) · `suma=1|5|no` (la casilla de cada ítem y el total) · `rodear=a|no` · `tam=<px>`.
+  - **`vista=papeles`:** `papel=x:mascota y:soledad|no` · `pregunta=principal|segunda|no` · `arrastrar=papeles` (arrastrar, o tocar la tarjeta y después el lugar) · `zona=derecha|todo|<x ancho>`. El color es del lugar.
+  - **`vista=tarjetas`:** `tarjetas=<claves>|todas` (las demás dejan su hueco) · `rotular=<claves>:<texto> / <claves>:<texto>` · `eligen=<una o dos>` con `escribir=si` (se escriben la pregunta, el tipo y su dibujo) · `elegir=si` (el curso elige; «Ver la pregunta», o la tecla de avanzar, la escribe). Si la figura usa `eligen` o `elegir`, las tarjetas van en tinta hasta que haya pregunta (`color=papeles` lo cambia).
+  - **`vista=tabla`:** `columnas=<claves>|todas|no` (`s1-s5` vale) · `tarjetas=` (las que siguen arriba, en la fila) · `contar=columnas` · `punteada=soledad` · `filas=<ids>|vacias:4|ventana|todas|problemas|no` · `foco=fila:2:<rótulo>|columna:mascota:<rótulo>|no` · `celda=21:genero 45:minutos|no`, con `rotulo=` · `leer=si` (tocar una celda abre su línea del libro) · `valores=palabras|palabras:21|codigos` · `datos=llego|limpia` (las mismas celdas, de la base revisada a como llegó) · `dictar=inicio|<columna>|<col>+<col>|items|escritos|no` · `buscar=si` y `señalar=faltan` · `calcular=1 2 3|todas|no` · `medidas=si` (el tipo de medida bajo cada nombre, dentro de su columna: en una estrecha baja hasta 26 px; el id lleva «—») · `encender=<claves>|no` · `valor=3:estrato:vacio` · `inclinar=paso` (se recuesta y vuelve en el mismo paso) o `si` (queda recostada: solo como textura) · `marco=si` · `y=<px>` · `alto-fila=<px>` · `estirar=<veces>`. `recorrido=si` va de la pregunta a la base en unos 8 s y termina en el estado que se escriba con él.
+  - **Las demás vistas:** `tipo` (`tipo=describir|comparar|relacionar`) · `hoja` (`corregir=tocar|1…6`) · `celdas` (`valor=3:0|3:vacio`) · `libro` (`libro=mascota`).
+  - **Lo que escribe fuera de ella.** `data-cuenta="#a"` («3 de 8») y `data-escribe="#b"` («id 12 · edad: Un valor imposible»), al buscar problemas; al salir vuelve el texto que tenían. El texto más largo pide un renglón a todo el ancho, no el lado del título. `data-reglas="#lista"`: en la hoja, cada `li` aparece con su corrección. `data-acepta="49=mascota tipo_mascota minutos"`: otras celdas que valen por un problema.
+  - **A mano.** Con ratón, dedo o teclado (Tab, Intro y, en la tabla, las flechas; Esc suelta). Se deshace al cambiar de paso, salvo dos cosas que pasan al paso siguiente cuando se avanza en vivo: lo que el curso encontró, para `señalar=faltan`, y lo corregido en la hoja.
+  - **Eventos y JS.** `base:elige {claves, tipo}` · `base:papel {tarjeta, papel, acierto}` · `base:busca {encontrados, problema}` · `base:corrige {regla}` · `base:dicta {columna, acierto}`. `Motor.controlador(fig)`: `aplicar('…')`, `estado()`, `aMano()`, `respuestas()`.
+  - **Prueba:** `muestrario-figuras/secuencias/51-base-tarjetas.html`, `52-base-tabla.html` y `53-base-revisar.html`.
+- **`figure.dispersion`: la nube que evoluciona (24 dic; Clase 10 de Estadística PUJ 2027-1).** Una persona por punto: de pie con sus dos datos, un hilo entre dos histogramas o un punto en el plano, con medias, cuadrantes, lo que empuja cada persona, recta, histogramas en los bordes, puestos y puntos que se arrastran con *r* y ρ vivos. Cada eje tiene su escala. `.nube` sigue para una nube con recta y franjas en escala común. Se enlaza con la regla de −1 a 1 (`figure.decision` con `data-formas`, abajo).
+  ```html
+  <!-- las personas caminan a su lugar, se vuelven puntos y empujan -->
+  <figure class="dispersion" data-x="DATOS.sueno.x" data-y="DATOS.sueno.y" data-ejes="DATOS.sueno.ejes" data-barajas="DATOS.sueno.barajas" data-colores="DATOS.esquemas.coloresCorrelacion" data-alto="540" data-camino="no" data-columnas="-690 80 600 560"
+          data-estados="quien=1-9; camino=x; caso=10 | camino=si | marcar=plano | marcar=no; quien=todas; guias=10 | guias=no; caso=no; medias=si | cuadrantes=si | empuje=rectangulos | empuje=columnas | parejas=1"></figure>
+  <!-- una base, de un par a otro -->
+  <figure class="dispersion" data-base="DATOS.deportes" data-par="horas autoconfianza" data-puntos="no" data-estados="puntos=si | ejes=ansiedad autoconfianza | par=ansiedad autoconfianza"></figure>
+  ```
+  - **Datos (uno).** `data-x` y `data-y` · `data-puntos` (lista de pares) · `data-base` (`claves`, `puntos`, `ejes`) con `data-par` · `data-simulada` (columna `x` y una por *r*: `n057`, `p000`, `p091`; entre dos se interpola). `data-llega="4 5"` agrega una persona al final; `data-ocultos="12"` la guarda hasta `entra=12`. Las personas se nombran por su lugar, desde 1 (`1-9`, `42 129 160`, `todas`).
+  - **Ejes.** `data-ejes` = `{ x, y }`, cada uno `{ nombre, dominio, marcas, desde, clase }` (`desde` y `clase`, del histograma); `data-ejes-puestos`; `data-dominio="0 10"` para los dos, sin marcas. El nombre de Y va arriba, y con bordes, al lado (`data-nombre-y="lado"`).
+  - **Dibujo.** `data-ancho` (940), `data-alto` (750; 540 con la regla debajo), `data-radio`, `data-colores`, `data-recta-larga="si"` (la recta cruza todo el plano), `data-rotulo-media`, `-tope`, `-area`, `-favor`, `-contra`. `data-columnas="x y ancho alto"`, en unidades del dibujo, pone las dos columnas; puede ir con x negativa, sobre la otra mitad de la diapositiva. `data-reserva="medias bordes"` guarda el lugar de lo que la figura no usa, para que el plano mida lo mismo que en otra diapositiva.
+  - **Estados: la vista.** `vista=bruto|hilos|plano` · `datos=no|x|xy` (las filas a los pies) · `hilos=si|no` · `parejas=suyas|1|2…` · `camino=no|x|si` y `quien=` (los demás esperan de pie en una franja de unos 160 px debajo de `data-alto`) · `ejes=a b` (cambia el eje; los puntos, quietos al 30 %) y `par=a b` (viajan) · `puntos=si|no` · `r=0,6|regla` (simulada) · `entra=` y `sale=` · `rotulo=texto|no` · `ver=si|no`.
+  - **Estados: lo que se agrega.** `medias=` · `cuadrantes=no|favor|si` · `empuje=no|rectangulos|columnas` · `recta=` · `linea=` (la de `data-linea`) · `bordes=` · `puestos=no|rotulos|si` · `guias=10|no` · `caso=<personas>|no` (aro) · `resaltar=borde:x|borde:y|<personas>|no`.
+  - **Estados: a mano.** `marcar=si` (tocar personas) o `plano` (una cruz) · `trazar=si` (trazo libre) · `arrastrar=12|todas|no` · `punto=12:14 14` · `reto=<clave>|libre|no`. Ratón, dedo y flechas (Mayús, más rápido); el trazo libre no tiene teclado. Lo arrastrado vuelve al cambiar de paso; la cruz y el trazo se quedan mientras su estado siga.
+  - **Retos.** `data-retos` (`clave`, `nombre`, `logro`, `min`, `max`, `sinUna`, `ejemplo`) y `data-retos-en="#id"`, un `<div>` vacío donde la figura pone un botón por reto. Al lograrlo, verde, ✓ y la nube en pequeño, que se conservan al salir y volver. Con `sinUna`, aro en esa persona y «Sin ella: *r* = …». En el PDF salen los ejemplos.
+  - **Las columnas.** Todos los rectángulos pasan a la misma escala, así que sus áreas se comparan entre sí. La raya del tope es √(Sxx·Syy): la columna hacia 1 menos la otra, sobre el tope, es *r*.
+  - **JavaScript.** `aplicar`, `estado`, `calculo()` (`r`, `rho`, `n`, `medias`, `favor` y `contra` con `personas` y `suma`, `tope`, `cruces`, `personas`, `reto`, `logrado`, `logrados`, `sinUna: { persona, r }`), `vivo()` (*r* y ρ en este cuadro), `poner(persona, x, y)`, `reto(clave)`, `siguienteReto()`, `olvidar()`, `medidas()`. Eventos `dispersion:cambio` (`{ r, rho, n, final }`) y `dispersion:reto` (`{ clave, logrado }`).
+- **`figure.poblacion`: mil personas que no cambian de lugar y de donde sale cada muestra (25 dic; Clase 11 de Estadística PUJ 2027-1).** Un punto por persona, en franjas (facultades) y cuadros de 5 × 5 (cursos). El sorteo salta de persona en persona, las elegidas se encienden con el principal, una copia de cada una baja a la regla de 0 a 100 y la media, un triángulo, busca su equilibrio junto a μ. En vivo los puntos van en un canvas; en el PDF y el celular, en SVG. Ejemplo vivo: `muestrario-figuras/secuencias/56-poblacion-tecnicas`, `57-poblacion-vistas` y `58-poblacion-tamano`.
+  - **Datos.** `data-datos` (`DATOS.poblacion`: `mu`, `motivacion`, un valor de 0 a 100 por persona, y `facultades` con `clave`, `nombre`, `n` y `cursos`) y `data-tecnicas` (`DATOS.tecnicas`: por técnica, `orden`, y según el caso `cursos`, `llegan`, `olas`, `pares` y `mini`). Son los valores por defecto. `data-inicial="tono=tinta"` es el estado con que entra. Las medias se calculan de los datos.
+  - **Tamaño.** El campo mide 1060 × 750 y pide esa caja, para que la letra quede en 34. En un escenario: `data-composicion="C4" style="--capa-c4: 520px; --esc-hueco: 60px"` en cada diapositiva. Suelta, en `left: 720px; top: 230px; width: 1060px`: así cada persona cae en el mismo lugar que en el escenario. Queda libre x > 660, y de 230 a 420 (junto a las dos últimas facultades).
+  - **Vista `campo`** (la de siempre). Los estados se suman; `reposo=si` quita la técnica y deja la regla, μ, los nombres y el tono.
+    - *La base:* `entra=uno|curso|facultad|si` (se aleja como una cámara, con contador; `data-unidad="estudiantes"`) · `nombres=` · `tono=no|tinta|motivacion|motivacion:medio` · `regla=si` · `mu=si` · `repartir=si` (los mil caen a su valor y vuelven; con `queda` se quedan hasta `repartir=no`). `data-campo="no"` deja solo la regla, para un uso pequeño.
+    - *La técnica:* `separar=facultades|cursos` · `sorteo=simple:3` (tres, despacio y con su número) y `sorteo=simple` (las demás) · `sorteo=estratificado` (cinco sorteos a la vez) · `sorteo=conglomerados` (el marco recorre cursos) · `puerta=si; caminar=biblioteca` y `sorteo=conveniencia` (no hay sorteo: se encienden los cien primeros) · `abrir=salud; olas=1`, `olas=2`, `olas=5` (las que falten corren seguidas; solo se ven las líneas de la última) · `abrir=no`.
+    - *El resultado:* `baja=si; media=si; tramo=si` (en un clic van en ese orden) · `conteo=si|<facultades>` · `foco=<facultades>|nombres|cursos|cursos:<facultad>|claros` (`claros`: aro de tinta en quienes no caminaron y tienen menos de 50).
+    - *Quién falta:* `faltan=biblioteca` (quienes no van, solo con su borde) · `contestan=DATOS.faltan.azar` (`ids` y `contestan`).
+  - **`data-vista="muestras"`** (`data-muestras`): la población en pequeño y sus muestras. `baja=A B` · `ordenar=si` (por facultad) · `foco=poblacion A`.
+  - **`data-vista="medias"`**: una fila por técnica, con su dibujo. `dominio=50-75` (parte de 0 a 100 y se acerca; `data-nombre-eje` sale al acercarse) · `medias=simple bola|si` · `foco=` · `flecha=si`.
+  - **`data-vista="tamano"`** (`data-muestras="DATOS.tamano"`): dos muestras que crecen, con un solo μ. `n=0…400` toma las primeras *n* de cada lista y pasa por los tamaños intermedios de `n`; la media que se lee es la de quienes ya cayeron. `foco=medias`. Con `data-perilla="#id"`, los pasos los da `n=` y la perilla manda solo a mano: escriba los mismos pasos en las dos (`data-pasos-en="1 2 3 4"` en la figura y `data-pasos="1; 2; 3; 4"` en la perilla).
+  - **`data-vista="circulos"`** (`data-circulos`: una lista, del más grande al más pequeño, o un objeto con `cerrar`, `abrir` y `casos`). `circulos=1…4` los cierra; `abrir=1…4` los abre, punteados; `caso=lunes`; `llega=si` llena la línea hasta donde se generaliza; `tocar=si` deja marcar un círculo o su nombre (ratón, dedo y teclado; se deshace al cambiar de paso; evento `motor:circulo`). `data-nombres="no"` para un uso pequeño.
+  - **`data-vista="mini"`** con `data-tecnica="bola"` y, si se quiere, `data-nombre="si"`: el dibujo pequeño, sin pasos.
+  - **Desde JavaScript.** `Motor.controlador(fig).muestra()` da a quiénes encendió, cuántos por facultad y su media.
+- **`figure.decision` con `data-formas`: la regla de −1 a 1 (24 dic; Clase 10 de Estadística PUJ 2027-1).** Un marcador por coeficiente, con su forma y el color de su signo. Sin `data-formas`, la recta de decisión es la de siempre.
+  ```html
+  <figure class="decision" data-caja="0 75 100 25" data-esquema="DATOS.esquemas.reglaCorrelacion" data-colores="DATOS.esquemas.coloresCorrelacion" data-tonos-puntos="r=signo; rho=signo; apuesta=tinta" data-puntos="r=0; apuesta=0" data-enlace="#nube" data-seguir="no"
+          data-estados="entra=apuesta; arrastrar=apuesta | arrastrar=no; entra=r; r=0,91 | sale=apuesta; arrastrar=r"></figure>
+  ```
+  - **Atributos.** `data-puntos` (cada punto con su valor) · `data-formas="r=triangulo; rho=rombo; apuesta=raya"` (`todos=` para todos) · `data-rotulos-puntos` · `data-tonos-puntos` (`signo`, el valor por defecto: tinta si |v| < 0,10; `principal`, `secundario`, `tinta`) · `data-sin-cifra` · `data-marcas` · `data-letra` · `data-degradado="signo"` (la escala de color). *r* se rotula abajo; ρ y la apuesta, arriba, con su guía.
+  - **Estados.** `<punto>=valor` · `entra=` · `sale=` · `atenuar=` · `realzar=` · `arrastrar=<punto>|no` · `seguir=r rho|no` · `tramos=si` (de cada punto a 0, debajo) · `ver=`.
+  - **El enlace va en los dos sentidos.** Con `data-enlace="#nube"`, `r` y `rho` siguen a la nube; un valor escrito (`r=0`) deja de seguir y `seguir=r` vuelve. Con la nube en `r=regla`, la nube sigue al marcador. Con dos nubes (`#gente #sim`), se sigue a la primera.
+  - **A mano.** *r* vuelve al cambiar de paso; la apuesta (`raya`) se queda donde el curso la puso.
+  - **JavaScript.** `aplicar`, `estado`, `calculo().puntos`, `poner(punto, valor)`, `escuchar(fn)`, `medidas()`. Eventos `motor:perilla` y `decision:cambio`.
 - **`figure.fila`: la fila de datos de una persona (12 dic; cosecha de la Clase 2 de Estadística PUJ 2027-1, D16).** Grupos de casillas, cada uno con su rótulo: las horas de sueño y un 1 o un 0 por secuencia, o las respuestas a los ítems de cada subescala. Sirve para enseñar la matriz de datos (una fila por persona).
   ```html
   <figure class="fila" id="f" data-valores="DATOS.experimento.filas[0]" data-rotulo="Datos de ejemplo"
@@ -677,6 +832,44 @@ Cuatro módulos que salieron de los GAP del taller de AFE. Cada uno documenta to
   - **Estados.** `entra=<grupos>|todos` (APARECER: el rótulo y las casillas en cascada; lo que entra en un estado empieza oculto, y `data-ocultos` también), `sale=`, `foco=<grupos>|no` (el borde y la cifra en el principal y lo demás al 60 %, como SEÑALAR), `atenuar=`, `recuadro=<grupos>|todos|no` (un marco en el principal que se dibuja, como CONTENER; `data-margen-recuadro`, 10) y `ver=`.
   - **Partes.** `g.grupo.g-<clave>` con `text.rotulo-grupo` y `g.casilla.c-<n>` (`rect.marco-casilla`, `text.valor-casilla`), `text.rotulo-ejemplo` y `rect.recuadro-fila`. `Motor.controlador(fig)` da `aplicar`, `estado()` y `medidas()`; evento `fila:cambio`.
   - **Prueba.** `muestrario-figuras`, `19-cosecha-clase2` (D2, una escala con dos subescalas, y D3, en un renglón).
+
+## Quiz de una pregunta por vez (`.quiz`; 24 dic, Clase 9 de Estadística PUJ 2027-1)
+
+Preguntas de opciones, de a una, cada una con su figura. Nació local en las clases 7 y 8; se arma sobre `.tarjetas`, que no cambia.
+
+```html
+<section class="diapositiva arriba" id="cierre-quiz" data-composicion="C2">
+  <h2>Quiz</h2>
+  <div class="quiz" data-quiz="DATOS.quiz" data-preguntas="p1 p2 p3">
+    <figure class="grupos" data-pregunta="p1" … data-estados="bandas=si"></figure>
+    <div data-pregunta="p2"><p class="q-nombre"><b>Horas de sueño</b> por jornada</p><figure class="tabla-esquema q-tabla" …></figure></div>
+    <p class="q-formula" data-pregunta="p3">CV = …</p>
+  </div>
+</section>
+```
+
+- **Datos.** Por pregunta, `{ lista: [{ pregunta, va, razon, retro }], botones: [{ clave, texto }] }`, como `.tarjetas`, o la forma corta `{ pregunta, opciones: ['La media', { texto, retro }, 'La moda'], va: 3, razon }`. `va` es la clave de la correcta (en la forma corta, su número). Sin `data-preguntas`, van todas las que haya en los datos; lo demás (`cajas`, `tabla`) se ignora.
+- **Explicar una opción incorrecta.** `retro: { "1": "…" }` en la pregunta, o `retro` en la opción. Sale tal como está escrito, sin revelar la correcta (`?prueba` avisa si contiene su texto). Sin él, dice «No.».
+- **Pasos.** La pregunta *n* entra en 2*n* − 1 y se resuelve en 2*n*. El motor pone el contador después del `<h2>`. Se puede volver a intentar; no guarda votos.
+- **Figura.** Cualquier pieza, por su clave o su número en `data-pregunta`. Con `data-estados` sin `data-pasos-en`, un estado cae en la respuesta, y dos, en la entrada y la respuesta. Una pregunta sin figura toma 1200 px.
+- **PDF y celular.** Resueltas y numeradas. Van dos por dos, dos por hoja o una por hoja: el reparto de menos hojas en que la letra de cada figura no baja de 26 px. Las hojas de más repiten el título y suman páginas. Para que quepan más, se le da más letra o menos alto a la figura.
+- **Medidas.** El cuerpo empieza en `--quiz-y` (290 px). Texto en 780 px y figura en 740. Partes: `.q-pregunta.q-<n> > .tarjetas + .q-fig`; `.q-nombre`, `.q-formula` y `.q-tabla` visten la figura. Una regla de la clase debe usar esas clases y no el `id` del `.quiz`, que no se repite en las hojas de más.
+- **Dos enganches nuevos en `motor.js`** para los módulos: `Motor.armar(fn)` (antes de construir las piezas) y `Motor.alLeer(fn)` (en el PDF y el celular, con todo en su estado final).
+- **El verde y el rojo de `.t-boton`** también se ven con el estilo «a los lados», que antes tapaba el borde.
+- Prueba: `muestrario-figuras`, `46-quiz`.
+- **Sin veredicto (25 dic 2026; Clase 11 de Estadística PUJ 2027-1, D19).** `data-veredicto="no"`, para preguntas con más de una respuesta razonable: la opción tocada queda con borde de tinta y un fondo suave (una sola; tocarla otra vez la quita), sin ✓ ni ✕. El paso de la respuesta pone un aro de tinta en la propuesta y escribe «**Nombre.** razón». La elección sigue a la vista hasta la pregunta siguiente; al volver atrás se borra. También sirve en un `.tarjetas`. `retro` no se usa.
+- **Dibujos en las opciones (25 dic 2026, la misma).** `data-dibujos="DATOS.tecnicas"`: la situación arriba, a todo el ancho, y las opciones en una fila con su dibujo encima (286 × 165 px, proporción 260 × 150). El motor busca la opción por su `nombre` en esos datos y pone `<figure class="poblacion" data-vista="mini" data-tecnica="<clave>" data-tecnicas="DATOS.tecnicas">`. Para cualquier otro dibujo, un hijo del `.quiz` con `data-dibujo="<texto o número de la opción>"` (svg, imagen u otra pieza), que se copia en cada pregunta. En el PDF van dos por hoja. Prueba: `61-quiz-sin-veredicto`.
+
+## Botón que copia un texto (`.copiar`; 24 dic, Clase 10 de Estadística PUJ 2027-1)
+
+`<button class="copiar" data-texto="DATOS.mapa.copiar" data-aviso="Copiado: el prompt y la matriz" data-lectura="DATOS.mapa.prompt">Copiar prompt</button>`
+
+- **Qué copia.** `data-texto` es una ruta a los datos, `#id` de un elemento (un `pre.codigo`) o el texto mismo, con sus saltos de línea. En inglés pasa por `Motor.t` renglón por renglón; `data-traducir="no"` lo deja igual (código).
+- **La confirmación.** «✓» y `data-aviso` junto al botón, 4 s, solo si copió. Su lugar está reservado, así que nada se mueve. No avanza la clase.
+- **Sin internet.** Funciona con `file://`. Usa `navigator.clipboard`; si falla, `execCommand('copy')`, que cuenta solo si el evento `copy` llegó a escribir; si también falla, muestra el texto seleccionado con «Presione ⌘C o Ctrl+C» (Esc, «Cerrar» o el cambio de paso lo quitan).
+- **PDF y celular.** En el PDF el botón no sale y `data-lectura` ocupa su lugar (`si`: todo lo que se copia). La versión corta del texto se esconde con `body.imprimir` en el CSS de la clase. En el celular el botón sigue y copia.
+- **Partes.** El motor lo envuelve en `span.m-copiar` y le pasa su `data-paso`, `data-en` o `data-verbo`. Evento `motor:copiar` con `{ copiado, texto }`.
+- Prueba: `muestrario-figuras`, `50-copiar`.
 
 ## Variantes con botón (17 dic; Clase 6 de Estadística PUJ 2027-1)
 
@@ -820,6 +1013,37 @@ Está en `motor.css`. **Con `data-lado="derecha"`** (17 dic, D3 de la Clase 6 de
 - **Al final,** `ul.ej-lista` con todos los ejemplos en dos columnas, para el PDF.
 - **Lugar y medidas:** `--ej-x` (140 px), `--ej-y` (250 px), `--ej-ancho` (1640 px) y `--ej-lamina` (860 px).
 - **Prueba:** `muestrario-figuras`, `22-cuerpo-ejemplo`.
+
+## Video (`figure.video`; 25 dic 2026)
+
+```html
+<figure class="video" data-fuente="youtube" data-id="M7lc1UVf-VE" data-desde="1:05" data-hasta="2:10" data-titulo="…" data-autor="Canal (año)"></figure>
+<figure class="video" data-fuente="instagram" data-id="<código del reel>" data-titulo="…" data-autor="@cuenta"></figure>
+<figure class="video" data-fuente="archivo" data-titulo="…"><video src="medios/videos/V1-x.mp4" poster="medios/videos/V1-x.jpg"></video></figure>
+```
+
+- **En reposo** hay una portada con el botón, el título, el tramo y el crédito. Al cambiar de paso o de diapositiva, el video se detiene. «Detener» lo para antes.
+- **YouTube no se reproduce dentro de una página abierta como archivo** (`file://`; comprobado). Ahí, y sin red, el botón abre el video en una pestaña, en el segundo del tramo. En la clase publicada se reproduce dentro.
+- **El control remoto sigue sirviendo** después de un clic dentro del reproductor: el teclado vuelve a la clase.
+- **Instagram** no acepta tramo y a veces pide iniciar sesión.
+- **Archivo propio:** `data-auto="si"` lo arranca al llegar a su paso (sin sonido), `data-bucle="si"` lo repite y `data-sonido="si"` le deja el sonido (y quita el arranque solo). `empaquetar` lo mete en el `.html`.
+- **Otras opciones:** `data-forma="vertical"` (un Short), `data-subtitulos="es"`, y el ancho con `--v-ancho` (1120 px; 360 px el vertical, que va en `.columnas` al lado de su texto).
+- **En el PDF** quedan la portada y el enlace. La imagen de YouTube se pide a su sitio y no se copia en la clase.
+- **Prueba:** la última diapositiva de `muestrario/`. **Animaciones propias:** `herramientas/video.py` y `plantilla-video/`.
+
+## Árbol de filas (`figure.arbol-filas`; 25 dic 2026, Unidad 2 de Estadística PUJ 2027-1)
+
+Una sola decisión y, después, una tabla: la pregunta de la raíz, sus ramas en cajas y, por cada rama, una o más filas con sus casillas bajo un título («¿Cómo es la variable?» → Cuantitativa → pregunta, medidas, gráfico). **Crece de una clase a otra.** Para varias decisiones seguidas sigue `figure.arbol`.
+
+```html
+<figure class="arbol-filas" data-esquema="DATOS.esquemas.univariado" data-hasta="variacion" data-hoy="variacion" data-paso="3"
+        data-estados="nueva=si" data-pasos-en="4" aria-label="…"></figure>
+```
+
+- **Datos:** `raiz`, `ramas: [{ id, texto }]`, `columnas: ['Pregunta', 'Medidas', 'Gráfico']` y `filas: [{ id, rama, celdas: [...] }]`, en el orden en que se ven. La primera casilla va en negrilla. Ejemplo: `2027-01/Estadística PUJ/Unidad 2/esquemas.js`.
+- **`data-hasta`** es la última fila ya vista y **`data-hoy`**, la nueva (o las nuevas): va en el principal, con su camino. Lo anterior queda en tinta, sin atenuar. Una rama sin filas a la vista se dibuja sin abrir.
+- **Estados:** `nueva=si|no` (entra lo de hoy; si un estado la nombra, la figura abre sin ella) y `todas=si|no` (se encienden todas).
+- **Tamaño:** 1640 px de ancho y letra de 34; con `anchos` en el esquema (`{ raiz, rama, columnas: [...] }`) se reparte distinto. **Prueba:** la última diapositiva de `muestrario/`.
 
 ## Diagramas geométricos
 
@@ -992,6 +1216,66 @@ El aprendiz (`Tres.maniqui`, en el principal) en el centro de un piso inclinado 
 - **Respaldo SVG** (sin WebGL, `?plano`, y si falla el 3D): el mismo piso en plano, con la misma disposición y los mismos pasos.
 - **Prueba:** `muestrario-figuras`, `28-contextos` (D109). **Fuente:** `herramientas/tres/contextos.js`.
 
+### Las distancias a la media (`figure.distancias3d`; 24 dic, Clase 8 de Estadística PUJ 2027-1)
+
+```html
+<figure class="distancias3d" data-valores="4 4 8 8 11" data-media="7" data-dominio="3 11" data-unidad="horas"
+        data-rotulo-grupos="5 personas − 1 = 4 grupos" data-perilla="#separar"
+        data-estados="escena=si; entra=si | media=si | varillas=izquierda; cifras=si | varillas=derecha | cifras=no | juntar=varillas"
+        data-pasos-en="1.2 1.3 1.4 1.5 1.6 1.7" aria-label="…"></figure>
+```
+
+De las distancias a la DE en una sola escena: un piso con la recta, una esfera por persona, la media como un plano y una varilla por distancia. Cada varilla se abre en un cuadrado acostado de cuadritos de 1 × 1, los cuadritos se juntan, se reparten en *N* − 1 grupos, queda uno, su lado se apoya en la recta y la cámara baja al frente: la recta plana con la banda de ±1 DE. Media en el principal, dispersión en el secundario, datos en tinta.
+
+| Atributo | Qué | Por defecto |
+|---|---|---|
+| `data-valores`, `data-media` | los datos y la media (números, o una ruta `DATOS.…`) | la media de los datos |
+| `data-dominio` | los extremos de la recta; cede sola si algo no cabe | mínimo − 1 y máximo |
+| `data-rotulo-media`, `data-rotulo-de` | «Media = 7» y «DE = 3» | `Media`, `DE` |
+| `data-unidad` | la unidad de los largos juntos («6 horas») | ninguna |
+| `data-rotulo-grupos` | el rótulo sobre los grupos | ninguno |
+| `data-perilla` | el deslizador de `separar=perilla` (de 0 a 1,5) | la de su secuencia |
+| `data-inicial`, `data-estados`, `data-pasos-en` | como `contextos3d`; suelta, `data-pasos-en` lleva enteros | |
+
+- **Estados.** `escena=si|no` (piso y recta) · `entra=si|<personas>|no` · `media=si|no` · `varillas=izquierda|derecha|si|<personas>|no` (izquierda y derecha se suman) · `cifras=si|cuenta|no` (la distancia o, con cuadrado, su área; `cuenta`, «3 × 3 = 9») · `juntar=varillas|cuadritos|no` · `cuadros=<personas>|si|no` · `repartir=<n>|no` · `queda=si|no` (queda un grupo) · `lado=si|recta|no` · `banda=si|no` · `vista=arriba|frente` · `separar=<k>|perilla` · `foco=<personas>|izquierda|derecha|grupo|no` · `atenuar=si|no`. Las personas van por su orden en `data-valores` («1 2»).
+- **Lo que empieza oculto.** Si algún estado dice `escena=si`, la figura empieza vacía; si alguno nombra `entra=`, empieza sin esferas. Así el texto puede ir primero.
+- **Lo que se arrastra solo.** `juntar=cuadritos` retira esferas, varillas, plano y números. `cuadros=no` deshace también el bloque, los grupos y `queda`, y las esferas vuelven.
+- **Al bajar al frente,** `varillas=no`: si no, se ven las distancias sobre la recta.
+- **El deslizador.** `separar=perilla` sigue a la `.perilla` (con `data-tutorial="0; 1"` se mueve sola). La media no cambia, la DE va en vivo y la recta se abre desde antes hasta donde llega con 1,5. `Motor.controlador(fig).calculo()` da `{ media, de, k, valores }`.
+- **Límites.** Los cuadritos piden distancias enteras (sin eso, avisa en la consola) y un total que se reparta en partes iguales. La varianza debe dar un cuadrado exacto para que el lado mida la DE. `separar` va con los cuadrados cerrados.
+- **Tamaño.** En un escenario llena su caja y se acomoda al cambiar de composición. Desde 850 px de ancho, los números de la recta respiran. Suelta, `width` y `height`.
+- **Respaldo SVG** (`?plano`, sin WebGL): la misma planta vista desde arriba, con los mismos estados.
+- **Prueba:** `muestrario-figuras`, `43-distancias3d` (los pasos de la D8, la D10 y la D11). **Fuente:** `herramientas/tres/distancias.js`.
+
+### La bolsa de fichas (`figure.bolsa3d`; 25 dic, Clase 11 de Estadística PUJ 2027-1)
+
+```html
+<figure class="bolsa3d" data-bolsa="DATOS.bolsa" data-pasos-en="1 2 3 5 6 7"
+        data-estados="agitar=si | sacar=10 | ordenar=si | recuadro=muestra | recuadro=bolsa | abrir=si"
+        aria-label="Una bolsa de tela cerrada con 50 fichas, de la que salen diez"></figure>
+```
+
+Una bolsa de tela con su cordón, de la que salen fichas de a una y que al final se abre: el estadístico y el parámetro. Fichas oscuras y claras; la muestra en el principal y la bolsa en el secundario.
+
+| Atributo | Qué | Por defecto |
+|---|---|---|
+| `data-bolsa` | una ruta a `{ total, oscuras, orden: [0, 1, …] }`; `orden` dice cómo salen (1 = oscura) | |
+| `data-total`, `data-oscuras`, `data-orden="0 1 0"` | lo mismo, escrito en la figura | |
+| `data-rotulo-fichas` | la palabra bajo el total, sobre la tela | `fichas` |
+| `data-nombre-muestra`, `data-nombre-bolsa` | una segunda línea bajo cada cifra | ninguna |
+| `data-inicial`, `data-estados`, `data-pasos-en` | como las demás; suelta, `data-pasos-en` lleva enteros | |
+
+- **Estados.** `agitar=si|<n>|no` (dos vaivenes, 1,2 s; con `2` se agita otra vez) · `sacar=<n>|si|no` (de a una, en su orden) · `ordenar=si|no` (filas de cinco, primero las oscuras) · `recuadro=muestra|bolsa|no` · `abrir=si|no` (salen las demás: filas de diez, primero las oscuras) · `rotulos=si|no`. Varios en un paso, con `;`: el orden es agitar, sacar y ordenar.
+- **Lo que se arrastra solo.** Con `recuadro=muestra` entran la cifra («4 de 10 (40 %)») y los aros, que ya no se van. Con `recuadro=bolsa` el total se cambia por «?». Al abrir, ese marco se borra y se vuelve a trazar en las fichas, con «15 de 50 (30 %)».
+- **No da pistas.** Hasta `abrir`, las fichas de adentro no se dibujan, la tela es lisa, la boca lleva una tapa de sombra y la cifra no está escrita en la página. El `aria-label` tampoco debe decirla.
+- **Tamaño.** 1060 × 700; en un escenario llena su caja. Desde 900 px de ancho las cifras respiran junto a la bolsa abierta.
+- **Mano.** Arrastrar gira la escena un poco y vuelve sola; un clic corto avanza, como en las demás 3D.
+- **Respaldo SVG** con los mismos estados: es el del PDF y el celular, y el de `?plano`.
+- **Modo oscuro.** «Oscuras» y «claras» lo siguen siendo (no se usa la tinta, que allá es clara).
+- **JS.** `Motor.controlador(fig).calculo()` da `{ total, oscuras, saca, salen, abierta, afuera }`.
+- **Peso.** Unos 87.000 triángulos (175.000 con la sombra, 22 llamadas por cuadro) y 25 KB más en `tres.js` (10 KB comprimido). Quieta, no dibuja.
+- **Prueba:** `muestrario-figuras`, `59-bolsa3d`. **Fuente:** `herramientas/tres/bolsa.js`.
+
 ### El campo de marcas (`figure.campo` con `data-3d`)
 
 Es el campo de `datos.js` dibujado con esferas (11 dic): una malla con instancias, el piso inclinado hacia la cámara y el recinto y la flecha planos sobre el piso. Su código está en `datos.js` y no en `tres.js`, porque comparte la geometría y los estados con la versión SVG, que es su respaldo. Uso en «Figuras e interacción».
@@ -1041,7 +1325,8 @@ Motor.componente('.mi-figura', fig => {
 - **Para el acercamiento**, la figura da `foco: () => ({ mira, nitido })` (dos `Vector3` en coordenadas de `esc.grupo`) y un paso mueve `esc.vista.zoom` de 0 a 1.
 - **Colores**, siempre de la paleta con `esc.color('nombre')`, dentro de `pintar(oscuro)`.
 - **Al construirse, todo queda visible**, para que se compile de antemano; `actualizar` pone después cada cosa en su estado.
-- **Opciones de `Tres.escena(fig, op)`:** `fov` (28), `margen` alrededor de la caja (0,55), `apertura` del desenfoque (0,008), `giro` máximo al arrastrar (0,44 rad), `vuelve: false` para que la figura se quede donde la dejan al soltarla (por defecto vuelve sola a 0; 11 dic, D9 de la Clase 2 de Estadística PUJ) y `foto: false`.
+- **Opciones de `Tres.escena(fig, op)`:** `fov` (28), `margen` alrededor de la caja (0,55), `apertura` del desenfoque (0,008), `giro` máximo al arrastrar (0,44 rad), `vuelve: false` para que la figura se quede donde la dejan al soltarla (por defecto vuelve sola a 0; 11 dic, D9 de la Clase 2 de Estadística PUJ) y `foto: false`. Desde el 24 dic, `borde` (0,12: la franja donde un rótulo se desvanece) y `desenfoque: false` (no prepara el desenfoque, si la figura no se acerca).
+- **Una vista propia (24 dic):** si la figura da `camara: () => ({ yaw, pitch, mira, ancho, alto })`, la cámara mira desde ahí y encuadra esa caja; los pasos la mueven. `esc.ajustar()` mide y dibuja de una cuando su caja cambia de tamaño (desde un `ResizeObserver`).
 
 ### Presupuesto y medición
 

@@ -115,3 +115,27 @@ body:not(.imprimir, .desplazar) .gr-prog .gr-une { display: none; }
 :is(body.imprimir, body.desplazar) #graficos-d23 .gr-caso-fila > * { font-size: 26px; line-height: 1.2; }
 :is(body.imprimir, body.desplazar) #graficos-d23 .gr-frase { font-size: 30px; }
 :is(body.imprimir, body.desplazar) #graficos-d23 .gr-frase > span { position: static; opacity: 1 !important; visibility: visible !important; }
+
+/* ---------- De una variable a dos: las frases y el árbol de dos variables (viene de la D5; puerta 3, 25 dic) ---------- */
+#grupos-cruce .cz-caso { position: absolute; left: 140px; top: 330px; width: 1640px; max-width: none; margin: 0; font: 400 52px/1.36 var(--sans); }
+#grupos-cruce .cz-frases { position: absolute; left: 140px; top: 270px; width: 1640px; height: 600px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: start; align-content: center; }
+#grupos-cruce .cz-bloque { margin: 0; padding: 12px 60px 12px 0; }
+#grupos-cruce .cz-bloque + .cz-bloque { padding: 12px 0 12px 60px; }
+#grupos-cruce .cz-linea { position: absolute; left: 960px; top: 300px; width: 0; height: 540px; border-left: 3px solid var(--tinta); }
+#grupos-cruce .cz-rotulo { margin: 0; font-size: 42px; line-height: 1.2; } #grupos-cruce .cz-rotulo span { display: block; font-weight: 400; }
+#grupos-cruce .cz-frase { max-width: none; margin: 26px 0 0; font: 400 42px/1.32 var(--sans); }
+#grupos-cruce .cz-arbol { position: absolute; left: 140px; top: 210px; width: 1640px; height: 780px; margin: 0; display: flex; align-items: center; }
+#grupos-cruce .cz-arbol > svg { width: 1640px; max-height: 780px; margin: 0; }
+:is(body.imprimir, body.desplazar) #grupos-cruce :is(.cz-frases, .cz-linea) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-caso { display: none; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-frases { top: 184px; height: 230px; align-content: start; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-linea { top: 195px; height: 200px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce :is(.cz-rotulo, .cz-frase) { font-size: 28px; line-height: 1.22; } :is(body.imprimir, body.desplazar) #grupos-cruce .cz-rotulo span { display: inline; } :is(body.imprimir, body.desplazar) #grupos-cruce .cz-frase { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol { top: 436px; height: 556px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol > svg { max-height: 556px; }
+/* aquí las frases son más largas que en las otras clases */
+#grupos-cruce .cz-frase { font-size: 38px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-frases { height: 300px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-linea { height: 270px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol { top: 500px; height: 490px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol > svg { max-height: 490px; }

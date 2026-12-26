@@ -57,11 +57,14 @@ const MOTOR_EN = {
   'Azul pálido': 'Pale blue', 'Magenta y azul': 'Magenta and blue', 'Naranja y violeta': 'Orange and violet',
   'Esmeralda y fucsia': 'Emerald and fuchsia', 'Rojo y celeste': 'Red and sky blue', 'Índigo y ámbar': 'Indigo and amber',
   'Frambuesa y turquesa': 'Raspberry and teal', 'Para daltonismo': 'For color blindness',
+  'Preguntas del quiz': 'Quiz questions',   /* el contador de .quiz (24 dic) */
   'Programa': 'Software',   /* la fila de la preferencia «programa» (variantes con botón, 17 dic) */
   /* el registro en vivo (interaccion.js) */
   'Borrar': 'Clear', '¿Borrar todo?': 'Clear all?', 'Datos de ejemplo': 'Example data',
   /* los botones de figure.categorias (datos.js) */
-  'Barajar': 'Shuffle', 'Cambiar los códigos': 'Change the codes'
+  'Barajar': 'Shuffle', 'Cambiar los códigos': 'Change the codes',
+  /* el botón .copiar (interaccion.js, 24 dic) */
+  'Copiado': 'Copied', 'Cerrar': 'Close', 'No se pudo copiar solo. Presione ⌘C o Ctrl+C.': 'Could not copy automatically. Press ⌘C or Ctrl+C.'
 };
 /* los rótulos propios del motor: se traducen sin pasar a i18n/en.js de la clase */
 const tm = s => EN ? (MOTOR_EN[s] || s) : s;
@@ -305,6 +308,12 @@ M.secuencia = (id, def) => { defsSec[id] = Object.assign(defsSec[id] || {}, def)
    puede llevar cámara). «en» es «d.k» en el escenario de una secuencia y el número del paso en una diapositiva. */
 const lectores = [], lec = new WeakMap();
 M.momentosDe = (selector, construir) => { lectores.push({ selector, construir, hechos: new WeakSet() }); };
+/* 24 dic 2026 (quiz, interaccion.js): dos enganches para los módulos. Motor.armar(fn): fn() corre una vez, con la página ya traducida
+   y antes de que las secuencias se copien y las piezas se construyan (para escribir HTML a partir de los datos).
+   Motor.alLeer(fn): en el PDF y el celular, fn() corre con todo en su estado final y antes de los pies (para repartir en hojas). */
+const armadores = [], lectoresFinales = [];
+M.armar = fn => { armadores.push(fn); };
+M.alLeer = fn => { lectoresFinales.push(fn); };
 
 /* ---------- preparación y plan de cada diapositiva ---------- */
 let slides = [];
@@ -952,6 +961,7 @@ function modoImprimir() {
   document.documentElement.dataset.tema = 'claro';
   M.instantaneo = true; M.lectura = true;
   leerTodo();
+  lectoresFinales.forEach(f => f());
   M.instantaneo = false;
   piesDePagina();
 }
@@ -966,6 +976,7 @@ function modoDesplazar() {
     el.style.marginBottom = (1080 * s - 1080) + 'px';
   });
   leerTodo();
+  lectoresFinales.forEach(f => f());
   M.instantaneo = false;
   piesDePagina();
 }
@@ -1087,6 +1098,7 @@ function arrancar() {
   traducirDOM();
   agregarCita();
   numerar();
+  armadores.forEach(f => f());
   if (imprimir || esMovil()) desdoblar();
   preparar();
   botonTema();

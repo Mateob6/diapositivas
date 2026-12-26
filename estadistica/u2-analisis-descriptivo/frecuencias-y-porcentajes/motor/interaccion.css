@@ -294,3 +294,218 @@ svg [data-explica] { cursor: help; pointer-events: visible; text-decoration: non
 :is(pre.codigo, pre.salida) .comentario { color: var(--tinta-2); font-style: italic; font-weight: 400; }
 :is(pre.codigo, pre.salida, .m-variantes) mark { padding: 0 .12em; border-radius: 4px; background: var(--principal-relleno); color: var(--tinta); font-weight: 700; }
 :is(pre.salida, .m-variantes) mark.secundario { background: var(--secundario-relleno); }
+
+/* ======================= quiz de una pregunta por vez (.quiz; 24 dic 2026, Clase 9 de Estadística PUJ 2027-1) =======================
+   El aspecto que tenía local en las clases 7 y 8 (.qz-): a la izquierda la pregunta y sus opciones en columna, a la derecha su
+   figura. Lo arma interaccion.js sobre .tarjetas. --quiz-y mueve todo el cuerpo. */
+.quiz { position: absolute; left: 140px; top: var(--quiz-y, 290px); width: 1640px; margin: 0; }
+#lienzo .diapositiva > ol.forma-contador + .quiz { margin: 0; }
+.quiz > .q-pregunta { position: absolute; left: 0; top: 0; width: 1640px; margin: 0; }
+.quiz .q-pregunta > .tarjetas { width: var(--q-texto, 780px); margin: 0; }
+.quiz .q-pregunta.sin-figura > .tarjetas { width: var(--q-texto, 1200px); }
+.quiz .t-grupo { width: 100%; }   /* sin esto, con textos cortos se encogía y quedaba centrada */
+.quiz .tarjeta { width: 100%; padding: 0; border: 0; border-radius: 0; background: none; gap: 30px; }
+.quiz .tarjeta .t-titulo { font: 700 46px/1.2 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+.quiz .tarjeta .t-botones { flex-direction: column; flex-wrap: nowrap; gap: 16px; margin: 0; }
+#lienzo .quiz .t-boton { display: flex; gap: 12px; padding: 16px 24px 17px 18px; border-radius: 14px; font: 400 38px/1.2 var(--sans); text-align: left; white-space: normal; }
+.quiz .t-boton::before { flex: none; width: 36px; font-weight: 700; }
+.quiz .tarjeta .t-retro { margin: 0; }
+.quiz .tarjeta .t-retro > span { font: 400 38px/1.32 var(--sans); text-wrap: pretty; }
+.quiz .q-fig { position: absolute; left: 900px; top: 0; width: 740px; margin: 0; }
+.quiz .q-fig :is(figure, [data-pregunta]) { width: 100%; margin: 0; }
+.quiz .q-nombre { margin: 0 0 24px; max-width: none; font: 400 36px/1.24 var(--sans); }
+.quiz .q-fig:has(> .q-formula) { top: 130px; }
+.quiz .q-formula { max-width: none; font: 400 80px/1.15 var(--sans); letter-spacing: -.02em; text-align: center; white-space: nowrap; }
+.quiz .q-formula .fraccion > * + * { border-top-color: var(--tinta); }
+/* .q-tabla: una figure.tabla-esquema con cifras; la primera columna es el nombre */
+.quiz .q-fig:has(> .q-tabla) { top: 60px; }
+.quiz .q-tabla { --te-letra: 44px; }
+.quiz .q-tabla .te-tabla :is(th, td) { height: auto; padding: 16px 14px; font-size: 44px; line-height: 1.2; }
+.quiz .q-tabla .te-tabla :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+/* lectura (PDF y celular): resueltas y numeradas. El lugar y los anchos los pone repartirQuiz (interaccion.js) */
+:is(body.imprimir, body.desplazar) .diapositiva:has(> .quiz) > h2 { font-size: 64px; }
+:is(body.imprimir, body.desplazar) .diapositiva:has(> .quiz) > .forma-contador { display: none; }
+:is(body.imprimir, body.desplazar) .quiz { top: 168px; }
+.quiz.q-lectura .t-titulo::before { content: counter(quiz) ". "; }
+.quiz.q-lectura .q-fig { top: 0; }
+.quiz.q-lectura[data-forma="una"] { top: 230px; }
+.quiz.q-lectura[data-forma="filas"] .tarjeta { gap: 16px; }
+.quiz.q-lectura[data-forma="filas"] .tarjeta .t-titulo { font-size: 36px; }
+.quiz.q-lectura[data-forma="filas"] .tarjeta .t-botones { gap: 8px; }
+#lienzo .quiz.q-lectura[data-forma="filas"] .t-boton { padding: 7px 18px 8px 14px; border-radius: 12px; font-size: 32px; }
+.quiz.q-lectura[data-forma="filas"] .tarjeta .t-retro > span { font-size: 32px; line-height: 1.26; }
+.quiz.q-lectura[data-forma="filas"] .q-nombre { margin-bottom: 14px; font-size: 30px; }
+.quiz.q-lectura[data-forma="filas"] .q-formula { font-size: 64px; }
+.quiz.q-lectura[data-forma="filas"] .q-tabla .te-tabla :is(th, td) { padding: 10px 12px; font-size: 34px; }
+.quiz.q-lectura[data-forma="cuadro"] .tarjeta { gap: 10px; }
+.quiz.q-lectura[data-forma="cuadro"] .tarjeta .t-titulo { font-size: 28px; }
+.quiz.q-lectura[data-forma="cuadro"] .tarjeta .t-botones { gap: 6px; }
+#lienzo .quiz.q-lectura[data-forma="cuadro"] .t-boton { gap: 6px; padding: 4px 12px 5px 8px; border-width: 2px; border-radius: 10px; font-size: 26px; }
+.quiz.q-lectura[data-forma="cuadro"] .t-boton::before { width: 26px; }
+.quiz.q-lectura[data-forma="cuadro"] .tarjeta .t-retro > span { font-size: 26px; line-height: 1.24; }
+.quiz.q-lectura[data-forma="cuadro"] .q-nombre { margin-bottom: 10px; font-size: 26px; line-height: 1.2; }
+.quiz.q-lectura[data-forma="cuadro"] .q-formula { font-size: 40px; }
+.quiz.q-lectura[data-forma="cuadro"] .q-tabla .te-tabla :is(th, td) { padding: 6px 4px; font-size: 26px; }
+
+/* ══════ I · copiar un texto (24 dic 2026, Clase 10 de Estadística PUJ 2027-1) ══════ */
+.m-copiar { display: flex; align-items: center; gap: 12px 26px; max-width: 100%; }
+button.copiar { flex: none; padding: 18px 34px 20px; border: 3px solid var(--tinta); border-radius: 12px; background: var(--tinta); color: var(--fondo);
+  font: 600 34px/1.1 var(--sans); white-space: nowrap; cursor: pointer; transition: background-color .25s, color .25s; }
+button.copiar:hover { background: color-mix(in srgb, var(--tinta) 86%, var(--fondo)); }
+button.copiar:active { background: var(--fondo); color: var(--tinta); }
+button.copiar:focus-visible { outline: 4px solid var(--tinta-2); outline-offset: 4px; }
+/* el aviso guarda su lugar desde el comienzo: al aparecer no mueve nada */
+.copiar-aviso { display: grid; min-width: 0; font: 600 32px/1.2 var(--sans); color: var(--acierto); }
+.copiar-aviso::before { content: attr(data-reserva); visibility: hidden; grid-area: 1 / 1; }
+.copiar-dicho { grid-area: 1 / 1; opacity: 0; }
+.copiar-lectura { display: none; }
+.copiar-oculto { position: fixed; left: 0; top: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.copiar-manual { position: absolute; z-index: 60; left: 360px; top: 200px; width: 1200px; box-sizing: border-box; padding: 40px 44px; display: grid; gap: 24px;
+  background: var(--fondo); border: 4px solid var(--tinta); border-radius: 16px; }
+#lienzo .copiar-manual p { max-width: none; font: 600 36px/1.3 var(--sans); }
+.copiar-manual textarea { height: 420px; padding: 20px; border: 2px solid var(--linea); border-radius: 8px; resize: none; background: var(--fondo); color: var(--tinta); font: 400 26px/1.4 var(--sans); }
+.copiar-manual button { justify-self: end; padding: 12px 28px; border: 3px solid var(--tinta-2); border-radius: 10px; background: none; color: var(--tinta); font: 600 30px/1.1 var(--sans); cursor: pointer; }
+/* PDF: el botón no sale; en su lugar va el texto de data-lectura */
+body.imprimir :is(button.copiar, .copiar-aviso) { display: none; }
+body.imprimir .copiar-lectura { display: block; font: 400 28px/1.34 var(--sans); color: var(--tinta); white-space: pre-line; }
+
+/* ══════ E · .arrastre: tocar, camino y fichas que se encogen (25 dic 2026; Clase 5 de Estadística PUJ 2027-1, D2 y D18) ══════ */
+/* la bandeja a todo el ancho, encima o debajo de las zonas; las fichas en --columnas-bandeja columnas (4) */
+.arrastre:is([data-bandeja-en="arriba"], [data-bandeja-en="abajo"]) { grid-template-columns: minmax(0, 1fr); gap: var(--aire-bandeja, 32px); }
+.arrastre:is([data-bandeja-en="arriba"], [data-bandeja-en="abajo"]) > .bandeja { display: grid; grid-template-columns: repeat(var(--columnas-bandeja, 4), minmax(0, 1fr)); gap: 16px; }
+.arrastre[data-bandeja-en="abajo"] > .zonas { order: -1; }
+.arrastre:is([data-bandeja-en], [data-tocar]) .ficha:not(svg *) { box-sizing: border-box; font-size: 34px; line-height: 1.2; padding: 14px 18px; border-width: 3px; }
+.arrastre:is([data-bandeja-en], [data-tocar]) .ficha:not(svg *):focus-visible { outline: 4px solid var(--tinta-2); outline-offset: 4px; }
+.arrastre:is([data-bandeja-en], [data-tocar]) .ficha:is(.m-fallo, .m-arrastrando):not(svg *) { z-index: 5; }
+.arrastre[data-tocar]:not([data-tocar="no"]) .ficha:not(svg *):not(.m-en-zona) { cursor: pointer; }
+.arrastre:is([data-bandeja-en], [data-tocar]) :is(.ficha, .zona):not(svg *):not(.m-encima):not(.m-acierto):not(.m-fallo):not(.m-arrastrando) { border-color: var(--apagado, var(--tinta-2)); }
+.arrastre:is([data-bandeja-en], [data-tocar]) > .botones-arrastre > button { font-size: 34px; }
+.arrastre .zonas > .zona[data-ancho="2"] { grid-column: span 2; }
+.arrastre .zona > .rotulo-zona { display: block; }
+.arrastre .zona > .rotulo-zona h3 { font: 700 40px/1.15 var(--sans); }
+.arrastre .zona > .rotulo-zona p { font: 400 34px/1.25 var(--sans); color: var(--tinta-2); margin: 4px 0 0; }
+/* el camino: los lugares numerados, unidos por una línea, entre sus dos puntas */
+.arrastre .zonas.camino { display: flex; align-items: stretch; gap: var(--tramo, 20px); }
+.arrastre .zonas.camino > .zona { position: relative; flex: 1 1 0; min-width: 0; padding: 10px 0 14px; transition: border-color .4s; }
+.arrastre .zonas.camino > .zona > .rotulo-zona { font: 700 34px/1.1 var(--sans); color: var(--tinta-2); padding-left: 14px; }
+.arrastre .zonas.camino > .zona.m-llena:not(.m-encima) { border-color: transparent !important; }
+.arrastre .zonas.camino > .punta { flex: none; align-self: center; font: 700 36px/1.15 var(--sans); max-width: 180px; padding-right: 8px; }
+.arrastre .zonas.camino > .punta ~ .punta { padding: 0 0 0 8px; }
+.arrastre:has(> .zonas.camino) > .bandeja { grid-template-columns: repeat(var(--columnas-bandeja, 4), var(--ancho-lugar, minmax(0, 1fr))); gap: 16px var(--tramo, 20px); padding-left: var(--inicio, 0); }
+.arrastre:has(> .zonas.camino) .ficha:not(svg *) { padding: 14px 12px; }
+.arrastre .zonas.camino > .zona::before, .arrastre .zonas.camino > .punta ~ .punta::before { content: ""; position: absolute; top: 50%; right: 100%; width: var(--tramo, 20px); height: 5px; margin-top: -2px; background: var(--tinta); }
+.arrastre .zonas.camino > .zona::before { margin-right: 3px; }
+.arrastre .zonas.camino > .punta { position: relative; }
+/* la ficha que se encoge a un renglón (data-corta): su texto se va y entra el renglón mientras cambia de tamaño (--f-p, de 0 a 1) */
+.ficha > .f-larga { display: block; }
+.ficha > .f-corta { position: absolute; left: 0; top: 0; width: max-content; visibility: hidden; box-sizing: border-box; padding: 10px 58px 10px 18px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.ficha.m-corta { overflow: hidden; }
+.ficha.m-corta > .f-larga { opacity: calc(1 - 2.5 * var(--f-p)); }
+.ficha.m-corta > .f-corta { visibility: visible; opacity: calc(2.5 * var(--f-p) - 1.5); }
+.ficha.m-corta:is(.m-acierto, .m-fallo):not(svg *)::after { top: 50%; right: 8px; width: 38px; height: 38px; margin-top: -19px; }
+
+/* ══════ E · .arrastre con personas, por turnos (data-persona; 25 dic 2026, Clase 11 de Estadística PUJ 2027-1, D7) ══════ */
+/* el lugar de cada cosa lo pone arrastrePersonas (interaccion.js); aquí, solo el aspecto */
+.arrastre[data-persona]:not([data-persona="no"]) { display: block; position: relative; width: 1640px; }
+#lienzo .diapositiva.arriba > .arrastre[data-persona] { margin-top: -20px; }   /* el pie queda libre con las tres filas de cada lugar */
+#lienzo :where(.arrastre) .ap-lugar { position: absolute; left: 0; top: 0; margin: 0; box-sizing: border-box; border: 3px solid var(--apagado, var(--linea)); border-radius: 14px; background: var(--fondo); overflow: clip;
+  transition: border-color .3s, background-color .3s; }
+.ap-turno:where(.arrastre) .ap-lugar { border-color: var(--tinta-2); cursor: pointer; }
+.ap-turno:where(.arrastre) .ap-lugar:is(:hover, .ap-encima) { border-color: var(--tinta); background: color-mix(in srgb, var(--tinta) 6%, var(--fondo)); }
+:where(.arrastre) .ap-lugar:focus-visible { outline: 5px solid var(--tinta); outline-offset: 4px; }
+:where(.arrastre) .ap-lugar.ap-foco { border-color: var(--tinta); }
+:where(.arrastre) .ap-lugar.ap-mal { border-color: var(--fallo) !important; background: var(--fallo-tinte) !important; }
+#lienzo :where(.arrastre) .ap-lugar > .ap-texto { position: absolute; left: 0; right: 0; top: 0; padding: 12px 22px 0; }
+#lienzo :where(.arrastre) .ap-texto h3 { margin: 0; font: 700 40px/1.15 var(--sans); letter-spacing: -.012em; color: var(--tinta); }
+#lienzo :where(.arrastre) .ap-texto p { margin: 4px 0 0; max-width: none; font: 400 34px/1.18 var(--sans); color: var(--tinta-2); text-wrap: balance; }
+#lienzo :where(.arrastre) .ap-lugar > .ap-def { position: absolute; left: 0; top: 0; width: 790px; margin: 0; box-sizing: border-box; padding: 34px 40px 40px; }
+#lienzo :where(.arrastre) .ap-def h3 { margin: 0 0 18px; font: 700 52px/1.12 var(--sans); letter-spacing: -.02em; }
+#lienzo :where(.arrastre) .ap-def p { margin: 0; max-width: none; font: 400 42px/1.32 var(--sans); }
+#lienzo :where(.arrastre) .ap-def p + p { margin-top: 22px; }
+/* la persona: su silueta crece y se achica desde los pies */
+#lienzo :where(.arrastre) .ap-persona { position: absolute; left: 0; top: 0; margin: 0; width: 94.08px; height: 196px; transform-origin: 50% 100%; touch-action: none; user-select: none; -webkit-user-select: none; pointer-events: none; }
+:where(.arrastre) .ap-persona svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#lienzo :where(.arrastre) .ap-persona :is(path, circle) { fill: var(--tinta); stroke: none; transition: fill .35s; }
+#lienzo :where(.arrastre) .ap-persona.ap-espera :is(path, circle) { fill: color-mix(in srgb, var(--tinta) 42%, var(--fondo)); }
+#lienzo :where(.arrastre) .ap-persona.ap-acierto :is(path, circle) { fill: var(--acierto); }
+#lienzo :where(.arrastre) .ap-persona.ap-fallo :is(path, circle) { fill: var(--fallo); }
+#lienzo .ap-turno:where(.arrastre) .ap-persona.ap-frente { pointer-events: auto; cursor: grab; z-index: 3; }
+#lienzo :where(.arrastre) .ap-persona.ap-arrastra { cursor: grabbing; z-index: 5; }
+:where(.arrastre) .ap-persona .ap-signo { position: absolute; left: 100%; top: -8px; margin-left: 6px; font: 700 84px/1 var(--sans); color: var(--fallo); }
+#lienzo :where(.arrastre) .ap-rotulo { position: absolute; left: 0; top: 0; margin: 0; width: max-content; pointer-events: none; font: 400 34px/36px var(--sans); color: var(--tinta-2); }
+:where(.arrastre) .ap-rotulo > :is(b, i) { display: block; width: max-content; font-style: normal; }
+:where(.arrastre) .ap-rotulo > b { font-weight: 700; color: var(--tinta); }
+:where(.arrastre) .ap-rotulo > .ap-porque { position: absolute; left: 0; top: 36px; opacity: var(--ap-po, 0); }
+:where(.arrastre) .ap-rotulo.ap-acierto > b::after { content: " ✓"; position: absolute; white-space: pre; color: var(--acierto); }
+:where(.arrastre) .ap-rotulo .ap-lee { display: none; }
+/* la banda del centro: la pregunta, la ficha de quien está al frente y la idea que cierra */
+#lienzo :where(.arrastre) .ap-banda { position: absolute; left: 0; width: 1640px; margin: 0; pointer-events: none; }
+#lienzo :where(.arrastre) .ap-banda > * { position: absolute; margin: 0; max-width: none; }
+#lienzo :where(.arrastre) .ap-banda > .ap-pregunta { left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font: 700 64px/1.15 var(--sans); letter-spacing: -.025em; }
+#lienzo :where(.arrastre) .ap-banda > .ap-cierre { left: 0; width: 1640px; bottom: 60px; font: 400 44px/1.3 var(--sans); }
+#lienzo :where(.arrastre) .ap-cierre p { margin: 0; max-width: none; font: inherit; text-wrap: balance; }
+#lienzo :where(.arrastre) .ap-cierre h3 { margin: 0 0 14px; font: 700 64px/1.12 var(--sans); letter-spacing: -.025em; }
+#lienzo .ap-ficha { position: absolute; left: 646px; top: 50%; transform: translateY(-50%); width: max-content; max-width: 990px; }
+#lienzo .ap-ficha[data-de="respuesta"] { left: 0; width: 1640px; max-width: none; text-align: center; }
+#lienzo .ap-ficha p { margin: 0; max-width: none; font: 400 46px/1.2 var(--sans); color: var(--tinta); }
+#lienzo .ap-ficha p.ap-nombre { margin-bottom: 8px; font: 700 66px/1.1 var(--sans); letter-spacing: -.025em; }
+.ap-ficha .ap-bien { color: var(--acierto); }
+/* lectura (PDF y celular): los lugares llenos, con la ficha y el porqué */
+#lienzo .ap-lectura:where(.arrastre) .ap-rotulo { font-size: 28px; line-height: 32px; }
+.ap-lectura:where(.arrastre) .ap-rotulo > :is(b, i) { width: auto; }
+.ap-lectura:where(.arrastre) .ap-rotulo > b { font-size: 32px; line-height: 38px; }
+.ap-lectura:where(.arrastre) .ap-rotulo > .ap-porque { position: static; font-weight: 700; color: var(--tinta); }
+.ap-lectura:where(.arrastre) .ap-rotulo .ap-lee { display: block; }
+.ap-lectura:where(.arrastre) .ap-rotulo > b > .ap-lee { display: inline; }
+#lienzo .ap-lectura:where(.arrastre) .ap-banda > .ap-cierre { bottom: auto; top: 0; font-size: 38px; }
+#lienzo .ap-lectura:where(.arrastre) .ap-cierre h3 { font-size: 50px; }
+.ap-lectura:where(.arrastre) .ap-lugar { cursor: default; }
+
+/* ══════ G2 · .quiz sin veredicto y con dibujos en las opciones (25 dic 2026; Clase 11 de Estadística PUJ 2027-1, D19) ══════ */
+/* sin veredicto: la elegida, con borde y nombre de tinta; la propuesta, con aro; ni verde ni rojo, porque puede haber más de una razonable */
+#lienzo .sin-veredicto .t-boton::before { content: none; }
+#lienzo .sin-veredicto .t-boton { transition: border-color .3s, outline-color .3s, background-color .3s, color .3s; outline: 6px solid transparent; outline-offset: 7px; border: 3px solid var(--apagado, var(--linea)); color: var(--tinta); }
+#lienzo .quiz:not(.con-dibujos) .sin-veredicto .t-boton { outline-width: 4px; outline-offset: 1px; }   /* en columna, el aro no toca la opción vecina */
+#lienzo .sin-veredicto .t-boton:is(:hover, :focus-visible) { border-color: var(--tinta-2); }
+#lienzo .sin-veredicto .t-boton:focus-visible { outline-color: var(--tinta-2); }
+#lienzo .sin-veredicto .t-boton.elegida { border-color: var(--tinta); background: color-mix(in srgb, var(--tinta) 9%, var(--fondo)); }
+#lienzo .sin-veredicto .t-boton.propuesta { border-color: var(--tinta); outline-color: var(--tinta); }
+/* con dibujos: la situación en grande y, debajo, las opciones en una fila, cada una con su dibujo encima */
+.quiz.con-dibujos .q-pregunta.sin-figura > .tarjetas { width: 1640px; }
+.quiz.con-dibujos .tarjeta { gap: 40px; }
+.quiz.con-dibujos .tarjeta .t-titulo { max-width: none; font-size: 50px; min-height: 2.4em; }
+.quiz.con-dibujos .tarjeta .t-botones { flex-direction: row; align-items: stretch; gap: 26px; }
+#lienzo .quiz.con-dibujos .t-boton { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px 6px 18px; font: 600 34px/1.15 var(--sans); text-align: center; }
+.quiz .t-dibujo { display: block; width: 286px; height: 165px; max-width: 100%; pointer-events: none; }
+.quiz .t-dibujo > * { display: block; width: 100%; height: 100%; margin: 0; }
+.quiz.con-dibujos .tarjeta .t-retro > span { font-size: 42px; }
+.quiz.con-dibujos.q-lectura[data-forma="filas"] .tarjeta .t-titulo { font-size: 38px; min-height: 0; }
+.quiz.con-dibujos.q-lectura[data-forma="filas"] .t-dibujo { width: 200px; height: 116px; }
+.quiz.con-dibujos.q-lectura[data-forma="filas"] .tarjeta .t-botones { gap: 26px; }
+#lienzo .quiz.con-dibujos.q-lectura[data-forma="filas"] .t-boton { padding: 10px 6px 12px; font-size: 30px; outline-offset: 4px; }
+
+/* ══════ H · figure.video (25 dic 2026) ══════ */
+figure.video { --v-ancho: 1120px; width: var(--v-ancho); max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+figure.video.vertical { --v-ancho: 360px; }
+.video .v-marco { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: color-mix(in srgb, var(--principal) 12%, var(--fondo)); }
+.video.vertical .v-marco { aspect-ratio: 9 / 16; }
+.video .v-marco > video, .video .v-imagen, .video .v-caja { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video .v-marco > video { object-fit: contain; }
+.video .v-imagen { object-fit: cover; }
+.video .v-caja { z-index: 2; background: #000; }
+#lienzo .video .v-portada { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 36px; border: 0; border-radius: 0; background: none; color: var(--tinta); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; font: 600 38px/1.25 var(--sans); }
+.video .v-tri { flex: none; width: 116px; height: 116px; border-radius: 50%; background: var(--fondo); border: 4px solid var(--principal); display: grid; place-items: center; }
+.video .v-tri::before { content: ""; margin-left: 10px; border-style: solid; border-width: 24px 0 24px 38px; border-color: transparent transparent transparent var(--principal); }
+.video .v-tramo { font: 500 32px/1.2 var(--sans); }
+#lienzo .video .v-portada:hover .v-tri, #lienzo .video .v-portada:focus-visible .v-tri { box-shadow: 0 0 0 8px color-mix(in srgb, var(--principal) 35%, transparent); }
+/* con imagen, el título y el tramo van sobre una placa del fondo para que se lean */
+.video.con-imagen .v-titulo, .video.con-imagen .v-tramo { padding: 6px 18px; border-radius: 8px; background: var(--fondo); }
+#lienzo .video.andando .v-portada { display: none; }
+.video .v-pie { display: flex; align-items: baseline; gap: 32px; min-height: 44px; font: 400 30px/1.4 var(--sans); color: var(--tinta-2); }
+.video.vertical .v-pie { flex-wrap: wrap; gap: 4px 20px; }
+.video .v-enlace { color: var(--principal); text-underline-offset: 6px; }
+#lienzo .video .v-parar { visibility: hidden; margin-left: auto; padding: 2px 18px; border: 2px solid var(--linea); border-radius: 8px; background: var(--fondo); color: var(--tinta); font: 500 30px/1.3 var(--sans); cursor: pointer; }
+#lienzo .video.andando .v-parar { visibility: visible; }
+body.imprimir .video .v-parar { display: none; }
+@media (max-width: 760px) { body.desplazar figure.video { width: 100%; } }

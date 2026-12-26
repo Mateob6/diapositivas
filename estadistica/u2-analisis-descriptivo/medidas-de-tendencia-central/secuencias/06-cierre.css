@@ -41,6 +41,25 @@
 #cierre-d25 .ci-modelo h3 { margin: 0 0 16px; }
 #cierre-d25 .ci-modelo .ci-parrafo { font-size: 40px; }
 
+/* ---------- Quiz: la pregunta y sus botones a la izquierda, su figura a la derecha (el mismo aspecto en las clases 7, 8 y 9) ---------- */
+#lienzo #cierre-quiz .qz-pregunta { position: absolute; left: 140px; top: 290px; width: 1640px; margin: 0; }
+#cierre-quiz .qz-pregunta > .tarjetas { width: 780px; margin: 0; }
+#cierre-quiz .tarjeta { width: 100%; padding: 0; border: 0; border-radius: 0; background: none; gap: 30px; }
+#cierre-quiz .tarjeta .t-titulo { font: 700 46px/1.2 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+#cierre-quiz .t-botones { flex-direction: column; flex-wrap: nowrap; gap: 16px; margin: 0; }
+#cierre-quiz .t-boton { display: flex; gap: 12px; padding: 16px 24px 17px 18px; border-radius: 14px; font: 400 38px/1.2 var(--sans); text-align: left; white-space: normal; }
+#cierre-quiz .t-boton::before { flex: none; width: 36px; font-weight: 700; }
+#cierre-quiz .t-boton.acierto { border-color: var(--acierto); }
+#cierre-quiz .t-boton.fallo { border-color: var(--fallo); }
+#cierre-quiz .tarjeta .t-retro { margin: 0; }
+#cierre-quiz .tarjeta .t-retro > span { font: 400 38px/1.32 var(--sans); text-wrap: pretty; }
+#cierre-quiz .qz-fig { position: absolute; left: 900px; top: 0; width: 740px; margin: 0; }
+#cierre-quiz .qz-fig > figure { width: 740px; margin: 0; }
+#cierre-quiz .qz-nombre { margin: 0 0 24px; max-width: none; font: 400 36px/1.24 var(--sans); }
+#cierre-quiz .qz-4 .te-tabla :is(th, td) { font-size: 44px; line-height: 1.2; padding: 16px 14px; height: auto; }
+#cierre-quiz .qz-4 .te-tabla :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+#cierre-quiz .qz-4 td.c-media { color: var(--principal); font-weight: 700; }
+
 /* ---------- D26: la lista en 2/3, su esquema en 1/3; el árbol, como en la D2 ---------- */
 #cierre-d26 .ci-sintesis { position: absolute; left: 140px; top: 196px; width: 1020px; margin: 0; }
 #cierre-d26 .ci-sintesis h3 { margin: 0 0 24px; color: var(--principal); }
@@ -101,3 +120,30 @@
 :is(body.imprimir, body.desplazar) #cierre-d26 .ci-esq { display: none; }
 :is(body.imprimir, body.desplazar) #cierre-d26 .ci-arbol { top: 388px; height: 594px; }
 :is(body.imprimir, body.desplazar) #cierre-d26 .ci-arbol > svg { max-height: 594px; }
+/* el quiz: las cuatro, resueltas, en dos por dos */
+:is(body.imprimir, body.desplazar) #cierre-quiz > h2 { font-size: 64px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz > .forma-contador { display: none; }
+:is(body.imprimir, body.desplazar) #cierre-quiz :is(.qz-pregunta, .tarjeta) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #lienzo #cierre-quiz .qz-pregunta { top: 168px; width: 800px; }
+:is(body.imprimir, body.desplazar) #lienzo #cierre-quiz :is(.qz-2, .qz-4) { left: 980px; }
+:is(body.imprimir, body.desplazar) #lienzo #cierre-quiz :is(.qz-3, .qz-4) { top: 588px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-pregunta > .tarjetas { width: 410px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .tarjeta { gap: 10px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .tarjeta .t-titulo { font-size: 28px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-1 .t-titulo::before { content: "1. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-2 .t-titulo::before { content: "2. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-3 .t-titulo::before { content: "3. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 .t-titulo::before { content: "4. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .t-botones { gap: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .t-boton { gap: 6px; padding: 4px 12px 5px 8px; border-width: 2px; border-radius: 10px; font-size: 26px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .t-boton::before { width: 26px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .tarjeta .t-retro > span { font-size: 26px; line-height: 1.24; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-fig { left: 426px; width: 374px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-fig > figure { width: 374px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-nombre { margin-bottom: 10px; font-size: 26px; line-height: 1.2; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 .te-tabla :is(th, td) { font-size: 28px; padding: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 > .tarjetas { width: 540px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 > .qz-fig { left: 565px; width: 235px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 > .qz-fig > figure { width: 235px; }
+/* en el PDF va solo el árbol de una variable: el de dos está en su diapositiva, y los dos juntos no se leerían */
+:is(body.imprimir, body.desplazar) #cierre-d26 .ci-dos { display: none; }

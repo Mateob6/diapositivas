@@ -170,6 +170,9 @@ html[data-estilo="lados"] :is(.boton-portada, .registro-borrar, .t-boton) { bord
 html[data-estilo="lados"] .boton-portada { background: var(--fondo); font-size: 30px; font-weight: 600; }
 html[data-estilo="lados"] :is(.registro-borrar, .t-boton) { font-size: 32px; font-weight: 600; }
 html[data-estilo="lados"] :is(.boton-portada, .registro-borrar, .t-boton):is(:hover, :focus-visible) { border-color: var(--principal); }
+/* 24 dic (quiz de la Clase 9 de Estadística PUJ 2027-1): el borde de arriba tapaba el verde o el rojo de la opción ya marcada (interaccion.css) */
+html[data-estilo="lados"] .t-boton.acierto { border-color: var(--acierto); }
+html[data-estilo="lados"] .t-boton.fallo { border-color: var(--fallo); }
 html[data-estilo="lados"] .botones-portada { top: 48px; right: 48px; }
 html[data-estilo="lados"] :is(.apariencia-fila > .rotulo, .apariencia-propia > summary) { font: 600 22px/1.1 var(--sans); letter-spacing: 0; text-transform: none; }
 html[data-estilo="lados"] :is(.perilla > .rotulo-control, .control > .rotulo-control) { font-size: 32px; }

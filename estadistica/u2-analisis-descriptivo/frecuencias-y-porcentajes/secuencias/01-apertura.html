@@ -8,18 +8,19 @@
 
 <!-- D2 · La pregunta de hoy (C1) -->
 <section class="diapositiva arriba apertura ap-d2" id="apertura-d2" data-composicion="C1">
-  <h2 id="d2-titulo">La pregunta de hoy</h2>
-  <p class="pregunta pregunta-ancla" id="d2-pregunta" data-paso="1">Si nos situáramos en una base de datos, ¿qué principios deberíamos seguir para presentar información que nos sea útil?</p>
-  <ul class="lista ap-subpreguntas grupo" id="d2-subpreguntas">
-    <li data-paso="2">¿Cuántos casos hay en cada categoría?</li>
-    <li data-paso="2">¿Qué parte del total es cada una?</li>
-    <li data-paso="2">¿Cómo se ve de un vistazo?</li>
-    <li data-paso="2">¿Se reparten igual dos grupos?</li>
-    <li data-paso="2">¿Qué podemos decir, y qué no?</li>
+  <h2>La pregunta de hoy</h2>
+  <div class="grupo ap-dos">
+    <p class="pregunta pregunta-ancla ap-ancla" data-paso="1">Si nos situáramos en una base de datos, ¿qué principios deberíamos seguir para presentar información que nos sea útil?</p>
+    <ul class="lista ap-subs" data-paso="2">
+    <li>¿Cuántos casos hay en cada categoría?</li>
+    <li>¿Qué parte del total es cada una?</li>
+    <li>¿Cómo se ve de un vistazo?</li>
+    <li>¿Se reparten igual dos grupos?</li>
+    <li>¿Qué podemos decir, y qué no?</li>
   </ul>
-  <figure class="arbol ap-arbol-d2" id="d2-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase6" data-paso="3"
-          data-estados="DATOS.esquemas.unidad2.momentos.clase6" data-pasos-en="4"
-          aria-label="Árbol de la Unidad 2: ¿Qué quiero describir?, cuántas variables, de qué tipo y cinco hojas con su pregunta, su medida y su gráfico; se encienden las dos hojas de frecuencias y contingencia"></figure>
+  </div>
+  <figure class="arbol-filas ap-arbol" id="apertura-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="frecuencias" data-hoy="frecuencias" data-paso="3" data-estados="nueva=si" data-pasos-en="4"
+          aria-label="Árbol de una variable: ¿Cómo es la variable? Cualitativa, con frecuencias y porcentajes, o cuantitativa, con una fila por pregunta: su medida y su gráfico"></figure>
   <!-- sin la nota «hoy: estas dos hojas» desde la ronda 3 (17 dic): el árbol solo muestra las hojas de esta clase -->
 </section>
 
@@ -125,34 +126,6 @@
   </div>
 </section>
 
-<!-- D5 · Una variable o dos (C9) -->
-<section class="diapositiva arriba apertura ap-d5" id="apertura-d5" data-composicion="C9">
-  <h2>Una variable o dos</h2>
-  <p class="ap-d5-intro" data-paso="1">Con la misma base se pueden decir dos clases de cosas.</p>
-  <figure class="arbol ap-arbol-d5" id="d5-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase6" data-forma="crece" data-solo="cuantas" data-foco="cuantas" data-paso="1"
-          data-estados="DATOS.esquemas.unidad2.momentos.una | DATOS.esquemas.unidad2.momentos.dos" data-pasos-en="4 6"
-          aria-label="Primera bifurcación del árbol de la Unidad 2: ¿Cuántas variables?, con las ramas Una y Dos"></figure>
-  <div class="grupo ap-d5-frases">
-    <div class="grupo ap-d5-bloque" id="d5-bloque-una">
-      <p class="ap-d5-rotulo" data-paso="2">Sobre una variable (Análisis univariados)</p>
-      <p class="ap-nota-foco ap-d5-nota" id="d5-nota-una" data-paso="4">una sola columna de la base</p>
-      <ul class="lista ap-d5-lista grupo">
-        <li data-paso="2">Hay <span class="mono">60</span> mujeres y <span class="mono">60</span> hombres.</li>
-        <li data-paso="3">El <span class="mono">30 %</span> eligió los animales como su mayor miedo.</li>
-      </ul>
-    </div>
-    <div class="grupo ap-d5-bloque" id="d5-bloque-dos">
-      <p class="ap-d5-rotulo" data-paso="5">Sobre dos variables a la vez (Análisis bivariados)</p>
-      <p class="ap-nota-foco ap-d5-nota" id="d5-nota-dos" data-paso="6">dos columnas a la vez</p>
-      <ul class="lista ap-d5-lista grupo">
-        <li data-paso="5">El <span class="mono">40 %</span> de las mujeres eligió los animales, frente al <span class="mono">20 %</span> de los hombres.</li>
-        <li data-paso="5">Sangre e inyecciones lo eligió el <span class="mono">10 %</span> en los dos grupos.</li>
-      </ul>
-    </div>
-  </div>
-  <i class="separador horizontal ap-d5-sep" data-paso="5"></i>
-</section>
-
 <!-- D6 · Análisis de frecuencias (C1): título de sección con nueve tarjetas, cada una con un ejemplo pequeño de la clase
      (puerta 3, 17 dic: «son listas, coloquemos en chiquito ejemplos de cada uno»). Arriba, los números (paso 1); abajo, las
      tablas y los gráficos que los muestran (paso 2). Las miniaturas son SVG sin cifras; los datos son los de la clase. -->
@@ -183,16 +156,6 @@
       </div>
     </div>
     <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
-      <p class="mini-nombre">Tabla de contingencia</p>
-      <div class="mini-ej">
-        <table class="mini-tabla">
-          <tr><th></th><th>Animales</th><th>Alturas</th></tr>
-          <tr><td>Mujeres</td><td class="mono">24</td><td class="mono">9</td></tr>
-          <tr><td>Hombres</td><td class="mono">12</td><td class="mono">21</td></tr>
-        </table>
-      </div>
-    </div>
-    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
       <p class="mini-nombre">Gráfico de barras</p>
       <div class="mini-ej">
         <svg class="mini-svg" viewBox="0 0 320 170" width="320" height="170" aria-label="Barras separadas del género musical favorito, de la más a la menos frecuente">
@@ -212,6 +175,27 @@
       </div>
     </div>
     <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Histograma</p>
+      <div class="mini-ej">
+        <svg class="mini-svg" viewBox="0 0 320 170" width="320" height="170" aria-label="Histograma de los minutos al día en redes: barras pegadas">
+          <rect class="b1" x="5" y="119" width="44" height="51"/><rect class="b1" x="49" y="51" width="44" height="119"/>
+          <rect class="b1" x="93" y="0" width="44" height="170"/><rect class="b1" x="137" y="17" width="44" height="153"/>
+          <rect class="b1" x="181" y="68" width="44" height="102"/><rect class="b1" x="225" y="119" width="44" height="51"/>
+          <rect class="b1" x="269" y="136" width="44" height="34"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
+      <p class="mini-nombre">Tabla de contingencia</p>
+      <div class="mini-ej">
+        <table class="mini-tabla">
+          <tr><th></th><th>Animales</th><th>Alturas</th></tr>
+          <tr><td>Mujeres</td><td class="mono">24</td><td class="mono">9</td></tr>
+          <tr><td>Hombres</td><td class="mono">12</td><td class="mono">21</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
       <p class="mini-nombre">Barras apiladas al 100 %</p>
       <div class="mini-ej">
         <svg class="mini-svg" viewBox="0 0 320 130" width="320" height="130" aria-label="Dos barras al 100 %, mujeres y hombres, partidas en sus miedos">
@@ -221,17 +205,6 @@
           <text x="0" y="104" class="mini-rot">H</text>
           <rect class="b1" x="40" y="80" width="56" height="34"/><rect class="b2" x="96" y="80" width="98" height="34"/>
           <rect class="b3" x="194" y="80" width="56" height="34"/><rect class="b4" x="250" y="80" width="42" height="34"/><rect class="b5" x="292" y="80" width="28" height="34"/>
-        </svg>
-      </div>
-    </div>
-    <div class="mini-tarjeta" data-raya="secundario" data-paso="2">
-      <p class="mini-nombre">Histograma</p>
-      <div class="mini-ej">
-        <svg class="mini-svg" viewBox="0 0 320 170" width="320" height="170" aria-label="Histograma de los minutos al día en redes: barras pegadas">
-          <rect class="b1" x="5" y="119" width="44" height="51"/><rect class="b1" x="49" y="51" width="44" height="119"/>
-          <rect class="b1" x="93" y="0" width="44" height="170"/><rect class="b1" x="137" y="17" width="44" height="153"/>
-          <rect class="b1" x="181" y="68" width="44" height="102"/><rect class="b1" x="225" y="119" width="44" height="51"/>
-          <rect class="b1" x="269" y="136" width="44" height="34"/>
         </svg>
       </div>
     </div>

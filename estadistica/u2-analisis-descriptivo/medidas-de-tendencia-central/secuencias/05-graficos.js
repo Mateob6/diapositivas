@@ -14,6 +14,13 @@
   /* x de un valor en una figure.grupos: medidas() da x0 y x1 en unidades del dibujo */
   const escalaX = (fig, de, a) => { const m = M.controlador(fig).medidas(), k = fig.offsetWidth / m.ancho; return v => fig.offsetLeft + (m.x0 + (v - de) / (a - de) * (m.x1 - m.x0)) * k; };
 
+  /* de una variable a dos: el caso, las frases y, en su lugar, el árbol de dos variables */
+  const salen = (el, tl, s) => { if (!M.leyendo) tl.to([...el.querySelectorAll(s)], { opacity: 0, duration: .35 }, 0); };
+  M.diapositiva('grupos-cruce', {
+    entrada(el) { gsap.set([...el.querySelectorAll('.cz-caso-caja, .cz-frases, .cz-linea-caja')], { opacity: 1 }); },
+    pasos: { 2: (el, tl) => salen(el, tl, '.cz-caso-caja'), 6: (el, tl) => salen(el, tl, '.cz-frases, .cz-linea-caja') }
+  });
+
   /* ---------- D19 ---------- */
   M.diapositiva('graficos-d19', {
     entrada(el) {

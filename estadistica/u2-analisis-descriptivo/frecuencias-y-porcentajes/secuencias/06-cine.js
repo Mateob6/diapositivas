@@ -234,18 +234,11 @@
   const numAttr = (el, k) => parseFloat(el?.getAttribute(k) || '0') || 0;
 
   M.diapositiva('cine-d23', {
-    preparar(el) {
-      const svg = el.querySelector('#d23-arbol svg.d-svg');
-      if (svg) {
-        svg.querySelectorAll('.r-tipodos-2 text.rotulo-rama').forEach(t => {
-          t.setAttribute('x', (numAttr(t, 'x') + 16).toFixed(1));
-        });
-      }
-    },
     entrada(el) {
       const col = el.querySelector('#d23-col-lista');
       const esq = el.querySelector('#d23-esquemas');
       const bUni = el.querySelector('#d23-caja-barras-uni');
+      gsap.set(el.querySelector('#d23-arbol'), { opacity: 1 });
       if (col) gsap.set(col, { x: 0, opacity: 1 });
       if (esq) gsap.set(esq, { opacity: 1, visibility: 'inherit' });
       if (bUni) gsap.set(bUni, { clearProps: 'visibility' });
@@ -270,7 +263,8 @@
             tl.fromTo(col, { opacity: 1 }, { opacity: 0.6, duration: 0.45, ease: 'power1.out', immediateRender: false }, 0);
           }
         }
-      }
+      },
+      7(el, tl) { if (!M.leyendo) tl.to(el.querySelector('#d23-arbol'), { opacity: 0, duration: .35 }, 0); }
     }
   });
 

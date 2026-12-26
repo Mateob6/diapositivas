@@ -60,6 +60,33 @@
   </div>
 </section>
 
+<!-- Quiz (C2; pedido del docente, 24 dic): cuatro preguntas, de a una. Un clic trae la pregunta y el siguiente muestra la respuesta.
+     Cada pregunta es una .tarjetas con sus botones (datos/quiz.js); el contador y la salida de cada figura, en el .js -->
+<section class="diapositiva arriba" id="cierre-quiz" data-composicion="C2">
+  <h2>Quiz</h2>
+  <ol class="forma-contador" aria-label="Preguntas del quiz: 4"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+  <div class="qz-pregunta qz-1">
+    <div class="tarjetas" id="cierre-qz1" data-tarjetas="DATOS.quiz.p1" data-estados="entra=p1 | resuelve=p1" data-pasos-en="1 2"></div>
+    <div class="qz-fig" data-paso="1"><p class="qz-nombre"><b>Ingresos mensuales</b> de 100 hogares (millones de pesos)</p>
+      <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.ingresos.valores" data-dominio="0 13" data-clase="1" data-marcas="0 2 4 6 8 10 12" data-ancho="480" data-alto-franja="300" data-tonos="tenue" aria-label="Histograma de los ingresos: la mayoría gana poco y unos pocos, mucho"></figure></div>
+  </div>
+  <div class="qz-pregunta qz-2">
+    <div class="tarjetas" id="cierre-qz2" data-tarjetas="DATOS.quiz.p2" data-estados="entra=p2 | resuelve=p2" data-pasos-en="3 4"></div>
+    <div class="qz-fig" data-paso="3"><p class="qz-nombre"><b>Medio de transporte</b> de 40 estudiantes (datos de ejemplo)</p>
+      <figure class="barras" data-barras="DATOS.quiz.p2.barras" data-orientacion="vertical" data-ancho="560" data-alto="330" data-dominio="0 20" data-marcas="0 10 20" data-decimales="0" data-rejilla="no" aria-label="Barras del medio de transporte: bus 18, moto 11, bicicleta 4 y carro 7"></figure></div>
+  </div>
+  <div class="qz-pregunta qz-3">
+    <div class="tarjetas" id="cierre-qz3" data-tarjetas="DATOS.quiz.p3" data-estados="entra=p3 | resuelve=p3" data-pasos-en="5 6"></div>
+    <div class="qz-fig" data-paso="5"><p class="qz-nombre"><b>Asistencia a clase</b> de 40 estudiantes (%)</p>
+      <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.asistencia.valores" data-dominio="50 100" data-clase="10" data-marcas="50 60 70 80 90 100" data-ancho="480" data-alto-franja="300" data-tonos="tenue" data-decimales="0" data-decimales-mediana="0" data-estados="mediana=si; apoyo=media" data-pasos-en="6" aria-label="Histograma de la asistencia, con la cola a la izquierda; con la respuesta, la mediana (95) y la media (88)"></figure></div>
+  </div>
+  <div class="qz-pregunta qz-4">
+    <div class="tarjetas" id="cierre-qz4" data-tarjetas="DATOS.quiz.p4" data-estados="entra=p4 | resuelve=p4" data-pasos-en="7 8"></div>
+    <div class="qz-fig" data-paso="7"><p class="qz-nombre"><b>Horas de sueño</b> por jornada (datos de ejemplo)</p>
+      <figure class="tabla-esquema" data-esquema="DATOS.quiz.p4.esquema" data-llenar="DATOS.quiz.p4.textos" aria-label="Media de horas de sueño: diurna 7,8 y nocturna 6,9"></figure></div>
+  </div>
+</section>
+
 <!-- D26 · Síntesis (C8): la lista en 2/3 y su esquema en 1/3; al final, el árbol de la D2 a todo el ancho -->
 <section class="diapositiva arriba" id="cierre-d26" data-composicion="C8">
   <h2>Síntesis</h2>
@@ -82,8 +109,10 @@
   </div>
   <div class="ci-esq ci-e3" data-paso="5"><figure class="barras" data-barras="DATOS.memoria.barras" data-orientacion="vertical" data-ancho="560" data-alto="330" data-dominio="0 20" data-marcas="0 10 20" data-decimales="2" data-rejilla="no" aria-label="Las barras de medias de la memoria de trabajo, en pequeño"></figure></div>
   <div class="ci-esq ci-e4" data-paso="6"><p class="ci-parrafo">«<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p></div>
-  <figure class="arbol ci-arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.unidad2" data-visibles="DATOS.esquemas.unidad2.crece.clase7" data-paso="7" data-camino="uniCuanti+biCualiCuanti" data-atenuar="auto"
-          aria-label="Árbol de la Unidad 2 con las dos hojas de hoy encendidas: una variable cuantitativa, y una cualitativa con una cuantitativa"></figure>
+  <div class="grupo ci-uno"><figure class="arbol-filas ci-arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="centro" data-hoy="centro" data-paso="7"
+          aria-label="Árbol de una variable: ¿Cómo es la variable? Cualitativa, con frecuencias y porcentajes, o cuantitativa, con una fila por pregunta: su medida y su gráfico"></figure></div>
+  <div class="grupo ci-dos"><figure class="arbol-filas ci-arbol" id="cierre-arbol-2" data-esquema="DATOS.esquemas.bivariado" data-hasta="centro" data-hoy="centro" data-paso="8"
+          aria-label="Árbol de dos variables: ¿Cómo son las dos variables? Cualitativa por cualitativa, cualitativa por cuantitativa o cuantitativa por cuantitativa, con su pregunta, sus medidas y su gráfico"></figure></div>
 </section>
 
 <!-- D27 · Actividad 1: a mano (C12): las respuestas quedan en las notas del docente -->

@@ -1,4 +1,4 @@
-/* 06-cierre.js: el paso «Directa» de D24, la tabla y los relevos de D25, los esquemas de D26 y las instrucciones de D27 y D28. */
+/* 06-cierre.js: el paso «Directa» de D24, la tabla y los relevos de D25, el quiz, los esquemas de D26 y las instrucciones de D27 y D28. */
 (() => {
   'use strict';
   const M = window.Motor, D = window.DATOS;
@@ -53,17 +53,28 @@
     }
   });
 
+  /* ---------- Quiz: el clic impar trae la pregunta (y retira la anterior); el par muestra la respuesta (.tarjetas) ---------- */
+  const contar = (el, n) => $$(el, '.forma-contador > li').forEach((x, i) => { x.classList.toggle('vista', i + 1 < n); x.classList.toggle('actual', i + 1 === n); if (i + 1 === n) x.setAttribute('aria-current', 'step'); else x.removeAttribute('aria-current'); });
+  M.diapositiva('cierre-quiz', {
+    entrada(el) { contar(el, 0); gsap.set($$(el, '.qz-pregunta'), { autoAlpha: 1 }); },
+    pasos: Object.fromEntries([1, 2, 3, 4].map(n => [2 * n - 1, (el, tl) => {
+      tl.call(() => contar(el, n), null, 0);
+      if (n > 1) tl.to($$(el, `.qz-${n - 1}`), { autoAlpha: 0, duration: .25 }, 0);
+    }]))
+  });
+
   /* ---------- D26: un esquema a la vez; el árbol toma toda la página ---------- */
   const li = n => `.ci-sintesis li:nth-child(-n+${n})`;
   M.diapositiva('cierre-d26', {
-    entrada(el) { limpiar(el); gsap.set($$(el, 'h2, .ci-sintesis, .ci-e1'), { opacity: 1 }); },
+    entrada(el) { limpiar(el); gsap.set($$(el, 'h2, .ci-uno, .ci-sintesis, .ci-e1'), { opacity: 1 }); },
     pasos: {
       2(el, tl) { tenues(el, tl, li(1)); },
       3(el, tl) { tenues(el, tl, li(2)); },
       4(el, tl) { tenues(el, tl, li(3)); fuera(tl, $$(el, '.ci-e1')); },
       5(el, tl) { tenues(el, tl, li(4)); fuera(tl, $$(el, '.ci-e2')); },
       6(el, tl) { tenues(el, tl, li(5)); fuera(tl, $$(el, '.ci-e3')); },
-      7(el, tl) { tenues(el, tl, ''); fuera(tl, $$(el, 'h2, .ci-sintesis, .ci-e4')); }
+      7(el, tl) { tenues(el, tl, ''); fuera(tl, $$(el, 'h2, .ci-sintesis, .ci-e4')); },
+      8(el, tl) { if (!M.leyendo) fuera(tl, $$(el, '.ci-uno')); }
     }
   });
 

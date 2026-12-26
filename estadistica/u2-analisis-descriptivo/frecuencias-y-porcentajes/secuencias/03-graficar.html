@@ -1,22 +1,12 @@
-<!-- 04-graficar: formas 3 a 6 del contador (era 03-graficar; ronda 2, 17 dic). Diapositivas sueltas, como 02-tabla, cada una
-     con su id y su CSS (.g3, y .cruce la D18). Datos en 04-graficar.js (DATOS.g3, desde DATOS.musica, DATOS.redes y
-     DATOS.cronotipo) y en 03-cruce.js (DATOS.cruce4, para la D18). En los cuatro gráficos, el cuadro de la izquierda dice
-     «Cuándo sirve» y «Cómo se lee» (.def-rotulo, en clase.css).
-     · D13 «El gráfico de barras» (C5, forma 3): la tabla de la música y las barras ya separadas y ordenadas; el botón las gira.
-     · D14 «El gráfico de barras en el programa» (C13, forma 3): jamovi · R · Python, Pedir y Leer.
-     · D15 «Un prompt para un gráfico bonito» (C12, forma 3): los cuatro bloques del prompt y la tabla de la música para la foto.
-     · #g3-torta «El gráfico de torta» (C4, forma 4, nueva): la torta del cronotipo y, de contraste, la de la música.
-     · D18 «Barras apiladas al 100 %» (C4, forma 5; viene de 04-cruce): las barras con el botón Fila | Columna.
-     · D16 «El histograma» (C4, forma 6): de una marca por persona a las barras pegadas, con la tabla de intervalos. -->
+<!-- 03-graficar: formas 2 a 4 del contador, las de una variable: las barras y su programa, el prompt, la torta y el histograma. Diapositivas
+     sueltas. Su CSS y su JS siguen en 04-graficar.css y .js (DATOS.g3, desde DATOS.musica, DATOS.redes y DATOS.cronotipo).
+     Orden de la puerta 3 (25 dic): lo bivariado entra después de dominar una variable. -->
 
 <!-- D13 · El gráfico de barras (C5): el cuadro a la izquierda (x = 140, 620 px, desde el paso 1); a la derecha, la pregunta y
      el caso con la tabla al lado y, debajo, las barras ya separadas y ordenadas, con el botón Horizontales | Verticales debajo -->
 <section class="diapositiva arriba g3 g3-d13" id="g3-d13" data-composicion="C5">
   <h2>El gráfico de barras</h2>
-  <ol class="forma-contador" aria-label="Formas de representar: 3 de 6">
-    <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
-    <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
-  </ol>
+  <ol class="forma-contador" aria-label="Formas de representar: 2 de 6"><li class="vista">1 Frecuencias</li><li class="actual">2 Barras</li><li>3 Torta</li><li>4 Histograma</li><li>5 Contingencia</li><li>6 Apiladas</li></ol>
   <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Gráfico de barras</p>
@@ -64,10 +54,7 @@
      R y Python, Pedir arriba y Leer abajo (la salida y su lectura al lado), como la D8 -->
 <section class="diapositiva arriba g3 g3-d14" id="g3-d14" data-composicion="C13">
   <h2>El gráfico de barras en el programa</h2>
-  <ol class="forma-contador" aria-label="Formas de representar: 3 de 6">
-    <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
-    <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
-  </ol>
+  <ol class="forma-contador" aria-label="Formas de representar: 2 de 6"><li class="vista">1 Frecuencias</li><li class="actual">2 Barras</li><li>3 Torta</li><li>4 Histograma</li><li>5 Contingencia</li><li>6 Apiladas</li></ol>
   <div class="variantes g3-variantes" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
     <div data-variante="jamovi" data-rotulo="jamovi">
       <div class="procedimiento g3-proc-jamovi">
@@ -166,10 +153,7 @@ plt.show()</pre>
      secundario (paso 1) y, a la derecha, la tabla de la música (la que se fotografía) con su recuadro (paso 2) -->
 <section class="diapositiva arriba g3 g3-d15" id="g3-d15" data-composicion="C12">
   <h2>Un prompt para un gráfico bonito</h2>
-  <ol class="forma-contador" aria-label="Formas de representar: 3 de 6">
-    <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="actual">3 Barras</li>
-    <li>4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
-  </ol>
+  <ol class="forma-contador" aria-label="Formas de representar: 2 de 6"><li class="vista">1 Frecuencias</li><li class="actual">2 Barras</li><li>3 Torta</li><li>4 Histograma</li><li>5 Contingencia</li><li>6 Apiladas</li></ol>
   <div class="g3-c12 a-los-lados">
     <div class="g3-prompt" data-paso="1">
       <p>«Te paso la tabla de frecuencias de la variable género musical favorito (cualitativa nominal, <span class="mono">5</span> categorías, N = <span class="mono">80</span>). Haz un gráfico de barras horizontales con el porcentaje de cada categoría, de mayor a menor. Fondo blanco, sin cuadrícula fuerte, colores suaves aptos para daltonismo, el porcentaje al final de cada barra, un título que diga la conclusión, letra grande, en español. No cambies ni inventes datos. Entrégame la imagen y el código en R o en Python.»</p>
@@ -189,10 +173,7 @@ plt.show()</pre>
      pieza local figure.g3-torta (04-graficar.js), que recibe sus datos en data-torta -->
 <section class="diapositiva arriba g3 g3-dtorta" id="g3-torta" data-composicion="C4">
   <h2>El gráfico de torta</h2>
-  <ol class="forma-contador" aria-label="Formas de representar: 4 de 6">
-    <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
-    <li class="actual">4 Torta</li><li>5 Apiladas</li><li>6 Histograma</li>
-  </ol>
+  <ol class="forma-contador" aria-label="Formas de representar: 3 de 6"><li class="vista">1 Frecuencias</li><li class="vista">2 Barras</li><li class="actual">3 Torta</li><li>4 Histograma</li><li>5 Contingencia</li><li>6 Apiladas</li></ol>
   <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Gráfico de torta</p>
@@ -227,66 +208,10 @@ plt.show()</pre>
   </div>
 </section>
 
-<!-- D18 · Barras apiladas al 100 % (C4; viene de 03-cruce en la ronda 2): el cuadro a la izquierda y, a la derecha, solo las
-     barras al 100 % con el botón Fila | Columna. Sin la tabla: las barras ya llevan sus porcentajes. La lectura va solo en Fila.
-     Datos en 03-cruce.js (DATOS.cruce4), que carga antes. Lleva .cruce para los comunes de 03-cruce.css -->
-<section class="diapositiva arriba cruce cruce-d18" id="cruce-d18" data-composicion="C4">
-  <h2>Barras apiladas al 100 %</h2>
-  <ol class="forma-contador" aria-label="Formas de representar: 5 de 6">
-    <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
-    <li class="vista">4 Torta</li><li class="actual">5 Apiladas</li><li>6 Histograma</li>
-  </ol>
-  <div class="c18-c4 a-los-lados">
-    <div class="def-caja c18-def-caja" data-paso="1">
-      <p class="def-nombre">Barras apiladas al 100 %</p>
-      <p class="def-rotulo">Cuándo sirve</p>
-      <ul class="lista">
-        <li>Para comparar cómo se <b>reparte</b> una variable <b>entre grupos</b>, aunque sean de distinto tamaño.</li>
-      </ul>
-      <p class="def-rotulo">Cómo se lee</p>
-      <ul class="lista">
-        <li>Cada barra es un <b>grupo</b> y suma <b>100 %</b>. Cada tramo es una categoría, en el mismo orden y color en todas las barras.</li>
-        <li>Se compara mejor el tramo que arranca en cero.</li>
-      </ul>
-    </div>
-    <div class="c18-der" data-paso="2">
-      <div class="variantes c18-variantes" data-preferencia="porcentaje-cruce" data-defecto="fila" data-titulo="Porcentaje">
-        <div data-variante="fila" data-rotulo="Fila">
-          <!-- ronda 2, E2: los nombres van en una leyenda (en el orden de los tramos) y no sobre las barras, donde se
-               apretaban con guías en diagonal; desde el 18 dic la dibuja el motor (data-leyenda="si"); la cifra del tramo
-               de 10 % la muestra 04-graficar.css -->
-          <figure class="barras c18-barras" id="cruce-d18-bf"
-                  data-barras="mujeres=DATOS.cruce4.barrasSexo.mujeres; hombres=DATOS.cruce4.barrasSexo.hombres"
-                  data-paneles="mujeres=Mujeres | hombres=Hombres"
-                  data-apilar="100" data-leyenda="si" data-ancho="740" data-grosor-todo="90" data-rejilla="no"
-                  data-tonos-barras="animales=principal; alturas=secundario; volar=tinta; cerrados=tenue; sangre=claro"
-                  data-estados="foco=animales | foco=alturas | foco=sangre | foco=no"
-                  data-pasos-en="3 4 5 6"
-                  aria-label="Barras apiladas al 100 %, una por sexo: mujeres, animales 40 %, alturas 15 %, volar 20 %, lugares cerrados 15 % y sangre e inyecciones 10 %; hombres, 20 %, 35 %, 20 %, 15 % y 10 %"></figure>
-          <p class="guia-nota c18-nota" data-paso="3" data-sale="ocultar" data-guia="#cruce-d18-bf | .p-hombres .b-animales rect.barra" data-lado="abajo" data-alinear="inicio" data-separa="68">aquí cambian</p>
-          <p class="guia-nota c18-nota" data-paso="5" data-sale="ocultar" data-guia="#cruce-d18-bf" data-lado="abajo" data-alinear="fin" data-separa="2">igual en los dos grupos</p>
-          <p class="c18-lectura" data-paso="6">Por fila se ve de un golpe dónde cambian los grupos: los <b class="principal">animales</b> (<span class="mono">40 %</span> frente a <span class="mono">20 %</span>) y las <b class="secundario">alturas</b> (<span class="mono">15 %</span> frente a <span class="mono">35 %</span>). Sangre e inyecciones queda igual (<span class="mono">10 %</span>).</p>
-        </div>
-        <div data-variante="columna" data-rotulo="Columna">
-          <figure class="barras c18-barras" id="cruce-d18-bc"
-                  data-barras="animales=DATOS.cruce4.barrasMiedo.animales; alturas=DATOS.cruce4.barrasMiedo.alturas; volar=DATOS.cruce4.barrasMiedo.volar; cerrados=DATOS.cruce4.barrasMiedo.cerrados; sangre=DATOS.cruce4.barrasMiedo.sangre"
-                  data-paneles="animales=Animales | alturas=Alturas | volar=Volar | cerrados=Lugares cerrados | sangre=Sangre e inyecciones"
-                  data-apilar="100" data-decimales-todo="1" data-ancho="530" data-grosor-todo="42" data-rejilla="no"
-                  data-tonos-barras="mujeres=tinta; hombres=tenue"
-                  aria-label="Barras apiladas al 100 %, una por miedo, partidas en mujeres y hombres: animales 66,7 % y 33,3 %; alturas 30 % y 70 %; volar, lugares cerrados y sangre e inyecciones 50 % y 50 %"></figure>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- D16 · El histograma (C4, suelta): primero la definición a la izquierda; a la derecha, pregunta, caso, tabla de intervalos e histograma -->
 <section class="diapositiva arriba g3 g3-d16" id="g3-d16" data-composicion="C4">
   <h2>El histograma</h2>
-  <ol class="forma-contador" aria-label="Formas de representar: 6 de 6">
-    <li class="vista">1 Frecuencias</li><li class="vista">2 Contingencia</li><li class="vista">3 Barras</li>
-    <li class="vista">4 Torta</li><li class="vista">5 Apiladas</li><li class="actual">6 Histograma</li>
-  </ol>
+  <ol class="forma-contador" aria-label="Formas de representar: 4 de 6"><li class="vista">1 Frecuencias</li><li class="vista">2 Barras</li><li class="vista">3 Torta</li><li class="actual">4 Histograma</li><li>5 Contingencia</li><li>6 Apiladas</li></ol>
   <div class="g3-c4 a-los-lados">
     <div class="def-caja g3-def-caja" data-paso="1">
       <p class="def-nombre">Histograma</p>
