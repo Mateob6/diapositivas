@@ -200,6 +200,8 @@ La marca de cada diapositiva del Word base (skill `contenido-clase`) dice qué e
 | recta de decisión (esquema de la meta) | `<figure class="decision" data-esquema="DATOS.esquemas.valorp" data-puntos="a=0,035">` (3 dic): cortes, zonas con su veredicto y su segunda línea, tramo partido, puntos y tramos. Ver «Figuras e interacción» |
 | marco de hipótesis (esquema de la meta) | `<figure class="hipotesis" data-h0="…" data-h1="…" data-simbolos="…">` (3 dic): H<sub>0</sub> y H<sub>1</sub> y la decisión entre ellas, sin tachar. Ver «Figuras e interacción» |
 | fórmula con fracción | `<span class="fraccion"><span>numerador</span><span>denominador</span></span>`, dentro de una cifra o de un texto |
+| balancín 3D, la media como centro de gravedad (26 dic) | `<figure class="balancin3d" data-valores="2 3 5 6 9" data-escala="0 10" data-apoyo="2,5" data-estados="apoyo=media \| distancias=si" data-pasos-en="4 5">`: el apoyo se arrastra y la tabla se cae hacia el lado que más pesa. Con `data-mover="si"` también se arrastran los cubos (y `data-ordenes` da otros juegos de números); el evento `motor:balancin` trae los valores, la media y si está quieta. Atributos en `herramientas/tres/balancin.js`; respaldo SVG |
+| símbolos que se explican solos (26 dic) | **Nada que marcar.** Todo símbolo estadístico escrito en cursiva (`<i>n</i>`), con `class="sim"` (`<span class="sim">Σ</span>`) o como texto de una figura muestra qué es al pasar el puntero o al tocarlo, en español y en inglés. El diccionario está en `interaccion.js` (*n*, *N*, *M*, X̄, *Mdn*, *Mo*, *f*, *X*, Σ, DE, *s*, σ, μ, CV, RIC, *r*, ρ, *p*, α, *t*, *F*, gl, *d*, χ²). Una clase agrega o cambia los suyos en `window.SIMBOLOS = { k: 'número de grupos' }`; `''` apaga uno y `data-simbolos="no"` apaga un bloque. No sale en el PDF |
 | burbuja explicativa | `<span data-explica="las medias son iguales">=</span>`: al pasar el puntero sale la burbuja (solo CSS). **En SVG (29 nov)**, `data-explica` en cualquier elemento de la figura (una casilla, un nodo): la burbuja la arma `interaccion.js` (encima del elemento, con la letra escalada al lienzo; no sale en `?estatico`, el PDF ni el celular). Solo para información complementaria (`DECISIONES.md`, «Burbujas al pasar el puntero») |
 | deslizador | `<div class="control"><span class="rotulo-control">…</span><input type="range" class="deslizador"></div>`; lo conecta el `clase.js` |
 | tabla | `<table class="tabla">` (APA, solo líneas horizontales). **Siempre centrada en su espacio** (regla del 1 dic): el motor le pone `margin-inline: auto`, así que una tabla más angosta que su caja queda al centro de la página o de su columna. Una secuencia nunca le pone `margin: 0`; si necesita una nota a la derecha, se angosta la tabla |
@@ -1246,6 +1248,13 @@ De las distancias a la DE en una sola escena: un piso con la recta, una esfera p
 - **Tamaño.** En un escenario llena su caja y se acomoda al cambiar de composición. Desde 850 px de ancho, los números de la recta respiran. Suelta, `width` y `height`.
 - **Respaldo SVG** (`?plano`, sin WebGL): la misma planta vista desde arriba, con los mismos estados.
 - **Prueba:** `muestrario-figuras`, `43-distancias3d` (los pasos de la D8, la D10 y la D11). **Fuente:** `herramientas/tres/distancias.js`.
+
+### El tiro al blanco y el balancín (`figure.diana3d` y `figure.balancin3d`; 26 dic, Clase 7 de Estadística PUJ 2027-1)
+
+- **`figure.diana3d`.** El curso apunta y lanza; después una línea lleva cada tiro al centro de los tiros, que es su media en las dos direcciones y no el círculo pintado. `data-tiros` (10), `data-pulso` (0,16: cuánto tiembla la mira), `data-ejemplo`, `data-anillos`, `data-rotulo` y `data-estados="centro=si"`.
+- **`figure.balancin3d`.** La media como centro de gravedad: una tabla con su regla, un cubo por dato y un apoyo que se arrastra. `data-valores`, `data-escala`, `data-apoyo`, `data-estados="apoyo=media | distancias=si"`; con `data-mover="si"`, también se arrastran los cubos, y `data-ordenes` da otros juegos. El evento `motor:balancin` trae `valores`, `media` y `quieta`.
+- **Lo jugado no es estado de la clase:** se borra al salir de la diapositiva. Los dos tienen respaldo SVG.
+- **Prueba:** `muestrario-figuras`, `62-diana-balancin`. **Receta:** `memoria/recetas/diana-balancin.md`. **Fuente:** `herramientas/tres/diana.js` y `balancin.js`.
 
 ### La bolsa de fichas (`figure.bolsa3d`; 25 dic, Clase 11 de Estadística PUJ 2027-1)
 

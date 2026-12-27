@@ -3057,14 +3057,14 @@ M.componente('figure.video', fig => {
   const lienzo = document.getElementById('lienzo');
   let b = null;
   const ocultar = () => { if (b) b.hidden = true; };
-  function mostrar(el) {
-    const t = el.getAttribute('data-explica');
-    if (!t || document.body.classList.contains('desplazar') || document.body.classList.contains('imprimir')) return;
+  function mostrar(el, dicho) {
+    const t = dicho || el.getAttribute('data-explica');
+    if (!t || (!dicho && document.body.classList.contains('desplazar')) || document.body.classList.contains('imprimir')) return;
     if (!b) { b = document.createElement('div'); b.className = 'm-burbuja'; b.setAttribute('role', 'tooltip'); document.body.append(b); }
     const e = lienzo ? lienzo.getBoundingClientRect().width / 1920 || 1 : 1, r = el.getBoundingClientRect();
     b.textContent = t;
-    b.style.fontSize = (24 * e) + 'px';
-    b.style.maxWidth = (520 * e) + 'px';
+    b.style.fontSize = (dicho ? Math.max(15, 30 * e) : 24 * e) + 'px';
+    b.style.maxWidth = (dicho ? Math.max(260, 640 * e) : 520 * e) + 'px';
     b.hidden = false;
     const w = b.offsetWidth, h = b.offsetHeight, m = 8;
     let x = r.left + r.width / 2 - w / 2, y = r.top - h - 12 * e;
@@ -3078,5 +3078,57 @@ M.componente('figure.video', fig => {
   document.addEventListener('keydown', ocultar);
   document.addEventListener('motor:mostrado', ocultar);
   addEventListener('resize', ocultar);
+
+  /* ---------- los símbolos se explican solos (26 dic; regla del docente para todos los cursos) ----------
+     Todo símbolo estadístico escrito en cursiva (<i>n</i>), con class="sim" o como texto de una figura dice qué es al pasar el puntero o al
+     tocarlo. No hay que marcar nada: el motor lo reconoce por el diccionario. Una clase agrega o cambia los suyos en window.SIMBOLOS =
+     { k: 'número de grupos' }, y '' apaga uno. data-simbolos="no" en un elemento lo deja sin ayuda (las referencias ya van sin ella). */
+  const EN = document.documentElement.lang === 'en' || q.has('en');
+  const BASE = {
+    'n': ['número de datos: cuántas personas o casos hay', 'number of data points: how many people or cases there are'],
+    'N': ['número total de datos', 'total number of data points'],
+    'M': ['media: la suma de los valores dividida por cuántos son', 'mean: the sum of the values divided by how many there are'],
+    'X̄': ['media de los valores de X', 'mean of the values of X'],
+    'Mdn': ['mediana: el valor que parte los datos ordenados en dos mitades', 'median: the value that splits the ordered data into two halves'],
+    'Mo': ['moda: el valor que más se repite', 'mode: the value that is repeated most often'],
+    'f': ['frecuencia absoluta: cuántas veces aparece un valor', 'absolute frequency: how many times a value appears'],
+    'X': ['los valores de la variable', 'the values of the variable'],
+    'Σ': ['sumatoria: sumar todos los valores que siguen', 'summation: add up all the values that follow'],
+    'DE': ['desviación estándar: cuánto se alejan, en general, los datos de la media', 'standard deviation: how far, in general, the data are from the mean'],
+    'SD': ['desviación estándar', 'standard deviation: how far, in general, the data are from the mean'],
+    's': ['desviación estándar de la muestra', 'standard deviation of the sample'],
+    's²': ['varianza de la muestra', 'variance of the sample'],
+    'σ': ['desviación estándar de la población', 'standard deviation of the population'],
+    'σ²': ['varianza de la población', 'variance of the population'],
+    'μ': ['media de la población', 'mean of the population'],
+    'CV': ['coeficiente de variación: la desviación estándar como porcentaje de la media', 'coefficient of variation: the standard deviation as a percentage of the mean'],
+    'RIC': ['rango intercuartílico: de Q1 a Q3, donde está la mitad central de los datos', 'interquartile range: from Q1 to Q3, where the middle half of the data lies'],
+    'r': ['correlación de Pearson: dirección y fuerza de una relación lineal, de −1 a 1', 'Pearson correlation: direction and strength of a linear relationship, from −1 to 1'],
+    'ρ': ['correlación de Spearman: la relación entre los rangos de dos variables', 'Spearman correlation: the relationship between the ranks of two variables'],
+    'p': ['valor p: la probabilidad de un resultado así o más extremo si la hipótesis nula fuera cierta', 'p value: the probability of a result this extreme or more if the null hypothesis were true'],
+    'α': ['nivel de significancia: el límite con el que se compara el valor p', 'significance level: the threshold the p value is compared with'],
+    't': ['estadístico t: la diferencia dividida por su error estándar', 't statistic: the difference divided by its standard error'],
+    'F': ['estadístico F: la variación entre los grupos frente a la variación dentro de ellos', 'F statistic: the variation between groups relative to the variation within them'],
+    'gl': ['grados de libertad', 'degrees of freedom'],
+    'd': ['d de Cohen: la diferencia entre dos medias, en desviaciones estándar', 'Cohen’s d: the difference between two means, in standard deviations'],
+    'χ²': ['chi cuadrado: cuánto se alejan las frecuencias observadas de las esperadas', 'chi-square: how far the observed frequencies are from the expected ones']
+  };
+  const claveDe = n => n.textContent.replace(/\s+/g, ' ').trim().normalize('NFC');
+  const dice = t => { const propio = (window.SIMBOLOS || {})[t]; if (propio !== undefined) return propio ? M.t(propio) : ''; return BASE[t] ? BASE[t][EN ? 1 : 0] : ''; };
+  const CURSIVA = 'i, em, .sim';
+  const esSimbolo = n => {
+    const el = n && n.closest ? n.closest('i, em, .sim, svg text') : null;
+    if (!el || el.closest('[data-explica], [data-simbolos="no"], .referencias, pre') || !lienzo || !lienzo.contains(el)) return null;
+    /* en una figura, el tspan o el texto que es solo el símbolo */
+    const x = el.localName === 'text' ? [n.closest('tspan'), el].find(t => t && dice(claveDe(t))) : el;
+    return x && dice(claveDe(x)) ? x : null;
+  };
+  const marcar = () => lienzo && lienzo.querySelectorAll(CURSIVA).forEach(el => el.classList.toggle('m-simbolo', esSimbolo(el) === el));
+  const decir = el => { const t = dice(claveDe(el)); if (t) mostrar(el, t); };
+  document.addEventListener('pointerover', ev => { const el = esSimbolo(ev.target); if (el) decir(el); });
+  document.addEventListener('pointerout', ev => { const el = esSimbolo(ev.target); if (el && !el.contains(ev.relatedTarget)) ocultar(); });
+  document.addEventListener('click', ev => { const el = ev.target.closest && ev.target.closest('.m-simbolo'); if (el) decir(el); });
+  document.addEventListener('motor:mostrado', marcar);
+  if (document.readyState === 'complete') marcar(); else addEventListener('load', marcar);
 })();
 })();

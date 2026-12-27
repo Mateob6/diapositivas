@@ -19,8 +19,8 @@ window.DATOS = Object.assign(window.DATOS || {}, {});
 window.DATOS.esquemas = Object.assign(window.DATOS.esquemas || {}, {
   /* DESDE EL 25 DIC (puerta 3, decisión del docente): dos árboles separados, con figure.arbol-filas. El de una variable abre las clases 6
      a 9 (D2) y crece una fila por clase; el de dos variables entra cuando la clase pasa a comparar grupos, también crece y abre la 10.
-     Cada clase dice hasta dónde va (data-hasta) y qué es lo de hoy (data-hoy). `unidad2`, abajo, queda solo mientras las clases 6 y 7,
-     ya publicadas, pasan a estos. */
+     Cada clase dice hasta dónde va (data-hasta) y qué es lo de hoy (data-hoy). `unidad2`, abajo, es el árbol
+     anterior: ya no lo usa ninguna clase de la unidad. */
   univariado: {
     raiz: '¿Cómo es la variable?',
     ramas: [{ id: 'cuali', texto: 'Cualitativa' }, { id: 'cuanti', texto: 'Cuantitativa' }],

@@ -1,4 +1,5 @@
-copiado: 2026-12-25 23:56
-huella: 8e3b32521cf8
+copiado: 2026-12-26 21:41
+huella: 8079a7115a13
+huella-3d: 51b4c7e05efa
 origen: diapositivas-web/motor
 No se edita aquí. Se actualiza con: uv run …/diapositivas-web/herramientas/clase.py motor <carpeta>

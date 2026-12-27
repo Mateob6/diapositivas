@@ -1,13 +1,15 @@
 /* 02-medidas.css: D7 a D10. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
 
 /* ---------- comunes: el título y la definición a la izquierda; el caso usa todo el alto de la derecha ---------- */
-:is(#medidas-d7, #medidas-d8, #medidas-d10) { --me-izq: 600px; --me-x: 820px; --me-w: 960px; }
+:is(#medidas-d7, #medidas-d8, #medidas-media, #medidas-d10) { --me-izq: 600px; --me-x: 820px; --me-w: 960px; }
 .me-def { position: absolute; left: 140px; top: 214px; width: var(--me-izq); }
 .me-def .lista > li { font-size: 36px; line-height: 1.3; }
 .me-der { position: absolute; left: var(--me-x); top: 92px; width: var(--me-w); margin: 0; }
 .me-der > * { margin: 0; max-width: none; }
 .me-der .me-preg { font: 700 48px/1.14 var(--sans); letter-spacing: -.02em; }
 .me-der .me-caso { margin-top: 18px; font: 400 36px/1.32 var(--sans); }
+.me-lista { margin: 0; } .me-lista > li { font-size: 36px; line-height: 1.3; } .me-lista > li + li { margin-top: 12px; }
+.me-der .me-lista { margin-top: 14px; }
 .me-lectura { position: absolute; left: var(--me-x); width: var(--me-w); margin: 0; }
 .me-lectura > p { max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
 
@@ -18,18 +20,28 @@
 #medidas-d7 .me-der .me-preg { font-size: 42px; line-height: 60px; }
 #medidas-d7 .me-der .me-caso { margin-top: 12px; }
 #medidas-d7 .me-der .me-dos { position: absolute; left: 0; top: 60px; width: 100%; }
+#medidas-d7 .me-respuestas { position: absolute; left: 800px; top: 380px; width: 980px; height: 440px; margin: 0; pointer-events: none; }
+#medidas-d7 .me-respuestas > span { position: absolute; left: 0; top: 0; font: 700 40px/1 var(--sans); letter-spacing: -.02em; }
+#medidas-d7 .me-fuente { position: absolute; left: 140px; top: 900px; width: var(--me-izq); max-width: none; margin: 0; font-size: 28px; line-height: 1.28; color: var(--tinta-2); }
 #medidas-d7 .me-boton { position: absolute; right: 140px; top: 88px; margin: 0; }
 #medidas-d7 .me-barras { position: absolute; left: 826px; top: 412px; width: 954px; margin: 0; }
 #medidas-d7 .me-edad { position: absolute; left: var(--me-x); margin: 0; font: 600 34px/1 var(--sans); }
 #medidas-d7 .me-rotulo { position: absolute; margin: 0; font: 700 40px/1.1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
 :is(body.imprimir, body.desplazar) #medidas-d7 .me-boton { visibility: hidden; }
-:is(body.imprimir, body.desplazar) #medidas-d7 .me-der .me-caso { position: static; margin-top: 10px; font-size: 30px; line-height: 1.26; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-der .me-lista > li { font-size: 30px; line-height: 1.24; margin-top: 4px; }
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-der .me-lista { position: static; margin-top: 10px; font-size: 30px; line-height: 1.26; opacity: 1 !important; visibility: visible !important; }
 :is(body.imprimir, body.desplazar) #medidas-d7 .me-barras { top: 536px; width: 800px; }
 :is(body.imprimir, body.desplazar) #medidas-d7 .me-rotulo { font-size: 32px; }
 
 /* ---------- D8: la recta del centro, grande ---------- */
 #medidas-d8 { --me-izq: 640px; --me-x: 860px; --me-w: 920px; }
-#medidas-d8 .me-recta { position: absolute; left: var(--me-x); top: 346px; width: var(--me-w); margin: 0; }
+#medidas-d8 .me-recta { position: absolute; left: var(--me-x); top: 262px; width: var(--me-w); height: 490px; margin: 0; }
+#medidas-d8 .me-recta svg { display: block; width: 100%; height: 100%; overflow: visible; }
+:where(.me-recta) text { font: 400 32px var(--sans); fill: var(--tinta-2); text-anchor: middle; dominant-baseline: central; }
+.me-recta text.me-titulo-eje { font-weight: 600; fill: var(--tinta); }
+.me-recta .me-eje { stroke: var(--tinta); stroke-width: 3; }
+.me-recta .me-raya { stroke: var(--secundario); stroke-width: 6; } .me-recta text.me-mdn { font-weight: 700; font-size: 38px; fill: var(--secundario); }
+.me-recta .me-llave { fill: none; stroke: var(--tinta); stroke-width: 4; } .me-recta text.me-mitad { font-weight: 600; font-size: 34px; fill: var(--tinta); }
 #medidas-d8 .me-lectura { top: 780px; }
 #medidas-d8 .me-lectura p + p { margin-top: 10px; }
 
@@ -81,21 +93,22 @@
 
 /* ---------- D10: la tabla a la izquierda de las tres rectas ---------- */
 #medidas-d10 { --me-izq: 540px; --me-x: 740px; --me-w: 1040px; }
-#medidas-d10 .me-formula { white-space: nowrap; font-weight: 600; }
-#medidas-d10 .me-der { top: 76px; height: 330px; }
-#medidas-d10 .me-der .me-caso { position: absolute; left: 0; top: 50px; width: 100%; font-size: 34px; line-height: 1.28; }
-#medidas-d10 #medidas-hallazgo { font-size: 35px; line-height: 1.24; }
-#medidas-d10 .me-tabla { position: absolute; left: var(--me-x); top: 384px; width: 350px; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+#medidas-media { --me-izq: 600px; --me-x: 820px; --me-w: 960px; }
+#medidas-media .me-balancin { position: absolute; left: 800px; top: 222px; width: 1000px; height: 520px; }
+#medidas-media .me-equilibrio { position: absolute; left: var(--me-x); top: 806px; width: var(--me-w); }
+#medidas-d10 .me-estudio { position: absolute; left: 140px; top: 226px; width: 540px; }
+#medidas-d10 .me-estudio > li { font-size: 34px; line-height: 1.28; }
+#medidas-d10 .me-tabla { position: absolute; left: var(--me-x); top: 304px; width: 350px; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 #medidas-d10 .me-tabla :is(th, td) { padding: 0 6px 0 0; box-sizing: border-box; font-size: 34px; line-height: 1.12; vertical-align: middle; }
 #medidas-d10 .me-tabla .num { width: 116px; text-align: right; }
 #medidas-d10 .me-tabla td.num b { font-size: 40px; }
-#medidas-d10 .me-tres { position: absolute; left: 1110px; top: 340px; width: 670px; margin: 0; }
-#medidas-d10 .me-pie { position: absolute; left: 140px; top: 846px; width: var(--me-izq); max-width: none; margin: 0; font-size: 28px; line-height: 1.28; color: var(--tinta-2); }
+#medidas-d10 .me-tres { position: absolute; left: 1110px; top: 290px; width: 670px; margin: 0; }
+#medidas-d10 .me-pie { position: absolute; left: 140px; top: 870px; width: var(--me-izq); max-width: none; margin: 0; font-size: 28px; line-height: 1.28; color: var(--tinta-2); }
 #medidas-d9 .me-llegada > span { left: calc(var(--i) * var(--paso) + 14px); top: 0; }
 #medidas-d9 .me-puestas > span { left: calc(var(--i) * var(--paso) + 14px); top: 0; }
 #medidas-d10 .me-aqui { position: absolute; margin: 0; font: 700 34px/1 var(--sans); color: var(--principal); white-space: nowrap; }
 #medidas-d10 svg.me-hilos { position: absolute; margin: 0; overflow: visible; pointer-events: none; }
 #medidas-d10 svg.me-hilos line { stroke: var(--principal); stroke-width: 4; stroke-dasharray: 3 11; stroke-linecap: round; }
-:is(body.imprimir, body.desplazar) #medidas-d10 #medidas-estudio { left: -600px; top: 622px; width: 540px; font-size: 26px; line-height: 1.24; opacity: 1 !important; visibility: visible !important; }
-:is(body.imprimir, body.desplazar) #medidas-d10 .me-def .lista > li { font-size: 32px; line-height: 1.26; }
-:is(body.imprimir, body.desplazar) #medidas-d10 .me-pie { top: 946px; font-size: 22px; line-height: 1.15; }
+
+:is(body.imprimir, body.desplazar) #medidas-d7 .me-rotulo.me-una { display: none; }
+#medidas-media .me-equilibrio > li { font-size: 34px; } #medidas-media .me-equilibrio > li + li { margin-top: 8px; }

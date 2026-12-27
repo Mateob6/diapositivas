@@ -1,4 +1,4 @@
-<!-- 03-notas: D11 (suelta) y la secuencia «notas» (D12 y D13), donde la recta del centro persiste. Datos: datos/notas.js. -->
+<!-- 03-notas: la media a mano, ¿qué medida usa todos los valores? y un valor extremo (secuencia «notas»). Datos: datos/notas.js. -->
 
 <!-- D11 · La media, a mano (C12) -->
 <section class="diapositiva arriba" id="notas-d11" data-composicion="C12">
@@ -14,43 +14,38 @@
       <tr><td>Electiva 1</td><td class="num">4,0</td></tr>
     </tbody>
   </table>
+  <div class="no-formula" data-paso="2"><i>X̄</i><span>=</span><span class="no-frac"><span><span class="sim">Σ</span><i>X</i></span><i>N</i></span></div>
   <figure class="registro no-registro" id="notas-registro" data-columnas="Suma | N | Media" data-filas="notas=Notas" data-rotulo-filas="" data-correctos="19,1 5 3,82" data-ejemplo="19,1 5 3,82" data-ejemplo-en="lectura" data-rotulo-ejemplo=""
           data-ancho-rotulos="10" data-ancho-columna="260" data-paso="2" data-estados="comprobar=todas" data-pasos-en="3" aria-label="Tabla para llenar: la suma, cuántas notas son y la media"></figure>
+  <div class="no-formula no-cuenta" id="notas-cuenta" data-paso="3"><i>X̄</i><span>=</span><span class="no-frac"><span><b>3,6</b> + <b>3,7</b> + <b>3,9</b> + <b>3,9</b> + <b>4,0</b></span><span>5</span></span><span>=</span><span class="principal">3,82</span></div>
+</section>
+
+<!-- ¿Qué medida usa todos los valores? (C5; rehecha el 26 dic): las notas caen a la recta y se vuelven puntos; cada cambio mueve su punto, y el
+     valor de cada medida sale de la recta y vuela a su lugar en la tabla. La mesa la dibuja 03-notas.js con DATOS.notas -->
+<section class="diapositiva arriba" id="notas-d12" data-composicion="C5">
+  <h2>¿Qué medida usa todos los valores?</h2>
+  <p class="no-intro" data-paso="1">Cambiamos <b>una sola nota</b> a la vez. <b>¿Cuáles medidas cambian?</b></p>
+  <figure class="no-mesa" id="notas-mesa" data-paso="1" aria-label="Las cinco notas sobre una recta, con la media, la mediana y la moda, y el valor de cada medida después de cada cambio"></figure>
+  <p class="no-uso no-uso-1" data-paso="9">Usa <b>cada valor</b>: cambia con cualquier nota.</p>
+  <p class="no-uso no-uso-2" data-paso="10">Usa <b>el orden</b>: se queda con el valor del centro.</p>
+  <p class="no-uso no-uso-3" data-paso="11">Usa <b>las repeticiones</b>: solo mira cuál valor aparece más.</p>
 </section>
 
 <section class="secuencia" id="notas">
   <div class="escenario">
-    <figure class="grupos no-recta" id="notas-recta" data-en="1.1" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.notas.valores" data-dominio="3,4 4,6" data-marcas="3,4 3,6 3,8 4,0 4,2 4,4 4,6"
-            data-ancho="1000" data-alto-franja="110" data-radio="17" data-decimales="2" data-decimales-mediana="1" data-paso-arrastre="0,1" data-limites="0 5" data-rotular="si" data-mediana="si" data-apoyo="media" data-apoyo-desde="no" data-moda="si"
-            data-estados="resaltar=2 | valor=2:3,8; resaltar=no | valor=no; resaltar=5 | valor=5:4,5; resaltar=no | valor=no; resaltar=3 | valor=3:4,1; resaltar=no | valor=no; resaltar=media | resaltar=mediana | resaltar=moda | resaltar=no; moda=no; rotular=no; dominio=0 5 | valor=5:1 | resaltar=media | resaltar=mediana | resaltar=no; arrastrar=todas"
-            data-pasos-en="1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 1.10 2.1 2.2 2.3 2.4 2.5"
-            aria-label="Las cinco notas sobre una recta, con la media como apoyo, la mediana como línea y la moda como recuadro"></figure>
-  </div>
-
-  <!-- D12 · ¿Qué medida usa todos los valores? (C5) -->
-  <div class="diapositiva" id="notas-d12" data-composicion="C5" data-escenario="140 330 780 470">
-    <h2>¿Qué medida usa todos los valores?</h2>
-    <p class="no-intro" data-paso="1">Las mismas notas: 3,6 · 3,7 · 3,9 · 3,9 · 4,0. Cambiamos <b>una sola nota</b> a la vez. <b>¿Cuáles medidas cambian?</b></p>
-    <figure class="tabla-esquema no-cambios" id="notas-cambios" data-esquema="DATOS.notasTabla.esquema" data-llenar="DATOS.notasTabla.textos" data-ocultos="f1 f2 f3 f4" data-paso="1"
-            data-estados="entra=f1 | entra=f2 | entra=f3; tenue=f2 | entra=f4; tenue=f2 f3 | tenue=f1 f2 f3 f4" data-pasos-en="1 3 5 7 8" aria-label="Las tres medidas en la partida y después de cada cambio"></figure>
-    <p class="no-cambio" data-paso="2" data-sale="ocultar">de 3,7 a 3,8</p>
-    <p class="no-cambio" data-paso="4" data-sale="ocultar">de 4,0 a 4,5</p>
-    <p class="no-cambio" data-paso="6" data-sale="ocultar">de 3,9 a 4,1</p>
-    <div class="grupo no-usos">
-      <p data-paso="8">La <b class="principal">media</b> usa <b>el valor de cada dato</b>: cambia con cualquier nota.</p>
-      <p data-paso="9">La <b class="secundario">mediana</b> usa <b>el orden</b> y se queda con el valor del centro.</p>
-      <p data-paso="10">La <b>moda</b> usa <b>las repeticiones</b>: solo mira cuál valor aparece más.</p>
-    </div>
+    <figure class="grupos no-recta" id="notas-recta" data-en="1.1" data-esquema="DATOS.esquemas.rectaCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.notas.valores" data-dominio="0 5" data-marcas="0 1 2 3 4 5"
+            data-ancho="1000" data-alto-franja="110" data-radio="17" data-decimales="2" data-decimales-mediana="1" data-paso-arrastre="0,1" data-limites="0 5" data-mediana="si" data-apoyo="media" data-apoyo-desde="no"
+            data-estados="valor=5:1 | resaltar=media | resaltar=mediana | resaltar=no; arrastrar=todas" data-pasos-en="1.2 1.3 1.4 1.5"
+            aria-label="Las cinco notas sobre una recta de 0 a 5, con la media como apoyo y la mediana como línea"></figure>
   </div>
 
   <!-- D13 · Un valor extremo (C3) -->
   <div class="diapositiva" id="notas-d13" data-composicion="C3" data-escenario="740 250 1040 690">
     <h2>Un valor extremo</h2>
     <p class="no-que" data-paso="1">¿Qué pasa si la última nota baja a 1,0?</p>
-    <p class="no-escala" data-paso="1">Ahora, la escala completa, de 0 a 5</p>
     <div class="grupo no-lado no-media">
       <p data-paso="3">La <b class="principal">media</b> baja de 3,82 a <b class="principal">3,22</b>.</p>
-      <p data-paso="3">La media usa <b>todos los valores</b>: un solo valor extremo la mueve.</p>
+      <p data-paso="3">Usa <b>todos los valores</b>: uno solo, si es extremo, la mueve.</p>
     </div>
     <div class="grupo no-lado no-mediana">
       <p data-paso="4">La <b class="secundario">mediana</b> baja apenas de 3,9 a <b class="secundario">3,7</b>.</p>

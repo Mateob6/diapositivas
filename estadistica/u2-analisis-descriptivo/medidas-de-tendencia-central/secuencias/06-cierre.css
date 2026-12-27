@@ -26,20 +26,6 @@
 #cierre-d24 .ci-guia .lista > li + li { margin-top: 9px; }
 
 /* ---------- D25: los histogramas en 1/2; en la otra mitad, un texto a la vez ---------- */
-#cierre-d25 .ci-hist { position: absolute; left: 140px; width: 780px; margin: 0; }
-#cierre-d25 .ci-ha { top: 226px; } #cierre-d25 .ci-hb { top: 602px; }
-#cierre-d25 .ci-hist > figure { width: 780px; margin: 0; }
-#cierre-d25 .ci-curso { position: absolute; left: 24px; top: 40px; z-index: 1; margin: 0; font: 700 40px/1.2 var(--sans); }
-#cierre-d25 .ci-caso, #cierre-d25 .ci-vinetas, #cierre-d25 .ci-modelo { position: absolute; left: 1000px; width: 780px; max-width: none; margin: 0; }
-#cierre-d25 .ci-caso { top: 214px; font: 400 40px/1.36 var(--sans); }
-#cierre-d25 #cierre-tabla { position: absolute; left: 1000px; top: 214px; width: 780px; margin: 0; }
-#cierre-d25 #cierre-tabla .te-tabla :is(th, td) { padding: 9px 10px; }
-#cierre-d25 .ci-vinetas { top: 560px; }
-#cierre-d25 .ci-vinetas > p { margin: 0; max-width: none; font: 400 38px/1.34 var(--sans); }
-#cierre-d25 .ci-vinetas > p + p { margin-top: 28px; }
-#cierre-d25 .ci-modelo { top: 560px; }
-#cierre-d25 .ci-modelo h3 { margin: 0 0 16px; }
-#cierre-d25 .ci-modelo .ci-parrafo { font-size: 40px; }
 
 /* ---------- Quiz: la pregunta y sus botones a la izquierda, su figura a la derecha (el mismo aspecto en las clases 7, 8 y 9) ---------- */
 #lienzo #cierre-quiz .qz-pregunta { position: absolute; left: 140px; top: 290px; width: 1640px; margin: 0; }
@@ -102,15 +88,6 @@
 :is(body.imprimir, body.desplazar) #cierre-d24 .ci-nota { left: auto; right: 140px; top: 536px; font-size: 32px; }
 :is(body.imprimir, body.desplazar) #cierre-d24 .ci-tit { top: 592px; }
 :is(body.imprimir, body.desplazar) #cierre-d24 .ci-guia { top: 658px; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-caso { top: 206px; font-size: 28px; line-height: 1.28; opacity: 1 !important; visibility: visible !important; }
-:is(body.imprimir, body.desplazar) #cierre-d25 #cierre-tabla { top: 332px; }
-:is(body.imprimir, body.desplazar) #cierre-d25 #cierre-tabla .te-tabla :is(th, td) { padding: 4px 10px; font-size: 32px; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-vinetas { top: 606px; opacity: 1 !important; visibility: visible !important; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-vinetas > p { font-size: 28px; line-height: 1.28; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-vinetas > p + p { margin-top: 12px; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-modelo { top: 788px; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-modelo h3 { margin: 0 0 4px; font-size: 32px; }
-:is(body.imprimir, body.desplazar) #cierre-d25 .ci-modelo .ci-parrafo { font-size: 28px; line-height: 1.28; }
 :is(body.imprimir, body.desplazar) #cierre-d26 > h2 { font-size: 72px; opacity: 1 !important; visibility: visible !important; }
 :is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis { top: 152px; width: 1640px; opacity: 1 !important; visibility: visible !important; }
 :is(body.imprimir, body.desplazar) #cierre-d26 .ci-sintesis h3 { margin: 0 0 8px; font-size: 30px; }
@@ -147,3 +124,4 @@
 :is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 > .qz-fig > figure { width: 235px; }
 /* en el PDF va solo el árbol de una variable: el de dos está en su diapositiva, y los dos juntos no se leerían */
 :is(body.imprimir, body.desplazar) #cierre-d26 .ci-dos { display: none; }
+

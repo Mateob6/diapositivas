@@ -5,20 +5,20 @@
   <h2>Guía reporte descriptivo</h2>
   <div class="ci-bloque ci-plantilla" data-paso="1">
     <h3>La plantilla</h3>
-    <p class="ci-parrafo"><b>Una variable:</b> «<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p>
-    <p class="ci-parrafo"><b>Por grupos:</b> «En <i class="ci-hueco"></i>, la media fue <i class="ci-hueco"></i> (<i>Mdn</i> = <i class="ci-hueco"></i>), y en <i class="ci-hueco"></i>, <i class="ci-hueco"></i> (<i>Mdn</i> = <i class="ci-hueco"></i>).»</p>
+    <p class="ci-parrafo" data-parrafo="si"><b>Una variable:</b> «<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p>
+    <p class="ci-parrafo" data-parrafo="si"><b>Por grupos:</b> «En <i class="ci-hueco"></i>, la media fue <i class="ci-hueco"></i> (<i>Mdn</i> = <i class="ci-hueco"></i>), y en <i class="ci-hueco"></i>, <i class="ci-hueco"></i> (<i>Mdn</i> = <i class="ci-hueco"></i>).»</p>
   </div>
   <div class="ci-bloque ci-ejemplo" data-paso="2">
     <h3>Con la prisión y la memoria de trabajo</h3>
     <div class="variantes ci-estilos" id="cierre-estilos" data-preferencia="estilo-reporte" data-defecto="las-dos" data-titulo="Estilo de reporte">
       <div data-variante="directa" data-rotulo="Directa">
-        <p class="ci-parrafo">«Los condenados por delitos violentos llevaban en promedio <b class="principal">69,23</b> meses en prisión, y los de delitos no violentos, <b class="principal">38,01</b>. En memoria de trabajo, los dos grupos de presos obtuvieron <span class="ci-parecidas">medias parecidas</span>, <b class="principal">15,56</b> y <b class="principal">15,69</b>, por debajo del control, <b class="principal">18,18</b>.»</p>
+        <p class="ci-parrafo" data-parrafo="si">«Los condenados por delitos violentos llevaban en promedio <b class="principal">69,23</b> meses en prisión, y los de delitos no violentos, <b class="principal">38,01</b>. En memoria de trabajo, los dos grupos de presos obtuvieron <span class="ci-parecidas">medias parecidas</span>, <b class="principal">15,56</b> y <b class="principal">15,69</b>, por debajo del control, <b class="principal">18,18</b>.»</p>
       </div>
       <div data-variante="citada" data-rotulo="Citada">
-        <p class="ci-parrafo">«Los condenados por delitos violentos llevaban más tiempo en prisión (<b class="principal"><i>M</i> = 69,23</b>) que los de delitos no violentos (<b class="principal"><i>M</i> = 38,01</b>). En memoria de trabajo, los dos grupos de presos fueron parecidos (<b class="principal"><i>M</i> = 15,56</b> y <b class="principal"><i>M</i> = 15,69</b>) y quedaron por debajo del control (<b class="principal"><i>M</i> = 18,18</b>).»</p>
+        <p class="ci-parrafo" data-parrafo="si">«Los condenados por delitos violentos llevaban más tiempo en prisión (<b class="principal"><i>M</i> = 69,23</b>) que los de delitos no violentos (<b class="principal"><i>M</i> = 38,01</b>). En memoria de trabajo, los dos grupos de presos fueron parecidos (<b class="principal"><i>M</i> = 15,56</b> y <b class="principal"><i>M</i> = 15,69</b>) y quedaron por debajo del control (<b class="principal"><i>M</i> = 18,18</b>).»</p>
       </div>
       <div data-variante="las-dos" data-rotulo="Las dos">
-        <p class="ci-parrafo">«Los condenados por delitos no violentos llevaban en promedio <b class="principal">38,01</b> meses en prisión (<b class="principal ci-junto"><i>M</i> = 38,01; <i>Mdn</i> = 26</b>): la mitad llevaba <b class="principal">26</b> meses o menos y unas pocas condenas largas suben la media.»</p>
+        <p class="ci-parrafo" data-parrafo="si">«Los condenados por delitos no violentos llevaban en promedio <b class="principal">38,01</b> meses en prisión (<b class="principal ci-junto"><i>M</i> = 38,01; <i>Mdn</i> = 26</b>): la mitad llevaba <b class="principal">26</b> meses o menos y unas pocas condenas largas suben la media.»</p>
       </div>
     </div>
     <p class="ci-cita">Las cifras publicadas son de Cuervo Cuesta et al., 2026; la mediana es de los datos de ejemplo.</p>
@@ -36,27 +36,6 @@
     <ul class="lista en-columna">
       <li>¿Qué grupo tiene el centro más alto?</li><li>¿La diferencia se ve igual con la media y con la mediana?</li><li>¿Algún grupo tiene la media movida por valores extremos?</li><li>¿Qué se mantiene igual?</li>
     </ul>
-  </div>
-</section>
-
-<!-- D25 · Otro ejemplo: un examen fácil (C5) -->
-<section class="diapositiva arriba" id="cierre-d25" data-composicion="C5">
-  <h2>Otro ejemplo: un examen fácil</h2>
-  <div class="ci-hist ci-ha" data-paso="1"><p class="ci-curso">Curso A</p>
-    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.examen.A.valores" data-dominio="4 20" data-clase="2" data-marcas="4 8 12 16 20" data-tope="16"
-            data-ancho="760" data-alto-franja="210" data-tonos="tenue" data-cifras="no" data-decimales="1" data-estados="mediana=si; apoyo=media" data-pasos-en="3" aria-label="Histograma del curso A, con la cola a la izquierda: media 16,5 y mediana 18"></figure></div>
-  <div class="ci-hist ci-hb" data-paso="1"><p class="ci-curso">Curso B</p>
-    <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.examen.B.valores" data-dominio="4 20" data-clase="2" data-marcas="4 8 12 16 20" data-tope="16"
-            data-ancho="760" data-alto-franja="210" data-tonos="tenue" data-cifras="no" data-decimales="1" data-estados="mediana=si; apoyo=media" data-pasos-en="3" aria-label="Histograma del curso B, con la cola a la izquierda: media 16,0 y mediana 17"></figure></div>
-  <p class="ci-caso" data-paso="1"><b>Dos cursos</b> (A y B, 30 estudiantes cada uno) presentaron un <b>examen de 20 preguntas</b> (datos de ejemplo). Casi todos aciertan mucho y unos pocos, muy poco.</p>
-  <figure class="tabla-esquema ta-tabla" id="cierre-tabla" data-esquema="DATOS.cierreTabla.esquema" data-llenar="DATOS.cierreTabla.textos" data-paso="2" aria-label="Media, mediana, mínimo y máximo de cada curso"></figure>
-  <div class="ci-vinetas">
-    <p id="cierre-v1" data-paso="3">Las dos distribuciones son <b>asimétricas a la izquierda</b>: la media queda por debajo de la mediana, al revés de los domicilios.</p>
-    <p data-paso="4">La <b class="secundario">mediana</b> dice mejor cómo le fue a la mayoría.</p>
-  </div>
-  <div class="ci-modelo" data-paso="5">
-    <h3>La descripción con el modelo</h3>
-    <p class="ci-parrafo">«En el curso A, la media fue <b class="principal">16,5</b> (<i>Mdn</i> = <b class="secundario">18</b>), y en el B, <b class="principal">16,0</b> (<i>Mdn</i> = <b class="secundario">17</b>). En los dos, unos pocos puntajes muy bajos bajan la media.»</p>
   </div>
 </section>
 
@@ -108,7 +87,7 @@
     <figure class="grupos" data-esquema="DATOS.esquemas.histCentro" data-colores="DATOS.esquemas.coloresCentro" data-valores="DATOS.forma.ingresos.valores" data-dominio="0 13" data-clase="1" data-marcas="0 4 8 12" data-ancho="470" data-alto-franja="170" data-tonos="tenue" data-mediana="si" data-apoyo="media" data-apoyo-desde="no" data-cifras="no" aria-label="Un histograma con la cola a la derecha: la media por encima de la mediana"></figure>
   </div>
   <div class="ci-esq ci-e3" data-paso="5"><figure class="barras" data-barras="DATOS.memoria.barras" data-orientacion="vertical" data-ancho="560" data-alto="330" data-dominio="0 20" data-marcas="0 10 20" data-decimales="2" data-rejilla="no" aria-label="Las barras de medias de la memoria de trabajo, en pequeño"></figure></div>
-  <div class="ci-esq ci-e4" data-paso="6"><p class="ci-parrafo">«<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p></div>
+  <div class="ci-esq ci-e4" data-paso="6"><p class="ci-parrafo" data-parrafo="si">«<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco"></i> y una mediana de <i class="ci-hueco"></i>. Su distribución es <i class="ci-hueco"></i>, así que <i class="ci-hueco"></i> representa mejor el centro.»</p></div>
   <div class="grupo ci-uno"><figure class="arbol-filas ci-arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="centro" data-hoy="centro" data-paso="7"
           aria-label="Árbol de una variable: ¿Cómo es la variable? Cualitativa, con frecuencias y porcentajes, o cuantitativa, con una fila por pregunta: su medida y su gráfico"></figure></div>
   <div class="grupo ci-dos"><figure class="arbol-filas ci-arbol" id="cierre-arbol-2" data-esquema="DATOS.esquemas.bivariado" data-hasta="centro" data-hoy="centro" data-paso="8"
@@ -119,7 +98,7 @@
 <section class="diapositiva arriba" id="cierre-d27" data-composicion="C12">
   <h2>Actividad 1: a mano</h2>
   <p class="ci-entrada" data-paso="1">Minutos de espera en la fila de la cafetería de 20 estudiantes (datos de ejemplo):</p>
-  <p class="ci-valores" data-paso="1">4 · 7 · 3 · 12 · 5 · 6 · 25 · 4 · 8 · 5 · <br>9 · 6 · 3 · 15 · 7 · 5 · 10 · 5 · 6 · 20</p>
+  <p class="ci-valores" data-parrafo="si" data-paso="1">4 · 7 · 3 · 12 · 5 · 6 · 25 · 4 · 8 · 5 · <br>9 · 6 · 3 · 15 · 7 · 5 · 10 · 5 · 6 · 20</p>
   <ol class="instrucciones ci-inst">
     <li data-paso="2">Calculen la <b>media</b> y la <b>mediana</b>.</li>
     <li data-paso="3">Dibujen el <b>histograma</b>, con intervalos de 5 minutos (0 a 4, 5 a 9, 10 a 14…).</li>

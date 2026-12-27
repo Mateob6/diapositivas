@@ -1,2 +1,16 @@
 /* clase.css: ajustes propios de esta clase. Los colores salen siempre de las variables de
    motor/paleta.css (var(--principal), var(--secundario)…); aquí no se escribe ningún color. */
+
+/* el número que se vuelve punto (clase.js, Numeros) */
+.nu text { font-family: var(--sans); font-weight: 700; text-anchor: middle; dominant-baseline: central; letter-spacing: -.02em; }
+.nu-c { fill: var(--tinta); } .nu-dentro { fill: var(--fondo); } .nu-solo { fill: var(--tinta); }
+.nu.nu-mediana .nu-c { fill: var(--secundario); } .nu.nu-media .nu-c { fill: var(--principal); }
+
+/* cuándo usar una medida: tres situaciones, cada una con su lámina */
+.uso { position: absolute; left: 140px; top: 206px; width: 1640px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin: 0; }
+.uso > .uso-caso { margin: 0; }
+.uso-caso img { display: block; width: 100%; height: 340px; object-fit: cover; background: var(--linea); color: transparent; }
+.uso-caso h3 { margin: 24px 0 0; font: 700 40px/1.14 var(--sans); letter-spacing: -.02em; }
+.uso-caso .lista { margin: 14px 0 0; }
+.uso-caso .lista > li { font-size: 33px; line-height: 1.28; }
+.uso-caso .lista > li + li { margin-top: 10px; }

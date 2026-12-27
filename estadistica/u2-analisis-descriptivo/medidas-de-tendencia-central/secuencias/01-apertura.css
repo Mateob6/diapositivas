@@ -8,16 +8,25 @@
 #apertura-d2 .ap-subs { margin: 0; padding: 12px 0 12px 64px; border-left: 3px solid var(--tinta); }
 #lienzo #apertura-d2 .ap-subs > li { font-size: 42px; line-height: 1.28; }
 #apertura-d2 .ap-subs > li + li { margin-top: 24px; }
-#apertura-d2 .ap-arbol { position: absolute; left: 140px; top: 120px; width: 1640px; height: 800px; margin: 0; display: flex; align-items: center; }
-#apertura-d2 .ap-arbol > svg { width: 1640px; max-height: 800px; margin: 0; }
+#apertura-d2 .ap-juego { position: absolute; left: 885px; top: 185px; width: 850px; height: 810px; margin: 0; }
+#apertura-d2 .diana3d { width: 850px; height: 810px; }
+#apertura-d2 .ap-mapa { position: absolute; left: 140px; top: 84px; width: 1640px; max-width: none; margin: 0; font: 700 92px/1.1 var(--sans); letter-spacing: -.035em; }
+#apertura-d2 .ap-arbol { position: absolute; left: 140px; top: 190px; width: 1640px; height: 780px; margin: 0; display: flex; align-items: center; }
+#apertura-d2 .ap-arbol > svg { width: 1640px; max-height: 780px; margin: 0; }
 /* lectura (PDF y celular): la pregunta y la lista arriba, en pequeño; el árbol, debajo */
 :is(body.imprimir, body.desplazar) #apertura-d2 :is(.ap-dos, .ap-ancla, .ap-ancla *, .ap-subs, .ap-subs > li) { opacity: 1 !important; visibility: visible !important; }
 :is(body.imprimir, body.desplazar) #apertura-d2 .ap-dos { top: 60px; height: 250px; }
 #lienzo:is(body.imprimir *, body.desplazar *) #apertura-d2 .ap-dos > .ap-ancla { font-size: 38px; }
 #lienzo:is(body.imprimir *, body.desplazar *) #apertura-d2 .ap-subs > li { font-size: 29px; line-height: 1.25; }
 :is(body.imprimir, body.desplazar) #apertura-d2 .ap-subs > li + li { margin-top: 8px; }
-:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol { top: 330px; height: 660px; }
-:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol > svg { max-height: 660px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol { top: 470px; height: 520px; }
+/* con la diana: la pregunta, la lista y, a la derecha, los tiros con su centro */
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-dos { width: 1240px; height: 340px; grid-template-columns: 540px 1fr; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-dos > .ap-ancla { padding-right: 36px; } :is(body.imprimir, body.desplazar) #apertura-d2 .ap-subs { padding-left: 36px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-juego { left: 1390px; top: 40px; width: 390px; height: 390px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .diana3d { width: 390px; height: 390px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .diana3d svg text { font-size: 50px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol > svg { max-height: 520px; }
 
 /* ---------- D3: la ficha a la izquierda y la lámina, grande, a la derecha ---------- */
 #apertura-d3 { --ej-y: 236px; --ej-lamina: 880px; }
@@ -29,34 +38,33 @@
 #apertura-d3 .ej-par .ej-cats { margin-top: 28px !important; }
 #apertura-d3 .ej-par .ej-cats b { font-size: 1.25em; color: var(--principal); }
 #apertura-d3 .ej-par .ej-escala b { font-size: 46px; }
-:is(body.imprimir, body.desplazar) #apertura-d3 { --ej-lamina: 440px; --ej-y: 310px; }
+/* la respuesta: los puntos caen donde estaba la lámina, y la conclusión va bajo la pregunta */
+#apertura-d3 .ej-ficha .ap-lista { margin: 26px 0 0; }
+#apertura-d3 .ej-ficha .ap-lista > li { font-size: 36px; line-height: 1.3; }
+#apertura-d3 .ej-ficha .ap-lista > li + li { margin-top: 10px; }
+#apertura-d3 .ej-ficha .ap-resp { margin-top: 16px; }
+#apertura-d3 .ap-puntos { position: absolute; left: 900px; top: 236px; width: 880px; height: 700px; margin: 0; }
+#apertura-d3 .ap-puntos svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ap-puntos text { font: 400 30px var(--sans); fill: var(--tinta); }
+.ap-puntos .pt-cifra { font-weight: 700; font-size: 76px; letter-spacing: -.03em; }
+.ap-puntos .pt-prom { font-weight: 700; font-size: 34px; fill: var(--principal); }
+.ap-puntos .pt-marca, .ap-puntos .pt-eje, .ap-puntos .pt-reloj { fill: var(--tinta-2); }
+.ap-puntos .pt-eje { font-size: 28px; }
+.ap-puntos .pt-linea { stroke: var(--tinta); stroke-width: 3; }
+.ap-puntos .pt-media { stroke: var(--principal); stroke-width: 5; }
+.ap-puntos .pt-aguja { stroke: var(--tinta-2); stroke-width: 2; }
+.ap-puntos circle { stroke: var(--tinta); stroke-width: 2.5; fill: var(--fondo); }
+.ap-puntos circle.si { fill: var(--tinta); }
+:is(body.imprimir, body.desplazar) #apertura-d3 { --ej-lamina: 440px; --ej-y: 298px; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-1 { opacity: 1 !important; visibility: visible !important; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-1 * { opacity: 1 !important; visibility: visible !important; }
-:is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-2 { top: 660px; }
-:is(body.imprimir, body.desplazar) #apertura-d3 .ej-lamina { aspect-ratio: 440 / 320; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-2 { top: 672px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-lamina { aspect-ratio: 440 / 300; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha { margin-top: 0; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ej-variable { font-size: 46px; margin-top: 0 !important; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-cats { margin-top: 12px !important; font-size: 34px; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-escala { margin-top: 14px !important; padding-top: 12px; }
 :is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-escala b { font-size: 38px; }
-
-/* ---------- D4: el estudio y, en su lugar, la pregunta; a la derecha, la base ---------- */
-#apertura-d4 .ap-izq { position: absolute; left: 140px; top: 226px; width: 800px; margin: 0; }
-#apertura-d4 .ap-izq p { max-width: none; margin: 0; }
-#apertura-d4 .ap-izq p + p { margin-top: 34px; }
-#apertura-d4 #apertura-estudio, #apertura-d4 #apertura-importa { transition: filter .4s; }
-#apertura-d4 .ap-pregunta-caso { position: absolute; left: 0; top: 0; width: 800px; margin: 0; }
-#apertura-d4 .ap-pregunta-caso .ap-grande { font: 700 64px/1.14 var(--sans); letter-spacing: -.026em; }
-#apertura-d4 .ap-base { position: absolute; left: 1000px; top: 222px; width: 780px; }
-#apertura-d4 .ap-pie-base { position: absolute; left: 1000px; top: 922px; width: 780px; margin: 0; font-size: 26px; line-height: 1.25; color: var(--tinta-2); }
-#apertura-d4 .ap-tenue { filter: opacity(var(--atenuado)); }
-:is(body.imprimir, body.desplazar) #apertura-d4 :is(.ap-estudio, .ap-estudio p) { opacity: 1 !important; visibility: visible !important; filter: none; }
-:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq p { font-size: 34px; }
-:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq p + p { margin-top: 24px; }
-:is(body.imprimir, body.desplazar) #apertura-d4 .ap-pregunta-caso { position: static; margin-top: 36px; }
-:is(body.imprimir, body.desplazar) #apertura-d4 .ap-pregunta-caso .ap-grande { font-size: 44px; }
-
-/* ---------- D5: la bifurcación a la izquierda; las frases a la derecha, en dos bloques ---------- */
 
 /* ---------- D6: a color pleno; arriba las tres medidas, grandes, y abajo las cuatro formas ---------- */
 #apertura-d6 > h2 { font-size: 120px; }
@@ -68,3 +76,17 @@
 #apertura-d6 .mini-nombre { white-space: normal; text-align: left; }
 #apertura-d6 .ap-medidas .mini-nombre { font-size: 72px; letter-spacing: -.03em; }
 #apertura-d6 .ap-formas .mini-nombre { font-size: 38px; }
+
+/* D3 en el PDF y el celular: la ficha, la respuesta y la lámina, lado a lado */
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha { max-width: 700px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-variable { font-size: 40px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-cats { margin-top: 8px !important; font-size: 27px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-escala { margin-top: 8px !important; padding-top: 8px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-par .ej-escala b { font-size: 31px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha .ap-lista { margin-top: 6px; } :is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha .ap-lista > li { font-size: 27px; line-height: 1.24; } :is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha .ap-lista > li + li { margin-top: 2px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 :is(.ej-lamina, .ap-puntos) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-puntos { left: 890px; width: 430px; height: 342px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-puntos-1 { top: 290px; } :is(body.imprimir, body.desplazar) #apertura-d3 .ap-puntos-2 { top: 662px; }
+:is(body.imprimir, body.desplazar) .ap-puntos :is(text, .pt-prom, .pt-eje) { font-size: 46px; } :is(body.imprimir, body.desplazar) .ap-puntos .pt-cifra { font-size: 84px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-mapa { top: 440px; font-size: 44px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol { top: 500px; height: 490px; } :is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol > svg { max-height: 490px; }

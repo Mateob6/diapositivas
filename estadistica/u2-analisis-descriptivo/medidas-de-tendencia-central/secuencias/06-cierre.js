@@ -1,4 +1,4 @@
-/* 06-cierre.js: el paso «Directa» de D24, la tabla y los relevos de D25, el quiz, los esquemas de D26 y las instrucciones de D27 y D28. */
+/* 06-cierre.js: el paso «Directa» de D24, el quiz, los esquemas de D26 y las instrucciones de D27 y D28. */
 (() => {
   'use strict';
   const M = window.Motor, D = window.DATOS;
@@ -32,24 +32,6 @@
       3(el, tl) { fuera(tl, $$(el, '.ci-plantilla')); tl.to($$(el, '.ci-ejemplo'), { top: 192, duration: .7, ease: 'power2.inOut' }, .15); },
       4(el, tl) { tenues(el, tl, '.ci-una'); },
       5(el, tl) { tenues(el, tl, '.ci-guia, .ci-tit'); tl.call(() => { ver(el, 'directa'); senalar(el, true); }, null, 0); }
-    }
-  });
-
-  /* ---------- D25 ---------- */
-  const X = D.examen, f1 = v => M.fmt(v, 1), f0 = v => M.fmt(v, 0), fila = (medida, f) => ({ medida, a: f(X.A), b: f(X.B) });
-  D.cierreTabla = {
-    esquema: { columnas: [{ clave: 'medida', nombre: 'Medida' }, { clave: 'a', nombre: 'Curso A' }, { clave: 'b', nombre: 'Curso B' }], filas: 4, anchos: '40 30 30' },
-    textos: [fila('Media', c => f1(c.media)), fila('Mediana', c => f0(c.mediana)), fila('Mínimo', c => f0(Math.min(...c.valores))), fila('Máximo', c => f0(Math.max(...c.valores)))]
-  };
-  M.diapositiva('cierre-d25', {
-    entrada(el) {
-      limpiar(el); gsap.set($$(el, '.ci-vinetas'), { opacity: 1 });
-      const t = $$(el, '#cierre-tabla tbody tr'); t[0].classList.add('ta-media'); t[1].classList.add('ta-mediana');
-    },
-    pasos: {
-      2(el, tl) { fuera(tl, $$(el, '.ci-caso')); },
-      4(el, tl) { tenues(el, tl, '#cierre-v1'); },
-      5(el, tl) { tenues(el, tl, '#cierre-tabla'); fuera(tl, $$(el, '.ci-vinetas')); }
     }
   });
 

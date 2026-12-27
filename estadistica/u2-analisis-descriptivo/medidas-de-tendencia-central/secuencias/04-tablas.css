@@ -59,7 +59,7 @@
 #tablas-d17 .ta-dos .ta-frase { position: static; width: auto; }
 #tablas-d17 .ta-dos .ta-frase + .ta-frase { margin-top: 24px; }
 #tablas-d17 .ta-rec { border-color: var(--secundario); }
-#tablas-d14 .ta-base > span { white-space: nowrap; }
+#tablas-d14 .ta-base > li { font-size: 34px; line-height: 1.28; } #tablas-d14 .ta-base > li + li { margin-top: 6px; }
 
 /* ========== la lectura (PDF y celular): vuelve lo que en vivo sale por relevo; nada queda atenuado ========== */
 :is(body.imprimir, body.desplazar) :is(.ta-llave, .ta-nota, .ta-rec) { opacity: 1 !important; visibility: visible !important; }

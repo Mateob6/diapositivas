@@ -1,5 +1,5 @@
 <!-- 01-apertura: D2 a D6 del Word (todas sueltas), en el estilo «a los lados». Guion aprobado el 22 dic (puerta 2).
-     D2 pregunta ancla, las demás en lista y el árbol de una variable · D3 dos situaciones con su lámina · D4 la base en bruto · D5 una variable o
+     D2 pregunta ancla, el tiro al blanco, las demás en lista y el árbol de una variable · D3 dos situaciones con su lámina · D4 la base en bruto · D5 una variable o
      por grupos · D6 título de sección. Las cifras salen de datos/*.js. En la lectura (PDF y celular) vuelve lo que salió. -->
 
 <!-- D2 · La pregunta de hoy (C1) -->
@@ -7,7 +7,7 @@
   <h2>La pregunta de hoy</h2>
   <div class="grupo ap-dos">
     <p class="pregunta pregunta-ancla ap-ancla" data-paso="1">Si tuviéramos que resumir la tendencia de una variable en un solo número, ¿qué número elegiríamos y qué podría decirnos ese número?</p>
-    <ul class="lista ap-subs" data-paso="2">
+    <ul class="lista ap-subs" data-paso="4">
     <li>¿Qué valor es el más frecuente?</li>
     <li>¿Qué valor parte los datos en dos mitades?</li>
     <li>¿Dónde se equilibran?</li>
@@ -16,48 +16,51 @@
     <li>¿Qué podemos decir, y qué no?</li>
   </ul>
   </div>
-  <figure class="arbol-filas ap-arbol" id="apertura-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="centro" data-hoy="centro" data-paso="3" data-estados="nueva=si" data-pasos-en="4"
+  <!-- se juega: cada toque lanza un dardo; después, las líneas llevan cada tiro a su centro (en principal, como la media en toda la clase) -->
+  <div class="grupo ap-juego">
+    <figure class="diana3d" id="apertura-diana" data-paso="2" data-tiros="5" data-estados="centro=si" data-pasos-en="3" aria-label="Un tiro al blanco con cinco tiros y una línea de cada uno al centro de los tiros, que queda arriba y a la derecha del centro de la diana"></figure>
+  </div>
+  <p class="ap-mapa" data-paso="5">Road map análisis univariado</p>
+  <figure class="arbol-filas ap-arbol" id="apertura-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="centro" data-hoy="centro" data-paso="5" data-estados="nueva=si" data-pasos-en="6"
           aria-label="Árbol de una variable: ¿Cómo es la variable? Cualitativa, con frecuencias y porcentajes, o cuantitativa, con una fila por pregunta: su medida y su gráfico"></figure>
 </section>
 
-<!-- D3 · Dos situaciones con promedios (C11): un caso a la vez. Láminas aprobadas el 23 dic; la de urgencias va sin acercamiento -->
+<!-- D3 · Dos situaciones con promedios (C11): un caso a la vez; el clic siguiente cambia la lámina por la respuesta, punto por punto. Láminas aprobadas el 23 dic; la de urgencias va sin acercamiento -->
 <section class="diapositiva arriba" id="apertura-d3" data-composicion="C11">
   <h2>Dos situaciones con promedios</h2>
   <p class="ap-consigna" data-paso="1">¿Qué concluirían en cada caso?</p>
-  <div class="ej-par ap-caso-1" data-lado="derecha" data-paso="2" data-sale="ocultar">
+  <div class="ej-par ap-caso-1" data-lado="derecha" data-paso="2">
     <figure class="ej-lamina"><img src="medios/laminas/L1-parcial.jpg" width="1920" height="1440" alt="Un profesor revisa una pila de exámenes y una colega mira la hoja por encima de su hombro"></figure>
     <div class="ej-ficha">
       <p class="ej-variable">La nota del parcial</p>
-      <p class="ej-cats">Un profesor revisa el primer parcial de sus 30 estudiantes. Se aprueba con 3,0 y el promedio del curso fue justo <b class="principal">3,0</b>. Un colega concluye que perdió la mitad del curso.</p>
+      <ul class="lista ap-lista">
+        <li>Un profesor revisa el primer parcial de sus 30 estudiantes: se aprueba con 3,0 y el promedio fue justo <b class="principal">3,0</b>.</li>
+        <li>Un colega concluye que perdió la mitad del curso.</li>
+      </ul>
       <p class="ej-escala"><b>¿Tiene razón?</b></p>
+      <ul class="lista ap-lista ap-resp" data-paso="3">
+        <li><b>No: aprobaron 20 de 30.</b></li>
+        <li>Unas pocas notas muy bajas bajan el promedio.</li>
+      </ul>
     </div>
   </div>
-  <div class="ej-par ap-caso-2" data-lado="derecha" data-paso="3">
+  <div class="ej-par ap-caso-2" data-lado="derecha" data-paso="4">
     <figure class="ej-lamina"><img src="medios/laminas/L2-urgencias.jpg" width="1920" height="1527" alt="La sala de espera de urgencias, de noche, con muchas sillas ocupadas"></figure>
     <div class="ej-ficha">
       <p class="ej-variable">La espera en urgencias</p>
-      <p class="ej-cats">Usted llega a urgencias un lunes en la noche y un aviso dice que el tiempo promedio de espera es de <b class="principal">2 horas</b>.</p>
+      <ul class="lista ap-lista">
+        <li>Usted llega a urgencias un lunes en la noche.</li>
+        <li>Un aviso dice que el tiempo promedio de espera es de <b class="principal">2 horas</b>.</li>
+      </ul>
       <p class="ej-escala"><b>¿Cuánto tendría que esperar?</b></p>
+      <ul class="lista ap-lista ap-resp" data-paso="5">
+        <li><b>Quizá mucho menos: la mitad esperó 1 hora o menos.</b></li>
+        <li>Unas pocas esperas muy largas suben el promedio.</li>
+      </ul>
     </div>
   </div>
-</section>
-
-<!-- D4 · Tiempo en prisión (C4): el estudio a la izquierda y la base en bruto a la derecha -->
-<section class="diapositiva arriba" id="apertura-d4" data-composicion="C4">
-  <h2>Tiempo en prisión</h2>
-  <div class="grupo ap-izq">
-    <div class="grupo ap-estudio">
-      <p id="apertura-estudio" data-paso="1">Un estudio con 78 hombres privados de la libertad en Colombia registró cuántos meses llevaban en prisión: 39 condenados por <b>delitos violentos</b> (homicidio y acceso carnal) y 39 por <b>delitos no violentos</b> (hurto y estupefacientes) (Cuervo Cuesta et al., 2026).</p>
-      <p id="apertura-importa" data-paso="2"><b class="principal">Por qué importa.</b> El estudio compara a los dos grupos. Si uno lleva mucho más tiempo preso, una diferencia entre ellos podría deberse al <b>encierro</b> y no al <b>delito</b>.</p>
-    </div>
-    <div class="grupo ap-pregunta-caso">
-      <p class="ap-grande" data-paso="4">¿Cuánto tiempo llevan en prisión? ¿Llevan lo mismo los dos grupos?</p>
-      <p data-paso="5">Con 78 filas no se ve a simple vista. Hace falta <b>un número que resuma a cada grupo</b>.</p>
-    </div>
-  </div>
-  <figure class="base-bruto ap-base" id="apertura-base" data-filas="DATOS.prision.filas" data-columnas="DATOS.prision.columnas" data-total="78" data-anchos="26 46 28" data-paso="3"
-          data-estados="columna=Meses" data-pasos-en="4" aria-label="Las primeras ocho filas de una base de 78 personas, con el tipo de delito y los meses en prisión"></figure>
-  <p class="nota ap-pie-base" data-paso="3">Datos de ejemplo, con el patrón de Cuervo Cuesta et al., 2026.</p>
+  <figure class="ap-puntos ap-puntos-1" data-caso="parcial" data-paso="3" aria-label="Las 30 notas del parcial, un punto por estudiante: 10 perdieron y 20 aprobaron, con el promedio en 3,0"></figure>
+  <figure class="ap-puntos ap-puntos-2" data-caso="urgencias" data-paso="5" aria-label="Las 200 esperas en urgencias, un punto por persona: 137 esperaron 2 horas o menos y 63 esperaron más, hasta casi 16 horas"></figure>
 </section>
 
 <!-- D6 · Medidas de tendencia central (C1): título de sección; tarjetas solo con el nombre -->

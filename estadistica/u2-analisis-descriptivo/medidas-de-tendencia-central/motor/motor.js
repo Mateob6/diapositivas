@@ -319,7 +319,7 @@ M.alLeer = fn => { lectoresFinales.push(fn); };
 let slides = [];
 const planes = new Map();
 const CONTENEDORES = '.columnas, .pila, .relevo, .grupo';
-const INTERACTIVO = 'input, button, a, select, textarea, video, iframe, .temporizador, [data-interactivo], [data-explica]';
+const INTERACTIVO = 'input, button, a, select, textarea, video, iframe, .temporizador, [data-interactivo], [data-explica], .m-simbolo';
 const esPaso = n => n.hasAttribute('data-paso') && n.dataset.paso !== '0';
 const pasoDe = n => { const v = n.dataset.paso; return v && /^\d+$/.test(v) ? +v : null; };
 /* ¿el nodo entra con su contenedor, o tiene un paso (o un momento del escenario, data-en) propio en el camino? */

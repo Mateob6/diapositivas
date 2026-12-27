@@ -1,4 +1,5 @@
-/* 02-medidas.js: las barras y el botón de D7, las tarjetas de D9 y la tabla y los hilos de D10. */
+/* 02-medidas.js: las respuestas que se vuelven barras (moda), los números que bajan a la recta (mediana), las tarjetas a mano y la tabla y los
+   hilos de los tres grupos. Los números que se vuelven puntos: Numeros, en clase.js. */
 (() => {
   'use strict';
   const M = window.Motor, D = window.DATOS;
@@ -32,12 +33,65 @@
     $(el, '.me-rotulo.me-una').style.top = alto + 132 + 'px'; d2.style.top = alto + 118 + 'px';
     $(el, '.me-edad').style.top = (a.top + a.height / 2 - caja.top) / k - 19 + 'px';
   }
+  /* las 40 respuestas, primero escritas y en desorden; después cada una cae en la columna de su edad y las columnas se vuelven barras */
+  const N = window.Numeros;
+  function respuestas(el) {
+    const caja = $(el, '#medidas-respuestas'); if (caja.childElementCount) return;
+    const l = D.jubilacion.edades.flatMap(e => Array.from({ length: e.colombia }, () => e.edad)); let q = 7; const az = () => (q = (q * 16807) % 2147483647) / 2147483647;
+    for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(az() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; }
+    l.forEach((v, i) => { const s = document.createElement('span'); s.textContent = v; s.dataset.x = 40 + (i % 10) * 96 + (az() - .5) * 44; s.dataset.y = 30 + Math.floor(i / 10) * 100 + (az() - .5) * 50; caja.appendChild(s); });
+  }
   M.diapositiva('medidas-d7', {
-    entrada(el) { $(el, '#medidas-barras').dataset.meVe = 'una'; ubicar7(el); },
-    pasos: { 5(el, tl) {
-      tl.call(() => { $(el, '#medidas-barras').dataset.meVe = 'dos'; }, null, 0);
-      tl.to($$(el, '.me-una'), { opacity: 0, duration: .3 }, 0);
-    } }
+    preparar: respuestas,
+    entrada(el) { $(el, '#medidas-barras').dataset.meVe = 'una'; ubicar7(el); $$(el, '#medidas-respuestas > span').forEach(s => gsap.set(s, { x: +s.dataset.x, y: +s.dataset.y, scale: 1, opacity: M.leyendo ? 0 : 1 })); gsap.set($$(el, 'ul.me-una'), { opacity: 1 }); },
+    pasos: {
+      4(el, tl) {
+        const caja = $(el, '#medidas-respuestas'), fig = $(el, '#medidas-barras'), k = el.getBoundingClientRect().width / el.offsetWidth, r0 = caja.getBoundingClientRect(), cuantos = {};
+        const caja5 = v => $$(fig, 'text.titulo-panel').find(q => q.textContent.trim() === String(v)).getBoundingClientRect(), a = caja5(50), z = caja5(70), base = a.top, uni = 11.5, centro = v => a.left + a.width / 2 + (v - 50) / 20 * (z.left + z.width / 2 - a.left - a.width / 2);
+        $$(caja, 'span').forEach((s, i) => {
+          const v = s.textContent, n = cuantos[v] = (cuantos[v] || 0) + 1;
+          const x = (centro(+v) - r0.left) / k - s.offsetWidth / 2, y = (base - r0.top) / k - 16 - uni * (n - .5) - s.offsetHeight / 2;
+          tl.to(s, { x, y, scale: .42, duration: .8, ease: 'power2.in' }, .1 + i * .028);
+        });
+        tl.to($$(caja, 'span'), { opacity: 0, duration: .4 }, 2.2);
+        if (!M.leyendo) tl.fromTo($$(el, '.me-edad'), { opacity: 0 }, { opacity: 1, duration: .4 }, 1.9);
+        tl.fromTo($$(fig, 'svg'), { opacity: M.leyendo ? 1 : 0 }, { opacity: 1, duration: .5 }, 1.9);
+      },
+      6(el, tl) {
+        tl.call(() => { $(el, '#medidas-barras').dataset.meVe = 'dos'; }, null, 0);
+        if (!M.leyendo) tl.to($$(el, '.me-una'), { opacity: 0, duration: .3 }, 0);
+      }
+    }
+  });
+
+  /* ---------- Mediana · los números llegan en desorden, bajan ordenados a la recta y se van descartando por pares, de afuera hacia adentro ---------- */
+  const AIRE = [[70, 120], [168, 44], [262, 150], [352, 60], [450, 128], [548, 40], [640, 142], [738, 66], [842, 124]];
+  const mx = v => 30 + (v - 10) / 85 * 860, MY = 352;
+  function recta8(el) {
+    const fig = $(el, '#medidas-recta'); if (fig._r) return fig._r;
+    const svg = N.pon(fig, 'svg', { viewBox: '0 0 920 490' }), p = (t, a, x) => N.pon(svg, t, a, x);
+    p('line', { class: 'me-eje', x1: 10, x2: 910, y1: 384, y2: 384 });
+    [20, 40, 60, 80].forEach(v => { p('line', { class: 'me-eje', x1: mx(v), x2: mx(v), y1: 384, y2: 394 }); p('text', { class: 'me-num', x: mx(v), y: 420 }, v); });
+    p('text', { class: 'me-num me-titulo-eje', x: 460, y: 466 }, M.t('Minutos'));
+    const raya = p('g', {}); N.pon(raya, 'line', { class: 'me-raya', x1: mx(35), x2: mx(35), y1: 190, y2: MY - 34 }); N.pon(raya, 'text', { class: 'me-mdn', x: mx(35), y: 164 }, 'Mdn = 35');
+    const lado = (a, b, l1, l2) => { const g = p('g', {}), c = (mx(a) + mx(b)) / 2; N.pon(g, 'path', { class: 'me-llave', d: `M${mx(a) - 20} ${MY - 38}v-16H${mx(b) + 20}v16` }); [l1, l2].forEach((t, i) => N.pon(g, 'text', { class: 'me-mitad', x: c, y: MY - 118 + i * 38 }, M.t(t))); return g; };
+    const lados = [lado(15, 30, '4 tardan', 'menos'), lado(40, 90, '4 tardan', 'más')];
+    const d = D.desplazamiento, bolas = d.ordenadas.map(v => { const b = N.crear(svg, v, { r: 24, letra: 28, grande: 56 }); b.v = v; b.aire = AIRE[d.tarjetas.indexOf(v)]; return b; });
+    bolas[4].g.classList.add('nu-centro');
+    return (fig._r = { raya, lados, bolas });
+  }
+  M.diapositiva('medidas-d8', {
+    preparar: recta8,
+    entrada(el) { const r = recta8(el); r.bolas.forEach(b => N.suelto(b, ...b.aire)); gsap.set([r.raya, ...r.lados], { opacity: 0 }); r.bolas[4].g.classList.remove('nu-mediana'); },
+    pasos: {
+      4(el, tl) { recta8(el).bolas.forEach((b, i) => N.volar(tl, b, mx(b.v), MY, i * .32)); },
+      5(el, tl) {
+        const r = recta8(el), b = r.bolas;
+        if (!M.leyendo) [0, 1, 2, 3].forEach(k => tl.to([b[k].g, b[8 - k].g], { opacity: .28, duration: .3 }, .1 + k * .5));
+        tl.call(() => b[4].g.classList.add('nu-mediana'), null, 2.1); tl.to(b[4].c, { scale: 1.2, duration: .4, ease: 'back.out(2)' }, 2.1); tl.to(r.raya, { opacity: 1, duration: .4 }, 2.2);
+      },
+      6(el, tl) { const r = recta8(el); tl.to(r.bolas.map(b => b.g), { opacity: 1, duration: .4 }, 0); tl.to(r.lados, { opacity: 1, duration: .5 }, .2); }
+    }
   });
 
   /* ---------- D9 · las tarjetas y los puestos, desde los datos (antes de que el motor construya los .arrastre) ---------- */
@@ -67,6 +121,13 @@
     }
   });
 
+  /* ---------- Media · la cuenta sigue a los cubos que mueve el curso ---------- */
+  document.addEventListener('motor:balancin', ev => {
+    const el = ev.target.closest('#medidas-media'); if (!el) return;
+    const { valores: v, media, quieta } = ev.detail, n = x => M.fmt(x, Math.abs(x - Math.round(x)) < .005 ? 0 : 1), lado = q => v.map(x => q * (x - media)).filter(x => x > .001).sort((a, b) => b - a).map(n).join(' + ') || '0';
+    $(el, '.me-suma').textContent = v.join(' + '); $(el, '.me-m').textContent = quieta || M.leyendo ? n(media) : '?'; $(el, '.me-dist').textContent = quieta || M.leyendo ? `${lado(-1)} = ${lado(1)}` : '?';
+  });
+
   /* ---------- D10 · la tabla frente a cada recta, la nota y los hilos del último paso ---------- */
   M.diapositiva('medidas-d10', {
     preparar(el) {
@@ -80,7 +141,7 @@
       $(tabla, 'thead tr').style.height = cab + 'px';
       $$(tabla, 'tbody tr').forEach(tr => { tr.style.height = paso + 'px'; });
       const nota = $(el, '.me-aqui'); nota.style.left = x(D.memoria.publicada.violentos) - 34 - nota.offsetWidth + 'px'; nota.style.top = y(0) + 14 + 'px';
-      const svg = M.svg('svg', { class: 'me-hilos', 'aria-hidden': 'true', 'data-paso': '7' });
+      const svg = M.svg('svg', { class: 'me-hilos', 'aria-hidden': 'true', 'data-paso': '6' });
       const fin = y(2) + 40, hilo = (v, y0) => M.svg('line', { x1: x(v), x2: x(v), y1: y0, y2: fin }, svg);
       hilo((D.memoria.publicada.violentos + D.memoria.publicada.no_violentos) / 2, y(0) + 34);
       hilo(D.memoria.publicada.control, y(2) + 34);
@@ -88,7 +149,6 @@
       svg.setAttribute('viewBox', `${vx} ${vy} ${fig.offsetWidth} ${fin - vy}`);
       Object.assign(svg.style, { left: vx + 'px', top: vy + 'px', width: fig.offsetWidth + 'px', height: fin - vy + 'px' });
       el.appendChild(svg);
-    },
-    pasos: { 3(el, tl) { tl.to($(el, '#medidas-estudio'), { opacity: 0, duration: .35 }, 0); } }   /* el estudio deja su lugar a las rectas */
+    }
   });
 })();

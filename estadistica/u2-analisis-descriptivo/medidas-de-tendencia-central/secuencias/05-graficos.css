@@ -139,3 +139,10 @@ body:not(.imprimir, .desplazar) .gr-prog .gr-une { display: none; }
 :is(body.imprimir, body.desplazar) #grupos-cruce .cz-linea { height: 270px; }
 :is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol { top: 500px; height: 490px; }
 :is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol > svg { max-height: 490px; }
+
+/* 26 dic: ideas en viñetas (regla 9b) */
+#graficos-d22 .gr-jamovi > li { font-size: 38px; line-height: 1.3; } #graficos-d22 .gr-jamovi > li + li { margin-top: 10px; }
+#grupos-cruce .cz-caso > li { font-size: 48px; line-height: 1.32; } #grupos-cruce .cz-caso > li + li { margin-top: 26px; }
+#grupos-cruce .cz-frase > li { font-size: 36px; line-height: 1.28; } #grupos-cruce .cz-frase > li + li { margin-top: 6px; }
+:is(body.imprimir, body.desplazar) #graficos-d22 .gr-jamovi > li { font-size: 27px; line-height: 1.2; } :is(body.imprimir, body.desplazar) #graficos-d22 .gr-jamovi > li + li { margin-top: 0; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-frase > li { font-size: 27px; line-height: 1.2; } :is(body.imprimir, body.desplazar) #grupos-cruce .cz-frase > li + li { margin-top: 0; }
