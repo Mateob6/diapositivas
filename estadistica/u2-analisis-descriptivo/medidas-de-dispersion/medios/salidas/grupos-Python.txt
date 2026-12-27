@@ -1,0 +1,5 @@
+diagnostico
+Adaptativo    4.016632
+Ansiedad      7.494787
+Depresión     6.483905
+Name: sesiones, dtype: float64

@@ -1,0 +1,110 @@
+<!-- 01-apertura: D2 a D6 del Word (todas sueltas), en el estilo «a los lados». Guion aprobado el 24 dic (puerta 2).
+     D2 pregunta ancla, las demás en lista y el árbol de una variable · D3 dos situaciones, con su lámina y su figura · D4 la base en bruto que se
+     vuelve barras · D5 título de sección. «Una variable o por grupos» pasó a 05-graficos (puerta 3, 25 dic). Las cifras salen de datos/*.js. -->
+
+<!-- D2 · La pregunta de hoy (C1) -->
+<section class="diapositiva arriba" id="apertura-d2" data-composicion="C1">
+  <h2>La pregunta de hoy</h2>
+  <div class="grupo ap-dos">
+    <p class="pregunta pregunta-ancla ap-ancla" data-paso="1">Si dos grupos tienen la misma media, ¿podemos decir que se comportan igual?<br>¿Qué otro aspecto necesitaríamos mirar?</p>
+    <ul class="lista ap-subs" data-paso="4">
+    <li>¿Entre qué valores se mueven los datos?</li>
+    <li>¿Qué tan lejos están de la media?</li>
+    <li>¿Es mucha o poca variación frente a esa media?</li>
+    <li>¿Cambia la dispersión de un grupo a otro?</li>
+    <li>¿Qué podemos decir, y qué no?</li>
+  </ul>
+  </div>
+  <div class="grupo ap-juego">
+    <div class="grupo ap-diana"><h3 data-paso="2">Primer grupo <span>tiros juntos</span></h3><figure class="diana3d compacta" id="apertura-juntos" data-tiros="5" data-pulso="0.03" data-ejemplo="0.13,0.05 -0.09,0.12 -0.12,-0.07 0.06,-0.13 0.02,0.03" data-arrastrar="si" data-rotulo="el centro" data-paso="2" data-estados="centro=si" data-pasos-en="3" aria-label="Un tiro al blanco con cinco tiros juntos y una línea de cada uno a su centro"></figure><p class="ap-lejos" data-paso="3">Distancia media: <b class="secundario">2</b> cm</p></div>
+    <div class="grupo ap-diana"><h3 data-paso="2">Segundo grupo <span>tiros regados</span></h3><figure class="diana3d compacta" id="apertura-regados" data-tiros="5" data-pulso="0.03" data-ejemplo="0.62,0.12 0.08,0.68 -0.6,0.24 -0.38,-0.56 0.28,-0.48" data-arrastrar="si" data-rotulo="el centro" data-paso="2" data-estados="centro=si" data-pasos-en="3" aria-label="Un tiro al blanco con cinco tiros regados y una línea de cada uno a su centro, casi el mismo del primero"></figure><p class="ap-lejos" data-paso="3">Distancia media: <b class="secundario">12</b> cm</p></div>
+    <p class="ap-mismo ap-reto" data-paso="2" data-sale="ocultar">Lancen los dos grupos alrededor del <b class="principal">mismo punto</b>: uno junto y el otro regado.</p>
+    <p class="ap-mismo ap-dicho" data-paso="3">El centro es casi el mismo; lo que cambia es <b class="secundario">qué tan lejos</b> cae cada tiro.</p>
+  </div>
+  <p class="ap-mapa" data-paso="5">Road map análisis univariado</p>
+  <figure class="arbol-filas ap-arbol" id="apertura-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="variacion" data-hoy="variacion" data-paso="5" data-estados="nueva=si" data-pasos-en="6"
+          aria-label="Árbol de una variable: ¿Cómo es la variable? Cualitativa, con frecuencias y porcentajes, o cuantitativa, con una fila por pregunta: su medida y su gráfico"></figure>
+</section>
+
+<!-- D3 · Dos situaciones con la misma media (C11): un caso a la vez. La lámina abre grande y en su paso se encoge a una banda,
+     con la figura debajo. En la lectura (PDF y celular) vuelven los dos casos, cada uno con su figura y sin lámina -->
+<section class="diapositiva arriba" id="apertura-d3" data-composicion="C11">
+  <h2>Dos situaciones con la misma media</h2>
+  <p class="ap-consigna" data-paso="1">¿Qué decidirían en cada caso?</p>
+  <div class="ej-par grupo ap-caso-1" data-lado="derecha">
+    <figure class="ej-lamina" data-paso="1"><img src="medios/laminas/L1-rutas.jpg" width="1920" height="1440" alt="De madrugada, una persona con morral mira el celular frente a dos calles, una despejada y otra con tráfico"></figure>
+    <div class="ej-ficha grupo">
+      <p class="ej-variable" data-paso="1">Dos rutas al parcial</p>
+      <ul class="lista ap-lista ap-antes" data-paso="1"><li>El parcial empieza a las 7:00 y después nadie entra.</li><li>Usted sale a las 6:20: tiene <b>40 minutos</b>.</li><li>La aplicación muestra dos rutas y las dos tardan <b class="principal">en promedio 30 minutos</b>.</li></ul>
+      <ul class="lista ap-lista" data-paso="2"><li>Con la primera, los viajes tardan entre <b class="secundario">28 y 32</b> minutos.</li><li>Con la segunda, entre <b class="secundario">15 y 60</b>.</li></ul>
+      <p class="ap-cual" data-paso="2">¿Cuál tomaría?</p>
+      <p class="ap-resp" data-paso="3"><b>La primera:</b> con la segunda, 2 de 10 viajes habrían llegado tarde.</p>
+    </div>
+    <div class="grupo ap-figura">
+      <p class="ap-clave" data-paso="3"><i class="apoyo"></i>Promedio = 30 minutos</p>
+      <figure class="grupos" id="apertura-viajes" data-paso="3" data-esquema="DATOS.esquemas.rectaDistancias" data-colores="DATOS.esquemas.coloresDispersion" data-valores="primera=DATOS.viajes.primera; segunda=DATOS.viajes.segunda"
+              data-nombres="primera=Primera ruta|segunda=Segunda ruta" data-nombres-en="arriba" data-dominio="10 65" data-marcas="10 20 30 40 50 60" data-ancho="840" data-alto-franja="60" data-radio="7" data-decimales="0" data-eje="Minutos de viaje"
+              data-apoyo="media" data-cifras="no" data-corte="40" data-rotulo-corte="# min, se cierra la puerta"
+              aria-label="Los 10 últimos viajes por cada ruta: las dos con promedio de 30 minutos; dos viajes de la segunda pasan de los 40 minutos"></figure>
+    </div>
+  </div>
+  <div class="ej-par grupo ap-caso-2" data-lado="derecha">
+    <figure class="ej-lamina" data-paso="4"><img src="medios/laminas/L2-maleta.jpg" width="1920" height="1440" alt="Una persona duda entre una camiseta y un abrigo frente a una maleta pequeña abierta sobre la cama"></figure>
+    <div class="ej-ficha grupo">
+      <p class="ej-variable" data-paso="4">El clima de dos ciudades</p>
+      <ul class="lista ap-lista ap-antes" data-paso="4"><li>Usted va a dos ciudades con una sola maleta pequeña.</li><li>Las dos tienen una temperatura <b class="principal">promedio de 24 °C</b>.</li><li>Piensa en llevar la misma ropa.</li></ul>
+      <ul class="lista ap-lista" data-paso="5"><li>En la primera, el día va de <b class="secundario">22 a 26 °C</b>.</li><li>En la segunda, de <b class="secundario">10 °C</b> en la madrugada a <b class="secundario">38 °C</b> al mediodía.</li></ul>
+      <p class="ap-cual" data-paso="5">¿Le sirve la misma maleta?</p>
+      <p class="ap-resp" data-paso="6"><b>No:</b> para la segunda hacen falta un abrigo y ropa ligera.</p>
+    </div>
+    <div class="grupo ap-figura">
+      <p class="ap-clave" data-paso="6"><i></i>Promedio = 24 °C</p>
+      <div class="grupo ap-ciudades">
+        <figure class="serie" id="apertura-ciudad1" data-paso="6" data-series='[{"y": "DATOS.clima.primera", "estilo": "tinta sin-puntos"}, {"y": [24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24], "estilo": "principal punteada sin-puntos"}]'
+                data-x="0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23" data-dominio-x="0 24" data-dominio-y="8 40" data-ancho="310" data-alto="270" data-eje-x="Hora del día" data-eje-y="Primera ciudad (°C)"
+                aria-label="Temperatura de un día en la primera ciudad: va de 22 a 26 grados, alrededor de 24"></figure>
+        <figure class="serie" id="apertura-ciudad2" data-paso="6" data-series='[{"y": "DATOS.clima.segunda", "estilo": "tinta sin-puntos"}, {"y": [24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24], "estilo": "principal punteada sin-puntos"}]'
+                data-x="0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23" data-dominio-x="0 24" data-dominio-y="8 40" data-ancho="310" data-alto="270" data-eje-x="Hora del día" data-eje-y="Segunda ciudad (°C)"
+                aria-label="Temperatura de un día en la segunda ciudad: va de 10 a 38 grados, alrededor de 24"></figure>
+      </div>
+    </div>
+  </div>
+  <i data-paso="7"></i>
+</section>
+
+<!-- D4 · Las horas de sueño (C4): el texto se releva a la izquierda; a la derecha, la base en bruto se vuelve barras -->
+<section class="diapositiva arriba" id="apertura-d4" data-composicion="C4">
+  <h2>Las horas de sueño</h2>
+  <div class="grupo ap-izq">
+    <div class="grupo ap-estudio">
+      <ul class="lista ap-lista" data-paso="1" id="apertura-bienestar"><li>Bienestar Universitario quiere saber si la <b>semana de parciales</b> cambia el sueño de los estudiantes.</li><li>Si lo cambia, haría una campaña y abriría espacios de descanso.</li></ul>
+      <ul class="lista ap-lista" data-paso="2"><li>Preguntó a 20 estudiantes cuántas horas durmieron por noche en una <b>semana normal</b>.</li><li>A los mismos les preguntó por la <b>semana de parciales</b>.</li></ul>
+    </div>
+    <div class="grupo ap-pregunta-caso">
+      <p class="ap-grande" data-paso="3">¿Durmieron lo mismo en las dos semanas?</p>
+      <ul class="lista ap-lista" data-paso="4"><li>La media es la misma, <b class="principal">7 horas</b>.</li><li>El informe concluye que los parciales no cambian el sueño.</li><li><b>¿Están de acuerdo?</b></li></ul>
+      <p class="ap-miren" data-paso="5">Miren las filas antes de responder.</p>
+    </div>
+  </div>
+  <figure class="base-bruto ap-base" id="apertura-base" data-filas="DATOS.sueno.filas" data-columnas="DATOS.sueno.columnas" data-total="20" data-anchos="25 37.5 37.5" data-pie="Media | 7 | 7" data-paso="2"
+          data-estados="barras=Normal Parciales | pie=si; atenuar=filas | atenuar=no; diferencia=pie" data-pasos-en="3 4 5" aria-label="Horas de sueño de ocho de los 20 estudiantes, con una barra por cifra; las dos medias son 7, y lo que falta o sobra hasta 7 es poco en la semana normal y mucho en parciales"></figure>
+  <p class="nota ap-pie-base" data-paso="2">Datos de ejemplo</p>
+  <p class="nota ap-clave-base" data-paso="5"><i class="falta"></i>le falta para llegar a 7 <i class="sobra"></i>le sobra</p>
+</section>
+
+<!-- D6 · Medidas de dispersión (C1): título de sección; tarjetas solo con el nombre -->
+<section class="diapositiva titulo-seccion" id="apertura-d6" data-composicion="C1">
+  <h2>Medidas de dispersión</h2>
+  <div class="mini-grilla ap-medidas" style="--mini-cols: 4">
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Rango</p></div>
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Varianza</p></div>
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Desviación estándar</p></div>
+    <div class="mini-tarjeta" data-paso="1"><p class="mini-nombre">Coeficiente de variación</p></div>
+  </div>
+  <div class="mini-grilla ap-formas" style="--mini-cols: 4">
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Tabla de descriptivos</p></div>
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Histograma con la media y la DE</p></div>
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Tabla por grupos</p></div>
+    <div class="mini-tarjeta" data-paso="2"><p class="mini-nombre">Histogramas por grupo</p></div>
+  </div>
+</section>

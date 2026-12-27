@@ -1,0 +1,118 @@
+/* 01-apertura.css: D2 a D6. Solo variables de paleta.css. Las reglas con body.imprimir y body.desplazar son la lectura
+   (PDF y celular): ahí vuelve lo que en vivo salió por relevo. */
+
+/* ---------- D2: la pregunta y las pastillas, y después el árbol solo, a todo el ancho ---------- */
+/* la pregunta a la izquierda, a media altura; una línea; y las demás en lista a la derecha (puerta 3, 25 dic) */
+#apertura-d2 .ap-dos { position: absolute; left: 140px; top: 230px; width: 1640px; height: 720px; margin: 0; display: grid; grid-template-columns: 760px 1fr; align-items: center; }
+#lienzo #apertura-d2 .ap-dos > .ap-ancla { max-width: none; margin: 0; padding: 0 60px 0 0; font-size: 58px; line-height: 1.2; letter-spacing: -.02em; }
+#apertura-d2 .ap-subs { margin: 0; padding: 12px 0 12px 64px; border-left: 3px solid var(--tinta); }
+#lienzo #apertura-d2 .ap-subs > li { font-size: 42px; line-height: 1.28; }
+#apertura-d2 .ap-subs > li + li { margin-top: 30px; }
+#apertura-d2 .ap-juego { position: absolute; left: 860px; top: 210px; width: 940px; height: 780px; margin: 0; }
+#apertura-d2 .ap-diana { position: absolute; top: 0; width: 460px; margin: 0; } #apertura-d2 .ap-diana + .ap-diana { left: 480px; }
+#apertura-d2 .ap-diana h3 { margin: 0; text-align: center; font: 700 38px/1.2 var(--sans); } #apertura-d2 .ap-diana h3 span { display: block; font: 400 34px/1.2 var(--sans); }
+#apertura-d2 .ap-lejos { position: absolute; left: -10px; top: 516px; width: 480px; max-width: none; margin: 0; text-align: center; font: 400 34px/1.2 var(--sans); } #apertura-d2 .ap-lejos b { font-size: 1.3em; }
+#apertura-d2 .diana3d { width: 460px; height: 570px; }
+#apertura-d2 .ap-mismo { position: absolute; left: 0; top: 664px; width: 940px; max-width: none; margin: 0; text-align: center; font: 600 40px/1.28 var(--sans); }
+#apertura-d2 .ap-mapa { position: absolute; left: 140px; top: 84px; width: 1640px; max-width: none; margin: 0; font: 700 92px/1.1 var(--sans); letter-spacing: -.035em; }
+#apertura-d2 .ap-arbol { position: absolute; left: 140px; top: 190px; width: 1640px; height: 780px; margin: 0; display: flex; align-items: center; }
+#apertura-d2 .ap-arbol > svg { width: 1640px; max-height: 780px; margin: 0; }
+/* lectura (PDF y celular): la pregunta y la lista arriba, en pequeño; el árbol, debajo */
+:is(body.imprimir, body.desplazar) #apertura-d2 :is(.ap-dos, .ap-ancla, .ap-ancla *, .ap-subs, .ap-subs > li) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-dos { top: 60px; height: 250px; }
+#lienzo:is(body.imprimir *, body.desplazar *) #apertura-d2 .ap-dos > .ap-ancla { font-size: 38px; }
+#lienzo:is(body.imprimir *, body.desplazar *) #apertura-d2 .ap-subs > li { font-size: 29px; line-height: 1.25; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-subs > li + li { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-dos { width: 1100px; height: 330px; grid-template-columns: 500px 1fr; } :is(body.imprimir, body.desplazar) #apertura-d2 .ap-dos > .ap-ancla { padding-right: 34px; } :is(body.imprimir, body.desplazar) #apertura-d2 .ap-subs { padding-left: 34px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-juego { left: 1270px; top: 40px; width: 510px; height: 370px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-diana { width: 250px; } :is(body.imprimir, body.desplazar) #apertura-d2 .ap-diana + .ap-diana { left: 260px; } :is(body.imprimir, body.desplazar) #apertura-d2 .ap-diana h3 { font-size: 27px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .diana3d { width: 250px; height: 250px; } :is(body.imprimir, body.desplazar) #apertura-d2 .diana3d svg text { display: none; }
+:is(body.imprimir, body.desplazar) #apertura-d2 :is(.ap-lejos, .ap-reto, .ap-diana h3 span) { display: none; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-mismo { top: 292px; width: 510px; font-size: 27px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-mapa { top: 440px; font-size: 44px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol { top: 500px; height: 490px; }
+:is(body.imprimir, body.desplazar) #apertura-d2 .ap-arbol > svg { max-height: 490px; }
+
+/* ---------- D3: la ficha a la izquierda; a la derecha, la lámina, que se encoge a una banda, y debajo la figura ---------- */
+#apertura-d3 { --ej-y: 236px; --ej-lamina: 840px; }
+#apertura-d3 .ap-consigna { position: absolute; left: 140px; top: 236px; width: 740px; margin: 0; font: 600 42px/1.3 var(--sans); }
+#apertura-d3 .ej-par { gap: 60px; }
+#apertura-d3 .ej-lamina { aspect-ratio: auto; height: 630px; }
+#apertura-d3 .ej-lamina img { position: absolute; inset: 0; animation: none; }
+#apertura-d3 .ap-caso-1 .ej-lamina img { object-position: 50% 42%; }
+#apertura-d3 .ap-caso-2 .ej-lamina img { object-position: 50% 26%; }
+#apertura-d3 .ej-ficha { margin-top: 84px; background: none; } /* con fondo, la ficha del segundo caso taparía la del primero */
+#apertura-d3 .ej-ficha .ej-cats { margin-top: 24px !important; font-size: 36px; line-height: 1.33; transition: filter .4s; }
+#apertura-d3 .ej-ficha .ap-cual { margin-top: 26px !important; font: 700 46px/1.15 var(--sans); letter-spacing: -.02em; }
+#apertura-d3 .ej-cats b.secundario { white-space: nowrap; }
+#apertura-d3 .ap-tenue { filter: opacity(var(--atenuado)); }
+#apertura-d3 .ap-figura { position: absolute; right: 0; top: 232px; width: 840px; margin: 0; }
+#apertura-d3 .ap-figura figure { margin: 0; }
+#apertura-d3 .ap-figura svg { width: 100%; margin: 0; }
+#apertura-d3 .ap-ciudades { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 840px; }
+#apertura-d3 .ap-clave { display: flex; align-items: center; gap: 16px; max-width: none; margin: 0 0 8px; font: 600 32px/1.2 var(--sans); color: var(--principal); }
+#apertura-d3 .ap-clave i { width: 64px; height: 0; border-top: 5px dashed var(--principal); }
+#apertura-d3 .ap-clave i.apoyo { width: 30px; height: 26px; border: 0; background: var(--principal); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* el eje sale de 0 a 25, de 5 en 5: el día termina en 24, así que el 25 no se muestra */
+#apertura-d3 :is(#apertura-ciudad1, #apertura-ciudad2) .ejes :is(text:nth-of-type(6), line:nth-of-type(8)) { display: none; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-consigna { top: 206px; font-size: 34px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 { --ej-y: 272px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-caso-2 { top: 640px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 :is(.ap-caso-1, .ap-caso-1 .grupo, .ap-caso-1 p, .ap-caso-1 .grupos) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-lamina { display: none; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha { width: 860px; margin-top: 0; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-variable { margin-top: 0 !important; font-size: 42px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha .ej-cats { margin-top: 10px !important; font-size: 30px; line-height: 1.26; filter: none; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha .ap-cual { margin-top: 10px !important; font-size: 34px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-figura { top: 0; width: 720px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-figura svg { max-height: 304px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-ciudades { width: 720px; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-clave { margin: 0 0 4px; font-size: 28px; }
+
+/* ---------- D4: el texto se releva a la izquierda; a la derecha, la base ---------- */
+#apertura-d4 .ap-izq { position: absolute; left: 140px; top: 226px; width: 720px; margin: 0; }
+#apertura-d4 .ap-izq p { max-width: none; margin: 0; }
+#apertura-d4 .ap-izq p + p { margin-top: 34px; }
+#apertura-d4 #apertura-bienestar { transition: filter .4s; }
+#apertura-d4 .ap-pregunta-caso { position: absolute; left: 0; top: 0; width: 720px; margin: 0; }
+#apertura-d4 .ap-pregunta-caso .ap-grande { font: 700 64px/1.14 var(--sans); letter-spacing: -.026em; }
+#apertura-d4 .ap-miren { font-weight: 700; color: var(--secundario); }
+#apertura-d4 .ap-base { position: absolute; left: 920px; top: 206px; width: 860px; }
+#apertura-d4 .ap-base .tabla :is(th, td) { padding-top: 6px; padding-bottom: 6px; }
+#apertura-d4 .ap-pie-base { position: absolute; left: 920px; top: 946px; width: 300px; margin: 0; font-size: 28px; line-height: 1.25; color: var(--tinta-2); }
+#apertura-d4 .ap-clave-base { position: absolute; right: 140px; top: 946px; width: 540px; max-width: none; margin: 0; display: flex; justify-content: flex-end; align-items: center; gap: 12px; font-size: 28px; line-height: 1.25; color: var(--tinta); }
+#apertura-d4 .ap-clave-base i { box-sizing: border-box; width: 44px; height: 26px; background: var(--secundario); }
+#apertura-d4 .ap-clave-base i.falta { border: 3px dashed var(--secundario); background: var(--secundario-tinte); }
+#apertura-d4 .ap-clave-base i.sobra { margin-left: 18px; }
+#apertura-d4 .ap-tenue { filter: opacity(var(--atenuado)); }
+:is(body.imprimir, body.desplazar) #apertura-d4 :is(.ap-estudio, .ap-estudio p) { opacity: 1 !important; visibility: visible !important; filter: none; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq p { font-size: 32px; line-height: 1.3; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq p + p { margin-top: 20px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-pregunta-caso { position: static; margin-top: 28px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-pregunta-caso .ap-grande { font-size: 42px; line-height: 1.15; }
+
+#apertura-d4 .ap-base .tabla :is(th, td).c-1 { text-align: left; }
+
+/* ---------- D5: la bifurcación a la izquierda; las frases a la derecha, en dos bloques ---------- */
+
+/* ---------- D6: a color pleno; arriba las cuatro medidas, grandes, y abajo las cuatro formas ---------- */
+#apertura-d6 > h2 { font-size: 120px; }
+#apertura-d6 .mini-grilla { width: 1640px; gap: 40px; }
+#apertura-d6 .ap-medidas { margin-top: 64px; }
+#apertura-d6 .ap-formas { margin-top: 84px; }
+#apertura-d6 .mini-tarjeta { min-height: 0; align-items: flex-start; padding: 20px 0 0; border-top: 6px solid var(--tinta); }
+#apertura-d6 .ap-formas .mini-tarjeta { border-top-width: 3px; }
+#apertura-d6 .mini-nombre { white-space: normal; text-align: left; }
+#apertura-d6 .ap-medidas .mini-nombre { font-size: 58px; line-height: 1.08; letter-spacing: -.03em; }
+#apertura-d6 .ap-formas .mini-nombre { font-size: 38px; }
+
+/* 26 dic: ideas en viñetas (regla 9b) y la respuesta de cada caso */
+#apertura-d3 .ap-lista { margin: 20px 0 0; transition: filter .4s; } #apertura-d3 .ap-lista > li { font-size: 34px; line-height: 1.28; } #apertura-d3 .ap-lista > li + li { margin-top: 6px; }
+#apertura-d3 .ej-ficha .ap-resp { margin-top: 12px !important; font: 400 34px/1.28 var(--sans); }
+#apertura-d3 .ap-lista b.secundario { white-space: nowrap; }
+#apertura-d4 .ap-izq .ap-lista { margin: 0; } #apertura-d4 .ap-izq .ap-lista > li { font-size: 38px; line-height: 1.32; } #apertura-d4 .ap-izq .ap-lista > li + li { margin-top: 16px; } #apertura-d4 .ap-izq :is(p, .ap-lista) + :is(p, .ap-lista) { margin-top: 30px; }
+#apertura-d4 #apertura-bienestar { transition: filter .4s; }
+:is(body.imprimir, body.desplazar) #apertura-d3 .ap-lista { margin-top: 6px; filter: none; } :is(body.imprimir, body.desplazar) #apertura-d3 .ap-lista > li { font-size: 27px; line-height: 1.2; } :is(body.imprimir, body.desplazar) #apertura-d3 .ap-lista > li + li { margin-top: 0; } :is(body.imprimir, body.desplazar) #apertura-d3 .ej-ficha .ap-resp { margin-top: 4px !important; font-size: 27px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq .ap-lista { opacity: 1 !important; visibility: visible !important; } :is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq .ap-lista > li { font-size: 31px; line-height: 1.26; } :is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq .ap-lista > li + li { margin-top: 6px; } :is(body.imprimir, body.desplazar) #apertura-d4 .ap-izq :is(p, .ap-lista) + :is(p, .ap-lista) { margin-top: 14px; }
+:is(body.imprimir, body.desplazar) #apertura-d4 .ap-lista.ap-tenue { filter: none; }
+#apertura-d2 .ap-reto { top: 682px; }

@@ -1,0 +1,147 @@
+<!-- 06-cierre: D21 a D24 del Word, el quiz antes de la síntesis y las referencias (todas sueltas), en el estilo «a los lados». Base: Clase 7, 06-cierre. -->
+
+<!-- D21 · Guía reporte descriptivo (C4): la plantilla cede su lugar al ejemplo; las preguntas, debajo; el último paso muestra «Directa» (en el .js) -->
+<section class="diapositiva arriba" id="cierre-d21" data-composicion="C4">
+  <h2>Guía reporte descriptivo</h2>
+  <div class="ci-bloque ci-plantilla" data-paso="1">
+    <h3>La plantilla</h3>
+    <p class="ci-parrafo" data-parrafo="si"><b>Una variable:</b> «<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco ci-hm"></i> (DE = <i class="ci-hueco ci-h2"></i>), con valores entre <i class="ci-hueco"></i> y <i class="ci-hueco"></i>. Los casos son <i class="ci-hueco"></i> entre sí.»</p>
+    <p class="ci-parrafo" data-parrafo="si"><b>Por grupos:</b> «<i class="ci-hueco"></i> varió más en <i class="ci-hueco"></i> (DE = <i class="ci-hueco ci-h2"></i>) que en <i class="ci-hueco"></i> (DE = <i class="ci-hueco ci-h2"></i>).»</p>
+  </div>
+  <div class="ci-bloque ci-ejemplo" data-paso="2">
+    <h3>Con la prisión y la memoria de trabajo, comparando <span class="ci-fuente">(Cuervo Cuesta et al., 2026)</span></h3>
+    <div class="variantes ci-estilos" id="cierre-estilos" data-preferencia="estilo-reporte" data-defecto="las-dos" data-titulo="Estilo de reporte">
+      <div data-variante="directa" data-rotulo="Directa">
+        <p class="ci-parrafo" data-parrafo="si">«Los dos grupos de presos tuvieron <span class="ci-iguales">medias casi iguales</span> en memoria de trabajo, <b class="principal">15,56</b> y <b class="principal">15,69</b>, pero los condenados por delitos no violentos variaron más entre sí: su desviación estándar fue de <b class="secundario">4,14</b>, frente a <b class="secundario">3,35</b>.»</p>
+      </div>
+      <div data-variante="citada" data-rotulo="Citada">
+        <p class="ci-parrafo" data-parrafo="si">«En memoria de trabajo, los condenados por delitos violentos (<b class="principal ci-junto"><i>M</i> = 15,56</b>, <b class="secundario ci-junto">DE = 3,35</b>) y no violentos (<b class="principal ci-junto"><i>M</i> = 15,69</b>, <b class="secundario ci-junto">DE = 4,14</b>) tuvieron medias parecidas. El grupo control fue el más homogéneo (<b class="principal ci-junto"><i>M</i> = 18,18</b>, <b class="secundario ci-junto">DE = 2,32</b>).»</p>
+      </div>
+      <div data-variante="las-dos" data-rotulo="Las dos">
+        <p class="ci-parrafo" data-parrafo="si">«Los condenados por delitos violentos llevaban en promedio <b class="principal">69,23</b> meses en prisión (<b class="secundario ci-junto">DE = 31,01</b>) y los de delitos no violentos, <b class="principal">38,01</b> (<b class="secundario ci-junto">DE = 28,37</b>). Las desviaciones se parecen, pero frente a su media los no violentos varían más (<b class="secundario ci-junto">CV = 75 %</b>) que los violentos (<b class="secundario ci-junto">CV = 45 %</b>).»</p>
+      </div>
+    </div>
+    <p class="ci-cita">Medias y DE publicadas<span class="ci-cv">; el CV se calculó con ellas</span>.</p>
+  </div>
+  <h3 class="ci-tit" data-paso="3">Preguntas para interpretar</h3>
+  <div class="ci-guia ci-una" data-paso="3">
+    <p class="ci-rot">Una variable</p>
+    <ul class="lista en-columna">
+      <li>¿Entre qué valores se mueve?</li><li>¿Qué tan lejos suelen estar de la media?</li><li>¿Hay algún valor extremo que agrande el rango o la DE?</li>
+    </ul>
+  </div>
+  <div class="ci-guia ci-grupos" data-paso="4">
+    <p class="ci-rot">Por grupos</p>
+    <ul class="lista en-columna">
+      <li>¿Qué grupo varía más?</li><li>¿Las medias son parecidas o muy distintas?</li><li>¿Qué se mantiene igual?</li>
+    </ul>
+  </div>
+  <p class="ci-nota" data-paso="5"><b class="principal">Lo que no cambia también se dice.</b> La DE describe cuánto varían los casos, pero no por qué.</p>
+</section>
+
+<!-- D22 · Otro ejemplo: la ansiedad antes y después (C5): el caso cede su lugar al abanico; a la derecha, la tabla y un texto a la vez -->
+<section class="diapositiva arriba" id="cierre-d22" data-composicion="C5">
+  <h2>Otro ejemplo: la ansiedad antes y después</h2>
+  <p class="ci-caso" data-paso="1"><b>30 personas</b> respondieron una <b>escala de ansiedad</b> (de 0 a 21) antes y después de una intervención (datos de ejemplo).</p>
+  <figure class="abanico" id="cierre-abanico" data-pares="DATOS.intervencion.pares" data-nombres="Antes | Después" data-dominio="0 21" data-marcas="0 4 8 12 16 20" data-eje="Puntaje de ansiedad" data-paso="2"
+          data-ver="antes" data-estados="ver=si; bandas=si | resaltar=bajan > suben | resaltar=no" data-pasos-en="3 4 5"
+          aria-label="Treinta personas antes y después: la media sigue en 12, 15 bajan y 15 suben, y la DE pasa de 1,64 a 5,87"></figure>
+  <figure class="tabla-esquema ci-tabla" id="cierre-tabla" data-esquema="DATOS.cierreTabla.esquema" data-llenar="DATOS.intervencion.tabla" data-ocultos="f2 f3 f4 f5" data-paso="1"
+          data-estados="entra=f2 f3 f4 f5" data-pasos-en="3" aria-label="Media, DE, mínimo, máximo y rango, antes y después"></figure>
+  <p class="ci-pregunta" data-paso="1">La media no cambió. ¿La intervención no hizo nada?</p>
+  <div class="ci-vinetas ci-va">
+    <p id="cierre-v1" data-paso="3">La <b class="principal">media es igual</b>, pero la <b class="secundario">DE pasa de 1,64 a 5,87</b>: después, las personas son mucho más distintas entre sí.</p>
+    <p data-paso="4">En <b>15</b> la ansiedad bajó y en <b>15</b> subió. Los cambios se cancelan en la media.</p>
+  </div>
+  <div class="ci-vinetas ci-vb">
+    <p data-paso="5">Que la media no cambie <b>no significa que no haya pasado nada</b>. Tampoco prueba que la intervención lo haya causado.</p>
+    <p data-paso="5"><b class="secundario">Aquí no va el CV</b>: el puntaje es de intervalo.</p>
+  </div>
+  <div class="ci-modelo" data-paso="6">
+    <h3>La descripción con el modelo</h3>
+    <p class="ci-parrafo" data-parrafo="si">«La ansiedad tuvo la misma media antes (<b class="principal ci-junto"><i>M</i> = 12</b>, <b class="secundario ci-junto">DE = 1,64</b>) y después (<b class="principal ci-junto"><i>M</i> = 12</b>, <b class="secundario ci-junto">DE = 5,87</b>) de la intervención, pero después los puntajes variaron más, de <b class="secundario">4 a 20</b>.»</p>
+  </div>
+</section>
+
+<!-- Quiz (C2; pedido del docente, 24 dic, posterior al Word): cuatro preguntas, de a una. Un clic trae la pregunta y el siguiente la responde.
+     Cada pregunta es una .tarjetas de una sola tarjeta, porque las opciones cambian (DATOS.quiz); el relevo y el contador, en el .js -->
+<section class="diapositiva arriba" id="cierre-quiz" data-composicion="C2">
+  <h2>Quiz</h2>
+  <ol class="forma-contador" aria-label="Preguntas del quiz: 4"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+  <div class="qz-pregunta qz-1">
+    <div class="tarjetas" data-tarjetas="DATOS.quiz.p1" data-estados="entra=1 | resuelve=1" data-pasos-en="1 2"></div>
+    <figure class="grupos qz-fig" data-paso="1" data-esquema="DATOS.esquemas.histDispersion" data-colores="DATOS.esquemas.coloresDispersion" data-tonos="tenue"
+            data-valores="A=DATOS.quiz.grupos.A; B=DATOS.quiz.grupos.B; C=DATOS.quiz.grupos.C" data-nombres="A=A|B=B|C=C" data-dominio="1 19" data-clase="2" data-marcas="2 6 10 14 18"
+            data-ancho="600" data-alto-franja="124" data-decimales="0" data-apoyo="media" data-apoyo-desde="no" data-cifras="no" data-eje="Puntaje"
+            data-estados="bandas=si" data-pasos-en="2" aria-label="Tres histogramas sobre el mismo eje y con la misma media: A es angosto, B es medio y C es ancho"></figure>
+  </div>
+  <div class="qz-pregunta qz-2">
+    <div class="tarjetas" data-tarjetas="DATOS.quiz.p2" data-estados="entra=1 | resuelve=1" data-pasos-en="3 4"></div>
+    <figure class="grupos qz-fig" data-paso="3" data-esquema="DATOS.esquemas.rectaDistancias" data-colores="DATOS.esquemas.coloresDispersion" data-valores="DATOS.quiz.sueno" data-ocultos="21"
+            data-dominio="1 9" data-marcas="2 4 6 8" data-decimales="2" data-ancho="600" data-alto-franja="250" data-radio="13" data-apoyo="media" data-apoyo-desde="no" data-cifras="si" data-rotulo-media="no"
+            data-rotulo-rango="Rango = # horas" data-rotulo-banda="DE = #" data-eje="Horas de sueño"
+            data-estados="rango=si; bandas=si; entra=21:aparte | entra=21" data-pasos-en="3 4" aria-label="Las horas de sueño de la semana normal, de 6 a 8, y la persona que durmió 2 horas"></figure>
+  </div>
+  <div class="qz-pregunta qz-3">
+    <div class="tarjetas" data-tarjetas="DATOS.quiz.p3" data-estados="entra=1 | resuelve=1" data-pasos-en="5 6"></div>
+    <p class="qz-fig qz-formula" data-paso="5"><b class="secundario">CV</b> = <span class="fraccion"><b class="secundario">DE</b><b class="principal">media</b></span> × 100</p>
+  </div>
+  <div class="qz-pregunta qz-4">
+    <div class="tarjetas" data-tarjetas="DATOS.quiz.p4" data-estados="entra=1 | resuelve=1" data-pasos-en="7 8"></div>
+    <figure class="tabla-esquema qz-fig qz-tabla" data-esquema="DATOS.quiz.tabla.esquema" data-llenar="DATOS.quiz.tabla.filas" data-paso="7" aria-label="Media y DE de los grupos A y B"></figure>
+  </div>
+</section>
+
+<!-- D23 · Síntesis (C8): la lista en 2/3 y su esquema en 1/3; después, la respuesta a la D2 y el árbol a todo el ancho -->
+<section class="diapositiva arriba" id="cierre-d23" data-composicion="C8">
+  <h2>Síntesis</h2>
+  <div class="ci-sintesis">
+    <h3 data-paso="1">Las preguntas del comienzo, respondidas.</h3>
+    <ul class="lista en-columna">
+      <li data-paso="1"><b>¿Entre qué valores se mueven los datos?</b> El <span class="secundario">rango</span>.</li>
+      <li data-paso="2"><b>¿Qué tan lejos están de la media?</b> La <span class="secundario">desviación estándar (DE)</span>, en las unidades de la variable; la varianza es el paso para llegar a ella.</li>
+      <li data-paso="3"><b>¿Es mucha o poca variación frente a esa media?</b> El <span class="secundario">coeficiente de variación (CV)</span>, si la variable es de razón: poca con menos de 10 %.</li>
+      <li data-paso="4"><b>¿Cambia la dispersión de un grupo a otro?</b> La tabla y los histogramas por grupo.</li>
+      <li data-paso="5"><b>¿Qué podemos decir, y qué no?</b> La frase con su media y su DE. Dice cuánto varían los casos, no por qué.</li>
+    </ul>
+  </div>
+  <!-- el paso 2 (distancias y, enseguida, la banda) lo anima el .js; aquí los estados solo reservan el lugar -->
+  <div class="ci-esq ci-e1"><figure class="grupos" id="cierre-recta" data-esquema="DATOS.esquemas.rectaDistancias" data-colores="DATOS.esquemas.coloresDispersion" data-valores="DATOS.distancias.valores" data-dominio="3 12" data-marcas="4 6 8 10 12" data-paso="1"
+          data-ancho="540" data-alto-franja="150" data-radio="15" data-decimales="0" data-rango="si" data-rotulo-rango="Rango = #" data-rotulo-banda="DE = #" data-decimales-de="0"
+          data-estados="rango=no; apoyo=media; media=si; distancias=si | distancias=no; bandas=si" data-pasos-en="7 7" aria-label="La recta con distancias en pequeño: el rango y, después, la distancia de cada dato a la media y la banda de la DE"></figure></div>
+  <div class="ci-esq ci-e2" data-paso="3"><figure class="decision" id="cierre-cv" data-esquema="DATOS.esquemas.rectaCV" data-ancho="520" aria-label="La recta del CV: menos de 10 %, poca dispersión; más de 20 %, heterogéneos"></figure></div>
+  <div class="ci-esq ci-e3" data-paso="4"><figure class="grupos" id="cierre-hist" data-esquema="DATOS.esquemas.histDispersion" data-colores="DATOS.esquemas.coloresDispersion" data-tonos="tenue" data-valores="cerca=DATOS.transporte.cerca; lejos=DATOS.transporte.lejos" data-nombres="cerca=Cerca|lejos=Lejos"
+          data-dominio="40 340" data-clase="20" data-marcas="40 140 240 340" data-ancho="560" data-alto-franja="190" data-decimales="0" data-apoyo="media" data-bandas="si" data-cifras="no" aria-label="Los dos histogramas por grupo: la banda de la DE es más ancha en los que viven lejos"></figure></div>
+  <div class="ci-esq ci-e4" data-paso="5"><p class="ci-parrafo" data-parrafo="si">«<i class="ci-hueco"></i> tuvo una media de <i class="ci-hueco ci-hm"></i> (DE = <i class="ci-hueco ci-h2"></i>), con valores entre <i class="ci-hueco"></i> y <i class="ci-hueco"></i>. Los casos son <i class="ci-hueco"></i> entre sí.»</p></div>
+  <p class="ci-respuesta" data-paso="6"><b>Dos grupos con la misma <span class="principal">media</span> no necesariamente se comportan igual:</b> hay que mirar también <b class="secundario">cuánto varían</b>.</p>
+  <div class="grupo ci-uno"><figure class="arbol-filas ci-arbol" id="cierre-arbol" data-esquema="DATOS.esquemas.univariado" data-hasta="variacion" data-hoy="variacion" data-paso="7"
+          aria-label="Árbol de una variable: ¿Cómo es la variable? Cualitativa, con frecuencias y porcentajes, o cuantitativa, con una fila por pregunta: su medida y su gráfico"></figure></div>
+  <div class="grupo ci-dos"><figure class="arbol-filas ci-arbol" id="cierre-arbol-2" data-esquema="DATOS.esquemas.bivariado" data-hasta="variacion" data-hoy="variacion" data-paso="8"
+          aria-label="Árbol de dos variables: ¿Cómo son las dos variables? Cualitativa por cualitativa, cualitativa por cuantitativa o cuantitativa por cuantitativa, con su pregunta, sus medidas y su gráfico"></figure></div>
+</section>
+
+<!-- D24 · Actividad: en jamovi (C12): las respuestas quedan en las notas del docente -->
+<section class="diapositiva arriba" id="cierre-d24" data-composicion="C12">
+  <h2>Actividad: en jamovi</h2>
+  <div class="ci-izq">
+    <ul class="lista ci-entrada" data-paso="1"><li>Con la base de la consulta (consulta.csv).</li><li>Con el <b>puntaje de ansiedad</b> y el de <b>bienestar</b>, para una variable y luego por diagnóstico.</li></ul>
+    <p class="ci-descarga" data-paso="1"><a href="descargas/medidas-de-dispersion.zip" download="medidas-de-dispersion.zip">Base y código</a></p>
+  </div>
+  <ol class="instrucciones ci-inst">
+    <li data-paso="2">El <b>rango</b>, la <b>varianza</b> y la <b>desviación estándar</b>.</li>
+    <li data-paso="3">El <b>histograma</b>. ¿Los casos se parecen o son distintos?</li>
+    <li data-paso="4">La <b>tabla</b> y los <b>histogramas por diagnóstico</b>.</li>
+    <li data-paso="5">¿Qué grupo <b>varía más</b>?</li>
+    <li data-paso="6">La <b>frase</b> con la media y la DE, para una variable y por grupos.</li>
+  </ol>
+</section>
+
+<!-- Referencias -->
+<section class="diapositiva arriba" id="cierre-refs" data-composicion="fija">
+  <h2>Referencias</h2>
+  <ul class="referencias">
+    <li>Bologna, E. (2011). <i>Estadística para psicología y educación</i>. Editorial Brujas.</li>
+    <li>Cuervo Cuesta, M. T., Chagüendo-Quintero, M. A., Cadavid-Ruiz, N., Dorado-Ramírez, C. A., Herrera Murcia, E., Belalcázar Correa, M., &amp; Jodar Vicente, M. (2026). Rewriting the crime divide: How executive functions and social cognition processes challenge violence classifications in the Colombian prison population. <i>Frontiers in Psychology, 17</i>, Article 1741171. https://doi.org/10.3389/fpsyg.2026.1741171</li>
+    <li>Navarro, D. J., Foxcroft, D. R., Gervilla, E., &amp; Leguizamo, F. (2025). <i>Aprendiendo estadística con jamovi: Un tutorial para estudiantes de psicología y las ciencias de la salud y el comportamiento</i> (versión 0.75). https://davidfoxcroft.github.io/lsj-book-es/</li>
+  </ul>
+</section>

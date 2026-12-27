@@ -1,0 +1,329 @@
+<!-- 05-graficos: del histograma al programa, en el estilo «a los lados». Primero lo de una variable (el histograma con la media y la DE,
+     secuencia «transporte»); después entran las dos variables (#grupos-cruce, con su árbol), la tabla por grupos (su .css y su .js están
+     en 04-tablas), los histogramas por grupo («transporte-2»: el mismo histograma vuelve entero y se separa) y el programa (C13).
+     Orden de la puerta 3 (25 dic): lo bivariado entra después de dominar una variable. -->
+<section class="secuencia" id="transporte">
+  <div class="escenario">
+    <figure class="grupos gr-hist" id="transporte-hist" data-esquema="DATOS.esquemas.histDispersion" data-colores="DATOS.esquemas.coloresDispersion" data-tonos="tenue" data-vista="puntos" data-separar="no"
+            data-valores="cerca=DATOS.transporte.cerca; lejos=DATOS.transporte.lejos" data-nombres="no" data-dominio="40 340" data-clase="20" data-marcas="80 160 240 320" data-tope="15"
+            data-ancho="596" data-alto-franja="158" data-decimales="0" data-decimales-de="1" data-eje="Miles de pesos al mes" data-rotulo-banda="DE = #" data-apuesta-en="230 310" data-paso-arrastre="5"
+            data-en="1.2" data-estados="vista=histograma; apuesta=si | apoyo=media | bandas=si" data-pasos-en="1.3 1.4 1.5"
+            aria-label="Gasto mensual en transporte de 100 estudiantes, en miles de pesos: un histograma con la media, 140, y la banda de una DE a cada lado, de 67,8 a 212,2"></figure>
+  </div>
+
+  <!-- D18 · El histograma con la media y la DE (C4) -->
+  <div class="diapositiva arriba gr-forma" id="transporte-d18" data-composicion="C4" data-escenario="900 300 880 650">
+    <h2>El histograma con la media y la DE</h2>
+    <ol class="forma-contador" aria-label="Formas de representar la dispersión: 2 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="actual">2 Histograma</li><li>3 Tabla por grupos</li><li>4 Histogramas por grupo</li></ol>
+    <div class="def-caja gr-def" data-paso="1">
+      <p class="def-rotulo">Cuándo sirve</p>
+      <ul class="lista"><li>Para ver <b>cómo se reparten</b> los valores de una variable cuantitativa y <b>qué tan anchos</b> se extienden.</li></ul>
+      <p class="def-rotulo">Cómo se lee</p>
+      <ul class="lista">
+        <li>Un histograma <b>angosto</b> indica casos parecidos; uno <b>ancho</b>, casos distintos.</li>
+        <li class="gr-foco">La línea marca la <b class="principal">media</b> y la banda, una <b class="secundario">DE</b> a cada lado.</li>
+      </ul>
+    </div>
+    <div class="grupo gr-p1"><h3 class="gr-preg" data-paso="2">¿Qué tan distinto es el gasto en transporte?</h3></div>
+    <div class="grupo gr-p2"><h3 class="gr-preg" data-paso="3">¿Dónde cae la media y qué tan ancha es la DE?</h3></div>
+    <p class="nota gr-dato" data-paso="2">Gasto en transporte (datos de ejemplo)</p>
+    <ul class="lista gr-texto gr-frase"><li data-paso="4">En los 100 estudiantes, la <b class="principal">media es 140 mil</b> pesos al mes.</li><li data-paso="5">La <b class="secundario">DE es 72,2 mil</b>. La banda va de 140 − 72,2 = <b>67,8</b> a 140 + 72,2 = <b>212,2</b>.</li></ul>
+    <div class="numeros-caen gr-numeros" id="transporte-numeros" data-paso="2" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- La tabla y el histograma en el programa (C13; 27 dic, pedido del docente): primero la tabla (.gr-f1), después el histograma (.gr-f2) -->
+<section class="diapositiva arriba gr-prog" id="graficos-una" data-composicion="C13">
+  <h2>La tabla y el histograma en el programa</h2>
+  <ol class="forma-contador" aria-label="Formas de representar la dispersión: 1 y 2 de 4"><li class="actual">1 Tabla de descriptivos</li><li>2 Histograma</li><li>3 Tabla por grupos</li><li>4 Histogramas por grupo</li></ol>
+  <p class="gr-base">Las sesiones de los 120 consultantes, con la base de la consulta.</p>
+  <div class="variantes gr-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div class="gr-jam" data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-parrafo="si" data-paso="1">Exploración → Descriptivas → «sesiones» a Variables; en Estadísticas, Media, Desv. Estándar e Intervalo<span class="gr-une">;</span></p>
+          <div class="gr-pila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 540px" data-recorte="730 506 440 112" aria-label="sesiones en Variables"><img src="medios/jamovi/consulta-variables.png" width="2940" height="1660" alt="sesiones en Variables, en jamovi"></figure>
+            <figure class="pantalla" style="--ancho: 540px" data-recorte="60 1118 500 232" data-regiones="tres 92 1166 262 162" data-recuadro-en="1:tres" aria-label="Desv. Estándar, Varianza e Intervalo, marcadas"><img src="medios/jamovi/consulta-dispersion.png" width="2940" height="1660" alt="Dispersión en jamovi, con sus casillas marcadas"></figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <div class="gr-fila" data-paso="2">
+            <figure class="pantalla" style="--ancho: 440px" data-recorte="1394 620 400 572" data-regiones="de 1408 926 344 50" data-recuadro-en="2:de" aria-label="Tabla de jamovi: media 8.84 y desviación típica 6.78"><img src="medios/jamovi/consulta-dispersion.png" width="2940" height="1660" alt="La tabla de descriptivas de jamovi"></figure>
+            <p class="gr-leer">La media es <b class="principal">8,84</b> y la «Desviación típica», <b class="secundario">6,78</b></p>
+          </div>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <p class="proc-ruta" data-paso="3">en Gráficos, Histograma</p>
+          <figure class="pantalla" style="--ancho: 503px" data-paso="3" data-recorte="60 1212 420 176" data-regiones="hist 92 1272 220 56" data-recuadro-en="3:hist" aria-label="Histogramas, con Histograma marcado"><img src="medios/jamovi/consulta-histograma.png" width="2560" height="1600" alt="La casilla Histograma marcada, en jamovi"></figure>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <div class="gr-fila" data-paso="4">
+            <figure class="pantalla" style="--ancho: 600px" data-recorte="1500 800 790 750" aria-label="Histograma de sesiones en jamovi, con la cola a la derecha"><img src="medios/jamovi/consulta-histograma.png" width="2560" height="1600" alt="El histograma de sesiones de jamovi"></figure>
+            <p class="gr-leer">y el histograma, <b>sin la banda de la DE</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">mean(consulta$sesiones)
+sd(consulta$sesiones)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <pre class="salida" data-paso="2">[1] <mark class="gr-m">8.841667</mark>
+[1] <mark class="gr-m">6.783564</mark></pre>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <pre class="codigo" data-paso="3">m &lt;- mean(consulta$sesiones)
+s &lt;- sd(consulta$sesiones)
+hist(consulta$sesiones)
+abline(v = c(m - s, m, m + s))</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <div class="gr-fila gr-sobre" data-paso="4">
+            <p class="gr-leer">y el histograma, con <b>la media y una DE a cada lado</b></p>
+            <img class="gr-salida" src="medios/salidas/histograma-R.png" width="1660" height="1000" alt="Histograma de sesiones en R, con la media y una desviación estándar a cada lado">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta["sesiones"].agg(["mean", "std"])</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <pre class="salida" data-paso="2">mean    <mark class="gr-m">8.841667</mark>
+std     <mark class="gr-m">6.783564</mark>
+Name: sesiones, dtype: float64</pre>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <pre class="codigo" data-paso="3">m = consulta["sesiones"].mean()
+s = consulta["sesiones"].std()
+plt.hist(consulta["sesiones"])
+for x in (m - s, m, m + s):
+    plt.axvline(x)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <div class="gr-fila gr-sobre" data-paso="4">
+            <p class="gr-leer">y el histograma, con <b>la media y una DE a cada lado</b></p>
+            <img class="gr-salida" src="medios/salidas/histograma-Python.png" width="1660" height="1000" alt="Histograma de sesiones en Python, con la media y una desviación estándar a cada lado">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="lista gr-ojo" data-paso="5"><li><b>La banda se calcula:</b> media menos DE y media más DE.</li><li>8,84 − 6,78 = <b class="secundario">2,1</b> y 8,84 + 6,78 = <b class="secundario">15,6</b> sesiones.</li></ul>
+  <p class="gr-descarga" data-paso="5"><a href="descargas/medidas-de-dispersion.zip" download="medidas-de-dispersion.zip">Base y código</a></p>
+</section>
+
+<!-- De una variable a dos (C8): las frases de cada lado y, después, el árbol de dos variables -->
+<section class="diapositiva arriba" id="grupos-cruce" data-composicion="C8">
+  <h2>Una variable o por grupos</h2>
+  <div class="grupo cz-caso-caja"><ul class="lista cz-caso" data-paso="1"><li>Una universidad estudia un auxilio de transporte.</li><li>Quiere saber <b>cuánto gastan</b> sus estudiantes y si el gasto <b>varía más en quienes viven lejos</b>.</li><li>Preguntó a 100 estudiantes su gasto mensual: 50 viven cerca y 50, lejos (datos de ejemplo).</li></ul></div>
+  <div class="grupo cz-frases">
+    <div class="grupo cz-bloque">
+      <h3 class="cz-rotulo" data-paso="2">Sobre una variable <span>(Análisis univariados)</span></h3>
+      <ul class="lista cz-frase" data-paso="2"><li>El gasto va <b>de 40 a 320 mil pesos</b> al mes.</li></ul>
+      <ul class="lista cz-frase" data-paso="3"><li>Entre quien menos gasta y quien más gasta hay <b>280 mil de diferencia</b>.</li></ul>
+    </div>
+    <div class="grupo cz-bloque">
+      <h3 class="cz-rotulo" data-paso="4">Sobre dos variables a la vez <span>(Análisis bivariados)</span></h3>
+      <ul class="lista cz-frase" data-paso="4"><li>Los que viven lejos <b>varían más</b>: de 60 a 320 mil.</li><li>Los que viven cerca, de 40 a 140 mil.</li></ul>
+      <ul class="lista cz-frase" data-paso="5"><li>Un mismo auxilio les sirve a casi todos los que viven cerca, pero <b>no a todos</b> los que viven lejos.</li></ul>
+    </div>
+  </div>
+  <div class="grupo cz-linea-caja"><i class="cz-linea" data-paso="4"></i></div>
+  <p class="cz-mapa" data-paso="6">Road map análisis bivariado</p>
+  <figure class="arbol-filas cz-arbol" id="grupos-arbol" data-esquema="DATOS.esquemas.bivariado" data-hasta="variacion" data-hoy="variacion" data-paso="6" data-estados="nueva=si" data-pasos-en="7"
+          aria-label="Árbol de dos variables: ¿Cómo son las dos variables? Cualitativa por cualitativa, cualitativa por cuantitativa o cuantitativa por cuantitativa, con su pregunta, sus medidas y su gráfico"></figure>
+</section>
+
+<!-- D17 · La tabla por grupos (C4): la columna de la anterior se abre en tres (en el .js) -->
+<section class="diapositiva arriba ta-forma" id="tablas-d17" data-composicion="C4">
+  <h2>La tabla por grupos</h2>
+  <ol class="forma-contador" aria-label="Formas de representar la dispersión: 3 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="vista">2 Histograma</li><li class="actual">3 Tabla por grupos</li><li>4 Histogramas por grupo</li></ol>
+  <div class="def-caja ta-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>comparar cuánto varía</b> una variable cuantitativa entre los grupos de una cualitativa.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li>Se comparan las DE: el grupo con <b>la más alta</b> es el más variado.</li>
+      <li>Si las medias son muy distintas y la variable es de razón, se mira también el <b>CV</b>.</li>
+    </ul>
+  </div>
+  <h3 class="ta-preg" data-paso="2">¿Qué grupo varía más?</h3>
+  <figure class="tabla-esquema ta-tabla" id="tablas-grupos" data-esquema="DATOS.tablasEsq.porGrupo" data-llenar="DATOS.tablasEsq.grupos" data-paso="2"
+          data-estados="tenue=f1 f2 f4 f5 | tenue=f1 f2 f3 f4; llenar=DATOS.tablasEsq.cv" data-pasos-en="3 4" aria-label="Sesiones por diagnóstico. Ansiedad: N 50, media 9,46, DE 7,49, rango 37 y CV 79 %. Depresión: 40, 10,90, 6,48, 28 y 59 %. Adaptativo: 30, 5,07, 4,02, 18 y 79 %"></figure>
+  <div class="guia-recuadro ta-rec" data-paso="3" data-sale="ocultar" data-guia="#tablas-grupos | tr.f-3 td.c-ansiedad" data-margen="-4"></div>
+  <div class="guia-recuadro ta-rec" data-paso="3" data-sale="ocultar" data-guia="#tablas-grupos | tr.f-3 td.c-adaptativo" data-margen="-4"></div>
+  <div class="grupo ta-dos">
+    <p class="ta-frase" data-paso="3" data-sale="atenuar">En sesiones, ansiedad tiene la <b class="secundario">DE más alta (7,49)</b> y adaptativo, <b class="secundario">la más baja (4,02)</b>.</p>
+    <ul class="lista ta-frase" data-paso="4"><li>Frente a su media, <b>el orden cambia</b>.</li><li>Ansiedad y adaptativo varían casi igual, <b class="secundario">79&nbsp;%</b>; depresión, menos, <b class="secundario">59&nbsp;%</b>.</li></ul>
+  </div>
+</section>
+
+<section class="secuencia" id="transporte-2">
+  <div class="escenario">
+    <figure class="grupos gr-hist" id="transporte-hist-2" data-esquema="DATOS.esquemas.histDispersion" data-colores="DATOS.esquemas.coloresDispersion" data-tonos="tenue" data-vista="histograma" data-separar="no"
+            data-valores="cerca=DATOS.transporte.cerca; lejos=DATOS.transporte.lejos" data-nombres="no" data-dominio="40 340" data-clase="20" data-marcas="80 160 240 320" data-tope="15"
+            data-ancho="596" data-alto-franja="158" data-decimales="0" data-decimales-de="1" data-apuesta-en="230 310" data-paso-arrastre="5" data-eje="Miles de pesos al mes" data-rotulo-banda="DE = #"
+            data-estados="separar=si; apuesta=no | apoyo=media; bandas=si" data-pasos-en="1.2 1.3"
+            aria-label="Gasto mensual en transporte de 100 estudiantes, en miles de pesos: un histograma de todos; después, separado en dos con el mismo eje: cerca, media 90 y DE 25,6; lejos, media 190 y DE 69,1"></figure>
+  </div>
+
+  <!-- D19 · Los histogramas por grupo (C6): cada fila de la tabla, frente a su histograma -->
+  <div class="diapositiva arriba gr-forma" id="transporte-d19" data-composicion="C6" data-escenario="690 268 660 655">
+    <h2>Los histogramas por grupo</h2>
+    <ol class="forma-contador" aria-label="Formas de representar la dispersión: 4 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="vista">2 Histograma</li><li class="vista">3 Tabla por grupos</li><li class="actual">4 Histogramas por grupo</li></ol>
+    <div class="def-caja gr-def" data-paso="1">
+      <p class="def-rotulo">Cuándo sirve</p>
+      <ul class="lista"><li>Para <b>comparar de un vistazo</b> cuánto varía una variable cuantitativa entre grupos.</li></ul>
+      <p class="def-rotulo">Cómo se lee</p>
+      <ul class="lista">
+        <li class="gr-eje">Un histograma por grupo, uno sobre otro y con <b>el mismo eje</b>; si el eje cambia, la comparación engaña.</li>
+        <li class="gr-ancho"><b>El más ancho</b> es el grupo que más varía; el que está <b>más a la derecha</b> es el de media más alta.</li>
+      </ul>
+    </div>
+    <h3 class="gr-preg" data-paso="1">¿Quiénes varían más, los que viven cerca o los que viven lejos?</h3>
+    <p class="nota gr-dato">Gasto en transporte (datos de ejemplo)</p>
+    <table class="tabla gr-tabla" data-paso="2">
+      <thead><tr><th>Grupo</th><th>Media (miles)</th><th>DE (miles)</th><th><span data-paso="4">CV</span></th></tr></thead>
+      <tbody>
+        <tr><th>Cerca</th><td class="principal"><span data-paso="3">90</span></td><td class="secundario"><span data-paso="3">25,6</span></td><td class="secundario"><span data-paso="4">28&nbsp;%</span></td></tr>
+        <tr><th>Lejos</th><td class="principal"><span data-paso="3">190</span></td><td class="secundario"><span data-paso="3">69,1</span></td><td class="secundario"><span data-paso="4">36&nbsp;%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="gr-texto gr-frase" data-paso="4">Los que viven lejos gastan más en promedio y además <b>varían más</b>, con la <b class="secundario">DE</b> y también con el <b class="secundario">CV</b>.</p>
+  </div>
+</section>
+
+<!-- D20 · La comparación por grupos en el programa (C13): primero la tabla (.gr-f1), después los histogramas (.gr-f2), en el mismo lugar -->
+<section class="diapositiva arriba gr-prog" id="graficos-d20" data-composicion="C13">
+  <h2>La comparación por grupos en el programa</h2>
+  <ol class="forma-contador" aria-label="Formas de representar la dispersión: 3 y 4 de 4"><li class="vista">1 Tabla de descriptivos</li><li class="vista">2 Histograma</li><li class="actual" id="graficos-c2">3 Tabla por grupos</li><li id="graficos-c4">4 Histogramas por grupo</li></ol>
+  <p class="gr-base">La tabla y los histogramas por diagnóstico, con la base de la consulta.</p>
+  <div class="variantes gr-var" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div class="gr-jam" data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-paso="1">Exploración → Descriptivas → «sesiones» a Variables y «diagnostico» a «Separa por»; en Estadísticas, Desv. Estándar e Intervalo<span class="gr-une">;</span></p>
+          <div class="gr-pila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 540px" data-recorte="731 510 440 112" aria-label="sesiones en Variables"><img src="medios/jamovi/consulta-grupos.png" width="2940" height="1660" alt="sesiones en Variables, en jamovi"></figure>
+            <figure class="pantalla" style="--ancho: 540px" data-recorte="731 806 440 112" aria-label="diagnostico en Separa por"><img src="medios/jamovi/consulta-grupos.png" width="2940" height="1660" alt="diagnostico en Separa por, en jamovi"></figure>
+            <div class="gr-casillas">
+              <figure class="pantalla" style="--ancho: 335px" data-recorte="84 1534 272 62" data-regiones="de 92 1540 256 50" data-recuadro-en="1:de" aria-label="Desv. Estándar, marcada"><img src="medios/jamovi/consulta-grupos.png" width="2940" height="1660" alt="La casilla Desv. Estándar marcada, en jamovi"></figure>
+              <figure class="pantalla" style="--ancho: 246px" data-recorte="84 1271 200 62" data-regiones="ran 92 1277 180 50" data-recuadro-en="1:ran" aria-label="Intervalo, marcada"><img src="medios/jamovi/consulta-dispersion.png" width="2940" height="1660" alt="La casilla Intervalo marcada, en jamovi"></figure>
+            </div>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una línea por diagnóstico en la tabla</p>
+          <figure class="pantalla" style="--ancho: 570px" data-paso="2" data-recorte="1388 524 590 550" data-regiones="de 1650 751 290 146" data-recuadro-en="2:de" aria-label="Tabla de jamovi por diagnóstico: desviación típica 4,02 en adaptativo, 7,49 en ansiedad y 6,48 en depresión"><img src="medios/jamovi/consulta-grupos.png" width="2940" height="1660" alt="La tabla de descriptivas de jamovi, por diagnóstico"></figure>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <p class="proc-ruta" data-paso="3">en Gráficos, Histograma</p>
+          <figure class="pantalla" style="--ancho: 503px" data-paso="3" data-recorte="60 1216 410 166" data-regiones="hist 92 1272 218 56" data-recuadro-en="3:hist" aria-label="Histogramas, con Histograma marcado"><img src="medios/jamovi/consulta-histogramas.png" width="2940" height="1660" alt="La casilla Histograma marcada, en jamovi"></figure>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <div class="gr-fila" data-paso="4">
+            <figure class="pantalla" style="--ancho: 680px" data-recorte="1578 680 864 720" aria-label="Tres histogramas de sesiones en jamovi, uno por diagnóstico, uno sobre otro y con el mismo eje"><img src="medios/jamovi/consulta-histogramas.png" width="2940" height="1660" alt="Los histogramas por diagnóstico de jamovi"></figure>
+            <p class="gr-leer">y un histograma por diagnóstico, uno sobre otro y con el mismo eje, <b>sin la banda de la DE</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">tapply(consulta$sesiones, consulta$diagnostico, sd)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una DE por diagnóstico</p>
+          <pre class="salida" data-paso="2">Adaptativo   Ansiedad  Depresión 
+  <mark class="gr-m">4.016632</mark>   <mark class="gr-m">7.494787</mark>   <mark class="gr-m">6.483905</mark></pre>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <p class="proc-ruta" data-paso="3">Para los histogramas:</p>
+          <pre class="codigo" data-paso="3">library(lattice)
+histogram(~ sesiones | diagnostico,
+          data = consulta,
+          layout = c(1, 3))</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <div class="gr-fila gr-sobre" data-paso="4">
+            <p class="gr-leer">y tres histogramas con <b>el mismo eje</b></p>
+            <img class="gr-salida" src="medios/salidas/histogramas-R.png" width="1660" height="1000" alt="Tres histogramas de sesiones en R, uno por diagnóstico, con el mismo eje">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo gr-f1">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta.groupby("diagnostico")["sesiones"].std()</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta" data-paso="2">Una DE por diagnóstico</p>
+          <pre class="salida" data-paso="2">diagnostico
+Adaptativo    <mark class="gr-m">4.016632</mark>
+Ansiedad      <mark class="gr-m">7.494787</mark>
+Depresión     <mark class="gr-m">6.483905</mark>
+Name: sesiones, dtype: float64</pre>
+        </div>
+      </div>
+      <div class="procedimiento gr-f2">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="3">Pedir</p>
+          <pre class="codigo" data-paso="3">consulta.hist(column="sesiones",
+              by="diagnostico",
+              sharex=True,
+              layout=(3, 1))</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="4">Leer</p>
+          <div class="gr-fila gr-sobre" data-paso="4">
+            <p class="gr-leer">y tres histogramas con <b>el mismo eje</b></p>
+            <img class="gr-salida" src="medios/salidas/histogramas-Python.png" width="1660" height="1000" alt="Tres histogramas de sesiones en Python, uno por diagnóstico, con el mismo eje">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="lista gr-ojo" data-paso="5"><li><b>Ojo con las barras de medias.</b> En jamovi, la línea sobre cada barra es el <b>error estándar</b>, no la DE.</li><li>No dice cuánto varían los casos.</li></ul>
+  <p class="gr-descarga" data-paso="5"><a href="descargas/medidas-de-dispersion.zip" download="medidas-de-dispersion.zip">Base y código</a></p>
+</section>

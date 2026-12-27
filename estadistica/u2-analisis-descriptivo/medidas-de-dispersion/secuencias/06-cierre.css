@@ -1,0 +1,169 @@
+/* 06-cierre.css: D21 a D24, el quiz y las referencias. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
+.ci-parrafo { max-width: none; margin: 0; font: 400 38px/1.36 var(--sans); }
+.ci-hueco { display: inline-block; width: 78px; height: 32px; margin: 0 4px; border-bottom: 4px solid var(--tinta); vertical-align: baseline; }
+.ci-hueco.ci-hm { border-bottom-color: var(--principal); }
+.ci-hueco.ci-h2 { border-bottom-color: var(--secundario); }
+.ci-junto { white-space: nowrap; }
+.ci-tenue { opacity: var(--atenuado) !important; }
+
+/* ---------- D21: el párrafo arriba, a todo el ancho; las preguntas debajo, lado a lado ---------- */
+#cierre-d21 .ci-bloque { position: absolute; left: 140px; top: 200px; width: 1640px; margin: 0; }
+#cierre-d21 .ci-bloque > h3 { margin: 0 0 16px; line-height: 56px; }
+#cierre-d21 .ci-fuente { font-weight: 400; color: var(--tinta-2); }
+#cierre-d21 .ci-plantilla .ci-parrafo { font-size: 48px; line-height: 1.5; }
+#cierre-d21 .ci-plantilla .ci-parrafo + .ci-parrafo { margin-top: 44px; }
+#cierre-d21 .ci-estilos { margin: 0; }
+#cierre-d21 .variantes-pestanas { position: absolute; right: 0; top: -86px; margin: 0; gap: 12px; border-bottom-color: transparent; }
+#cierre-d21 .variantes-pestana { font-size: 34px; line-height: 1.1; padding: 6px 16px 8px; }
+#cierre-d21 .ci-ejemplo .ci-parrafo { min-height: 156px; }
+#cierre-d21 .ci-cita { margin: 12px 0 0; max-width: none; font: 400 34px/1.25 var(--sans); color: var(--tinta-2); }
+#cierre-d21 .ci-iguales { white-space: nowrap; margin: 0 10px; border-radius: 8px; }
+#cierre-d21 .ci-iguales.ci-vista { font-weight: 700; color: var(--principal); box-shadow: 0 0 0 4px var(--fondo), 0 0 0 7px var(--principal); }
+#cierre-d21 .ci-nota { position: absolute; left: 140px; top: 600px; width: 1640px; max-width: none; margin: 0; font: 400 56px/1.3 var(--sans); letter-spacing: -.012em; }
+#cierre-d21 .ci-tit { position: absolute; left: 140px; top: 546px; width: 1640px; margin: 0; padding-top: 16px; border-top: 3px solid var(--apagado); }
+#cierre-d21 .ci-guia { position: absolute; top: 634px; margin: 0; }
+#cierre-d21 .ci-una { left: 140px; width: 780px; } #cierre-d21 .ci-grupos { left: 1000px; width: 780px; }
+#cierre-d21 .ci-rot { margin: 0 0 8px; max-width: none; font: 700 38px/1.2 var(--sans); }
+#cierre-d21 .ci-guia .lista { margin: 0; }
+#cierre-d21 .ci-guia .lista > li { font-size: 38px; line-height: 1.22; }
+#cierre-d21 .ci-guia .lista > li + li { margin-top: 12px; }
+
+/* ---------- D22: el abanico en 1/2; en la otra mitad, la tabla y un texto a la vez ---------- */
+#cierre-d22 #cierre-abanico { position: absolute; left: 140px; top: 206px; width: 820px; margin: 0; }
+#cierre-d22 .ci-caso { position: absolute; left: 140px; top: 214px; width: 760px; max-width: none; margin: 0; font: 400 52px/1.34 var(--sans); }
+#cierre-d22 :is(.ci-pregunta, .ci-vinetas, .ci-modelo) { position: absolute; left: 1020px; width: 760px; max-width: none; margin: 0; }
+#cierre-d22 .ci-tabla { position: absolute; left: 1020px; top: 206px; width: 760px; margin: 0; }
+.ci-tabla { --te-letra: 36px; }
+.ci-tabla :is(.te-tabla, .te-tabla th, .te-tabla td) { font-size: 36px; line-height: 1.15; }
+.ci-tabla .te-tabla { margin: 0; }
+.ci-tabla .te-tabla :is(th, td) { padding: 7px 10px; height: auto; vertical-align: middle; }
+.ci-tabla .te-tabla :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ci-tabla .ci-media td { color: var(--principal); font-weight: 700; }
+.ci-tabla .ci-disp td { color: var(--secundario); font-weight: 700; }
+#cierre-d22 .ci-pregunta { top: 610px; font: 700 52px/1.2 var(--sans); letter-spacing: -.015em; }
+#cierre-d22 .ci-vinetas { top: 610px; }
+#cierre-d22 .ci-vinetas > p { margin: 0; max-width: none; font: 400 38px/1.34 var(--sans); }
+#cierre-d22 .ci-vinetas > p + p { margin-top: 26px; }
+#cierre-d22 .ci-modelo { top: 602px; }
+#cierre-d22 .ci-modelo h3 { margin: 0 0 14px; }
+
+/* ---------- Quiz: a la izquierda la pregunta y sus opciones (la tarjeta del motor, sin marco); a la derecha, su figura ---------- */
+#cierre-quiz .qz-pregunta { position: absolute; left: 140px; top: 290px; width: 1640px; }
+#lienzo #cierre-quiz > .qz-pregunta { margin: 0; }
+#cierre-quiz .qz-pregunta > .tarjetas { width: 780px; margin: 0; }
+#cierre-quiz .tarjeta { width: 100%; padding: 0; border: 0; border-radius: 0; background: none; gap: 30px; }
+#cierre-quiz .tarjeta .t-titulo { font: 700 46px/1.2 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+#cierre-quiz .t-botones { flex-direction: column; flex-wrap: nowrap; gap: 16px; margin: 0; }
+#cierre-quiz .t-boton { display: flex; gap: 12px; padding: 16px 24px 17px 18px; border-radius: 14px; font: 400 38px/1.2 var(--sans); text-align: left; white-space: normal; }
+#cierre-quiz .t-boton::before { flex: none; width: 36px; font-weight: 700; }
+/* el estilo «a los lados» le pone su borde a todo .t-boton: aquí vuelve el verde o el rojo */
+#cierre-quiz .t-boton.acierto { border-color: var(--acierto); }
+#cierre-quiz .t-boton.fallo { border-color: var(--fallo); }
+#cierre-quiz .tarjeta .t-retro { margin: 0; }
+#cierre-quiz .tarjeta .t-retro > span { font: 400 38px/1.32 var(--sans); text-wrap: pretty; }
+#cierre-quiz .qz-fig { position: absolute; left: 900px; top: 0; width: 740px; margin: 0; }
+#cierre-quiz .qz-formula { top: 130px; max-width: none; font: 400 80px/1.15 var(--sans); letter-spacing: -.02em; text-align: center; white-space: nowrap; }
+#cierre-quiz .qz-formula .fraccion > * + * { border-top-color: var(--tinta); }
+#cierre-quiz .qz-tabla { --te-letra: 44px; top: 60px; }
+#cierre-quiz .qz-tabla .te-tabla :is(th, td) { font-size: 44px; line-height: 1.2; padding: 16px 14px; height: auto; }
+#cierre-quiz .qz-tabla .te-tabla :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+#cierre-quiz .qz-tabla td.c-media { color: var(--principal); font-weight: 700; }
+#cierre-quiz .qz-tabla td.c-de { color: var(--secundario); font-weight: 700; }
+
+/* ---------- D23: la lista en 2/3, su esquema en 1/3; después, la frase y el árbol ---------- */
+#cierre-d23 .ci-sintesis { position: absolute; left: 140px; top: 200px; width: 1000px; margin: 0; }
+#cierre-d23 .ci-sintesis h3 { margin: 0 0 26px; }
+#cierre-d23 .ci-sintesis .lista { margin: 0; }
+#cierre-d23 .ci-sintesis .lista > li { font-size: 37px; line-height: 1.28; }
+#cierre-d23 .ci-sintesis .lista > li + li { margin-top: 24px; }
+#cierre-d23 .ci-sintesis .secundario { font-weight: 700; }
+#cierre-d23 .ci-esq { position: absolute; left: 1220px; width: 560px; margin: 0; }
+#cierre-d23 .ci-esq > figure { width: 560px; margin: 0; }
+#cierre-d23 .ci-e1 { top: 330px; } #cierre-d23 .ci-e2 { top: 400px; } #cierre-d23 .ci-e3 { top: 280px; } #cierre-d23 .ci-e4 { top: 360px; }
+#cierre-d23 .ci-e4 .ci-parrafo { font-size: 42px; line-height: 1.5; }
+#cierre-d23 .ci-respuesta { position: absolute; left: 140px; top: 330px; width: 1640px; max-width: none; margin: 0; font: 400 88px/1.2 var(--sans); letter-spacing: -.025em; }
+#cierre-d23 .ci-respuesta.ci-bajada { top: 84px; font-size: 44px; line-height: 1.25; letter-spacing: -.012em; }
+#cierre-d23 .ci-arbol { position: absolute; left: 140px; top: 214px; width: 1640px; height: 780px; margin: 0; display: flex; align-items: center; }
+#cierre-d23 .ci-arbol > svg { width: 1640px; max-height: 780px; margin: 0; }
+
+/* ---------- D24: la actividad ---------- */
+#cierre-d24 .ci-entrada { max-width: none; margin: 0; font: 400 42px/1.32 var(--sans); }
+#cierre-d24 .ci-izq { position: absolute; left: 140px; top: 240px; width: 580px; margin: 0; }
+#cierre-d24 .ci-descarga { margin: 44px 0 0; font: 700 42px/1.2 var(--sans); }
+#cierre-d24 .ci-descarga a { color: var(--principal); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+#cierre-d24 .ci-inst { position: absolute; left: 860px; top: 246px; width: 920px; max-width: none; margin: 0; }
+#cierre-d24 .ci-inst > li { font-size: 44px; line-height: 1.28; padding-left: 96px; }
+#cierre-d24 .ci-inst > li + li { margin-top: 48px; }
+#cierre-refs .referencias { max-width: 1640px; }
+
+/* ========== la lectura (PDF y celular): vuelve lo que en vivo sale por relevo; nada queda atenuado ========== */
+:is(body.imprimir, body.desplazar) .ci-tenue { opacity: 1 !important; }
+:is(body.imprimir, body.desplazar) :is(#cierre-d21 .ci-plantilla, #cierre-d21 .ci-guia, #cierre-d21 .ci-tit, #cierre-d22 .ci-caso, #cierre-d22 .ci-pregunta, #cierre-d22 .ci-vinetas, #cierre-d23 > h2, #cierre-d23 .ci-sintesis) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-plantilla { top: 188px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-bloque > h3 { margin: 0 0 4px; font-size: 34px; line-height: 42px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-bloque .ci-parrafo { font-size: 30px; line-height: 1.32; min-height: 0; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-plantilla .ci-parrafo + .ci-parrafo { margin-top: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-hueco { height: 24px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-ejemplo { top: 366px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .variantes-pestanas { top: -6px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .variantes-pestana { font-size: 28px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-cita { margin-top: 6px; font-size: 28px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-tit { top: 604px; padding-top: 10px; font-size: 34px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-guia { top: 668px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-rot { margin-bottom: 4px; font-size: 32px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-guia .lista > li { font-size: 32px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-guia .lista > li + li { margin-top: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-d21 .ci-nota { top: 916px; font-size: 36px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-caso { top: 188px; width: 1640px; font-size: 29px; line-height: 1.3; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-pregunta { left: 140px; top: 234px; width: 1640px; font-size: 32px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 #cierre-abanico { top: 292px; width: 770px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 :is(.ci-tabla, .ci-vinetas, .ci-modelo) { left: 960px; width: 820px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-tabla { top: 292px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-tabla .te-tabla :is(th, td) { padding: 2px 10px; font-size: 30px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-vinetas > p { font-size: 28px; line-height: 1.26; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-vinetas > p + p { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-va { top: 552px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-vb { top: 716px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-modelo { top: 840px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-modelo h3 { margin: 0 0 2px; font-size: 30px; }
+:is(body.imprimir, body.desplazar) #cierre-d22 .ci-modelo .ci-parrafo { font-size: 28px; line-height: 1.26; }
+/* el quiz: las cuatro, resueltas, en dos por dos */
+:is(body.imprimir, body.desplazar) #cierre-quiz > h2 { font-size: 64px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz > .forma-contador { display: none; }
+:is(body.imprimir, body.desplazar) #cierre-quiz :is(.qz-pregunta, .tarjeta) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-pregunta { top: 168px; width: 800px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz :is(.qz-2, .qz-4) { left: 980px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz :is(.qz-3, .qz-4) { top: 588px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-pregunta > .tarjetas { width: 410px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .tarjeta { gap: 10px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .tarjeta .t-titulo { font-size: 28px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-1 .t-titulo::before { content: "1. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-2 .t-titulo::before { content: "2. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-3 .t-titulo::before { content: "3. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 .t-titulo::before { content: "4. "; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .t-botones { gap: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .t-boton { gap: 6px; padding: 4px 12px 5px 8px; border-width: 2px; border-radius: 10px; font-size: 26px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .t-boton::before { width: 26px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .tarjeta .t-retro > span { font-size: 26px; line-height: 1.24; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-fig { left: 426px; width: 374px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-fig svg text { font-size: 42px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-2 .rotulo-banda { transform: translateX(-38px); }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-formula { top: 90px; font-size: 40px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-4 > .tarjetas { width: 484px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-tabla { left: 504px; top: 60px; width: 296px; }
+:is(body.imprimir, body.desplazar) #cierre-quiz .qz-tabla .te-tabla :is(th, td) { font-size: 26px; padding: 6px 4px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 > h2 { font-size: 64px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-sintesis { top: 140px; width: 1640px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-sintesis h3 { margin: 0 0 6px; font-size: 30px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-sintesis .lista { max-width: none; columns: 2; column-gap: 50px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-sintesis .lista > li { font-size: 26px; line-height: 1.26; break-inside: avoid; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-sintesis .lista > li + li { margin-top: 6px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-esq { display: none; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-respuesta { top: 366px; font-size: 32px; line-height: 1.25; letter-spacing: 0; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-arbol { top: 418px; height: 650px; }
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-arbol > svg { max-height: 650px; }
+/* en el PDF va solo el árbol de una variable: el de dos está en su diapositiva, y los dos juntos no se leerían */
+:is(body.imprimir, body.desplazar) #cierre-d23 .ci-dos { display: none; }
+
+#cierre-d24 ul.ci-entrada > li { font-size: 40px; line-height: 1.3; } #cierre-d24 ul.ci-entrada > li + li { margin-top: 10px; }
+.ci-ejemplo:has([data-variante="las-dos"][hidden]) .ci-cv { display: none; }

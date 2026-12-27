@@ -1,0 +1,123 @@
+/* 02-distancias.css: D7 a D11. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
+
+/* ---------- comunes ---------- */
+:is(#distancias, #distancias-d7) { --di-izq: 560px; --di-x: 780px; --di-w: 1000px; }
+:is(#distancias, #distancias-d7) .di-junto { white-space: nowrap; }
+:is(#distancias, #distancias-d7) .def-caja .lista > li { font-size: 36px; line-height: 1.3; }
+:is(#distancias, #distancias-d7) .di-preg { position: absolute; left: var(--di-x); width: var(--di-w); margin: 0; font: 700 44px/1.14 var(--sans); letter-spacing: -.02em; }
+:is(#distancias, #distancias-d7) .di-tabla { margin: 0; }
+:is(#distancias, #distancias-d7) .di-tabla :is(th, td) { padding: 7px 10px; font-size: 36px; line-height: 1.15; vertical-align: middle; }
+:is(#distancias, #distancias-d7) .di-tabla .num { text-align: right; white-space: nowrap; }
+:is(#distancias, #distancias-d7) .di-tabla td.num > * { display: inline-block; }
+:is(#distancias, #distancias-d7) .di-tabla tr { transition: filter .4s; }
+:is(#distancias, #distancias-d7) .di-tenue { filter: opacity(var(--atenuado)); }
+#lienzo .def-caja li.di-falta { display: none; }
+#distancias sup { font-size: .68em; line-height: 0; }
+#distancias sub { line-height: 0; }
+#distancias .di-lado { position: absolute; left: 140px; top: 214px; width: var(--di-izq); margin: 0; }
+#distancias :is(.di-lado, .di-lectura) > p { max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+#distancias .di-lado > * + p { margin-top: 20px; }
+#distancias .di-viaja { color: var(--secundario); }
+#distancias .di-suma > td { border-top: 3px solid var(--tinta); font-weight: 700; }
+#distancias .di-rec { border-color: var(--secundario); }
+#distancias .di-franja { position: absolute; left: 140px; top: 194px; width: 1440px; margin: 0; }
+#distancias .di-cuenta > span { display: block; font: 600 56px/1.24 var(--sans); letter-spacing: -.025em; white-space: nowrap; }
+
+/* ---------- D7: el cuadro y lo que pasa a la izquierda; las rectas y su tabla, a la derecha ---------- */
+#distancias-d7 .di-def { position: absolute; left: 140px; top: 214px; width: var(--di-izq); }
+#distancias-d7 .di-preg { top: 88px; }
+#distancias-d7 .di-rectas { position: absolute; left: var(--di-x); top: 150px; width: var(--di-w); margin: 0; }
+#distancias-d7 .di-tabla { position: absolute; left: var(--di-x); top: 776px; width: var(--di-w); }
+#distancias-d7 .di-tabla :is(th, td) { padding-block: 4px; }
+#distancias-d7 .di-llega { position: absolute; left: 140px; top: 740px; width: var(--di-izq); max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+#distancias-d7 .di-aviso { color: var(--tinta); }
+
+/* ---------- D8 ---------- */
+#distancias-d8 { --di-x: 800px; --di-w: 980px; }
+#distancias-d8 .di-preg { top: 204px; }
+#distancias-d8 .di-foco { color: var(--secundario); }
+/* la conclusión releva a la razón, en el mismo lugar */
+#distancias-d8 .di-rel { display: grid; margin-top: 20px; }
+#distancias-d8 .di-rel > * { grid-area: 1 / 1; margin: 0; }
+#distancias-d8 .di-rel p { max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+
+/* ---------- D9: la cadena arriba y la tabla debajo, a todo el ancho ---------- */
+#distancias-d9 .di-cadena { position: absolute; left: 140px; top: 214px; width: 1640px; margin: 0; }
+#distancias-d9 .di-frase { position: absolute; left: 140px; top: 620px; width: 1640px; max-width: none; margin: 0; font: 400 46px/1.32 var(--sans); }
+#distancias-d9 .di-frase > p { max-width: none; margin: 0; font: inherit; }
+#distancias-d9 .di-tabla { position: absolute; left: 140px; top: 540px; width: 1640px; table-layout: fixed; }
+#distancias-d9 .di-tabla :is(th, td) { font-size: 34px; padding-block: 10px; }
+#distancias-d9 .di-tabla th:nth-child(1) { width: 330px; }
+#distancias-d9 .di-tabla th:nth-child(2) { width: 510px; }
+#distancias-d9 .di-tabla th:nth-child(3) { width: 380px; }
+#distancias-d9 .di-tabla td:first-child { font-weight: 600; }
+#distancias-d9 .di-facil { right: 140px; top: 926px; color: var(--secundario); }
+
+/* ---------- D10 y D11: la franja de la cadena, bajo el título ---------- */
+#distancias-d10 { --di-izq: 640px; }
+#distancias-d10 .di-lado { top: 334px; }
+#distancias-d10 .di-tabla :is(th, td) { padding: 5px 6px; }
+#distancias-d10 .di-tabla th { font-size: 34px; }
+#distancias-d10 .di-c > * + p { margin-top: 44px; }
+#distancias-d10 .di-c > .di-duda { font: 700 64px/1.14 var(--sans); letter-spacing: -.03em; }
+
+#distancias-d11 { --di-izq: 600px; --di-x: 800px; --di-w: 980px; }
+#distancias-d11 .di-lado { top: 312px; }
+#distancias-d11 .di-lectura { position: absolute; left: 0; top: 0; width: 0; height: 0; margin: 0; }
+#distancias-d11 .di-lectura > * { position: absolute; margin: 0; }
+#distancias-d11 .di-cuenta { left: 140px; top: 856px; white-space: nowrap; }
+#distancias-d11 .di-cuenta > span { display: inline; font-size: 54px; line-height: 1.22; }
+#distancias-d11 :is(.di-cuenta, .di-lee) { transition: filter .3s; }
+#distancias-d11 .di-lee { left: var(--di-x); top: 786px; width: var(--di-w); }
+#distancias-d11 .di-perilla { left: var(--di-x); top: 890px; width: 760px; }
+#distancias-d11 .di-preg { top: 316px; }
+#distancias-d11 .di-bandas { position: absolute; left: 1140px; top: 432px; width: 640px; margin: 0; }
+#distancias-d11 #distancias-semanas { position: absolute; left: var(--di-x); width: 354px; }
+#distancias-d11 #distancias-semanas :is(th, td) { padding-inline: 5px; font-size: 34px; }
+#distancias-d11 #distancias-semanas :is(th, td):last-child { padding-left: 24px; }
+#distancias-d11 .di-misma { position: absolute; left: 140px; top: 762px; width: 600px; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+
+/* ========== la lectura (PDF y celular): vuelve lo que en vivo se releva; nada queda atenuado ========== */
+:is(body.imprimir, body.desplazar) :is(#distancias, #distancias-d7) .di-tenue { filter: none; }
+:is(body.imprimir, body.desplazar) #distancias .diapositiva:not(.m-oculta) :is(.di-a, .di-b, .di-frase) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #distancias .distancias3d > :is(canvas, svg) { opacity: 1 !important; }
+
+/* los grupos que en vivo ocupan el mismo lugar se reparten, con letra de 26 a 28 px */
+:is(body.imprimir, body.desplazar) #distancias :is(.di-lado, .di-lectura) > p,
+:is(body.imprimir, body.desplazar) #distancias .def-caja .lista > li { font-size: 26px; line-height: 1.25; }
+:is(body.imprimir, body.desplazar) #distancias .def-caja { padding: 16px 24px 18px; }
+:is(body.imprimir, body.desplazar) #distancias .def-caja .lista > li + li { margin-top: 10px; }
+:is(body.imprimir, body.desplazar) #distancias .di-lado > * + p { margin-top: 10px; }
+:is(body.imprimir, body.desplazar) #distancias .di-lado .di-tabla :is(th, td) { font-size: 26px; line-height: 1.15; padding-block: 2px; }
+:is(body.imprimir, body.desplazar) #distancias-d8 .di-a { top: 196px; }
+:is(body.imprimir, body.desplazar) #distancias-d8 .di-b { top: 532px; }
+:is(body.imprimir, body.desplazar) #distancias-d8 .di-rel { display: block; margin-top: 10px; }
+:is(body.imprimir, body.desplazar) #distancias-d8:not(.m-oculta) .di-rel1 { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #distancias-d8 .di-rel p { font-size: 26px; line-height: 1.25; }
+:is(body.imprimir, body.desplazar) #distancias-d8 .di-rel > p { margin-top: 10px; }
+:is(body.imprimir, body.desplazar) #distancias-d9 .di-frase { top: 912px; font-size: 28px; line-height: 1.28; }
+:is(body.imprimir, body.desplazar) #distancias-d9 .di-facil { display: none; }
+:is(body.imprimir, body.desplazar) #distancias-d10 .di-a { top: 320px; }
+:is(body.imprimir, body.desplazar) #distancias-d10 .di-b { top: 606px; }
+:is(body.imprimir, body.desplazar) #distancias-d10 .di-c { left: 830px; top: 316px; width: 950px; height: 670px; }
+:is(body.imprimir, body.desplazar) #distancias .di-cuenta { white-space: nowrap; }
+:is(body.imprimir, body.desplazar) #distancias .diapositiva .di-cuenta > span { display: inline; font-size: 40px; }
+:is(body.imprimir, body.desplazar) #distancias-d10 .di-c > p { position: absolute; left: 0; top: 0; margin: 0; }
+:is(body.imprimir, body.desplazar) #distancias-d10 .di-c > p:nth-child(2) { top: 584px; width: 620px; }
+:is(body.imprimir, body.desplazar) #distancias-d10 .di-c > .di-duda { top: 650px; font-size: 28px; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-a { top: 306px; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-b { top: 596px; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-lectura { top: 0; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-cuenta { top: 826px; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-lee { left: 140px; top: 884px; width: 600px; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-perilla { display: none; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-bandas { width: 550px; }
+:is(body.imprimir, body.desplazar) #distancias-d11 .di-misma { left: var(--di-x); top: 916px; width: var(--di-w); font-size: 28px; line-height: 1.25; }
+
+/* 26 dic: ideas en viñetas y los números que caen a las rectas */
+#distancias-d7 ul.di-llega > li { font-size: 34px; line-height: 1.28; } #distancias-d7 ul.di-llega > li + li { margin-top: 8px; }
+#distancias-d7 .di-numeros { left: 960px; top: 180px; width: 810px; height: 480px; }
+#distancias .di-lista { margin: 0; } #distancias .di-lista > li { font-size: 36px; line-height: 1.28; } #distancias .di-lista > li + li { margin-top: 8px; }
+#distancias-d9 .di-frase .di-lista > li { font-size: 44px; } #distancias-d10 .di-tabla + .di-lista { margin-top: 18px; } #distancias-d10 .di-lista > li { font-size: 34px; }
+:is(body.imprimir, body.desplazar) #distancias .di-lista > li { font-size: 26px !important; line-height: 1.2; } :is(body.imprimir, body.desplazar) #distancias .di-lista > li + li { margin-top: 2px; } :is(body.imprimir, body.desplazar) #distancias-d10 .di-tabla + .di-lista { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #distancias-d7 ul.di-llega > li { font-size: 32px; }

@@ -1,0 +1,3 @@
+/* distancias.js: cinco horas de sueño con sus distancias a la media, sus cuadrados, la varianza y la DE (D8, D10 y D11); datos de ejemplo
+   Lo genera fuente/datos/datos_web.py; no se edita a mano. */
+window.DATOS = Object.assign(window.DATOS || {}, { distancias: {"valores": [4, 4, 8, 8, 11], "n": 5, "media": 7, "distancias": [-3, -3, 1, 1, 4], "distanciasTexto": ["−3", "−3", "+1", "+1", "+4"], "cuadrados": [9, 9, 1, 1, 16], "carriles": [0, 1, 0, 1, 2], "lados": {"izquierda": 6, "derecha": 6}, "sumaCuadrados": 36, "nMenos1": 4, "varianza": 9, "de": 3.0, "banda": {"de": 4.0, "a": 10.0}, "dominio": "3 11"} });

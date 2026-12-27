@@ -1,0 +1,35 @@
+<!-- 04-tablas: D15 a D17 del Word (sueltas), en el estilo «a los lados». D15, el título de sección; D16, la tabla de medidas de
+     la consulta, con el contador de las formas bajo el título. Las tablas las arma el .js desde DATOS.consulta. Base: Clase 7, 04-tablas. -->
+
+<!-- D15 · Formas de representar la dispersión (C1): título de sección -->
+<section class="diapositiva titulo-seccion" id="tablas-d15" data-composicion="C1">
+  <h2 data-paso="1">Formas de representar la dispersión</h2>
+  <ol class="ta-formas" aria-label="Las cuatro formas de representar la dispersión">
+    <li data-paso="2"><b>1</b> Tabla de descriptivos</li><li data-paso="2"><b>2</b> Histograma con la media y la DE</li>
+    <li data-paso="2"><b>3</b> Tabla por grupos</li><li data-paso="2"><b>4</b> Histogramas por grupo</li>
+  </ol>
+</section>
+
+<!-- D16 · La tabla de descriptivos (C8) -->
+<section class="diapositiva arriba ta-forma" id="tablas-d16" data-composicion="C8">
+  <h2>La tabla de descriptivos</h2>
+  <ol class="forma-contador" aria-label="Formas de representar la dispersión: 1 de 4"><li class="actual">1 Tabla de descriptivos</li><li>2 Histograma</li><li>3 Tabla por grupos</li><li>4 Histogramas por grupo</li></ol>
+  <div class="def-caja ta-def" data-paso="1">
+    <p class="def-rotulo">Cuándo sirve</p>
+    <ul class="lista"><li>Para <b>resumir en números</b> una variable cuantitativa: dónde se centra y cuánto varía.</li></ul>
+    <p class="def-rotulo">Cómo se lee</p>
+    <ul class="lista">
+      <li>La DE se lee <b>junto a la media</b> y en las mismas unidades.</li>
+      <li>El <b>rango</b> dice entre qué extremos se mueven los valores; la <b>DE</b>, qué tan lejos suelen estar de la media.</li>
+    </ul>
+    <p class="def-rotulo">Cómo se calcula</p>
+    <ul class="lista ta-calculo">
+      <li><b>Rango</b> = máximo − mínimo = 39 − 2 = <b class="secundario">37</b></li>
+      <li><b>DE</b> = √varianza = √46,02 = <b class="secundario">6,78</b></li>
+    </ul>
+  </div>
+  <h3 class="ta-preg" data-paso="2">¿Los consultantes asisten a un número parecido de sesiones?</h3>
+  <figure class="tabla-esquema ta-tabla" id="tablas-desc" data-esquema="DATOS.tablasEsq.descriptivos" data-llenar="DATOS.consulta.descriptivos" data-paso="2"
+          data-estados="tenue=f1 f4 f5 f6 f7 | tenue=f1 f2 f3 f4" data-pasos-en="3 4" aria-label="Medidas de las sesiones: N 120, media 8,84, desviación estándar 6,78, varianza 46,02, rango 37, mínimo 2 y máximo 39"></figure>
+  <p class="ta-frase"><span data-paso="3">Asistieron en promedio a <b class="principal">8,8 sesiones</b>, con una <b class="secundario">DE de 6,8</b></span><span data-paso="4">: varían mucho entre sí, <b>de 2 a 39</b> sesiones.</span></p>
+</section>

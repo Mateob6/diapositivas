@@ -1,0 +1,109 @@
+/* 05-graficos.css: D18 a D20. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
+#lienzo :is(.gr-forma, .gr-prog) > ol.forma-contador { gap: 44px; margin-top: 14px; }
+#lienzo :is(.gr-forma, .gr-prog) > ol.forma-contador > li { font-size: 34px; line-height: 1.2; }
+.gr-tenue { opacity: var(--atenuado) !important; }
+
+/* ---------- D18 y D19: el cuadro a la izquierda y el histograma, que persiste, a la derecha ---------- */
+:is(#transporte, #transporte-2) .gr-def { position: absolute; left: 140px; top: 280px; }
+:is(#transporte, #transporte-2) .gr-def .lista > li { font-size: 36px; line-height: 1.3; }
+:is(#transporte, #transporte-2) .gr-preg { position: absolute; margin: 0; }
+#lienzo :is(#transporte, #transporte-2) .gr-preg { font: 700 44px/1.14 var(--sans); letter-spacing: -.02em; }
+:is(#transporte, #transporte-2) .gr-frase { position: absolute; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+:is(#transporte-hist, #transporte-hist-2) { width: 100%; margin: 0; }
+
+#transporte-d18 .gr-def { width: 720px; }
+#transporte-d18 .gr-def .lista > li { font-size: 34px; line-height: 1.26; }
+#transporte-d18 .gr-preg { left: 900px; top: 254px; width: 880px; }
+#lienzo #transporte-d18 .gr-p2 .gr-preg { font-size: 39px; line-height: 50px; white-space: nowrap; }
+:is(#transporte, #transporte-2) .gr-dato { position: absolute; max-width: none; margin: 0; font: 400 28px/1.2 var(--sans); color: var(--tinta-2); text-align: center; }
+#transporte-d18 .gr-dato { left: 900px; top: 944px; width: 880px; }
+#transporte-d19 .gr-dato { left: 690px; top: 916px; width: 660px; }
+#transporte-d18 .gr-frase { left: 140px; top: 812px; width: 720px; }
+
+#transporte-d19 .gr-def { width: 540px; }
+#transporte-d19 .gr-def .lista > li { font-size: 34px; line-height: 1.26; }
+#transporte-d19 .gr-preg { left: 730px; top: 256px; width: 1050px; }
+#lienzo #transporte-d19 .gr-preg { font-size: 35px; white-space: nowrap; }
+#transporte-d19 .gr-frase { left: 1356px; top: 762px; width: 424px; font-size: 34px; line-height: 1.26; }
+/* las filas miden lo que cada histograma: su centro queda a la altura de sus barras */
+#transporte-d19 .gr-tabla { position: absolute; left: 1356px; top: 358px; width: 424px; margin: 0; table-layout: fixed; border-collapse: collapse; }
+#transporte-d19 .gr-tabla :is(th, td) { padding: 0; font: 400 35px/1.1 var(--sans); text-align: right; vertical-align: middle; white-space: nowrap; }
+#transporte-d19 .gr-tabla :is(th:first-child, b) { text-align: left; }
+#transporte-d19 .gr-tabla thead th { height: 72px; box-sizing: border-box; font: 700 30px/1.1 var(--sans); white-space: normal; vertical-align: bottom; padding-bottom: 4px; }
+#transporte-d19 .gr-tabla tbody th { font-weight: 700; border-bottom: 0; }
+#transporte-d19 .gr-tabla tr > :nth-child(1) { width: 92px; } #transporte-d19 .gr-tabla tr > :nth-child(3) { width: 114px; } #transporte-d19 .gr-tabla tr > :nth-child(4) { width: 110px; }
+#transporte-d19 .gr-tabla tbody tr:nth-child(1) > * { height: 130px; } #transporte-d19 .gr-tabla tbody tr:nth-child(2) > * { height: 188px; }
+#transporte-d19 .gr-tabla td { font-weight: 700; } #transporte-d19 .gr-tabla td.principal { color: var(--principal); } #transporte-d19 .gr-tabla td.secundario { color: var(--secundario); }
+
+/* ---------- D20 ---------- */
+.gr-prog { --proc-izq: 780px; }
+.gr-prog .pantalla { --principal: var(--secundario); } /* los recuadros de la dispersión, en su color, como en la D14 */
+.gr-prog .gr-jam { --proc-izq: 720px; }
+.gr-prog .gr-f2 { --proc-izq: 745px; }
+.gr-prog .gr-jam .gr-f2 { --proc-izq: 600px; }
+.gr-prog .gr-f2 pre.codigo { font-size: 32px; }
+.gr-prog .gr-base { position: absolute; right: 140px; top: 251px; max-width: none; margin: 0; white-space: nowrap; font: 400 34px/1.2 var(--sans); }
+.gr-prog .variantes-pestanas { width: max-content; }
+.gr-prog .gr-var > [data-variante]:not([hidden]) { display: grid; }
+.gr-prog .gr-var .procedimiento { grid-area: 1 / 1; margin: 0; align-content: start; }
+.gr-prog :is(.proc-ruta, .gr-leer) { margin: 0; max-width: none; font: 400 36px/1.3 var(--sans); }
+.gr-prog :is(pre.codigo, pre.salida) { font-size: 34px; line-height: 1.42; }
+.gr-prog .proc-ruta + :is(div, pre, img, figure) { margin-top: 18px; }
+.gr-prog .gr-pila { display: grid; gap: 16px; justify-items: start; }
+.gr-prog .gr-casillas { display: flex; gap: 16px; margin: 0; }
+.gr-prog :is(.gr-pila, .gr-casillas, .gr-fila) > .pantalla { margin: 0; }
+.gr-prog .gr-fila { display: flex; gap: 26px; align-items: flex-start; margin: 0; }
+.gr-prog .gr-fila > :is(.pantalla, img) { flex: none; }
+.gr-prog .gr-fila > .gr-leer { flex: 1; min-width: 0; }
+.gr-prog .gr-sobre { flex-direction: column; gap: 14px; }
+.gr-prog .gr-fila.gr-sobre > .gr-leer { flex: none; }
+.gr-prog img.gr-salida { display: block; width: 830px; height: auto; margin: 0; }
+.gr-prog .gr-m { background: var(--secundario-relleno); color: inherit; padding: 0; font-weight: 700; border-radius: 4px; }
+.gr-prog .gr-ojo { position: absolute; left: 140px; top: 688px; width: 600px; max-width: none; margin: 0; font: 400 36px/1.3 var(--sans); }
+.gr-prog .gr-descarga { position: absolute; right: 140px; top: 942px; margin: 0; font: 700 38px/1.2 var(--sans); }
+.gr-descarga a { color: var(--principal); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+body:not(.imprimir, .desplazar) .gr-prog .gr-une { display: none; }
+
+/* ========== la lectura (PDF y celular): las dos fases, lado a lado; nada queda atenuado ========== */
+:is(body.imprimir, body.desplazar) .gr-tenue { opacity: 1 !important; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var > [data-variante]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var :is(.gr-f1, .gr-f2) { zoom: .59; --proc-izq: 620px; column-gap: 40px; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var .gr-f2 { grid-area: 1 / 2; }
+:is(body.imprimir, body.desplazar) .gr-prog [data-variante]:not(.gr-jam) .gr-f2 { --proc-izq: 745px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-fila { flex-wrap: wrap; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-fila > .gr-leer { flex: 1 1 100%; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var :is(.proc-ruta, .gr-leer) { font-size: 47px; line-height: 1.22; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-var .proc-cab { font-size: 50px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-ojo { top: 898px; width: 1330px; }
+:is(body.imprimir, body.desplazar) .gr-prog img.gr-salida { width: 700px; }
+:is(body.imprimir, body.desplazar) .gr-prog .gr-fila > .pantalla { --ancho: 600px !important; }
+:is(body.imprimir, body.desplazar) #transporte-d18 .gr-p2 { display: none; }
+:is(body.imprimir, body.desplazar) #transporte-d18:not(.m-oculta) .gr-p1 { opacity: 1 !important; visibility: visible !important; }
+
+/* ---------- De una variable a dos: las frases y el árbol de dos variables (viene de la D5; puerta 3, 25 dic) ---------- */
+#grupos-cruce .cz-caso { position: absolute; left: 140px; top: 330px; width: 1640px; max-width: none; margin: 0; font: 400 52px/1.36 var(--sans); }
+#grupos-cruce .cz-frases { position: absolute; left: 140px; top: 270px; width: 1640px; height: 600px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: start; align-content: center; }
+#grupos-cruce .cz-bloque { margin: 0; padding: 12px 60px 12px 0; }
+#grupos-cruce .cz-bloque + .cz-bloque { padding: 12px 0 12px 60px; }
+#grupos-cruce .cz-linea { position: absolute; left: 960px; top: 300px; width: 0; height: 540px; border-left: 3px solid var(--tinta); }
+#grupos-cruce .cz-rotulo { margin: 0; font-size: 42px; line-height: 1.2; } #grupos-cruce .cz-rotulo span { display: block; font-weight: 400; }
+#grupos-cruce .cz-frase { max-width: none; margin: 26px 0 0; font: 400 42px/1.32 var(--sans); }
+#grupos-cruce .cz-arbol { position: absolute; left: 140px; top: 210px; width: 1640px; height: 780px; margin: 0; display: flex; align-items: center; }
+#grupos-cruce .cz-arbol > svg { width: 1640px; max-height: 780px; margin: 0; }
+:is(body.imprimir, body.desplazar) #grupos-cruce :is(.cz-frases, .cz-linea) { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-caso { display: none; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-frases { top: 184px; height: 230px; align-content: start; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-linea { top: 195px; height: 200px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce :is(.cz-rotulo, .cz-frase) { font-size: 28px; line-height: 1.22; } :is(body.imprimir, body.desplazar) #grupos-cruce .cz-rotulo span { display: inline; } :is(body.imprimir, body.desplazar) #grupos-cruce .cz-frase { margin-top: 8px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol { top: 436px; height: 556px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-arbol > svg { max-height: 556px; }
+
+/* 26 dic: ideas en viñetas, el título del árbol y los números que caen */
+#grupos-cruce .cz-caso > li { font-size: 46px; line-height: 1.32; } #grupos-cruce .cz-caso > li + li { margin-top: 24px; }
+#grupos-cruce .cz-frase > li { font-size: 38px; line-height: 1.3; } #grupos-cruce .cz-frase > li + li { margin-top: 6px; }
+#grupos-cruce .cz-mapa { position: absolute; left: 140px; top: 84px; width: 1640px; max-width: none; margin: 0; font: 700 92px/1.1 var(--sans); letter-spacing: -.035em; }
+#transporte-d18 .gr-numeros { left: 900px; top: 330px; width: 880px; height: 580px; } #transporte-d18 .gr-numeros > span { font-size: 30px; }
+:is(body.imprimir, body.desplazar) #grupos-cruce .cz-frase > li { font-size: 27px; line-height: 1.2; } :is(body.imprimir, body.desplazar) #grupos-cruce .cz-mapa { display: none; }
+ul:is(.gr-frase, .ta-frase, .gr-ojo) > li { font-size: 34px; line-height: 1.28; } ul:is(.gr-frase, .ta-frase, .gr-ojo) > li + li { margin-top: 6px; }
+:is(body.imprimir, body.desplazar) ul:is(.gr-frase, .ta-frase, .gr-ojo) > li { font-size: 28px; line-height: 1.22; }
+:is(body.imprimir, body.desplazar) #graficos-una .gr-f1 .gr-leer { display: none; }

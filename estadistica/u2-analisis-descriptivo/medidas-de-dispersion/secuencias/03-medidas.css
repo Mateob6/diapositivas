@@ -1,0 +1,110 @@
+/* 03-medidas.css: D12 a D14. Solo variables de paleta.css. body.imprimir y body.desplazar: la lectura (PDF y celular). */
+
+/* ---------- D12: dos tablas que se llenan ---------- */
+#medidas-d12 .md-frase { position: absolute; left: 140px; top: 208px; width: 830px; max-width: none; margin: 0; white-space: nowrap; font: 400 36px/1.3 var(--sans); }
+#medidas-d12 .md-uno { position: absolute; left: 140px; top: 290px; margin: 0; }
+#medidas-d12 .md-dos { position: absolute; left: 988px; top: 450px; margin: 0; }
+#medidas-d12 .md-sumas { position: absolute; left: 996px; top: 386px; margin: 0; font: 700 40px/1.2 var(--sans); }
+#medidas-d12 .registro-tabla thead th { font-size: 34px; line-height: 1.15; white-space: normal; padding: 10px; vertical-align: bottom; }
+#medidas-d12 .md-uno tbody th { font: 600 44px/1 var(--sans); padding: 0 12px 0 8px; }
+#medidas-d12 .md-uno td { height: 84px; padding: 4px 24px; }
+#medidas-d12 .md-uno .casilla-entrada { width: 100%; height: 66px; font: 700 46px/1 var(--sans); }
+#medidas-d12 .md-uno tr.f-suma > * { border-top: 3px solid var(--tinta); }
+#medidas-d12 .md-dos :is(thead th.esquina, tbody th) { font-size: 0; padding: 0; width: 10px; }
+#medidas-d12 .md-dos td { height: 180px; padding: 10px 16px; }
+#medidas-d12 .md-dos .casilla-entrada { width: 100%; height: 110px; font: 700 80px/1 var(--sans); letter-spacing: -.03em; }
+#medidas-d12 .marca-comprobar { font-size: 34px; right: 10px; top: 8px; }
+
+#medidas-d12 .md-dos th.c-n1 { white-space: nowrap; }
+
+/* ---------- D13: la cadena en una franja, el cuadro a la izquierda y el caso a la derecha ---------- */
+#medidas-d13 { --md-x: 870px; --md-w: 910px; }
+#medidas-d13 .md-cadena { position: absolute; left: 140px; top: 194px; width: 1440px; margin: 0; }
+#medidas-d13 .md-def { position: absolute; left: 140px; top: 330px; width: 680px; box-sizing: border-box; margin: 0; }
+#medidas-d13 .md-def .lista > li { font-size: 34px; line-height: 1.28; }
+#medidas-d13 .md-formula { white-space: nowrap; }
+#medidas-d13 .md-caso { position: absolute; left: var(--md-x); top: 326px; width: var(--md-w); height: 650px; margin: 0; pointer-events: none; }
+#medidas-d13 .md-caso > * { position: absolute; left: 0; width: var(--md-w); max-width: none; margin: 0; }
+#lienzo #medidas-d13 .md-preg { font: 700 40px/1.14 var(--sans); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+#medidas-d13 .md-caso .md-preg { top: 0; }
+#medidas-d13 .md-tabla { top: 104px; --te-letra: 34px; }
+#medidas-d13 .md-tabla :is(.te-tabla, .te-tabla th, .te-tabla td) { font-size: 34px; line-height: 1.12; }
+#medidas-d13 .md-tabla .te-tabla { margin: 0; }
+#medidas-d13 .md-tabla .te-tabla :is(th, td) { padding: 6px 10px; height: auto; vertical-align: middle; }
+#medidas-d13 .md-tabla .te-tabla :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; }
+#medidas-d13 .md-tabla td.c-media { color: var(--principal); font-weight: 700; }
+#medidas-d13 .md-tabla td:is(.c-de, .c-cv) { color: var(--secundario); font-weight: 700; }
+#medidas-d13 .md-rec { border-color: var(--secundario); }
+#medidas-d13 .md-caso .md-lectura { top: 316px; font: 400 36px/1.3 var(--sans); }
+#medidas-d13 .md-inter { position: absolute; left: var(--md-x); top: 326px; width: var(--md-w); margin: 0; }
+#medidas-d13 .md-inter > * { margin: 0; max-width: none; }
+#medidas-d13 .md-inter .md-preg span { display: block; font: 400 32px/1.25 var(--sans); letter-spacing: 0; color: var(--tinta-2); }
+#medidas-d13 .md-recta { width: 100%; margin-top: 10px; }
+#medidas-d13 .md-inter .md-punto { position: absolute; white-space: nowrap; font: 700 34px/1 var(--sans); color: var(--secundario); }
+/* las zonas empiezan en el mismo gris; la señalada toma el color de la dispersión */
+#medidas-recta .zona.activa { --d-z: var(--secundario-relleno); --d-zt: var(--secundario); }
+#medidas-d13 .md-cortes { margin-top: 8px; }
+#medidas-d13 .md-cortes > li { font-size: 34px; line-height: 1.24; }
+#medidas-d13 .md-cortes > li + li { margin-top: 12px; }
+#medidas-d13 .md-tenue { filter: opacity(var(--atenuado)); }
+
+/* ---------- D14: el programa ---------- */
+#medidas-d14 { --proc-izq: 864px; }
+#medidas-d14 :is(.proc-ruta, .md-leer) { margin: 0; max-width: none; font: 400 36px/1.3 var(--sans); }
+#medidas-d14 :is(pre.codigo, pre.salida) { font-size: 34px; line-height: 1.36; }
+#medidas-d14 .md-fila { display: flex; gap: 24px; align-items: flex-start; }
+#medidas-d14 .proc-ruta + .md-fila { margin-top: 20px; }
+#medidas-d14 .md-fila > .pantalla { flex: none; margin: 0; }
+#medidas-d14 .md-fila > .md-leer { flex: 1; min-width: 0; }
+#medidas-d14 .md-azul { --principal: var(--secundario); }
+#medidas-d14 .md-m { background: none; padding: 0; font-weight: 500; color: inherit; }
+#medidas-d14 .md-m.md-vista { background: var(--secundario-relleno); font-weight: 700; border-radius: 4px; }
+#medidas-d14 .md-base { position: absolute; left: 1068px; top: 296px; width: 712px; max-width: none; margin: 0; font: 400 36px/1.32 var(--sans); }
+#medidas-d14.md-codigo .md-base { left: 140px; top: 520px; width: 1240px; }
+#medidas-d14 .md-aparte { position: absolute; left: 140px; top: 800px; width: 880px; margin: 0; }
+#medidas-d14 .md-aparte p { margin: 0; max-width: none; font: 400 36px/1.3 var(--sans); }
+#medidas-d14 .md-cuenta { white-space: nowrap; font-weight: 600; }
+#medidas-d14 .md-descarga { position: absolute; right: 140px; top: 914px; margin: 0; font: 700 38px/1.2 var(--sans); }
+#medidas-d14 .md-descarga a { color: var(--principal); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* ========== la lectura (PDF y celular) ========== */
+/* D13: la tabla del caso y su lectura bajan al pie del cuadro, porque la recta toma su lugar */
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-def { padding-block: 16px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-def .lista > li { font-size: 29px; line-height: 1.24; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-def .lista > li + li { margin-top: 12px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-caso { opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-caso > .md-preg { display: none; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-caso > :is(.md-tabla, .md-lectura) { left: -730px; width: 680px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-tabla { top: 420px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-tabla :is(.te-tabla, .te-tabla th, .te-tabla td) { font-size: 28px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-tabla .te-tabla :is(th, td) { padding: 3px 8px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-caso .md-lectura { top: 558px; font-size: 27px; line-height: 1.24; }
+/* D14: la frase de la base vuelve, bajo las capturas */
+:is(body.imprimir, body.desplazar) #medidas-d14 .md-base { left: 140px; top: 708px; width: 880px; font-size: 27px; line-height: 1.26; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d14 .md-aparte { top: 850px; }
+:is(body.imprimir, body.desplazar) #medidas-d14 .md-aparte p { font-size: 32px; }
+
+.md-prog ul.md-base > li { font-size: 34px; line-height: 1.28; } .md-prog ul.md-base > li + li { margin-top: 8px; }
+#medidas-d13 ul.md-lectura > li { font-size: 38px; line-height: 1.32; } #medidas-d13 ul.md-lectura > li + li { margin-top: 18px; }
+:is(body.imprimir, body.desplazar) #medidas-d13 ul.md-lectura > li { font-size: 26px; line-height: 1.2; }
+
+/* ---------- la fórmula, arriba, y la cuenta con los números, abajo (27 dic) ---------- */
+#medidas-d12 .md-formulas { position: absolute; left: 996px; top: 200px; display: flex; align-items: center; gap: 70px; margin: 0; white-space: nowrap; font: 600 50px/1.1 var(--sans); }
+#medidas-d12 .md-f { display: inline-flex; align-items: center; gap: 14px; } #medidas-d12 .md-f sup { font-size: .58em; line-height: 0; }
+#medidas-d12 .md-frac { display: inline-flex; flex-direction: column; align-items: center; } #medidas-d12 .md-frac > :first-child { padding: 0 10px 8px; border-bottom: 4px solid var(--tinta); } #medidas-d12 .md-frac > :last-child { padding-top: 8px; }
+#medidas-d12 .md-raiz { position: relative; margin-left: 30px; padding: 6px 8px 0; border-top: 4px solid var(--tinta); } #medidas-d12 .md-raiz::before { content: '√'; position: absolute; right: 100%; bottom: -2px; margin-right: -9px; font-weight: 400; font-size: 1.22em; line-height: 1; }
+#medidas-d12 .md-cuentas { top: 800px; flex-direction: column; align-items: flex-start; gap: 14px; font-size: 40px; font-weight: 500; } #medidas-d12 .md-cuentas b { display: inline-block; } #medidas-d12 .md-cuentas .secundario { font-size: 1.2em; }
+
+/* ---------- ¿Cuándo usar el CV?, con respuesta (27 dic) ---------- */
+.uso-juego .uso-caso img { height: 236px; } .uso-juego .uso-caso h3 { margin-top: 16px; font-size: 38px; }
+.uj-preg { min-height: 88px; max-width: none; margin: 6px 0 0; font: 400 33px/1.28 var(--sans); }
+.uj-tabla { width: 100%; margin: 8px 0 0; border-collapse: collapse; font: 400 31px/1.2 var(--sans); } .uj-tabla thead th { font-weight: 600; font-size: 28px; color: var(--tinta-2); padding: 4px 8px; text-align: right; border-bottom: 3px solid var(--tinta); }
+.uj-tabla tbody :is(th, td) { padding: 9px 8px; text-align: right; border-bottom: 2px solid var(--linea); white-space: nowrap; } .uj-tabla tbody th { padding-left: 0; text-align: left; }
+#lienzo .uj-tabla button { margin: 0; padding: 7px 18px 9px; border: 2px solid var(--linea); border-radius: 999px; background: var(--fondo); color: var(--tinta); font: 600 31px/1.15 var(--sans); cursor: pointer; } .uj-tabla tbody tr { cursor: pointer; } #lienzo .uj-tabla tr:hover button { border-color: var(--tinta); }
+.uj-cv { color: var(--secundario); font-weight: 700; } .uj-cv > span { visibility: hidden; } .uso-caso:not(.uj-visto) .uj-cv::before { content: '?'; } .uj-visto .uj-cv > span { visibility: visible; }
+#lienzo .uj-si button { border-color: var(--acierto); background: var(--acierto-tinte); } #lienzo .uj-no button { border-color: var(--fallo); background: var(--fallo-tinte); }
+.uj-resp { max-width: none; margin: 16px 0 0; font: 400 34px/1.28 var(--sans); } .uj-nota { position: absolute; left: 140px; top: 946px; margin: 0; font-size: 28px; color: var(--tinta-2); }
+:is(body.imprimir, body.desplazar) #medidas-d12 .md-cuentas .md-f { opacity: 1; }
+#uso-cv .uso-caso:nth-child(3) img { object-position: 50% 78%; }
+:is(body.imprimir, body.desplazar) .uj-nota { display: none; }
+:is(body.imprimir, body.desplazar) #medidas-d13 .md-caso .md-lectura { top: 546px; } :is(body.imprimir, body.desplazar) #medidas-d13 ul.md-lectura > li + li { margin-top: 2px; }

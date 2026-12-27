@@ -511,3 +511,17 @@ figure.video.vertical { --v-ancho: 360px; }
 #lienzo .video.andando .v-parar { visibility: visible; }
 body.imprimir .video .v-parar { display: none; }
 @media (max-width: 760px) { body.desplazar figure.video { width: 100%; } }
+
+/* los números que caen en su figura (Motor.numerosCaen, 26 dic) */
+.numeros-caen { position: absolute; margin: 0; pointer-events: none; }
+.numeros-tapa circle.marca { visibility: hidden; }
+.numeros-caen > span { position: absolute; left: 0; top: 0; font: 700 38px/1 var(--sans); letter-spacing: -.02em; color: var(--tinta); white-space: nowrap; }
+
+/* «¿Cuándo usar…?»: tres situaciones, cada una con su lámina, su título y sus viñetas (.uso, 26 dic; Clase 7 de Estadística PUJ 2027-1) */
+.uso { position: absolute; left: 140px; top: 206px; width: 1640px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin: 0; }
+.uso > .uso-caso { margin: 0; }
+.uso-caso img { display: block; width: 100%; height: 340px; object-fit: cover; background: var(--linea); color: transparent; }
+.uso-caso h3 { margin: 24px 0 0; font: 700 40px/1.14 var(--sans); letter-spacing: -.02em; }
+.uso-caso .lista { margin: 14px 0 0; }
+.uso-caso .lista > li { font-size: 33px; line-height: 1.28; }
+.uso-caso .lista > li + li { margin-top: 10px; }

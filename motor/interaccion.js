@@ -3128,7 +3128,47 @@ M.componente('figure.video', fig => {
   document.addEventListener('pointerover', ev => { const el = esSimbolo(ev.target); if (el) decir(el); });
   document.addEventListener('pointerout', ev => { const el = esSimbolo(ev.target); if (el && !el.contains(ev.relatedTarget)) ocultar(); });
   document.addEventListener('click', ev => { const el = ev.target.closest && ev.target.closest('.m-simbolo'); if (el) decir(el); });
+  /* las siglas escritas en el texto corriente (DE, CV, RIC, Mdn, Mo, gl): se mira qué palabra queda bajo el puntero, sin tocar el HTML */
+  const SIGLA = /^(DE|CV|RIC|Mdn|Mo|gl)$/; let sigla = false;
+  const bajo = (x, y) => { const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null; if (r) return [r.startContainer, r.startOffset]; const p = document.caretPositionFromPoint && document.caretPositionFromPoint(x, y); return p ? [p.offsetNode, p.offset] : null; };
+  document.addEventListener('pointermove', ev => {
+    if (ev.buttons || !lienzo || !lienzo.contains(ev.target) || esSimbolo(ev.target)) return;
+    const c = bajo(ev.clientX, ev.clientY); let ve = false;
+    if (c && c[0] && c[0].nodeType === 3 && !c[0].parentElement.closest('[data-explica], [data-simbolos="no"], .referencias, pre')) {
+      const t = c[0].data, L = /[\p{L}\d]/u; let i = c[1], j = c[1]; while (i > 0 && L.test(t[i - 1])) i--; while (j < t.length && L.test(t[j])) j++;
+      const w = t.slice(i, j);
+      if (SIGLA.test(w) && dice(w)) {
+        const g = document.createRange(); g.setStart(c[0], i); g.setEnd(c[0], j); const q = g.getBoundingClientRect();
+        if (ev.clientX >= q.left - 2 && ev.clientX <= q.right + 2 && ev.clientY >= q.top && ev.clientY <= q.bottom) { ve = true; if (sigla !== w) { mostrar(g, dice(w)); sigla = w; } }
+      }
+    }
+    if (!ve && sigla) { sigla = false; ocultar(); }
+  }, { passive: true });
   document.addEventListener('motor:mostrado', marcar);
   if (document.readyState === 'complete') marcar(); else addEventListener('load', marcar);
 })();
+
+/* ======================= los números que caen en su figura (26 dic; regla del docente: «los números se transforman») =======================
+   Motor.numerosCaen(tl, capa, destinos, { en, espera, escala, junto }): los números escritos, en desorden, vuelan cada uno a su marca y la figura
+   aparece debajo. capa: un div vacío sobre la figura (.numeros-caen). destinos: [{ texto, el }], con el elemento SVG de cada marca.
+   figura: la figure.grupos cuyas marcas se descubren al final (solo se tapan con una clase: su estado no se toca). Con ?estatico, en la lectura y al saltar queda solo la figura. Se llama en el paso en que entra la figura. */
+M.numerosCaen = (tl, capa, destinos, { figura = null, en = 0, espera = .9, escala = .45, dura = .7, reparto = 1.3 } = {}) => {
+  const tapa = si => figura && figura.classList.toggle('numeros-tapa', si);
+  if (M.leyendo || M.instantaneo) { capa.replaceChildren(); tapa(false); return 0; }
+  const k = (document.getElementById('lienzo').getBoundingClientRect().width / 1920) || 1, r0 = capa.getBoundingClientRect(), W = r0.width / k, H = r0.height / k, n = destinos.length;
+  const cols = Math.max(1, Math.round(Math.sqrt(n * W / H / 1.5))), filas = Math.ceil(n / cols); let q = 11; const az = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  const puestos = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(az() * (i + 1)); [puestos[i], puestos[j]] = [puestos[j], puestos[i]]; }
+  capa.replaceChildren(...destinos.map(d => { const s = document.createElement('span'); s.textContent = d.texto; return s; }));
+  const nums = [...capa.children];
+  nums.forEach((s, i) => {
+    const p = puestos[i], w = s.offsetWidth, h = s.offsetHeight, m = destinos[i].el.getBoundingClientRect();
+    gsap.set(s, { x: (p % cols + .5) * W / cols - w / 2 + (az() - .5) * W / cols * .4, y: (Math.floor(p / cols) + .5) * H / filas - h / 2 + (az() - .5) * H / filas * .4, scale: 1, opacity: 0 });
+    tl.to(s, { opacity: 1, duration: .25 }, en + i / n * .4);
+    tl.to(s, { x: (m.left + m.width / 2 - r0.left) / k - w / 2, y: (m.top + m.height / 2 - r0.top) / k - h / 2, scale: escala, duration: dura, ease: 'power2.in' }, en + espera + i / n * reparto);
+  });
+  const fin = en + espera + reparto + dura;
+  tapa(true); tl.call(() => tapa(false), null, fin - .02);
+  tl.to(nums, { opacity: 0, duration: .3 }, fin); tl.call(() => capa.replaceChildren(), null, fin + .35);
+  return fin;
+};
 })();

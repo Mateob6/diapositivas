@@ -1,0 +1,184 @@
+<!-- 03-medidas: D12 a D14 del Word (todas sueltas), en el estilo «a los lados». D12, la varianza y la DE a mano (dos registros que se
+     comprueban, desde DATOS.mano); D13, el CV (la cadena de la D9 en pequeño, DATOS.precios y DATOS.esquemas.rectaCV); D14, el programa
+     (C13), con capturas y salidas reales. Base: Clase 7, 02-medidas, 03-notas y 04-tablas. -->
+
+<!-- ¿Cuándo usar la DE? (26 dic): tres situaciones con lámina, una por clic (.uso, del motor) -->
+<section class="diapositiva arriba" id="uso-de" data-composicion="C6">
+  <h2>¿Cuándo usar la DE?</h2>
+  <div class="uso">
+    <div class="uso-caso" data-paso="1">
+      <img src="medios/laminas/L6-articulo.jpg" width="1200" height="800" alt="Una persona lee un artículo impreso con un lápiz en la mano">
+      <h3>Si se reporta una media</h3>
+      <ul class="lista">
+        <li>En un artículo, la media va <b>con su DE</b>: <i>M</i> = 24,5 (DE = 3,2).</li>
+        <li>Sola, la media no dice si los casos se parecen.</li>
+      </ul>
+    </div>
+    <div class="uso-caso" data-paso="2">
+      <img src="medios/laminas/L7-terapias.jpg" width="1200" height="800" alt="Dos grupos de terapia sentados en círculo en salas vecinas">
+      <h3>Si dos grupos tienen medias parecidas</h3>
+      <ul class="lista">
+        <li>Dos terapias bajan la <b>ansiedad</b> lo mismo en promedio.</li>
+        <li>Con la DE más baja, el efecto es parecido en casi todos.</li>
+      </ul>
+    </div>
+    <div class="uso-caso" data-paso="3">
+      <img src="medios/laminas/L8-estatura.jpg" width="1200" height="800" alt="Personas adultas de distintas estaturas de pie, en fila">
+      <h3>Si la forma es simétrica</h3>
+      <ul class="lista">
+        <li>La <b>estatura</b>: la mayoría está cerca de la media.</li>
+        <li>Unas dos de cada tres personas quedan a una DE o menos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- D12 · La varianza y la DE, a mano (C12) -->
+<section class="diapositiva arriba" id="medidas-d12" data-composicion="C12">
+  <h2>La varianza y la DE, a mano</h2>
+  <p class="md-frase" data-paso="1">Cinco estudiantes durmieron <b>4, 6, 8, 8, 9</b> horas.</p>
+  <figure class="registro md-uno" id="medidas-uno" data-columnas="distancia=Distancia | cuadrado=Distancia al cuadrado" data-filas="a=4 | b=6 | c=8 | d=8 | e=9 | suma=Suma" data-rotulo-filas="Horas"
+          data-correctos="−3 9; −1 1; +1 1; +1 1; +2 4; 0 16" data-ejemplo="−3 9; −1 1; +1 1; +1 1; +2 4; 0 16" data-ejemplo-en="lectura" data-rotulo-ejemplo="" data-orden="columnas"
+          data-ancho-rotulos="170" data-ancho-columna="310" data-paso="1"
+          data-estados="recuadro=distancia | comprobar=distancia; recuadro=cuadrado | comprobar=cuadrado; recuadro=no" data-pasos-en="2 3 4" aria-label="Tabla para llenar: la distancia de cada dato a la media y su cuadrado, con la suma"></figure>
+  <div class="md-formulas" data-paso="1"><span class="md-f"><span><i>s</i><sup>2</sup></span> = <span class="md-frac"><span><span class="sim">Σ</span>(<i>X</i> − <i>X̄</i>)<sup>2</sup></span><span><i>N</i> − 1</span></span></span><span class="md-f">DE = <span class="md-raiz"><i>s</i><sup>2</sup></span></span></div>
+  <p class="md-sumas" data-paso="1">Con esas sumas:</p>
+  <figure class="registro md-dos" id="medidas-dos" data-columnas="media=Media | n1=N − 1 | varianza=Varianza | de=DE" data-filas="r=Resultado" data-rotulo-filas="" data-correctos="7 4 4 2" data-ejemplo="7 4 4 2" data-ejemplo-en="lectura" data-rotulo-ejemplo=""
+          data-ancho-rotulos="10" data-ancho-columna="186" data-paso="1"
+          data-estados="recuadro=media | comprobar=media; recuadro=no | recuadro=n1 | comprobar=n1 varianza; recuadro=de | comprobar=de; recuadro=no" data-pasos-en="1 2 4 5 6" aria-label="Tabla para llenar: la media, N menos 1, la varianza y la desviación estándar"></figure>
+  <div class="md-formulas md-cuentas" id="medidas-cuentas"><span class="md-f" data-paso="5"><span><i>s</i><sup>2</sup></span> = <span class="md-frac"><span><b>9</b> + <b>1</b> + <b>1</b> + <b>1</b> + <b>4</b></span><span>5 − 1</span></span> = <b class="secundario">4</b></span><span class="md-f" data-paso="6">DE = <span class="md-raiz">4</span> = <b class="secundario">2 horas</b></span></div>
+</section>
+
+<!-- D13 · Coeficiente de variación (C4) -->
+<section class="diapositiva arriba" id="medidas-d13" data-composicion="C4">
+  <h2>Coeficiente de variación</h2>
+  <figure class="cadena md-cadena" id="medidas-cadena" data-esquema="DATOS.esquemas.transformaciones" data-dibujos="varillas:DATOS.distancias.distancias | cuadrado:3 | banda:3 | parte:3 7" data-tono="secundario" data-tamano="pequena" data-foco="cv" aria-label="Distancias, varianza, desviación estándar y, encendido, coeficiente de variación"></figure>
+  <div class="def-caja md-def" data-paso="1">
+    <ul class="lista">
+      <li>El <b>coeficiente de variación</b> (CV) dice cuánto representa la DE <b>frente a la media</b>: <span class="md-formula">CV = (DE / <i>X̄</i>) × 100</span> (Bologna, 2011).</li>
+      <li><b>No tiene unidades</b>: es un porcentaje. Sirve para comparar variables con unidades distintas o con medias muy distintas.</li>
+    </ul>
+  </div>
+  <div class="md-caso">
+    <h3 class="md-preg" data-paso="2">¿Qué precio varía más, el del almuerzo o el del arriendo?</h3>
+    <figure class="tabla-esquema md-tabla" id="medidas-precios" data-esquema="DATOS.medidasEsq.precios" data-llenar="DATOS.medidasEsq.filas" data-paso="2"
+            data-estados="llenar=DATOS.medidasEsq.cv" data-pasos-en="4" aria-label="Almuerzo: media 16 mil, DE 4 mil, CV 25 %. Arriendo: media 800 mil, DE 64 mil, CV 8 %"></figure>
+    <ul class="lista md-lectura"><li data-paso="3">La DE del arriendo es <b class="secundario">mucho mayor</b>: 64&nbsp;mil frente a 4&nbsp;mil.</li><li data-paso="4">Frente a su media, el arriendo <b class="secundario">varía menos</b> que el almuerzo (datos de ejemplo).</li></ul>
+  </div>
+  <div class="guia-recuadro md-rec" data-paso="3" data-sale="ocultar" data-guia="#medidas-precios | tbody td.c-de" data-margen="-2"></div>
+  <div class="grupo md-inter">
+    <h3 class="md-preg" data-paso="5">Cómo se interpreta <span>(Bologna, 2011, un texto de estadística para psicología)</span></h3>
+    <figure class="decision md-recta" id="medidas-recta" data-esquema="DATOS.esquemas.rectaCV" data-puntos="arriendo=8; almuerzo=25" data-tonos-puntos="arriendo=secundario; almuerzo=secundario" data-sin-cifra="todos" data-ancho="910" data-zona="no" data-paso="5"
+            data-estados="entra=arriendo almuerzo | zona=1; atenuar=almuerzo | zona=3; realzar=almuerzo; atenuar=arriendo | zona=no; realzar=arriendo almuerzo" data-pasos-en="5 6 7 8" aria-label="Recta del CV de 0 a 40 %, con marcas en 10 y 20 %: el arriendo cae en 8 y el almuerzo, en 25"></figure>
+    <p class="md-punto md-punto-arriendo" data-paso="5">Arriendo, 8 %</p>
+    <p class="md-punto md-punto-almuerzo" data-paso="5">Almuerzo, 25 %</p>
+    <ul class="lista md-cortes">
+      <li data-paso="6"><b>Menos de 10 %</b>: poca dispersión; la media representa bien a los datos.</li>
+      <li data-paso="7"><b>Más de 20 %</b>: los casos empiezan a ser heterogéneos; la media los representa menos.</li>
+      <li data-paso="8">Son <b>una guía, no una regla</b>: lo alto o lo bajo depende de la variable y de lo que muestran estudios parecidos.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ¿Cuándo usar el CV? (26 dic): tres situaciones con lámina, una por clic (.uso, del motor) -->
+<section class="diapositiva arriba" id="uso-cv" data-composicion="C6">
+  <h2>¿Cuándo usar el CV?</h2>
+  <div class="uso uso-juego" id="uso-cv-juego">
+    <div class="uso-caso" data-paso="1" data-buena="0">
+      <img src="medios/laminas/L9-medidas.jpg" width="1200" height="800" alt="Una profesional mide la estatura de una persona junto a una báscula">
+      <h3>Si las unidades son distintas</h3>
+      <p class="uj-preg">El peso y la estatura de un grupo. ¿Cuál varía más?</p>
+      <table class="uj-tabla" data-interactivo><thead><tr><th></th><th>Media</th><th>DE</th><th>CV</th></tr></thead><tbody>
+        <tr data-k="0"><th><button type="button">Peso</button></th><td>70 kg</td><td>14 kg</td><td class="uj-cv"><span>20&nbsp;%</span></td></tr>
+        <tr data-k="1"><th><button type="button">Estatura</button></th><td>168 cm</td><td>8,4 cm</td><td class="uj-cv"><span>5&nbsp;%</span></td></tr>
+      </tbody></table>
+      <p class="uj-resp" data-paso="2"><b>El peso.</b> Kilos y centímetros solo se comparan en porcentaje.</p>
+    </div>
+    <div class="uso-caso" data-paso="3" data-buena="0">
+      <img src="medios/laminas/L10-tareas.jpg" width="1200" height="800" alt="Una persona arma un rompecabezas pequeño y otra, uno muy grande">
+      <h3>Si las medias se alejan</h3>
+      <p class="uj-preg">El tiempo en dos tareas. ¿Cuál varía más?</p>
+      <table class="uj-tabla" data-interactivo><thead><tr><th></th><th>Media</th><th>DE</th><th>CV</th></tr></thead><tbody>
+        <tr data-k="0"><th><button type="button">Fácil</button></th><td>10 s</td><td>4 s</td><td class="uj-cv"><span>40&nbsp;%</span></td></tr>
+        <tr data-k="1"><th><button type="button">Difícil</button></th><td>100 s</td><td>10 s</td><td class="uj-cv"><span>10&nbsp;%</span></td></tr>
+      </tbody></table>
+      <p class="uj-resp" data-paso="4"><b>La fácil,</b> aunque su DE sea menor.</p>
+    </div>
+    <div class="uso-caso" data-paso="5" data-buena="1">
+      <img src="medios/laminas/L11-balanzas.jpg" width="1200" height="800" alt="Dos balanzas distintas pesan el mismo objeto en un laboratorio">
+      <h3>Si se comparan instrumentos</h3>
+      <p class="uj-preg">Pesan varias veces el mismo objeto. ¿Cuál es más precisa?</p>
+      <table class="uj-tabla" data-interactivo><thead><tr><th></th><th>Media</th><th>DE</th><th>CV</th></tr></thead><tbody>
+        <tr data-k="0"><th><button type="button">Mecánica</button></th><td>10 oz</td><td>0,5 oz</td><td class="uj-cv"><span>5&nbsp;%</span></td></tr>
+        <tr data-k="1"><th><button type="button">Digital</button></th><td>283 g</td><td>2,8 g</td><td class="uj-cv"><span>1&nbsp;%</span></td></tr>
+      </tbody></table>
+      <p class="uj-resp" data-paso="6"><b>La digital:</b> su CV es el más bajo.</p>
+    </div>
+  </div>
+  <p class="nota uj-nota" data-paso="1">Toquen una opción. Datos de ejemplo.</p>
+</section>
+
+<!-- D14 · Las medidas en el programa (C13). La frase de la base ocupa el lugar de Leer hasta el paso 2 -->
+<section class="diapositiva arriba md-prog" id="medidas-d14" data-composicion="C13">
+  <h2>Las medidas en el programa</h2>
+  <ul class="lista md-base" data-paso="1" data-sale="ocultar"><li>La base es una <b>consulta psicológica</b> con 120 consultantes (datos de ejemplo).</li><li>Aquí se usa la variable <b>sesiones</b>: a cuántas asistió cada consultante.</li></ul>
+  <div class="variantes" data-preferencia="programa" data-defecto="jamovi" data-titulo="Programa">
+    <div data-variante="jamovi" data-rotulo="jamovi">
+      <div class="procedimiento">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <p class="proc-ruta" data-parrafo="si" data-paso="1">Exploración → Descriptivas → «sesiones» a Variables → en Estadísticas, marcar Desv. Estándar, Varianza e Intervalo (así llama jamovi al rango)</p>
+          <div class="md-fila" data-paso="1">
+            <figure class="pantalla" style="--ancho: 336px" data-recorte="730 506 336 232" aria-label="La casilla Variables de Descriptivas, con sesiones"><img src="medios/jamovi/consulta-variables.png" width="2940" height="1660" alt="Descriptivas en jamovi: sesiones en Variables"></figure>
+            <figure class="pantalla md-azul" style="--ancho: 500px" data-recorte="60 1118 500 232" data-regiones="tres 92 1166 262 162" data-recuadro-en="1:tres" aria-label="Dispersión, con Desv. Estándar, Varianza e Intervalo marcados"><img src="medios/jamovi/consulta-dispersion.png" width="2940" height="1660" alt="Dispersión en jamovi: Desv. Estándar, Varianza e Intervalo marcados"></figure>
+          </div>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <div class="md-fila" data-paso="2">
+            <figure class="pantalla md-azul" style="--ancho: 400px" data-recorte="1394 620 400 572" data-regiones="tres 1408 926 344 148" data-recuadro-en="3:tres" data-velo aria-label="Tabla de Descriptivas de jamovi: desviación típica 6.78, varianza 46.0 e intervalo 37"><img src="medios/jamovi/consulta-dispersion.png" width="2940" height="1660" alt="La tabla de resultados de jamovi"></figure>
+            <p class="md-leer" data-paso="3">«Desviación típica» <b>6,78</b>, «Varianza» <b>46,0</b> e «Intervalo» <b>37</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-variante="r" data-rotulo="R">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">diff(range(consulta$sesiones))
+var(consulta$sesiones)
+sd(consulta$sesiones)</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta"><span data-paso="2">Los mismos valores:</span> <span data-paso="3">var() y sd() dividen por <i>N</i> − 1</span></p>
+          <pre class="salida" data-paso="2">[1] <mark class="md-m">37</mark>
+[1] <mark class="md-m">46.01674</mark>
+[1] <mark class="md-m">6.783564</mark></pre>
+        </div>
+      </div>
+    </div>
+    <div data-variante="python" data-rotulo="Python">
+      <div class="procedimiento en-codigo">
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="1">Pedir</p>
+          <pre class="codigo" data-paso="1">consulta["sesiones"].max() - consulta["sesiones"].min()
+consulta["sesiones"].var()
+consulta["sesiones"].std()</pre>
+        </div>
+        <div class="proc-col">
+          <p class="proc-cab" data-paso="2">Leer</p>
+          <p class="proc-ruta"><span data-paso="2">Los mismos valores con pandas.</span> <span data-paso="3">NumPy divide por <i>N</i> si no se le pide ddof=1</span></p>
+          <pre class="salida" data-paso="2"><mark class="md-m">37</mark>
+<mark class="md-m">46.01673669467787</mark>
+<mark class="md-m">6.783563716416163</mark></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grupo md-aparte" data-paso="4">
+    <p><b>El CV se calcula aparte</b>, con la DE y la media de la tabla: <span class="md-cuenta">6,78 / 8,84 × 100 = <b class="secundario">77 %</b></span>. Las sesiones son un conteo, así que se puede.</p>
+  </div>
+  <p class="md-descarga" data-paso="4"><a href="descargas/medidas-de-dispersion.zip" download="medidas-de-dispersion.zip">Base y código</a></p>
+</section>
