@@ -81,6 +81,7 @@
 :is(body.imprimir, body.desplazar) #medidas-d13 .md-caso .md-lectura { top: 558px; font-size: 27px; line-height: 1.24; }
 /* D14: la frase de la base vuelve, bajo las capturas */
 :is(body.imprimir, body.desplazar) #medidas-d14 .md-base { left: 140px; top: 708px; width: 880px; font-size: 27px; line-height: 1.26; opacity: 1 !important; visibility: visible !important; }
+:is(body.imprimir, body.desplazar) #medidas-d14.md-prog ul.md-base > li { font-size: 27px; line-height: 1.26; margin: 0; }
 :is(body.imprimir, body.desplazar) #medidas-d14 .md-aparte { top: 850px; }
 :is(body.imprimir, body.desplazar) #medidas-d14 .md-aparte p { font-size: 32px; }
 
